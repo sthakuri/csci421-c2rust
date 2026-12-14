@@ -10,6 +10,7 @@ better than drawing the same number of independent samples (condition C)?
 | `crust.py` | Helpers: locate C/interface files, lay out a buildable project, run cargo, parse errors |
 | `select_tasks.py` | Picks the 40 smallest CRUST-Bench projects whose stubs compile → `tasks.json` (10 dev / 30 test) |
 | `run_experiment.py` | Runs conditions A/B/C against an OpenAI-compatible server and saves every artifact |
+| `prompts/` | `system.txt`, `user.txt` (task template) and `repair.txt` (compiler-feedback template), loaded by `run_experiment.py` |
 | `analyze.py` | Aggregates a run: rates (mean ± SD over seeds), cost, exact McNemar tests, error codes |
 | `runs/<run>/` | `config.json` (prompts, settings) and per task/seed: prompt, raw responses, Rust files, build/test logs |
 | `runs/<run>_summary.json` | Output of `analyze.py` |
