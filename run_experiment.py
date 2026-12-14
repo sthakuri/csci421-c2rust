@@ -17,32 +17,18 @@ from crust import (DATA, c_dir, c_files, interface_files, prepare_project, cargo
                    compiler_errors, count_errors, count_unsafe)
 
 ROOT = Path(__file__).parent
-PROMPT_VERSION = "v0"
-SYSTEM = ("You are an expert C and Rust programmer. You translate C code into safe, "
-          "idiomatic Rust that compiles and behaves exactly like the original.")
+PROMPT_VERSION = "v1"
+PROMPTS = ROOT / "prompts"
 
-USER_TMPL = """Translate the C project below into safe Rust by completing the provided Rust interface files.
 
-Rules:
-- Keep every public item of the interface exactly as given: names, signatures, struct and enum definitions, and `use`/`mod` lines. The tests depend on them.
-- Replace every `unimplemented!()` with a working implementation that matches the C behaviour.
-- Do not use `unsafe` anywhere.
-- Use only the Rust standard library and the crates already listed in Cargo.toml: {deps}.
-- You may add private helper functions, constants and `use` lines.
-- Output every interface file IN FULL. Put each file in its own ```rust code block, directly after a line of the form:
-### FILE: src/<file_name>.rs
+def load_prompt(name):
+    # files end with one newline for editor-friendliness; the prompt itself does not
+    return (PROMPTS / name).read_text().removesuffix("\n")
 
-## C source files
-{c_src}
-## Rust interface files to complete
-{ifaces}"""
 
-REPAIR_TMPL = """Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
-
-```
-{errors}
-```
-{missing}Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`."""
+SYSTEM = load_prompt("system.txt")
+USER_TMPL = load_prompt("user.txt")        # placeholders: {deps}, {c_src}, {ifaces}
+REPAIR_TMPL = load_prompt("repair.txt")    # placeholders: {errors}, {missing}
 
 
 def cargo_deps(proj):
