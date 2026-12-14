@@ -1,0 +1,1068 @@
+{
+ "selection_rule": "40 smallest projects by non-blank C LOC (excluding test files) whose stub interfaces compile with tests; dev/test split by random.Random(421).shuffle",
+ "selected": [
+  {
+   "project": "file2str",
+   "c_files": 2,
+   "c_loc": 68,
+   "iface_files": 1,
+   "iface_loc": 9,
+   "split": "test"
+  },
+  {
+   "project": "geofence",
+   "c_files": 2,
+   "c_loc": 71,
+   "iface_files": 1,
+   "iface_loc": 22,
+   "split": "dev"
+  },
+  {
+   "project": "NandC",
+   "c_files": 1,
+   "c_loc": 82,
+   "iface_files": 1,
+   "iface_loc": 47,
+   "split": "dev"
+  },
+  {
+   "project": "morton",
+   "c_files": 2,
+   "c_loc": 90,
+   "iface_files": 1,
+   "iface_loc": 12,
+   "split": "test"
+  },
+  {
+   "project": "leftpad",
+   "c_files": 3,
+   "c_loc": 91,
+   "iface_files": 1,
+   "iface_loc": 5,
+   "split": "test"
+  },
+  {
+   "project": "ulidgen",
+   "c_files": 3,
+   "c_loc": 95,
+   "iface_files": 2,
+   "iface_loc": 14,
+   "split": "test"
+  },
+  {
+   "project": "avalanche",
+   "c_files": 2,
+   "c_loc": 105,
+   "iface_files": 1,
+   "iface_loc": 39,
+   "split": "dev"
+  },
+  {
+   "project": "Phills_DHT",
+   "c_files": 2,
+   "c_loc": 114,
+   "iface_files": 1,
+   "iface_loc": 33,
+   "split": "test"
+  },
+  {
+   "project": "amp",
+   "c_files": 2,
+   "c_loc": 117,
+   "iface_files": 1,
+   "iface_loc": 41,
+   "split": "dev"
+  },
+  {
+   "project": "bitset",
+   "c_files": 2,
+   "c_loc": 133,
+   "iface_files": 1,
+   "iface_loc": 54,
+   "split": "test"
+  },
+  {
+   "project": "chtrie",
+   "c_files": 2,
+   "c_loc": 142,
+   "iface_files": 1,
+   "iface_loc": 39,
+   "split": "test"
+  },
+  {
+   "project": "gfc",
+   "c_files": 2,
+   "c_loc": 144,
+   "iface_files": 1,
+   "iface_loc": 55,
+   "split": "dev"
+  },
+  {
+   "project": "csyncmers",
+   "c_files": 2,
+   "c_loc": 146,
+   "iface_files": 2,
+   "iface_loc": 28,
+   "split": "test"
+  },
+  {
+   "project": "fft",
+   "c_files": 2,
+   "c_loc": 158,
+   "iface_files": 1,
+   "iface_loc": 63,
+   "split": "test"
+  },
+  {
+   "project": "libqueue",
+   "c_files": 2,
+   "c_loc": 170,
+   "iface_files": 1,
+   "iface_loc": 43,
+   "split": "test"
+  },
+  {
+   "project": "Math_Library_in_C",
+   "c_files": 2,
+   "c_loc": 174,
+   "iface_files": 1,
+   "iface_loc": 59,
+   "split": "test"
+  },
+  {
+   "project": "proj_42_Kocaeli_Printf",
+   "c_files": 2,
+   "c_loc": 182,
+   "iface_files": 1,
+   "iface_loc": 48,
+   "split": "test"
+  },
+  {
+   "project": "libvcd",
+   "c_files": 2,
+   "c_loc": 188,
+   "iface_files": 1,
+   "iface_loc": 78,
+   "split": "test"
+  },
+  {
+   "project": "FastHamming",
+   "c_files": 2,
+   "c_loc": 190,
+   "iface_files": 1,
+   "iface_loc": 18,
+   "split": "dev"
+  },
+  {
+   "project": "coroutine",
+   "c_files": 2,
+   "c_loc": 191,
+   "iface_files": 1,
+   "iface_loc": 44,
+   "split": "test"
+  },
+  {
+   "project": "vec",
+   "c_files": 2,
+   "c_loc": 216,
+   "iface_files": 1,
+   "iface_loc": 25,
+   "split": "test"
+  },
+  {
+   "project": "hydra",
+   "c_files": 2,
+   "c_loc": 220,
+   "iface_files": 1,
+   "iface_loc": 67,
+   "split": "test"
+  },
+  {
+   "project": "murmurhash_c",
+   "c_files": 4,
+   "c_loc": 226,
+   "iface_files": 1,
+   "iface_loc": 8,
+   "split": "test"
+  },
+  {
+   "project": "CircularBuffer",
+   "c_files": 2,
+   "c_loc": 240,
+   "iface_files": 1,
+   "iface_loc": 49,
+   "split": "test"
+  },
+  {
+   "project": "rect_pack_h",
+   "c_files": 2,
+   "c_loc": 249,
+   "iface_files": 1,
+   "iface_loc": 104,
+   "split": "test"
+  },
+  {
+   "project": "totp",
+   "c_files": 5,
+   "c_loc": 259,
+   "iface_files": 2,
+   "iface_loc": 44,
+   "split": "dev"
+  },
+  {
+   "project": "rhbloom",
+   "c_files": 2,
+   "c_loc": 262,
+   "iface_files": 1,
+   "iface_loc": 47,
+   "split": "test"
+  },
+  {
+   "project": "btree_map",
+   "c_files": 2,
+   "c_loc": 264,
+   "iface_files": 1,
+   "iface_loc": 93,
+   "split": "test"
+  },
+  {
+   "project": "ljmm",
+   "c_files": 2,
+   "c_loc": 273,
+   "iface_files": 1,
+   "iface_loc": 23,
+   "split": "test"
+  },
+  {
+   "project": "libwecan",
+   "c_files": 2,
+   "c_loc": 289,
+   "iface_files": 1,
+   "iface_loc": 120,
+   "split": "dev"
+  },
+  {
+   "project": "c_string",
+   "c_files": 1,
+   "c_loc": 298,
+   "iface_files": 1,
+   "iface_loc": 65,
+   "split": "test"
+  },
+  {
+   "project": "hamta",
+   "c_files": 2,
+   "c_loc": 333,
+   "iface_files": 1,
+   "iface_loc": 90,
+   "split": "test"
+  },
+  {
+   "project": "aes128_SIMD",
+   "c_files": 8,
+   "c_loc": 345,
+   "iface_files": 7,
+   "iface_loc": 60,
+   "split": "dev"
+  },
+  {
+   "project": "libbase122",
+   "c_files": 3,
+   "c_loc": 378,
+   "iface_files": 1,
+   "iface_loc": 103,
+   "split": "test"
+  },
+  {
+   "project": "fs_c",
+   "c_files": 2,
+   "c_loc": 379,
+   "iface_files": 1,
+   "iface_loc": 90,
+   "split": "test"
+  },
+  {
+   "project": "quadtree",
+   "c_files": 6,
+   "c_loc": 394,
+   "iface_files": 1,
+   "iface_loc": 106,
+   "split": "test"
+  },
+  {
+   "project": "utf8",
+   "c_files": 2,
+   "c_loc": 407,
+   "iface_files": 1,
+   "iface_loc": 72,
+   "split": "dev"
+  },
+  {
+   "project": "Graph_recogniser",
+   "c_files": 10,
+   "c_loc": 447,
+   "iface_files": 6,
+   "iface_loc": 179,
+   "split": "test"
+  },
+  {
+   "project": "SlothLang",
+   "c_files": 9,
+   "c_loc": 448,
+   "iface_files": 5,
+   "iface_loc": 92,
+   "split": "test"
+  },
+  {
+   "project": "bhshell",
+   "c_files": 9,
+   "c_loc": 449,
+   "iface_files": 5,
+   "iface_loc": 115,
+   "split": "test"
+  }
+ ],
+ "skipped": [],
+ "all_projects_ranked": [
+  {
+   "project": "file2str",
+   "c_files": 2,
+   "c_loc": 68,
+   "iface_files": 1,
+   "iface_loc": 9,
+   "split": "test"
+  },
+  {
+   "project": "geofence",
+   "c_files": 2,
+   "c_loc": 71,
+   "iface_files": 1,
+   "iface_loc": 22,
+   "split": "dev"
+  },
+  {
+   "project": "NandC",
+   "c_files": 1,
+   "c_loc": 82,
+   "iface_files": 1,
+   "iface_loc": 47,
+   "split": "dev"
+  },
+  {
+   "project": "morton",
+   "c_files": 2,
+   "c_loc": 90,
+   "iface_files": 1,
+   "iface_loc": 12,
+   "split": "test"
+  },
+  {
+   "project": "leftpad",
+   "c_files": 3,
+   "c_loc": 91,
+   "iface_files": 1,
+   "iface_loc": 5,
+   "split": "test"
+  },
+  {
+   "project": "ulidgen",
+   "c_files": 3,
+   "c_loc": 95,
+   "iface_files": 2,
+   "iface_loc": 14,
+   "split": "test"
+  },
+  {
+   "project": "avalanche",
+   "c_files": 2,
+   "c_loc": 105,
+   "iface_files": 1,
+   "iface_loc": 39,
+   "split": "dev"
+  },
+  {
+   "project": "Phills_DHT",
+   "c_files": 2,
+   "c_loc": 114,
+   "iface_files": 1,
+   "iface_loc": 33,
+   "split": "test"
+  },
+  {
+   "project": "amp",
+   "c_files": 2,
+   "c_loc": 117,
+   "iface_files": 1,
+   "iface_loc": 41,
+   "split": "dev"
+  },
+  {
+   "project": "bitset",
+   "c_files": 2,
+   "c_loc": 133,
+   "iface_files": 1,
+   "iface_loc": 54,
+   "split": "test"
+  },
+  {
+   "project": "chtrie",
+   "c_files": 2,
+   "c_loc": 142,
+   "iface_files": 1,
+   "iface_loc": 39,
+   "split": "test"
+  },
+  {
+   "project": "gfc",
+   "c_files": 2,
+   "c_loc": 144,
+   "iface_files": 1,
+   "iface_loc": 55,
+   "split": "dev"
+  },
+  {
+   "project": "csyncmers",
+   "c_files": 2,
+   "c_loc": 146,
+   "iface_files": 2,
+   "iface_loc": 28,
+   "split": "test"
+  },
+  {
+   "project": "fft",
+   "c_files": 2,
+   "c_loc": 158,
+   "iface_files": 1,
+   "iface_loc": 63,
+   "split": "test"
+  },
+  {
+   "project": "libqueue",
+   "c_files": 2,
+   "c_loc": 170,
+   "iface_files": 1,
+   "iface_loc": 43,
+   "split": "test"
+  },
+  {
+   "project": "Math_Library_in_C",
+   "c_files": 2,
+   "c_loc": 174,
+   "iface_files": 1,
+   "iface_loc": 59,
+   "split": "test"
+  },
+  {
+   "project": "proj_42_Kocaeli_Printf",
+   "c_files": 2,
+   "c_loc": 182,
+   "iface_files": 1,
+   "iface_loc": 48,
+   "split": "test"
+  },
+  {
+   "project": "libvcd",
+   "c_files": 2,
+   "c_loc": 188,
+   "iface_files": 1,
+   "iface_loc": 78,
+   "split": "test"
+  },
+  {
+   "project": "FastHamming",
+   "c_files": 2,
+   "c_loc": 190,
+   "iface_files": 1,
+   "iface_loc": 18,
+   "split": "dev"
+  },
+  {
+   "project": "coroutine",
+   "c_files": 2,
+   "c_loc": 191,
+   "iface_files": 1,
+   "iface_loc": 44,
+   "split": "test"
+  },
+  {
+   "project": "vec",
+   "c_files": 2,
+   "c_loc": 216,
+   "iface_files": 1,
+   "iface_loc": 25,
+   "split": "test"
+  },
+  {
+   "project": "hydra",
+   "c_files": 2,
+   "c_loc": 220,
+   "iface_files": 1,
+   "iface_loc": 67,
+   "split": "test"
+  },
+  {
+   "project": "murmurhash_c",
+   "c_files": 4,
+   "c_loc": 226,
+   "iface_files": 1,
+   "iface_loc": 8,
+   "split": "test"
+  },
+  {
+   "project": "CircularBuffer",
+   "c_files": 2,
+   "c_loc": 240,
+   "iface_files": 1,
+   "iface_loc": 49,
+   "split": "test"
+  },
+  {
+   "project": "rect_pack_h",
+   "c_files": 2,
+   "c_loc": 249,
+   "iface_files": 1,
+   "iface_loc": 104,
+   "split": "test"
+  },
+  {
+   "project": "totp",
+   "c_files": 5,
+   "c_loc": 259,
+   "iface_files": 2,
+   "iface_loc": 44,
+   "split": "dev"
+  },
+  {
+   "project": "rhbloom",
+   "c_files": 2,
+   "c_loc": 262,
+   "iface_files": 1,
+   "iface_loc": 47,
+   "split": "test"
+  },
+  {
+   "project": "btree_map",
+   "c_files": 2,
+   "c_loc": 264,
+   "iface_files": 1,
+   "iface_loc": 93,
+   "split": "test"
+  },
+  {
+   "project": "ljmm",
+   "c_files": 2,
+   "c_loc": 273,
+   "iface_files": 1,
+   "iface_loc": 23,
+   "split": "test"
+  },
+  {
+   "project": "libwecan",
+   "c_files": 2,
+   "c_loc": 289,
+   "iface_files": 1,
+   "iface_loc": 120,
+   "split": "dev"
+  },
+  {
+   "project": "c_string",
+   "c_files": 1,
+   "c_loc": 298,
+   "iface_files": 1,
+   "iface_loc": 65,
+   "split": "test"
+  },
+  {
+   "project": "hamta",
+   "c_files": 2,
+   "c_loc": 333,
+   "iface_files": 1,
+   "iface_loc": 90,
+   "split": "test"
+  },
+  {
+   "project": "aes128_SIMD",
+   "c_files": 8,
+   "c_loc": 345,
+   "iface_files": 7,
+   "iface_loc": 60,
+   "split": "dev"
+  },
+  {
+   "project": "libbase122",
+   "c_files": 3,
+   "c_loc": 378,
+   "iface_files": 1,
+   "iface_loc": 103,
+   "split": "test"
+  },
+  {
+   "project": "fs_c",
+   "c_files": 2,
+   "c_loc": 379,
+   "iface_files": 1,
+   "iface_loc": 90,
+   "split": "test"
+  },
+  {
+   "project": "quadtree",
+   "c_files": 6,
+   "c_loc": 394,
+   "iface_files": 1,
+   "iface_loc": 106,
+   "split": "test"
+  },
+  {
+   "project": "utf8",
+   "c_files": 2,
+   "c_loc": 407,
+   "iface_files": 1,
+   "iface_loc": 72,
+   "split": "dev"
+  },
+  {
+   "project": "Graph_recogniser",
+   "c_files": 10,
+   "c_loc": 447,
+   "iface_files": 6,
+   "iface_loc": 179,
+   "split": "test"
+  },
+  {
+   "project": "SlothLang",
+   "c_files": 9,
+   "c_loc": 448,
+   "iface_files": 5,
+   "iface_loc": 92,
+   "split": "test"
+  },
+  {
+   "project": "bhshell",
+   "c_files": 9,
+   "c_loc": 449,
+   "iface_files": 5,
+   "iface_loc": 115,
+   "split": "test"
+  },
+  {
+   "project": "gorilla_paper_encode",
+   "c_files": 2,
+   "c_loc": 456,
+   "iface_files": 1,
+   "iface_loc": 135
+  },
+  {
+   "project": "Holdem_Odds",
+   "c_files": 10,
+   "c_loc": 460,
+   "iface_files": 5,
+   "iface_loc": 186
+  },
+  {
+   "project": "libbeaufort",
+   "c_files": 7,
+   "c_loc": 465,
+   "iface_files": 3,
+   "iface_loc": 13
+  },
+  {
+   "project": "Simple_Sparsehash",
+   "c_files": 2,
+   "c_loc": 477,
+   "iface_files": 1,
+   "iface_loc": 161
+  },
+  {
+   "project": "proj_2DPartInt",
+   "c_files": 9,
+   "c_loc": 483,
+   "iface_files": 7,
+   "iface_loc": 218
+  },
+  {
+   "project": "SimpleXML",
+   "c_files": 4,
+   "c_loc": 532,
+   "iface_files": 2,
+   "iface_loc": 135
+  },
+  {
+   "project": "kd3",
+   "c_files": 3,
+   "c_loc": 554,
+   "iface_files": 1,
+   "iface_loc": 118
+  },
+  {
+   "project": "clhash",
+   "c_files": 4,
+   "c_loc": 572,
+   "iface_files": 1,
+   "iface_loc": 24
+  },
+  {
+   "project": "clog",
+   "c_files": 1,
+   "c_loc": 581,
+   "iface_files": 1,
+   "iface_loc": 55
+  },
+  {
+   "project": "matrix_multiplication",
+   "c_files": 5,
+   "c_loc": 583,
+   "iface_files": 2,
+   "iface_loc": 24
+  },
+  {
+   "project": "cset",
+   "c_files": 1,
+   "c_loc": 610,
+   "iface_files": 1,
+   "iface_loc": 172
+  },
+  {
+   "project": "roaring_bitmap",
+   "c_files": 3,
+   "c_loc": 635,
+   "iface_files": 1,
+   "iface_loc": 53
+  },
+  {
+   "project": "bostree",
+   "c_files": 2,
+   "c_loc": 658,
+   "iface_files": 1,
+   "iface_loc": 100
+  },
+  {
+   "project": "rbtree_lab",
+   "c_files": 8,
+   "c_loc": 697,
+   "iface_files": 1,
+   "iface_loc": 83
+  },
+  {
+   "project": "simple_lang",
+   "c_files": 17,
+   "c_loc": 702,
+   "iface_files": 9,
+   "iface_loc": 245
+  },
+  {
+   "project": "bigint",
+   "c_files": 1,
+   "c_loc": 720,
+   "iface_files": 1,
+   "iface_loc": 133
+  },
+  {
+   "project": "lib2bit",
+   "c_files": 2,
+   "c_loc": 751,
+   "iface_files": 1,
+   "iface_loc": 102
+  },
+  {
+   "project": "Simple_Config",
+   "c_files": 4,
+   "c_loc": 763,
+   "iface_files": 1,
+   "iface_loc": 161
+  },
+  {
+   "project": "cJSON",
+   "c_files": 2,
+   "c_loc": 786,
+   "iface_files": 1,
+   "iface_loc": 138
+  },
+  {
+   "project": "rubiksolver",
+   "c_files": 11,
+   "c_loc": 824,
+   "iface_files": 4,
+   "iface_loc": 194
+  },
+  {
+   "project": "carrays",
+   "c_files": 3,
+   "c_loc": 835,
+   "iface_files": 2,
+   "iface_loc": 103
+  },
+  {
+   "project": "blt",
+   "c_files": 6,
+   "c_loc": 841,
+   "iface_files": 3,
+   "iface_loc": 294
+  },
+  {
+   "project": "libtinyfseq",
+   "c_files": 2,
+   "c_loc": 851,
+   "iface_files": 1,
+   "iface_loc": 83
+  },
+  {
+   "project": "dict",
+   "c_files": 2,
+   "c_loc": 873,
+   "iface_files": 1,
+   "iface_loc": 185
+  },
+  {
+   "project": "merkle_tree_c",
+   "c_files": 2,
+   "c_loc": 885,
+   "iface_files": 2,
+   "iface_loc": 210
+  },
+  {
+   "project": "emlang",
+   "c_files": 13,
+   "c_loc": 936,
+   "iface_files": 7,
+   "iface_loc": 275
+  },
+  {
+   "project": "c_blind_rsa_signatures",
+   "c_files": 2,
+   "c_loc": 947,
+   "iface_files": 1,
+   "iface_loc": 292
+  },
+  {
+   "project": "expr",
+   "c_files": 2,
+   "c_loc": 970,
+   "iface_files": 1,
+   "iface_loc": 206
+  },
+  {
+   "project": "fleur",
+   "c_files": 7,
+   "c_loc": 989,
+   "iface_files": 3,
+   "iface_loc": 77
+  },
+  {
+   "project": "inversion_list",
+   "c_files": 2,
+   "c_loc": 993,
+   "iface_files": 1,
+   "iface_loc": 101
+  },
+  {
+   "project": "approxidate",
+   "c_files": 3,
+   "c_loc": 998,
+   "iface_files": 1,
+   "iface_loc": 207
+  },
+  {
+   "project": "Linear_Algebra_C",
+   "c_files": 5,
+   "c_loc": 1008,
+   "iface_files": 4,
+   "iface_loc": 551
+  },
+  {
+   "project": "cissy",
+   "c_files": 7,
+   "c_loc": 1138,
+   "iface_files": 4,
+   "iface_loc": 123
+  },
+  {
+   "project": "ted",
+   "c_files": 7,
+   "c_loc": 1194,
+   "iface_files": 5,
+   "iface_loc": 186
+  },
+  {
+   "project": "Remimu",
+   "c_files": 2,
+   "c_loc": 1347,
+   "iface_files": 1,
+   "iface_loc": 96
+  },
+  {
+   "project": "libpsbt",
+   "c_files": 11,
+   "c_loc": 1402,
+   "iface_files": 5,
+   "iface_loc": 290
+  },
+  {
+   "project": "mdb",
+   "c_files": 4,
+   "c_loc": 1403,
+   "iface_files": 1,
+   "iface_loc": 148
+  },
+  {
+   "project": "mvptree",
+   "c_files": 2,
+   "c_loc": 1405,
+   "iface_files": 1,
+   "iface_loc": 187
+  },
+  {
+   "project": "LTRE",
+   "c_files": 4,
+   "c_loc": 1424,
+   "iface_files": 1,
+   "iface_loc": 250
+  },
+  {
+   "project": "cfsm",
+   "c_files": 18,
+   "c_loc": 1426,
+   "iface_files": 1,
+   "iface_loc": 27
+  },
+  {
+   "project": "lambda_calculus_eval",
+   "c_files": 15,
+   "c_loc": 1464,
+   "iface_files": 7,
+   "iface_loc": 312
+  },
+  {
+   "project": "jccc",
+   "c_files": 16,
+   "c_loc": 1468,
+   "iface_files": 9,
+   "iface_loc": 453
+  },
+  {
+   "project": "c_aces",
+   "c_files": 12,
+   "c_loc": 1502,
+   "iface_files": 7,
+   "iface_loc": 299
+  },
+  {
+   "project": "impcheck",
+   "c_files": 27,
+   "c_loc": 1549,
+   "iface_files": 15,
+   "iface_loc": 373
+  },
+  {
+   "project": "satc",
+   "c_files": 2,
+   "c_loc": 1586,
+   "iface_files": 1,
+   "iface_loc": 158
+  },
+  {
+   "project": "Genetic_neural_network_for_simple_control",
+   "c_files": 28,
+   "c_loc": 1621,
+   "iface_files": 13,
+   "iface_loc": 368
+  },
+  {
+   "project": "worsp",
+   "c_files": 4,
+   "c_loc": 1656,
+   "iface_files": 1,
+   "iface_loc": 191
+  },
+  {
+   "project": "kairoCompiler",
+   "c_files": 12,
+   "c_loc": 1689,
+   "iface_files": 9,
+   "iface_loc": 714
+  },
+  {
+   "project": "skp",
+   "c_files": 2,
+   "c_loc": 1789,
+   "iface_files": 1,
+   "iface_loc": 375
+  },
+  {
+   "project": "libpgn",
+   "c_files": 28,
+   "c_loc": 1883,
+   "iface_files": 10,
+   "iface_loc": 340
+  },
+  {
+   "project": "razz_simulation",
+   "c_files": 6,
+   "c_loc": 1944,
+   "iface_files": 2,
+   "iface_loc": 190
+  },
+  {
+   "project": "VaultSync",
+   "c_files": 21,
+   "c_loc": 1969,
+   "iface_files": 4,
+   "iface_loc": 137
+  },
+  {
+   "project": "libutf",
+   "c_files": 33,
+   "c_loc": 2023,
+   "iface_files": 2,
+   "iface_loc": 226
+  },
+  {
+   "project": "fslib",
+   "c_files": 25,
+   "c_loc": 2200,
+   "iface_files": 16,
+   "iface_loc": 720
+  },
+  {
+   "project": "recordManager",
+   "c_files": 15,
+   "c_loc": 2425,
+   "iface_files": 9,
+   "iface_loc": 471
+  },
+  {
+   "project": "XOpt",
+   "c_files": 3,
+   "c_loc": 2677,
+   "iface_files": 2,
+   "iface_loc": 199
+  },
+  {
+   "project": "Megalania",
+   "c_files": 37,
+   "c_loc": 3637,
+   "iface_files": 20,
+   "iface_loc": 522
+  },
+  {
+   "project": "tisp",
+   "c_files": 9,
+   "c_loc": 3846,
+   "iface_files": 6,
+   "iface_loc": 370
+  },
+  {
+   "project": "libm17",
+   "c_files": 12,
+   "c_loc": 6157,
+   "iface_files": 7,
+   "iface_loc": 350
+  },
+  {
+   "project": "libfor",
+   "c_files": 4,
+   "c_loc": 28568,
+   "iface_files": 2,
+   "iface_loc": 1248
+  }
+ ]
+}

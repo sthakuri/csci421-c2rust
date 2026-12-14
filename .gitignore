@@ -30,3 +30,6 @@ nohup.out
 # Secrets
 .env
 *token*
+
+runs/
+report/
