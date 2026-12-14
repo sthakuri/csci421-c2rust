@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Rust build output
+target/
+Cargo.lock
+
+# Model weights and caches (too big for GitHub)
+models/
+*.safetensors
+*.bin
+.cache/
+hf_cache/
+
+# Temporary work folders and logs
+tmp/
+scratch/
+work/
+*.log
+nohup.out
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Secrets
+.env
+*token*
