@@ -1,0 +1,172 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ulidgen_s0_c1)
+error[E0583]: file not found for module `ulid`
+ --> src/ulidgen.rs:6:1
+  |
+6 | mod ulid;
+  | ^^^^^^^^^
+  |
+  = help: to create the module `ulid`, create file "src/ulidgen/ulid.rs" or "src/ulidgen/ulid/mod.rs"
+  = note: if there is a `mod ulid` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0433]: cannot find module or crate `getopts` in this scope
+  --> src/ulidgen.rs:10:19
+   |
+10 |     let options = getopts::Options::new()
+   |                   ^^^^^^^ use of unresolved module or unlinked crate `getopts`
+   |
+   = help: if you wanted to use a crate named `getopts`, use `cargo add getopts` to add it to your `Cargo.toml`
+
+error[E0631]: type mismatch in function arguments
+   --> src/ulidgen.rs:9:47
+    |
+  9 |     let args: Vec<OsString> = argv.iter().map(OsStr::from_bytes).collect();
+    |                                           --- ^^^^^^^^^^^^^^^^^
+    |                                           |   |
+    |                                           |   expected due to this
+    |                                           |   found signature defined here
+    |                                           required by a bound introduced by this call
+    |
+    = note: expected function signature `fn(&&str) -> _`
+               found function signature `fn(&[u8]) -> _`
+note: required by a bound in `map`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:834:12
+    |
+ 42 | pub const trait Iterator {
+...
+831 |     fn map<B, F>(self, f: F) -> Map<Self, F>
+...
+834 |         F: FnMut(Self::Item) -> B,
+    |            ^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::map`
+help: consider wrapping the function in a closure
+    |
+  9 |     let args: Vec<OsString> = argv.iter().map(|arg0: &&str| OsStr::from_bytes(/* &[u8] */)).collect();
+    |                                               +++++++++++++                  +++++++++++++
+
+error[E0599]: the method `collect` exists for struct `Map<Iter<'_, &str>, fn(&[u8]) -> _ {<OsStr as OsStrExt>::from_bytes}>`, but its trait bounds were not satisfied
+  --> src/ulidgen.rs:9:66
+   |
+ 9 |     let args: Vec<OsString> = argv.iter().map(OsStr::from_bytes).collect();
+   |                                                                  ^^^^^^^ method cannot be called due to unsatisfied trait bounds
+   |
+  ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/map.rs:61:1
+   |
+61 | pub struct Map<I, F> {
+   | -------------------- doesn't satisfy `_: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `<for<'a> fn(&'a [u8]) -> &'a OsStr {<OsStr as OsStrExt>::from_bytes} as FnOnce<(&&str,)>>::Output = _`
+           which is required by `Map<std::slice::Iter<'_, &str>, for<'a> fn(&'a [u8]) -> &'a OsStr {<OsStr as OsStrExt>::from_bytes}>: Iterator`
+           `for<'a> fn(&'a [u8]) -> &'a OsStr {<OsStr as OsStrExt>::from_bytes}: FnMut<(&&str,)>`
+           which is required by `Map<std::slice::Iter<'_, &str>, for<'a> fn(&'a [u8]) -> &'a OsStr {<OsStr as OsStrExt>::from_bytes}>: Iterator`
+           `Map<std::slice::Iter<'_, &str>, for<'a> fn(&'a [u8]) -> &'a OsStr {<OsStr as OsStrExt>::from_bytes}>: Iterator`
+           which is required by `&mut Map<std::slice::Iter<'_, &str>, for<'a> fn(&'a [u8]) -> &'a OsStr {<OsStr as OsStrExt>::from_bytes}>: Iterator`
+   = note: the full name for the type has been written to '/tmp/suvash.shah/work/test_qwen7b_v0/target/ulidgen_s0_c1/debug/build/ulidgen/4d45520c057dc017/out/ulidgen-4d45520c057dc017.long-type-7064242073284378516.txt'
+   = note: consider using `--verbose` to print the full type name to the console
+
+error[E0599]: the method `collect` exists for struct `Map<Iter<'_, &str>, fn(&[u8]) -> _ {<OsStr as OsStrExt>::from_bytes}>`, but its trait bounds were not satisfied
+  --> src/ulidgen.rs:9:66
+   |
+ 9 |     let args: Vec<OsString> = argv.iter().map(OsStr::from_bytes).collect();
+   |                                                                  ^^^^^^^ method cannot be called due to unsatisfied trait bounds
+   |
+  ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/map.rs:61:1
+   |
+61 | pub struct Map<I, F> {
+   | -------------------- doesn't satisfy `_: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `<for<'a> fn(&'a [u8]) -> &'a OsStr {<OsStr as OsStrExt>::from_bytes} as FnOnce<(&&str,)>>::Output = _`
+           which is required by `Map<std::slice::Iter<'_, &str>, for<'a> fn(&'a [u8]) -> &'a OsStr {<OsStr as OsStrExt>::from_bytes}>: Iterator`
+           `for<'a> fn(&'a [u8]) -> &'a OsStr {<OsStr as OsStrExt>::from_bytes}: FnMut<(&&str,)>`
+           which is required by `Map<std::slice::Iter<'_, &str>, for<'a> fn(&'a [u8]) -> &'a OsStr {<OsStr as OsStrExt>::from_bytes}>: Iterator`
+           `Map<std::slice::Iter<'_, &str>, for<'a> fn(&'a [u8]) -> &'a OsStr {<OsStr as OsStrExt>::from_bytes}>: Iterator`
+           which is required by `&mut Map<std::slice::Iter<'_, &str>, for<'a> fn(&'a [u8]) -> &'a OsStr {<OsStr as OsStrExt>::from_bytes}>: Iterator`
+   = note: the full name for the type has been written to '/tmp/suvash.shah/work/test_qwen7b_v0/target/ulidgen_s0_c1/debug/build/ulidgen/3e6553409f058a81/out/ulidgen-3e6553409f058a81.long-type-10234559869629775987.txt'
+   = note: consider using `--verbose` to print the full type name to the console
+
+error[E0599]: no method named `opt_present` found for type `!` in the current scope
+  --> src/ulidgen.rs:22:16
+   |
+22 |     if matches.opt_present("t") {
+   |                ^^^^^^^^^^^ method not found in `!`
+
+error[E0599]: no method named `read_to_string` found for struct `Stdin` in the current scope
+   --> src/ulidgen.rs:24:21
+    |
+ 24 |         io::stdin().read_to_string(&mut buffer).unwrap();
+    |                     ^^^^^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:342:8
+    |
+342 |     fn read_to_string(&mut self, buf: &mut String) -> Result<usize> {
+    |        -------------- the method is available for `Stdin` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_to_string` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+help: there is a method `read_to_end` with a similar name
+    |
+ 24 -         io::stdin().read_to_string(&mut buffer).unwrap();
+ 24 +         io::stdin().read_to_end(&mut buffer).unwrap();
+    |
+
+error[E0599]: no method named `opt_get_default` found for type `!` in the current scope
+  --> src/ulidgen.rs:38:30
+   |
+38 |         let n: u64 = matches.opt_get_default("n", 1).unwrap_or(1);
+   |                              ^^^^^^^^^^^^^^^ method not found in `!`
+
+error[E0308]: mismatched types
+  --> src/ulid.rs:15:5
+   |
+14 |   fn generate_timestamp() -> u64 {
+   |                              --- expected `u64` because of return type
+15 | /     SystemTime::now()
+16 | |         .duration_since(UNIX_EPOCH)
+17 | |         .expect("Time went backwards")
+18 | |         .as_millis()
+19 | |         / 10
+   | |____________^ expected `u64`, found `u128`
+   |
+help: you can convert a `u128` to a `u64` and panic if the converted value doesn't fit
+   |
+15 ~     (SystemTime::now()
+16 |         .duration_since(UNIX_EPOCH)
+17 |         .expect("Time went backwards")
+18 |         .as_millis()
+19 ~         / 10).try_into().unwrap()
+   |
+
+error[E0433]: cannot find module or crate `rand` in this scope
+  --> src/ulid.rs:23:19
+   |
+23 |     let mut rng = rand::thread_rng();
+   |                   ^^^^ use of unresolved module or unlinked crate `rand`
+   |
+   = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+  --> src/ulid.rs:48:40
+   |
+48 |             0..=8 => Some(encode_digit(timestamp / 32_u64.pow((8 - i) as u32))),
+   |                           ------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `u64`
+   |                           |
+   |                           arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/ulid.rs:6:4
+   |
+ 6 | fn encode_digit(digit: u32) -> char {
+   |    ^^^^^^^^^^^^ ----------
+help: you can convert a `u64` to a `u32` and panic if the converted value doesn't fit
+   |
+48 |             0..=8 => Some(encode_digit((timestamp / 32_u64.pow((8 - i) as u32)).try_into().unwrap())),
+   |                                        +                                      +++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0433, E0583, E0599, E0631.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `ulidgen` (lib) due to 10 previous errors; 1 warning emitted
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib test) due to 10 previous errors; 1 warning emitted

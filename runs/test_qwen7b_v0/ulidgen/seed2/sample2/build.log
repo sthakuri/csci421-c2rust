@@ -1,0 +1,101 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ulidgen_s2_c2)
+error[E0432]: unresolved imports `crate::ulidgen_r`, `crate::ULID_LENGTH`
+ --> src/ulidgen.rs:5:13
+  |
+5 | use crate::{ulidgen_r, ULID_LENGTH};
+  |             ^^^^^^^^^  ^^^^^^^^^^^ no `ULID_LENGTH` in the root
+  |             |
+  |             no `ulidgen_r` in the root
+  |
+help: a similar name exists in the module
+  |
+5 - use crate::{ulidgen_r, ULID_LENGTH};
+5 + use crate::{ulidgen, ULID_LENGTH};
+  |
+
+error[E0277]: a value of type `Vec<&str>` cannot be built from an iterator over elements of type `String`
+    --> src/ulidgen.rs:10:51
+     |
+  10 |     let argv = args.into_iter().skip(1).collect::<Vec<&str>>();
+     |                                         -------   ^^^^^^^^^ value of type `Vec<&str>` cannot be built from `std::iter::Iterator<Item=String>`
+     |                                         |
+     |                                         required by a bound introduced by this call
+     |
+help: the trait `FromIterator<String>` is not implemented for `Vec<&str>`
+      but trait `FromIterator<&str>` is implemented for it
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3955:1
+     |
+3955 | impl<T> FromIterator<T> for Vec<T> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = help: for that trait implementation, expected `&str`, found `String`
+note: required by a bound in `collect`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:2073:19
+     |
+  42 | pub const trait Iterator {
+...
+2073 |     fn collect<B: FromIterator<Self::Item>>(self) -> B
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::collect`
+
+error[E0277]: the type `[&str]` cannot be indexed by `i32`
+   --> src/ulidgen.rs:17:21
+    |
+ 17 |         match &argv[optind - 1][..] {
+    |                     ^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[&str]>` is not implemented for `i32`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `Vec<&str>` to implement `Index<i32>`
+
+error[E0277]: the type `[&str]` cannot be indexed by `i32`
+   --> src/ulidgen.rs:19:26
+    |
+ 19 |                 n = argv[optind].parse().map_err(|_| process::exit(1))?;
+    |                          ^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[&str]>` is not implemented for `i32`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `Vec<&str>` to implement `Index<i32>`
+
+error[E0599]: no method named `reverse` found for struct `String` in the current scope
+    --> src/ulid.rs:8:18
+     |
+   8 |     encoded_time.reverse();
+     |                  ^^^^^^^
+     |
+help: there is a method `reserve` with a similar name, but with different arguments
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:1258:5
+     |
+1258 |     pub fn reserve(&mut self, additional: usize) {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0433]: cannot find module or crate `rand` in this scope
+  --> src/ulid.rs:36:5
+   |
+36 |     rand::thread_rng().fill(&mut random_part);
+   |     ^^^^ use of unresolved module or unlinked crate `rand`
+   |
+   = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0277, E0432, E0433, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `ulidgen` (lib test) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib) due to 6 previous errors

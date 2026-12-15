@@ -1,0 +1,66 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rect_pack_h_s2_c2)
+error[E0600]: cannot apply unary operator `-` to type `std::cmp::Ordering`
+   --> src/rect_pack.rs:202:13
+    |
+202 |             -(f64::from(r.w).min(f64::from(r.h)) as i32).cmp(&max_side)
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot apply unary operator `-`
+    |
+note: `std::cmp::Ordering` does not implement `Neg`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:420:1
+    |
+420 | pub enum Ordering {
+    | ^^^^^^^^^^^^^^^^^ `std::cmp::Ordering` is defined in another crate
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:228:55
+    |
+228 |                     if let Some(expanded) = root.grow(self.rects[i], self.max_w, self.max_h) {
+    |                                                  ---- ^^^^^^^^^^^^^ expected `&Rect`, found `Rect`
+    |                                                  |
+    |                                                  arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/rect_pack.rs:157:8
+    |
+157 |     fn grow(&mut self, rect: &Rect, max_w: i32, max_h: i32) -> Option<&BinNode> {
+    |        ^^^^            -----------
+help: consider borrowing here
+    |
+228 |                     if let Some(expanded) = root.grow(&self.rects[i], self.max_w, self.max_h) {
+    |                                                       +
+
+error[E0507]: cannot move out of `*self` which is behind a mutable reference
+   --> src/rect_pack.rs:142:28
+    |
+142 |         let old = Box::new(*self);
+    |                            ^^^^^ move occurs because `*self` has type `BinNode`, which does not implement the `Copy` trait
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:85:1
+    |
+ 85 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+142 |         let old = Box::new(*self);
+    |                            ----- you could clone this value
+
+error[E0507]: cannot move out of `*self` which is behind a mutable reference
+   --> src/rect_pack.rs:150:28
+    |
+150 |         let old = Box::new(*self);
+    |                            ^^^^^ move occurs because `*self` has type `BinNode`, which does not implement the `Copy` trait
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:85:1
+    |
+ 85 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+150 |         let old = Box::new(*self);
+    |                            ----- you could clone this value
+
+Some errors have detailed explanations: E0308, E0507, E0600.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rect_pack_h` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib test) due to 4 previous errors

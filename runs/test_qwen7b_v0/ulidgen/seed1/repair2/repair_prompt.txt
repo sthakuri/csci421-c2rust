@@ -1,0 +1,79 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved imports `crate::ulidgen_r`, `crate::ULID_LENGTH`
+ --> src/ulidgen.rs:5:13
+  |
+5 | use crate::{ulidgen_r, ULID_LENGTH};
+  |             ^^^^^^^^^  ^^^^^^^^^^^ no `ULID_LENGTH` in the root
+  |             |
+  |             no `ulidgen_r` in the root
+  |
+help: a similar name exists in the module
+  |
+5 - use crate::{ulidgen_r, ULID_LENGTH};
+5 + use crate::{ulidgen, ULID_LENGTH};
+  |
+
+
+error[E0432]: unresolved import `rand`
+ --> src/ulidgen.rs:7:5
+  |
+7 | use rand::Rng;
+  |     ^^^^ use of unresolved module or unlinked crate `rand`
+  |
+  = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+
+error[E0432]: unresolved import `crate::ULID_LENGTH`
+ --> src/ulid.rs:2:13
+  |
+2 | use crate::{ULID_LENGTH};
+  |             ^^^^^^^^^^^ no `ULID_LENGTH` in the root
+
+
+error[E0432]: unresolved import `rand`
+ --> src/ulid.rs:3:5
+  |
+3 | use rand::Rng;
+  |     ^^^^ use of unresolved module or unlinked crate `rand`
+  |
+  = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find type `SystemTime` in this scope
+  --> src/ulid.rs:15:27
+   |
+15 |     if let Ok(duration) = SystemTime::now().duration_since(UNIX_EPOCH) {
+   |                           ^^^^^^^^^^ use of undeclared type `SystemTime`
+   |
+help: consider importing this struct
+   |
+ 2 + use std::time::SystemTime;
+   |
+
+
+error[E0425]: cannot find value `UNIX_EPOCH` in this scope
+  --> src/ulid.rs:15:60
+   |
+15 |     if let Ok(duration) = SystemTime::now().duration_since(UNIX_EPOCH) {
+   |                                                            ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this constant
+   |
+ 2 + use std::time::UNIX_EPOCH;
+   |
+
+
+error[E0433]: cannot find module or crate `rand` in this scope
+  --> src/ulid.rs:47:19
+   |
+47 |     let mut rng = rand::thread_rng();
+   |                   ^^^^ use of unresolved module or unlinked crate `rand`
+   |
+   = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0425, E0432, E0433.
+For more information about an error, try `rustc --explain E0425`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

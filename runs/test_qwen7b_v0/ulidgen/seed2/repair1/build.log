@@ -1,0 +1,61 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ulidgen_s2_r1)
+error[E0433]: cannot find module or crate `clap` in this scope
+  --> src/ulidgen.rs:11:19
+   |
+11 |     let matches = clap::App::new("ulidgen")
+   |                   ^^^^ use of unresolved module or unlinked crate `clap`
+   |
+   = help: if you wanted to use a crate named `clap`, use `cargo add clap` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `clap` in this scope
+  --> src/ulidgen.rs:16:13
+   |
+16 |             clap::Arg::with_name("n")
+   |             ^^^^ use of unresolved module or unlinked crate `clap`
+   |
+   = help: if you wanted to use a crate named `clap`, use `cargo add clap` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `clap` in this scope
+  --> src/ulidgen.rs:23:13
+   |
+23 |             clap::Arg::with_name("t")
+   |             ^^^^ use of unresolved module or unlinked crate `clap`
+   |
+   = help: if you wanted to use a crate named `clap`, use `cargo add clap` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `ulidgen` in this scope
+  --> src/ulidgen.rs:43:21
+   |
+43 |                     ulidgen::ulidgen_r(&mut ulid);
+   |                     ^^^^^^^ use of unresolved module or unlinked crate `ulidgen`
+   |
+help: to make use of source file src/ulidgen.rs, use `mod ulidgen` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod ulidgen;
+   |
+
+error[E0433]: cannot find module or crate `ulidgen` in this scope
+  --> src/ulidgen.rs:52:13
+   |
+52 |             ulidgen::ulidgen_r(&mut ulid);
+   |             ^^^^^^^ use of unresolved module or unlinked crate `ulidgen`
+   |
+help: to make use of source file src/ulidgen.rs, use `mod ulidgen` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod ulidgen;
+   |
+
+error[E0433]: cannot find module or crate `getrandom` in this scope
+  --> src/ulid.rs:39:9
+   |
+39 |         getrandom::getrandom(&mut rnd).expect("Failed to get randomness");
+   |         ^^^^^^^^^ use of unresolved module or unlinked crate `getrandom`
+   |
+   = help: if you wanted to use a crate named `getrandom`, use `cargo add getrandom` to add it to your `Cargo.toml`
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `ulidgen` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib test) due to 6 previous errors

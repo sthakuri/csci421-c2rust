@@ -1,0 +1,117 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rhbloom_s2_c3)
+error[E0277]: the trait bound `RHEntry: Clone` is not satisfied
+    --> src/rhbloom.rs:76:26
+     |
+  76 |             self.buckets.fill(RHEntry::new(0, 0));
+     |                          ^^^^ the trait `Clone` is not implemented for `RHEntry`
+     |
+note: required by a bound in `core::slice::<impl [T]>::fill`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:4185:12
+     |
+ 103 | impl<T> [T] {
+...
+4183 |     pub fn fill(&mut self, value: T)
+4184 |     where
+4185 |         T: Clone,
+     |            ^^^^^ required by this bound in `core::slice::<impl [T]>::fill`
+help: consider annotating `RHEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | struct RHEntry {
+     |
+
+error[E0599]: the method `resize` exists for struct `Vec<RHEntry>`, but its trait bounds were not satisfied
+   --> src/rhbloom.rs:122:26
+    |
+  9 | struct RHEntry {
+    | -------------- doesn't satisfy `RHEntry: Clone`
+...
+122 |             self.buckets.resize(self.nbuckets << 3, RHEntry::new(0, 0));
+    |                          ^^^^^^
+    |
+    = note: the following trait bounds were not satisfied:
+            `RHEntry: Clone`
+help: consider annotating `RHEntry` with `#[derive(Clone)]`
+    |
+  9 + #[derive(Clone)]
+ 10 | struct RHEntry {
+    |
+
+error[E0599]: no method named `mix` found for mutable reference `&mut RHBloom` in the current scope
+   --> src/rhbloom.rs:133:24
+    |
+133 |         let key = self.mix(key);
+    |                        ^^^ method not found in `&mut RHBloom`
+
+error[E0599]: no method named `mix` found for reference `&RHBloom` in the current scope
+   --> src/rhbloom.rs:172:24
+    |
+172 |         let key = self.mix(key);
+    |                        ^^^ method not found in `&RHBloom`
+
+error[E0384]: cannot assign twice to immutable variable `key`
+  --> src/rhbloom.rs:99:13
+   |
+86 |         let key = key & RHBLOOM_KEY_MASK;
+   |             --- first assignment to `key`
+...
+99 |             key *= 0x94d049bb133111eb;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+86 |         let mut key = key & RHBLOOM_KEY_MASK;
+   |             +++
+
+error[E0384]: cannot assign twice to immutable variable `key`
+   --> src/rhbloom.rs:100:13
+    |
+ 86 |         let key = key & RHBLOOM_KEY_MASK;
+    |             --- first assignment to `key`
+...
+100 |             key ^= key >> 31;
+    |             ^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+ 86 |         let mut key = key & RHBLOOM_KEY_MASK;
+    |             +++
+
+error[E0507]: cannot move out of index of `Vec<RHEntry>`
+   --> src/rhbloom.rs:161:27
+    |
+161 |                 let tmp = self.buckets[i];
+    |                           ^^^^^^^^^^^^^^^ move occurs because value has type `RHEntry`, which does not implement the `Copy` trait
+    |
+note: if `RHEntry` implemented `Clone`, you could clone the value
+   --> src/rhbloom.rs:9:1
+    |
+  9 | struct RHEntry {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+161 |                 let tmp = self.buckets[i];
+    |                           --------------- you could clone this value
+help: consider borrowing here
+    |
+161 |                 let tmp = &self.buckets[i];
+    |                           +
+
+error[E0384]: cannot assign twice to immutable variable `key`
+   --> src/rhbloom.rs:163:17
+    |
+147 |         let key = key & RHBLOOM_KEY_MASK;
+    |             --- first assignment to `key`
+...
+163 |                 key = tmp.key();
+    |                 ^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+147 |         let mut key = key & RHBLOOM_KEY_MASK;
+    |             +++
+
+Some errors have detailed explanations: E0277, E0384, E0507, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `rhbloom` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib test) due to 8 previous errors

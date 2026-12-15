@@ -1,0 +1,156 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rhbloom_s1_c2)
+error[E0425]: cannot find value `alloc` in module `mem`
+  --> src/rhbloom.rs:39:56
+   |
+39 |         rhbloom.new_with_allocator(n, p, Box::new(mem::alloc), Box::new(mem::free));
+   |                                                        ^^^^^ not found in `mem`
+   |
+help: consider importing this function
+   |
+ 2 + use std::alloc::alloc;
+   |
+help: if you import `alloc`, refer to it directly
+   |
+39 -         rhbloom.new_with_allocator(n, p, Box::new(mem::alloc), Box::new(mem::free));
+39 +         rhbloom.new_with_allocator(n, p, Box::new(alloc), Box::new(mem::free));
+   |
+
+error[E0425]: cannot find value `free` in module `mem`
+  --> src/rhbloom.rs:39:78
+   |
+39 |         rhbloom.new_with_allocator(n, p, Box::new(mem::alloc), Box::new(mem::free));
+   |                                                                              ^^^^ not found in `mem`
+
+error[E0425]: cannot find function `free` in module `mem`
+  --> src/rhbloom.rs:90:27
+   |
+90 |             unsafe { mem::free(self.bits.as_mut_ptr() as *mut _) };
+   |                           ^^^^ not found in `mem`
+
+error[E0425]: cannot find function `free` in module `mem`
+  --> src/rhbloom.rs:93:27
+   |
+93 |             unsafe { mem::free(self.buckets.as_mut_ptr() as *mut _) };
+   |                           ^^^^ not found in `mem`
+
+error[E0425]: cannot find function `free` in module `mem`
+   --> src/rhbloom.rs:135:27
+    |
+135 |             unsafe { mem::free(buckets_old.as_mut_ptr() as *mut _) };
+    |                           ^^^^ not found in `mem`
+
+error[E0599]: no method named `new_with_allocator` found for struct `RHBloom` in the current scope
+  --> src/rhbloom.rs:39:17
+   |
+ 5 | pub struct RHBloom {
+   | ------------------ method `new_with_allocator` not found for this struct
+...
+39 |         rhbloom.new_with_allocator(n, p, Box::new(mem::alloc), Box::new(mem::free));
+   |                 ^^^^^^^^^^^^^^^^^^ method not found in `RHBloom`
+
+error[E0433]: cannot find module or crate `rhbloom` in this scope
+  --> src/rhbloom.rs:67:19
+   |
+67 |         let key = rhbloom::mix(key);
+   |                   ^^^^^^^ use of unresolved module or unlinked crate `rhbloom`
+   |
+help: a struct with a similar name exists
+   |
+67 -         let key = rhbloom::mix(key);
+67 +         let key = RHBloom::mix(key);
+   |
+help: to make use of source file src/rhbloom.rs, use `mod rhbloom` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod rhbloom;
+   |
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:122:38
+    |
+122 |                 self.testadd(get_key(entry), true);
+    |                              ------- ^^^^^ expected `u64`, found `&u64`
+    |                              |
+    |                              arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/rhbloom.rs:25:4
+    |
+ 25 | fn get_key(entry: u64) -> u64 {
+    |    ^^^^^^^ ----------
+help: consider dereferencing the borrow
+    |
+122 |                 self.testadd(get_key(*entry), true);
+    |                                      +
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:130:37
+    |
+130 |                 self.addkey(get_key(entry));
+    |                             ------- ^^^^^ expected `u64`, found `&u64`
+    |                             |
+    |                             arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/rhbloom.rs:25:4
+    |
+ 25 | fn get_key(entry: u64) -> u64 {
+    |    ^^^^^^^ ----------
+help: consider dereferencing the borrow
+    |
+130 |                 self.addkey(get_key(*entry));
+    |                                     +
+
+error[E0433]: cannot find module or crate `rhbloom` in this scope
+   --> src/rhbloom.rs:142:19
+    |
+142 |         let key = rhbloom::mix(key);
+    |                   ^^^^^^^ use of unresolved module or unlinked crate `rhbloom`
+    |
+help: a struct with a similar name exists
+    |
+142 -         let key = rhbloom::mix(key);
+142 +         let key = RHBloom::mix(key);
+    |
+help: to make use of source file src/rhbloom.rs, use `mod rhbloom` in this file to declare the module
+   --> src/lib.rs:1:1
+    |
+  1 + mod rhbloom;
+    |
+
+error[E0433]: cannot find module or crate `rhbloom` in this scope
+   --> src/rhbloom.rs:183:19
+    |
+183 |         let key = rhbloom::mix(key);
+    |                   ^^^^^^^ use of unresolved module or unlinked crate `rhbloom`
+    |
+help: a struct with a similar name exists
+    |
+183 -         let key = rhbloom::mix(key);
+183 +         let key = RHBloom::mix(key);
+    |
+help: to make use of source file src/rhbloom.rs, use `mod rhbloom` in this file to declare the module
+   --> src/lib.rs:1:1
+    |
+  1 + mod rhbloom;
+    |
+
+error[E0384]: cannot assign twice to immutable variable `key`
+   --> src/rhbloom.rs:174:17
+    |
+159 |         let key = get_key(key);
+    |             --- first assignment to `key`
+...
+174 |                 key = get_key(tmp);
+    |                 ^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+159 |         let mut key = get_key(key);
+    |             +++
+
+Some errors have detailed explanations: E0308, E0384, E0425, E0433, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rhbloom` (lib) due to 12 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib test) due to 12 previous errors

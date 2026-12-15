@@ -1,0 +1,71 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ulidgen_s2_c1)
+error[E0425]: cannot find function `main` in module `ulid`
+  --> src/ulidgen.rs:11:11
+   |
+11 |     ulid::main(argc, &argv)
+   |           ^^^^ not found in `ulid`
+
+error[E0631]: type mismatch in function arguments
+   --> src/ulidgen.rs:9:48
+    |
+  9 |     let argv: Vec<&str> = args.into_iter().map(String::as_str).collect();
+    |                                            --- ^^^^^^^^^^^^^^
+    |                                            |   |
+    |                                            |   expected due to this
+    |                                            |   found signature defined here
+    |                                            required by a bound introduced by this call
+    |
+    = note: expected function signature `fn(String) -> _`
+               found function signature `fn(&String) -> _`
+note: required by a bound in `map`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:834:12
+    |
+ 42 | pub const trait Iterator {
+...
+831 |     fn map<B, F>(self, f: F) -> Map<Self, F>
+...
+834 |         F: FnMut(Self::Item) -> B,
+    |            ^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::map`
+help: consider wrapping the function in a closure
+    |
+  9 |     let argv: Vec<&str> = args.into_iter().map(|arg0: String| String::as_str(&arg0)).collect();
+    |                                                ++++++++++++++               +++++++
+
+error[E0599]: the method `collect` exists for struct `Map<std::vec::IntoIter<String>, for<'a> fn(&'a String) -> &'a str {String::as_str}>`, but its trait bounds were not satisfied
+  --> src/ulidgen.rs:9:64
+   |
+ 9 |     let argv: Vec<&str> = args.into_iter().map(String::as_str).collect();
+   |                                                                ^^^^^^^ method cannot be called due to unsatisfied trait bounds
+   |
+  ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/map.rs:61:1
+   |
+61 | pub struct Map<I, F> {
+   | -------------------- doesn't satisfy `_: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `<for<'a> fn(&'a String) -> &'a str {String::as_str} as FnOnce<(String,)>>::Output = _`
+           which is required by `Map<std::vec::IntoIter<String>, for<'a> fn(&'a String) -> &'a str {String::as_str}>: Iterator`
+           `for<'a> fn(&'a String) -> &'a str {String::as_str}: FnMut<(String,)>`
+           which is required by `Map<std::vec::IntoIter<String>, for<'a> fn(&'a String) -> &'a str {String::as_str}>: Iterator`
+           `Map<std::vec::IntoIter<String>, for<'a> fn(&'a String) -> &'a str {String::as_str}>: Iterator`
+           which is required by `&mut Map<std::vec::IntoIter<String>, for<'a> fn(&'a String) -> &'a str {String::as_str}>: Iterator`
+
+error[E0599]: no method named `as_bytes` found for type `char` in the current scope
+  --> src/ulid.rs:28:82
+   |
+28 |         let current_char_index = alphabet_bytes.iter().position(|&x| x == buf[i].as_bytes()[0]).unwrap();
+   |                                                                                  ^^^^^^^^ method not found in `char`
+
+error[E0433]: cannot find module or crate `rand` in this scope
+  --> src/ulid.rs:34:19
+   |
+34 |     let mut rng = rand::thread_rng();
+   |                   ^^^^ use of unresolved module or unlinked crate `rand`
+   |
+   = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0425, E0433, E0599, E0631.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `ulidgen` (lib test) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib) due to 5 previous errors

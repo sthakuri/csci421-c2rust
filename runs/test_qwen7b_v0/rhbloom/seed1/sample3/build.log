@@ -1,0 +1,11 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rhbloom_s1_c3)
+error[E0599]: no associated function or constant named `LN2` found for type `f64` in the current scope
+  --> src/rhbloom.rs:41:47
+   |
+41 |         let k = ((m as f64 / n as f64) * f64::LN2).round() as usize;
+   |                                               ^^^ associated function or constant not found in `f64`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `rhbloom` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib) due to 1 previous error

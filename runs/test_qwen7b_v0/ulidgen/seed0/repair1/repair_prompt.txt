@@ -1,0 +1,159 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `clap`
+ --> src/ulidgen.rs:3:5
+  |
+3 | use clap::{App, Arg};
+  |     ^^^^ use of unresolved module or unlinked crate `clap`
+  |
+  = help: if you wanted to use a crate named `clap`, use `cargo add clap` to add it to your `Cargo.toml`
+
+
+error[E0432]: unresolved import `rand`
+ --> src/ulid.rs:2:5
+  |
+2 | use rand::RngCore;
+  |     ^^^^ use of unresolved module or unlinked crate `rand`
+  |
+  = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+
+error[E0308]: mismatched types
+  --> src/ulid.rs:20:64
+   |
+20 |     let timestamp_ms = duration_since_epoch.as_secs() * 1000 + u128::from(duration_since_epoch.subsec_millis()) / 1_000_000;
+   |                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `u128`
+
+
+error[E0277]: cannot add `u128` to `u64`
+   --> src/ulid.rs:20:62
+    |
+ 20 |     let timestamp_ms = duration_since_epoch.as_secs() * 1000 + u128::from(duration_since_epoch.subsec_millis()) / 1_000_000;
+    |                                                              ^ no implementation for `u64 + u128`
+    |
+    = help: the trait `Add<u128>` is not implemented for `u64`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Add<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Add<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+  --> src/ulid.rs:23:37
+   |
+23 |         let digit = (timestamp_ms / 32_u128.pow(i as u32)) % 32;
+   |                                     ^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `u128`
+
+
+error[E0277]: cannot divide `u64` by `u128`
+  --> src/ulid.rs:23:35
+   |
+23 |         let digit = (timestamp_ms / 32_u128.pow(i as u32)) % 32;
+   |                                   ^ no implementation for `u64 / u128`
+   |
+   = help: the trait `Div<u128>` is not implemented for `u64`
+   = help: the following other types implement trait `Div<Rhs>`:
+             `&u64` implements `Div<u64>`
+             `&u64` implements `Div`
+             `u64` implements `Div<&u64>`
+             `u64` implements `Div<NonZero<u64>>`
+             `u64` implements `Div`
+
+
+error[E0277]: can't compare `&mut char` with `char`
+  --> src/ulid.rs:32:32
+   |
+32 |         while i >= 0 && buf[i] == 'Z' {
+   |                                ^^ no implementation for `&mut char == char`
+   |
+   = help: the trait `PartialEq<char>` is not implemented for `&mut char`
+help: consider dereferencing here
+   |
+32 |         while i >= 0 && *buf[i] == 'Z' {
+   |                         +
+
+
+error[E0308]: mismatched types
+  --> src/ulid.rs:33:22
+   |
+33 |             buf[i] = '0';
+   |             ------   ^^^ expected `&mut char`, found `char`
+   |             |
+   |             expected due to the type of this binding
+   |
+help: consider dereferencing here to assign to the mutably borrowed value
+   |
+33 |             *buf[i] = '0';
+   |             +
+
+
+error[E0308]: mismatched types
+  --> src/ulid.rs:46:22
+   |
+46 |             buf[i] = next_char;
+   |             ------   ^^^^^^^^^ expected `&mut char`, found `char`
+   |             |
+   |             expected due to the type of this binding
+   |
+help: consider dereferencing here to assign to the mutably borrowed value
+   |
+46 |             *buf[i] = next_char;
+   |             +
+
+
+error[E0433]: cannot find module or crate `rand` in this scope
+  --> src/ulid.rs:52:19
+   |
+52 |     let mut rng = rand::thread_rng();
+   |                   ^^^^ use of unresolved module or unlinked crate `rand`
+   |
+   = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+
+error[E0308]: mismatched types
+   --> src/ulid.rs:55:18
+    |
+ 55 |         buf.push(B32ALPHABET.chars().nth(byte as usize % 32).unwrap());
+    |             ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut char`, found `char`
+    |             |
+    |             arguments to this method are incorrect
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:962:12
+    |
+962 |     pub fn push(&mut self, value: T) {
+    |            ^^^^
+help: consider mutably borrowing here
+    |
+ 55 |         buf.push(&mut B32ALPHABET.chars().nth(byte as usize % 32).unwrap());
+    |                  ++++
+
+
+error[E0277]: a value of type `String` cannot be built from an iterator over elements of type `&mut char`
+    --> src/ulid.rs:58:59
+     |
+  58 |     ulid.copy_from_slice(buf.iter().map(|&c| c).collect::<String>().chars().take(ULID_LENGTH).as_slice());
+     |                                                 -------   ^^^^^^ value of type `String` cannot be built from `std::iter::Iterator<Item=&mut char>`
+     |                                                 |
+     |                                                 required by a bound introduced by this call
+     |
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

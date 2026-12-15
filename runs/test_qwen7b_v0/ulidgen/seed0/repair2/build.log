@@ -1,0 +1,104 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ulidgen_s0_r2)
+error[E0432]: unresolved import `clap`
+ --> src/ulidgen.rs:2:5
+  |
+2 | use clap::{App, Arg, ArgMatches};
+  |     ^^^^ use of unresolved module or unlinked crate `clap`
+  |
+  = help: if you wanted to use a crate named `clap`, use `cargo add clap` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `rand`
+ --> src/ulid.rs:2:5
+  |
+2 | use rand::RngCore;
+  |     ^^^^ use of unresolved module or unlinked crate `rand`
+  |
+  = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `clap`
+ --> src/ulid.rs:5:5
+  |
+5 | use clap::ArgMatches;
+  |     ^^^^ use of unresolved module or unlinked crate `clap`
+  |
+  = help: if you wanted to use a crate named `clap`, use `cargo add clap` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rand` in this scope
+  --> src/ulid.rs:53:19
+   |
+53 |     let mut rng = rand::thread_rng();
+   |                   ^^^^ use of unresolved module or unlinked crate `rand`
+   |
+   = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+   --> src/ulid.rs:56:18
+    |
+ 56 |         buf.push(B32ALPHABET.chars().nth(*byte as usize % 32).unwrap());
+    |             ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut char`, found `char`
+    |             |
+    |             arguments to this method are incorrect
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:962:12
+    |
+962 |     pub fn push(&mut self, value: T) {
+    |            ^^^^
+help: consider mutably borrowing here
+    |
+ 56 |         buf.push(&mut B32ALPHABET.chars().nth(*byte as usize % 32).unwrap());
+    |                  ++++
+
+error[E0277]: a value of type `String` cannot be built from an iterator over elements of type `&mut char`
+    --> src/ulid.rs:59:59
+     |
+  59 |     ulid.copy_from_slice(buf.iter().map(|&c| c).collect::<String>().chars().take(ULID_LENGTH).as_slice());
+     |                                                 -------   ^^^^^^ value of type `String` cannot be built from `std::iter::Iterator<Item=&mut char>`
+     |                                                 |
+     |                                                 required by a bound introduced by this call
+     |
+     = help: the trait `FromIterator<&mut char>` is not implemented for `String`
+     = help: `String` implements trait `FromIterator<T>`:
+               FromIterator<&char>
+               FromIterator<&std::ascii::Char>
+               FromIterator<&str>
+               FromIterator<Box<str, A>>
+               FromIterator<Cow<'_, str>>
+               FromIterator<String>
+               FromIterator<char>
+               FromIterator<std::ascii::Char>
+note: the method call chain might not have had the expected associated types
+    --> src/ulid.rs:14:24
+     |
+  14 |     let mut buf = ulid.iter_mut().skip(10).collect::<Vec<_>>();
+     |                   ---- ^^^^^^^^^^ -------- `Iterator::Item` remains `&mut char` here
+     |                   |    |
+     |                   |    `Iterator::Item` is `&mut char` here
+     |                   this expression has type `&mut [char; 27]`
+...
+  59 |     ulid.copy_from_slice(buf.iter().map(|&c| c).collect::<String>().chars().take(ULID_LENGTH).as_slice());
+     |                              ------ ^^^^^^^^^^^ `Iterator::Item` changed to `&mut char` here
+     |                              |
+     |                              `Iterator::Item` is `&&mut char` here
+note: required by a bound in `collect`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:2073:19
+     |
+  42 | pub const trait Iterator {
+...
+2073 |     fn collect<B: FromIterator<Self::Item>>(self) -> B
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::collect`
+
+error[E0599]: no method named `as_slice` found for struct `std::iter::Take<I>` in the current scope
+  --> src/ulid.rs:59:95
+   |
+59 |     ulid.copy_from_slice(buf.iter().map(|&c| c).collect::<String>().chars().take(ULID_LENGTH).as_slice());
+   |                          --- ------                                                           ^^^^^^^^ method not found in `std::iter::Take<Chars<'_>>`
+   |                          |   |
+   |                          |   method `as_slice` is available on `std::slice::Iter<'_, &mut char>`
+   |                          method `as_slice` is available on `&[&mut char]`
+
+Some errors have detailed explanations: E0277, E0308, E0432, E0433, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `ulidgen` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib test) due to 7 previous errors

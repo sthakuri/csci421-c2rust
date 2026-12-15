@@ -1,0 +1,126 @@
+   Compiling vec v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/vec_s1_c3)
+error: expected one of `!`, `.`, `::`, `;`, `?`, `{`, `}`, or an operator, found `,`
+  --> src/vec.rs:36:22
+   |
+36 |     vec_reserve_<data, n2>
+   |                      ^ expected one of 8 possible tokens
+   |
+help: use `::<...>` instead of `<...>` to specify lifetime, type, or const arguments
+   |
+36 |     vec_reserve_::<data, n2>
+   |                 ++
+
+error: comparison operators cannot be chained
+  --> src/vec.rs:52:19
+   |
+52 |     if vec_expand_<data>() == -1 {
+   |                   ^    ^
+   |
+help: use `::<...>` instead of `<...>` to specify lifetime, type, or const arguments
+   |
+52 |     if vec_expand_::<data>() == -1 {
+   |                   ++
+
+error: expected `{`, found `==`
+  --> src/vec.rs:52:28
+   |
+52 |     if vec_expand_<data>() == -1 {
+   |                            ^^ expected `{`
+   |
+note: the `if` expression is missing a block after this condition
+  --> src/vec.rs:52:8
+   |
+52 |     if vec_expand_<data>() == -1 {
+   |        ^^^^^^^^^^^^^^^^^^^
+
+error: expected one of `!`, `.`, `::`, `;`, `?`, `{`, `}`, or an operator, found `,`
+  --> src/vec.rs:76:21
+   |
+76 |     vec_insert_<data, idx, value>()
+   |                     ^ expected one of 8 possible tokens
+   |
+help: use `::<...>` instead of `<...>` to specify lifetime, type, or const arguments
+   |
+76 |     vec_insert_::<data, idx, value>()
+   |                ++
+
+error: expected one of `!`, `.`, `::`, `;`, `?`, `{`, `}`, or an operator, found `,`
+  --> src/vec.rs:80:21
+   |
+80 |     vec_splice_<data, start, count>();
+   |                     ^ expected one of 8 possible tokens
+   |
+help: use `::<...>` instead of `<...>` to specify lifetime, type, or const arguments
+   |
+80 |     vec_splice_::<data, start, count>();
+   |                ++
+
+error: expected one of `!`, `.`, `::`, `;`, `?`, `{`, `}`, or an operator, found `,`
+  --> src/vec.rs:84:25
+   |
+84 |     vec_swapsplice_<data, start, count>();
+   |                         ^ expected one of 8 possible tokens
+   |
+help: use `::<...>` instead of `<...>` to specify lifetime, type, or const arguments
+   |
+84 |     vec_swapsplice_::<data, start, count>();
+   |                    ++
+
+error: expected one of `!`, `.`, `::`, `;`, `?`, `{`, `}`, or an operator, found `,`
+  --> src/vec.rs:88:26
+   |
+88 |     vec_reserve_po2_<data, n>()
+   |                          ^ expected one of 8 possible tokens
+   |
+help: use `::<...>` instead of `<...>` to specify lifetime, type, or const arguments
+   |
+88 |     vec_reserve_po2_::<data, n>()
+   |                     ++
+
+error: comparison operators cannot be chained
+  --> src/vec.rs:92:16
+   |
+92 |     vec_expand_<data>()
+   |                ^    ^
+   |
+help: use `::<...>` instead of `<...>` to specify lifetime, type, or const arguments
+   |
+92 |     vec_expand_::<data>()
+   |                ++
+
+error: expected one of `!`, `.`, `::`, `;`, `?`, `{`, `}`, or an operator, found `,`
+  --> src/vec.rs:96:22
+   |
+96 |     vec_reserve_<data, n>()
+   |                      ^ expected one of 8 possible tokens
+   |
+help: use `::<...>` instead of `<...>` to specify lifetime, type, or const arguments
+   |
+96 |     vec_reserve_::<data, n>()
+   |                 ++
+
+error: comparison operators cannot be chained
+   --> src/vec.rs:100:17
+    |
+100 |     vec_compact_<data>()
+    |                 ^    ^
+    |
+help: use `::<...>` instead of `<...>` to specify lifetime, type, or const arguments
+    |
+100 |     vec_compact_::<data>()
+    |                 ++
+
+error: expected one of `!`, `.`, `::`, `;`, `?`, `{`, `}`, or an operator, found `,`
+   --> src/vec.rs:104:19
+    |
+104 |     vec_swap_<data, idx1, idx2>();
+    |                   ^ expected one of 8 possible tokens
+    |
+help: use `::<...>` instead of `<...>` to specify lifetime, type, or const arguments
+    |
+104 |     vec_swap_::<data, idx1, idx2>();
+    |              ++
+
+error: could not compile `vec` (lib) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `vec` (lib test) due to 11 previous errors

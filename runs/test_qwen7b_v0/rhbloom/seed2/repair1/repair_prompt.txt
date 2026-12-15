@@ -1,0 +1,158 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find value `alloc` in module `mem`
+  --> src/rhbloom.rs:24:56
+   |
+24 |         rhbloom.new_with_allocator(n, p, Box::new(mem::alloc) as _, Box::new(mem::free) as _);
+   |                                                        ^^^^^ not found in `mem`
+   |
+help: consider importing this function
+   |
+ 1 + use std::alloc::alloc;
+   |
+help: if you import `alloc`, refer to it directly
+   |
+24 -         rhbloom.new_with_allocator(n, p, Box::new(mem::alloc) as _, Box::new(mem::free) as _);
+24 +         rhbloom.new_with_allocator(n, p, Box::new(alloc) as _, Box::new(mem::free) as _);
+   |
+
+
+error[E0425]: cannot find value `free` in module `mem`
+  --> src/rhbloom.rs:24:83
+   |
+24 |         rhbloom.new_with_allocator(n, p, Box::new(mem::alloc) as _, Box::new(mem::free) as _);
+   |                                                                                   ^^^^ not found in `mem`
+
+
+error[E0425]: cannot find function `free` in module `mem`
+  --> src/rhbloom.rs:72:27
+   |
+72 |             unsafe { mem::free(self.bits.as_mut_ptr(), self.bits.capacity() * std::mem::size_of::<u8>()) };
+   |                           ^^^^ not found in `mem`
+
+
+error[E0425]: cannot find function `free` in module `mem`
+  --> src/rhbloom.rs:76:27
+   |
+76 |             unsafe { mem::free(self.buckets.as_mut_ptr(), self.buckets.capacity() * std::mem::size_of::<u64>()) };
+   |                           ^^^^ not found in `mem`
+
+
+error[E0425]: cannot find function `free` in module `mem`
+   --> src/rhbloom.rs:122:27
+    |
+122 |             unsafe { mem::free(buckets_old.as_mut_ptr(), buckets_old.capacity() * std::mem::size_of::<u64>()) };
+    |                           ^^^^ not found in `mem`
+
+
+error[E0573]: expected type, found module `std::usize`
+   --> src/rhbloom.rs:193:38
+    |
+193 |         malloc: unsafe extern "C" fn(std::usize) -> *mut std::os::raw::c_void,
+    |                                      ^^^^^^^^^^ not a type
+
+
+error[E0308]: mismatched types
+  --> src/rhbloom.rs:54:27
+   |
+54 |         let mut j = key % (self.m as u64) as usize;
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+
+
+error[E0277]: cannot calculate the remainder of `u64` divided by `usize`
+  --> src/rhbloom.rs:54:25
+   |
+54 |         let mut j = key % (self.m as u64) as usize;
+   |                         ^ no implementation for `u64 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u64`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u64` implements `Rem<u64>`
+             `&u64` implements `Rem`
+             `u64` implements `Rem<&u64>`
+             `u64` implements `Rem<NonZero<u64>>`
+             `u64` implements `Rem`
+
+
+error[E0308]: mismatched types
+  --> src/rhbloom.rs:65:23
+   |
+65 |             j = key % (self.m as u64) as usize;
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+
+
+error[E0277]: cannot calculate the remainder of `u64` divided by `usize`
+  --> src/rhbloom.rs:65:21
+   |
+65 |             j = key % (self.m as u64) as usize;
+   |                     ^ no implementation for `u64 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u64`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u64` implements `Rem<u64>`
+             `&u64` implements `Rem`
+             `u64` implements `Rem<&u64>`
+             `u64` implements `Rem<NonZero<u64>>`
+             `u64` implements `Rem`
+
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:146:27
+    |
+146 |         let mut i = key % (self.nbuckets as u64) as usize;
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+
+
+error[E0277]: cannot calculate the remainder of `u64` divided by `usize`
+   --> src/rhbloom.rs:146:25
+    |
+146 |         let mut i = key % (self.nbuckets as u64) as usize;
+    |                         ^ no implementation for `u64 % usize`
+    |
+    = help: the trait `Rem<usize>` is not implemented for `u64`
+    = help: the following other types implement trait `Rem<Rhs>`:
+              `&u64` implements `Rem<u64>`
+              `&u64` implements `Rem`
+              `u64` implements `Rem<&u64>`
+              `u64` implements `Rem<NonZero<u64>>`
+              `u64` implements `Rem`
+
+
+error[E0277]: the type `[u64]` cannot be indexed by `u64`
+   --> src/rhbloom.rs:148:29
+    |
+148 |             if self.buckets[i] == 0 {
+    |                             ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u64]>` is not implemented for `u64`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `Vec<u64>` to implement `Index<u64>`
+
+
+error[E0277]: the type `[u64]` cannot be indexed by `u64`
+   --> src/rhbloom.rs:149:30
+    |
+149 |                 self.buckets[i] = Self::set_key_dib(key, dib);
+    |                              ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u64]>` is not implemented for `u64`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/libra
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,64 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ulidgen_s0_r3)
+error[E0432]: unresolved import `clap`
+ --> src/ulidgen.rs:2:5
+  |
+2 | use clap::{App, Arg, ArgMatches};
+  |     ^^^^ use of unresolved module or unlinked crate `clap`
+  |
+  = help: if you wanted to use a crate named `clap`, use `cargo add clap` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `rand`
+ --> src/ulid.rs:2:5
+  |
+2 | use rand::RngCore;
+  |     ^^^^ use of unresolved module or unlinked crate `rand`
+  |
+  = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rand` in this scope
+  --> src/ulid.rs:52:19
+   |
+52 |     let mut rng = rand::thread_rng();
+   |                   ^^^^ use of unresolved module or unlinked crate `rand`
+   |
+   = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+   --> src/ulid.rs:55:18
+    |
+ 55 |         buf.push(B32ALPHABET.chars().nth(*byte as usize % 32).unwrap());
+    |             ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut char`, found `char`
+    |             |
+    |             arguments to this method are incorrect
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:962:12
+    |
+962 |     pub fn push(&mut self, value: T) {
+    |            ^^^^
+help: consider mutably borrowing here
+    |
+ 55 |         buf.push(&mut B32ALPHABET.chars().nth(*byte as usize % 32).unwrap());
+    |                  ++++
+
+error[E0308]: mismatched types
+    --> src/ulid.rs:58:26
+     |
+  58 |     ulid.copy_from_slice(&buf.iter().map(|&c| c).collect::<Vec<_>>()[..ULID_LENGTH]);
+     |          --------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[char]`, found `&[&mut char]`
+     |          |
+     |          arguments to this method are incorrect
+     |
+     = note: expected reference `&[char]`
+                found reference `&[&mut char]`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:4337:18
+     |
+4337 |     pub const fn copy_from_slice(&mut self, src: &[T])
+     |                  ^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0308, E0432, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `ulidgen` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib test) due to 5 previous errors

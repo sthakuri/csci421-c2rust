@@ -1,0 +1,11 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ulidgen_s1_c3)
+error[E0463]: can't find crate for `ulid`
+ --> src/ulidgen.rs:1:1
+  |
+1 | extern crate ulid;
+  | ^^^^^^^^^^^^^^^^^^ can't find crate
+
+For more information about this error, try `rustc --explain E0463`.
+error: could not compile `ulidgen` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib test) due to 1 previous error

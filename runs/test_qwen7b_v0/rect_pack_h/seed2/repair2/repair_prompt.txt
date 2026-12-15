@@ -1,0 +1,139 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0271]: expected `IterMut<'_, Rect>` to be an iterator that yields `&_`, but it yields `&mut Rect`
+    --> src/rect_pack.rs:71:49
+     |
+  71 |         let mut sorted_rects = rects.iter_mut().cloned().collect::<Vec<_>>();
+     |                                                 ^^^^^^ types differ in mutability
+     |
+     = note:      expected reference `&_`
+             found mutable reference `&mut Rect`
+note: the method call chain might not have had the expected associated types
+    --> src/rect_pack.rs:71:38
+     |
+  71 |         let mut sorted_rects = rects.iter_mut().cloned().collect::<Vec<_>>();
+     |                                ----- ^^^^^^^^^^ `Iterator::Item` is `&mut Rect` here
+     |                                |
+     |                                this expression has type `&mut [Rect]`
+note: required by a bound in `cloned`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:3568:32
+     |
+  42 | pub const trait Iterator {
+...
+3565 |     fn cloned<'a, T>(self) -> Cloned<Self>
+...
+3568 |         Self: Sized + Iterator<Item = &'a T>,
+     |                                ^^^^^^^^^^^^ required by this bound in `Iterator::cloned`
+
+
+error[E0599]: the method `collect` exists for struct `Cloned<std::slice::IterMut<'_, Rect>>`, but its trait bounds were not satisfied
+   --> src/rect_pack.rs:71:58
+    |
+ 71 |         let mut sorted_rects = rects.iter_mut().cloned().collect::<Vec<_>>();
+    |                                                          ^^^^^^^ method cannot be called on `Cloned<std::slice::IterMut<'_, Rect>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter.rs:192:1
+    |
+192 | pub struct IterMut<'a, T: 'a> {
+    | ----------------------------- doesn't satisfy `<_ as Iterator>::Item = &_`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/cloned.rs:18:1
+    |
+ 18 | pub struct Cloned<I> {
+    | -------------------- doesn't satisfy `Cloned<std::slice::IterMut<'_, Rect>>: Iterator`
+    |
+    = note: the following trait bounds were not satisfied:
+            `<std::slice::IterMut<'_, Rect> as Iterator>::Item = &_`
+            which is required by `Cloned<std::slice::IterMut<'_, Rect>>: Iterator`
+            `Cloned<std::slice::IterMut<'_, Rect>>: Iterator`
+            which is required by `&mut Cloned<std::slice::IterMut<'_, Rect>>: Iterator`
+
+
+error[E0599]: `&mut BinNode` is not an iterator
+   --> src/rect_pack.rs:178:41
+    |
+118 | struct BinNode {
+    | -------------- doesn't satisfy `BinNode: Iterator`
+...
+178 |         new_root.down.replace(Some(self.take()));
+    |                                         ^^^^ `&mut BinNode` is not an iterator
+    |
+    = note: the following trait bounds were not satisfied:
+            `BinNode: Iterator`
+            which is required by `&mut BinNode: Iterator`
+            `&mut BinNode: Iterator`
+            which is required by `&mut &mut BinNode: Iterator`
+note: the trait `Iterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `take`, perhaps you need to implement one of them:
+            candidate #1: `std::io::Read`
+    = note: the trait `Iterator` defines an item `take`, but is explicitly unimplemented
+
+
+error[E0308]: mismatched types
+    --> src/rect_pack.rs:179:32
+     |
+ 179 |           new_root.right.replace(Some(Box::new(BinNode::new(
+     |  ________________________-------_^
+     | |                        |
+     | |                        arguments to this method are incorrect
+ 180 | |             self.w,
+ 181 | |             0,
+ 182 | |             rect.w,
+ 183 | |             self.h,
+ 184 | |         ))));
+     | |___________^ expected `Box<BinNode>`, found `Option<Box<BinNode>>`
+     |
+     = note: expected struct `Box<_>`
+                  found enum `Option<Box<_>>`
+help: the return type of this call is `Option<Box<BinNode>>` due to the type of the argument passed
+    --> src/rect_pack.rs:179:9
+     |
+ 179 |            new_root.right.replace(Some(Box::new(BinNode::new(
+     |   _________^                      -
+     |  |________________________________|
+ 180 | ||             self.w,
+ 181 | ||             0,
+ 182 | ||             rect.w,
+ 183 | ||             self.h,
+ 184 | ||         ))));
+     | ||___________-^
+     | |____________|
+     |              this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+
+
+error[E0308]: mismatched types
+    --> src/rect_pack.rs:201:31
+     |
+ 201 |           new_root.down.replace(Some(Box::new(BinNode::new(
+     |  _______________________-------_^
+     | |                       |
+     | |                       arguments to this method are incorrect
+ 202 | |             0,
+ 203 | |             self.h,
+ 204 | |             self.w,
+ 205 | |             rect.h,
+ 206 | |         ))));
+     | |___________^ expected `Box<BinNode>`, found `Option<Box<BinNode>>`
+     |
+     = note: expected struct `Box<_>`
+                  found enum `Option<Box<_>>`
+help: the return type of this call is `Option<Box<BinNode>>` due to the type of the argument passed
+    --> src/rect_pack.rs:201:9
+     |
+ 201 |            new_root.down.replace(Some(Box::new(BinNode::new(
+     |   _________^                     -
+     |  |_____________________________
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

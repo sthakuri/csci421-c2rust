@@ -1,0 +1,46 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find type `RHBloom` in this scope
+  --> src/rhbloom.rs:24:34
+   |
+24 | fn rhbloom_testadd(rhbloom: &mut RHBloom, key: u64, add: bool) -> bool {
+   |                                  ^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find type `RHBloom` in this scope
+  --> src/rhbloom.rs:44:33
+   |
+44 | fn rhbloom_addkey(rhbloom: &mut RHBloom, key: u64) -> bool {
+   |                                 ^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find type `RHBloom` in this scope
+  --> src/rhbloom.rs:72:6
+   |
+72 | impl RHBloom {
+   |      ^^^^^^^ not found in this scope
+
+
+error[E0422]: cannot find struct, variant or union type `RHBloom` in this scope
+  --> src/rhbloom.rs:86:9
+   |
+86 |         RHBloom {
+   |         ^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find type `RHBloom` in this scope
+  --> src/rhbloom.rs:97:24
+   |
+97 |         mem::size_of::<RHBloom>() + self.bits.len() * mem::size_of::<u8>() + self.buckets.len() * mem::size_of::<u64>()
+   |                        ^^^^^^^ not found in this scope
+   |
+help: you might be missing a type parameter
+   |
+72 | impl<RHBloom> RHBloom {
+   |     +++++++++
+
+Some errors have detailed explanations: E0422, E0425.
+For more information about an error, try `rustc --explain E0422`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

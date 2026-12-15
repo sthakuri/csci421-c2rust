@@ -1,0 +1,14 @@
+   Compiling vec v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/vec_s2_c3)
+error[E0502]: cannot borrow `*data` as immutable because it is also borrowed as mutable
+  --> src/vec.rs:33:30
+   |
+33 |         data.swap(start + i, data.len() - count + i);
+   |         ---- ----            ^^^^ immutable borrow occurs here
+   |         |    |
+   |         |    mutable borrow later used by call
+   |         mutable borrow occurs here
+
+For more information about this error, try `rustc --explain E0502`.
+error: could not compile `vec` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `vec` (lib test) due to 1 previous error

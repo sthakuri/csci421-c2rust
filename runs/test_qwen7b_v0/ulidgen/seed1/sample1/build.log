@@ -1,0 +1,140 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ulidgen_s1_c1)
+error[E0432]: unresolved import `self::getopts`
+ --> src/ulidgen.rs:7:15
+  |
+7 |     use self::getopts::{Options, MatchedOption};
+  |               ^^^^^^^ could not find `getopts` in `self`
+
+error[E0658]: use of unstable library feature `rustc_private`: this crate is being loaded from the sysroot, an unstable location; did you mean to load this crate from crates.io via `Cargo.toml` instead?
+ --> src/ulidgen.rs:6:5
+  |
+6 |     extern crate getopts;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #27812 <https://github.com/rust-lang/rust/issues/27812> for more information
+
+error[E0599]: no method named `opt_str` found for type `!` in the current scope
+  --> src/ulidgen.rs:22:28
+   |
+22 |     let n: isize = matches.opt_str("n").map_or(1, |n| n.parse().unwrap());
+   |                            ^^^^^^^ method not found in `!`
+
+error[E0599]: no method named `opt_present` found for type `!` in the current scope
+  --> src/ulidgen.rs:23:26
+   |
+23 |     let t_flag = matches.opt_present("t");
+   |                          ^^^^^^^^^^^ method not found in `!`
+
+error[E0433]: cannot find module or crate `ulidgen` in this scope
+  --> src/ulidgen.rs:29:13
+   |
+29 |             ulidgen::ulidgen_r(&mut ulid);
+   |             ^^^^^^^ use of unresolved module or unlinked crate `ulidgen`
+   |
+help: to make use of source file src/ulidgen.rs, use `mod ulidgen` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod ulidgen;
+   |
+
+error[E0433]: cannot find module or crate `ulidgen` in this scope
+  --> src/ulidgen.rs:34:13
+   |
+34 |             ulidgen::ulidgen_r(&mut ulid);
+   |             ^^^^^^^ use of unresolved module or unlinked crate `ulidgen`
+   |
+help: to make use of source file src/ulidgen.rs, use `mod ulidgen` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod ulidgen;
+   |
+
+error[E0277]: can't compare `&mut char` with `char`
+  --> src/ulid.rs:31:32
+   |
+31 |         while i >= 0 && buf[i] == 'Z' {
+   |                                ^^ no implementation for `&mut char == char`
+   |
+   = help: the trait `PartialEq<char>` is not implemented for `&mut char`
+help: consider dereferencing here
+   |
+31 |         while i >= 0 && *buf[i] == 'Z' {
+   |                         +
+
+error[E0308]: mismatched types
+  --> src/ulid.rs:32:22
+   |
+32 |             buf[i] = '0';
+   |             ------   ^^^ expected `&mut char`, found `char`
+   |             |
+   |             expected due to the type of this binding
+   |
+help: consider dereferencing here to assign to the mutably borrowed value
+   |
+32 |             *buf[i] = '0';
+   |             +
+
+error[E0277]: the trait bound `&mut char: Pattern` is not satisfied
+    --> src/ulid.rs:43:34
+     |
+  43 |         let s = B32ALPHABET.find(buf[i]).unwrap();
+     |                             ---- ^^^^^^ the trait `FnMut(char)` is not implemented for `char`
+     |                             |
+     |                             required by a bound introduced by this call
+     |
+     = note: required for `&mut char` to implement `FnOnce(char)`
+     = note: required for `&mut char` to implement `Pattern`
+note: required by a bound in `core::str::<impl str>::find`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/mod.rs:1495:20
+     |
+ 131 | impl str {
+...
+1495 |     pub fn find<P: Pattern>(&self, pat: P) -> Option<usize> {
+     |                    ^^^^^^^ required by this bound in `core::str::<impl str>::find`
+help: consider dereferencing here
+     |
+  43 |         let s = B32ALPHABET.find(*buf[i]).unwrap();
+     |                                  +
+
+error[E0308]: mismatched types
+  --> src/ulid.rs:45:22
+   |
+45 |             buf[i] = next_char.chars().next().unwrap();
+   |             ------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut char`, found `char`
+   |             |
+   |             expected due to the type of this binding
+   |
+help: consider dereferencing here to assign to the mutably borrowed value
+   |
+45 |             *buf[i] = next_char.chars().next().unwrap();
+   |             +
+
+error[E0433]: cannot find module or crate `getrandom` in this scope
+  --> src/ulid.rs:54:8
+   |
+54 |     if getrandom::getrandom(&mut rnd).is_err() {
+   |        ^^^^^^^^^ use of unresolved module or unlinked crate `getrandom`
+   |
+   = help: if you wanted to use a crate named `getrandom`, use `cargo add getrandom` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+  --> src/ulid.rs:59:17
+   |
+59 |         *byte = B32ALPHABET.chars().nth((*byte % 32) as usize).unwrap() as u8 as char;
+   |         -----   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `char`
+   |         |
+   |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+  --> src/ulid.rs:63:21
+   |
+63 |         *char_ref = rnd[i];
+   |         ---------   ^^^^^^ expected `&mut char`, found `u8`
+   |         |
+   |         expected due to the type of this binding
+
+Some errors have detailed explanations: E0277, E0308, E0432, E0433, E0599, E0658.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `ulidgen` (lib test) due to 13 previous errors; 1 warning emitted
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib) due to 13 previous errors; 1 warning emitted

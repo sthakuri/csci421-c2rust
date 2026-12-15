@@ -1,0 +1,33 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ulidgen_s2_c3)
+error[E0432]: unresolved import `rand`
+ --> src/ulid.rs:2:5
+  |
+2 | use rand::RngCore;
+  |     ^^^^ use of unresolved module or unlinked crate `rand`
+  |
+  = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `time`
+ --> src/ulid.rs:3:5
+  |
+3 | use time::{SystemTime, UNIX_EPOCH};
+  |     ^^^^
+  |
+help: a similar path exists
+  |
+3 | use std::time::{SystemTime, UNIX_EPOCH};
+  |     +++++
+
+error[E0433]: cannot find module or crate `rand` in this scope
+  --> src/ulid.rs:30:19
+   |
+30 |     encode_random(rand::thread_rng(), &mut buffer[10..26]);
+   |                   ^^^^ use of unresolved module or unlinked crate `rand`
+   |
+   = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0432, E0433.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `ulidgen` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib test) due to 3 previous errors

@@ -1,0 +1,11 @@
+   Compiling vec v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/vec_s2_c1)
+error[E0425]: cannot find function `vec_expand_po2` in this scope
+  --> src/vec.rs:34:5
+   |
+34 |     vec_expand_po2(data, data.len())
+   |     ^^^^^^^^^^^^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `vec` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `vec` (lib) due to 1 previous error

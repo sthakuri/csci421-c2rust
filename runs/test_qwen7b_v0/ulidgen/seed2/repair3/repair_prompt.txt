@@ -1,0 +1,50 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `clap`
+ --> src/ulidgen.rs:4:5
+  |
+4 | use clap::{App, Arg};
+  |     ^^^^ use of unresolved module or unlinked crate `clap`
+  |
+  = help: if you wanted to use a crate named `clap`, use `cargo add clap` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `ulidgen` in this scope
+  --> src/ulidgen.rs:44:21
+   |
+44 |                     ulidgen::ulidgen_r(&mut ulid);
+   |                     ^^^^^^^ use of unresolved module or unlinked crate `ulidgen`
+   |
+help: to make use of source file src/ulidgen.rs, use `mod ulidgen` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod ulidgen;
+   |
+
+
+error[E0433]: cannot find module or crate `ulidgen` in this scope
+  --> src/ulidgen.rs:53:13
+   |
+53 |             ulidgen::ulidgen_r(&mut ulid);
+   |             ^^^^^^^ use of unresolved module or unlinked crate `ulidgen`
+   |
+help: to make use of source file src/ulidgen.rs, use `mod ulidgen` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod ulidgen;
+   |
+
+
+error[E0433]: cannot find module or crate `getrandom` in this scope
+  --> src/ulid.rs:39:9
+   |
+39 |         getrandom::getrandom(&mut rnd).expect("Failed to get randomness");
+   |         ^^^^^^^^^ use of unresolved module or unlinked crate `getrandom`
+   |
+   = help: if you wanted to use a crate named `getrandom`, use `cargo add getrandom` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0432, E0433.
+For more information about an error, try `rustc --explain E0432`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

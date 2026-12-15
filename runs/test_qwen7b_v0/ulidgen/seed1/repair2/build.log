@@ -1,0 +1,50 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ulidgen_s1_r2)
+error[E0432]: unresolved imports `crate::ulidgen_r`, `crate::ULID_LENGTH`
+ --> src/ulidgen.rs:5:13
+  |
+5 | use crate::{ulidgen_r, ULID_LENGTH};
+  |             ^^^^^^^^^  ^^^^^^^^^^^ no `ULID_LENGTH` in the root
+  |             |
+  |             no `ulidgen_r` in the root
+  |
+help: a similar name exists in the module
+  |
+5 - use crate::{ulidgen_r, ULID_LENGTH};
+5 + use crate::{ulidgen, ULID_LENGTH};
+  |
+
+error[E0432]: unresolved import `rand`
+ --> src/ulidgen.rs:7:5
+  |
+7 | use rand::Rng;
+  |     ^^^^ use of unresolved module or unlinked crate `rand`
+  |
+  = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `crate::ULID_LENGTH`
+ --> src/ulid.rs:2:13
+  |
+2 | use crate::{ULID_LENGTH};
+  |             ^^^^^^^^^^^ no `ULID_LENGTH` in the root
+
+error[E0432]: unresolved import `rand`
+ --> src/ulid.rs:3:5
+  |
+3 | use rand::Rng;
+  |     ^^^^ use of unresolved module or unlinked crate `rand`
+  |
+  = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rand` in this scope
+  --> src/ulid.rs:48:19
+   |
+48 |     let mut rng = rand::thread_rng();
+   |                   ^^^^ use of unresolved module or unlinked crate `rand`
+   |
+   = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0432, E0433.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `ulidgen` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib test) due to 5 previous errors

@@ -1,0 +1,102 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rhbloom_s0_c3)
+error: expected `;`, found keyword `as`
+  --> src/rhbloom.rs:22:38
+   |
+22 |     ($x:expr) => (($x) as u64 >> 56) as i32
+   |                                      ^^ expected `;`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/rhbloom.rs:32:40
+   |
+32 |         Self::new_with_allocator(n, p, libc::malloc, libc::free)
+   |                                        ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/rhbloom.rs:32:54
+   |
+32 |         Self::new_with_allocator(n, p, libc::malloc, libc::free)
+   |                                                      ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:113:25
+    |
+113 |             (self.free)(self.buckets.as_mut_ptr());
+    |             ----------- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut u8`, found `*mut u64`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut u8`
+               found raw pointer `*mut u64`
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:151:25
+    |
+151 |             (self.free)(buckets_old.as_mut_ptr());
+    |             ----------- ^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut u8`, found `*mut u64`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut u8`
+               found raw pointer `*mut u64`
+
+error[E0423]: cannot find function, tuple struct or tuple variant `RHBLOOM_SETKEYDIB` in this scope
+   --> src/rhbloom.rs:179:35
+    |
+179 |                 self.buckets[i] = RHBLOOM_SETKEYDIB(key, dib);
+    |                                   ^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+    = note: a macro named `RHBLOOM_SETKEYDIB` exists in another namespace
+help: use `!` to invoke the macro
+    |
+179 |                 self.buckets[i] = RHBLOOM_SETKEYDIB!(key, dib);
+    |                                                    +
+
+error[E0423]: cannot find function, tuple struct or tuple variant `RHBLOOM_SETKEYDIB` in this scope
+   --> src/rhbloom.rs:188:35
+    |
+188 |                 self.buckets[i] = RHBLOOM_SETKEYDIB(key, dib);
+    |                                   ^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+    = note: a macro named `RHBLOOM_SETKEYDIB` exists in another namespace
+help: use `!` to invoke the macro
+    |
+188 |                 self.buckets[i] = RHBLOOM_SETKEYDIB!(key, dib);
+    |                                                    +
+
+error[E0384]: cannot assign twice to immutable variable `key`
+  --> src/rhbloom.rs:98:13
+   |
+85 |         let key = RHBLOOM_KEY!(key);
+   |             --- first assignment to `key`
+...
+98 |             key *= 0x94d049bb133111eb;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+85 |         let mut key = RHBLOOM_KEY!(key);
+   |             +++
+
+error[E0384]: cannot assign twice to immutable variable `key`
+  --> src/rhbloom.rs:99:13
+   |
+85 |         let key = RHBLOOM_KEY!(key);
+   |             --- first assignment to `key`
+...
+99 |             key ^= key >> 31;
+   |             ^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+85 |         let mut key = RHBLOOM_KEY!(key);
+   |             +++
+
+Some errors have detailed explanations: E0308, E0384, E0423, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rhbloom` (lib) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib test) due to 9 previous errors

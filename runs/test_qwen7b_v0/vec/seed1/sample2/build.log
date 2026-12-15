@@ -1,0 +1,41 @@
+   Compiling vec v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/vec_s1_c2)
+error[E0106]: missing lifetime specifier
+   --> src/vec.rs:203:23
+    |
+203 | pub type VecStr = Vec<&str>;
+    |                       ^ expected named lifetime parameter
+    |
+help: consider introducing a named lifetime parameter
+    |
+203 | pub type VecStr<'a> = Vec<&'a str>;
+    |                ++++        ++
+
+error: type parameter `T` is only used recursively
+ --> src/vec.rs:6:19
+  |
+5 | pub struct Vec<T> {
+  |                - type parameter must be used non-recursively in the definition
+6 |     pub data: Vec<T>,
+  |                   ^
+  |
+  = help: consider removing `T`, referring to it in a field, or using a marker such as `PhantomData`
+  = note: all type parameters must be used in a non-recursive way in order to constrain their variance
+
+error[E0072]: recursive type `vec::Vec` has infinite size
+ --> src/vec.rs:5:1
+  |
+5 | pub struct Vec<T> {
+  | ^^^^^^^^^^^^^^^^^
+6 |     pub data: Vec<T>,
+  |               ------ recursive without indirection
+  |
+help: insert some indirection (e.g., a `Box`, `Rc`, or `&`) to break the cycle
+  |
+6 |     pub data: Box<Vec<T>>,
+  |               ++++      +
+
+Some errors have detailed explanations: E0072, E0106.
+For more information about an error, try `rustc --explain E0072`.
+error: could not compile `vec` (lib test) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `vec` (lib) due to 3 previous errors

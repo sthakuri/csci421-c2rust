@@ -1,0 +1,357 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rhbloom_s2_r1)
+error[E0425]: cannot find value `free` in module `mem`
+  --> src/rhbloom.rs:26:85
+   |
+26 |         rhbloom.new_with_allocator(n, p, Box::new(libc::calloc) as _, Box::new(mem::free) as _);
+   |                                                                                     ^^^^ not found in `mem`
+
+error[E0573]: expected type, found module `std::usize`
+   --> src/rhbloom.rs:195:38
+    |
+195 |         malloc: unsafe extern "C" fn(std::usize, std::usize) -> *mut std::os::raw::c_void,
+    |                                      ^^^^^^^^^^ not a type
+
+error[E0573]: expected type, found module `std::usize`
+   --> src/rhbloom.rs:195:50
+    |
+195 |         malloc: unsafe extern "C" fn(std::usize, std::usize) -> *mut std::os::raw::c_void,
+    |                                                  ^^^^^^^^^^ not a type
+
+error[E0658]: use of unstable library feature `rustc_private`: this crate is being loaded from the sysroot, an unstable location; did you mean to load this crate from crates.io via `Cargo.toml` instead?
+ --> src/rhbloom.rs:1:1
+  |
+1 | extern crate libc;
+  | ^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #27812 <https://github.com/rust-lang/rust/issues/27812> for more information
+
+error[E0658]: use of unstable library feature `rustc_private`: this crate is being loaded from the sysroot, an unstable location; did you mean to load this crate from crates.io via `Cargo.toml` instead?
+  --> src/rhbloom.rs:26:51
+   |
+26 |         rhbloom.new_with_allocator(n, p, Box::new(libc::calloc) as _, Box::new(mem::free) as _);
+   |                                                   ^^^^^^^^^^^^
+   |
+   = note: see issue #27812 <https://github.com/rust-lang/rust/issues/27812> for more information
+
+error[E0658]: use of unstable library feature `rustc_private`: this crate is being loaded from the sysroot, an unstable location; did you mean to load this crate from crates.io via `Cargo.toml` instead?
+  --> src/rhbloom.rs:74:22
+   |
+74 |             unsafe { libc::free(self.bits.as_mut_ptr()) };
+   |                      ^^^^^^^^^^
+   |
+   = note: see issue #27812 <https://github.com/rust-lang/rust/issues/27812> for more information
+
+error[E0658]: use of unstable library feature `rustc_private`: this crate is being loaded from the sysroot, an unstable location; did you mean to load this crate from crates.io via `Cargo.toml` instead?
+  --> src/rhbloom.rs:78:22
+   |
+78 |             unsafe { libc::free(self.buckets.as_mut_ptr()) };
+   |                      ^^^^^^^^^^
+   |
+   = note: see issue #27812 <https://github.com/rust-lang/rust/issues/27812> for more information
+
+error[E0658]: use of unstable library feature `rustc_private`: this crate is being loaded from the sysroot, an unstable location; did you mean to load this crate from crates.io via `Cargo.toml` instead?
+   --> src/rhbloom.rs:124:22
+    |
+124 |             unsafe { libc::free(buckets_old.as_mut_ptr()) };
+    |                      ^^^^^^^^^^
+    |
+    = note: see issue #27812 <https://github.com/rust-lang/rust/issues/27812> for more information
+
+error[E0308]: mismatched types
+  --> src/rhbloom.rs:74:33
+   |
+74 |             unsafe { libc::free(self.bits.as_mut_ptr()) };
+   |                      ---------- ^^^^^^^^^^^^^^^^^^^^^^ expected `*mut c_void`, found `*mut u8`
+   |                      |
+   |                      arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*mut c_void`
+              found raw pointer `*mut u8`
+note: function defined here
+  --> /cargo/registry/25cdd57fae9f0462/libc-0.2.189/src/unix/mod.rs:724:11
+
+error[E0308]: mismatched types
+  --> src/rhbloom.rs:78:33
+   |
+78 |             unsafe { libc::free(self.buckets.as_mut_ptr()) };
+   |                      ---------- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut c_void`, found `*mut u64`
+   |                      |
+   |                      arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*mut c_void`
+              found raw pointer `*mut u64`
+note: function defined here
+  --> /cargo/registry/25cdd57fae9f0462/libc-0.2.189/src/unix/mod.rs:724:11
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:124:33
+    |
+124 |             unsafe { libc::free(buckets_old.as_mut_ptr()) };
+    |                      ---------- ^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut c_void`, found `*mut u64`
+    |                      |
+    |                      arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut c_void`
+               found raw pointer `*mut u64`
+note: function defined here
+   --> /cargo/registry/25cdd57fae9f0462/libc-0.2.189/src/unix/mod.rs:724:11
+
+error[E0599]: no method named `dib` found for mutable reference `&mut RHBloom` in the current scope
+   --> src/rhbloom.rs:158:27
+    |
+158 |             if dib < self.dib(self.buckets[i]) {
+    |                           ^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `RHBloom`
+   --> src/rhbloom.rs:231:5
+    |
+231 |     fn dib(bucket: u64) -> isize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+158 -             if dib < self.dib(self.buckets[i]) {
+158 +             if dib < RHBloom::dib(self.buckets[i]) {
+    |
+
+error[E0599]: no method named `key` found for mutable reference `&mut RHBloom` in the current scope
+   --> src/rhbloom.rs:161:28
+    |
+161 |                 key = self.key(tmp);
+    |                            ^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `RHBloom`
+   --> src/rhbloom.rs:227:5
+    |
+227 |     fn key(bucket: u64) -> u64 {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+161 -                 key = self.key(tmp);
+161 +                 key = RHBloom::key(tmp);
+    |
+help: there is a method `addkey` with a similar name
+    |
+161 |                 key = self.addkey(tmp);
+    |                            +++
+
+error[E0599]: no method named `dib` found for mutable reference `&mut RHBloom` in the current scope
+   --> src/rhbloom.rs:162:28
+    |
+162 |                 dib = self.dib(tmp);
+    |                            ^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `RHBloom`
+   --> src/rhbloom.rs:231:5
+    |
+231 |     fn dib(bucket: u64) -> isize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+162 -                 dib = self.dib(tmp);
+162 +                 dib = RHBloom::dib(tmp);
+    |
+
+error[E0599]: no method named `dib` found for reference `&RHBloom` in the current scope
+   --> src/rhbloom.rs:182:33
+    |
+182 |             let no = dib < self.dib(self.buckets[i]);
+    |                                 ^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `RHBloom`
+   --> src/rhbloom.rs:231:5
+    |
+231 |     fn dib(bucket: u64) -> isize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+182 -             let no = dib < self.dib(self.buckets[i]);
+182 +             let no = dib < RHBloom::dib(self.buckets[i]);
+    |
+
+error[E0689]: can't call method `ln` on ambiguous numeric type `{float}`
+   --> src/rhbloom.rs:205:45
+    |
+205 |         self.m = n as f64 * p.ln() / (-2.0).ln();
+    |                                             ^^
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:205:18
+    |
+205 |         self.m = n as f64 * p.ln() / (-2.0).ln();
+    |         ------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `f64`
+    |         |
+    |         expected due to the type of this binding
+
+error[E0277]: cannot multiply `usize` by `{float}`
+   --> src/rhbloom.rs:208:26
+    |
+208 |         self.k = (self.m * 2.0 / n as f64).round() as usize;
+    |                          ^ no implementation for `usize * {float}`
+    |
+    = help: the trait `Mul<{float}>` is not implemented for `usize`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Mul<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Mul<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:215:18
+    |
+215 |         self.m = m0 as f64;
+    |         ------   ^^^^^^^^^ expected `usize`, found `f64`
+    |         |
+    |         expected due to the type of this binding
+
+error[E0277]: cannot divide `usize` by `f64`
+   --> src/rhbloom.rs:216:26
+    |
+216 |         self.k = (self.m / self.m as f64 * self.k as f64).round() as usize;
+    |                          ^ no implementation for `usize / f64`
+    |
+    = help: the trait `Div<f64>` is not implemented for `usize`
+    = help: the following other types implement trait `Div<Rhs>`:
+              `&usize` implements `Div<usize>`
+              `&usize` implements `Div`
+              `usize` implements `Div<&usize>`
+              `usize` implements `Div<NonZero<usize>>`
+              `usize` implements `Div`
+
+error[E0599]: no method named `dib` found for mutable reference `&mut RHBloom` in the current scope
+   --> src/rhbloom.rs:269:27
+    |
+269 |             if dib < self.dib(self.buckets[i]) {
+    |                           ^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `RHBloom`
+   --> src/rhbloom.rs:231:5
+    |
+231 |     fn dib(bucket: u64) -> isize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+269 -             if dib < self.dib(self.buckets[i]) {
+269 +             if dib < RHBloom::dib(self.buckets[i]) {
+    |
+
+error[E0599]: no method named `key` found for mutable reference `&mut RHBloom` in the current scope
+   --> src/rhbloom.rs:272:28
+    |
+272 |                 key = self.key(tmp);
+    |                            ^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `RHBloom`
+   --> src/rhbloom.rs:227:5
+    |
+227 |     fn key(bucket: u64) -> u64 {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+272 -                 key = self.key(tmp);
+272 +                 key = RHBloom::key(tmp);
+    |
+help: there is a method `addkey` with a similar name
+    |
+272 |                 key = self.addkey(tmp);
+    |                            +++
+
+error[E0599]: no method named `dib` found for mutable reference `&mut RHBloom` in the current scope
+   --> src/rhbloom.rs:273:28
+    |
+273 |                 dib = self.dib(tmp);
+    |                            ^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `RHBloom`
+   --> src/rhbloom.rs:231:5
+    |
+231 |     fn dib(bucket: u64) -> isize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+273 -                 dib = self.dib(tmp);
+273 +                 dib = RHBloom::dib(tmp);
+    |
+
+error[E0384]: cannot assign twice to immutable variable `key`
+  --> src/rhbloom.rs:65:13
+   |
+54 |         let key = Self::mix(key);
+   |             --- first assignment to `key`
+...
+65 |             key *= 0x94d049bb133111eb;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+54 |         let mut key = Self::mix(key);
+   |             +++
+
+error[E0384]: cannot assign twice to immutable variable `key`
+  --> src/rhbloom.rs:66:13
+   |
+54 |         let key = Self::mix(key);
+   |             --- first assignment to `key`
+...
+66 |             key ^= key >> 31;
+   |             ^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+54 |         let mut key = Self::mix(key);
+   |             +++
+
+error[E0384]: cannot assign twice to immutable variable `key`
+   --> src/rhbloom.rs:248:13
+    |
+236 |         let key = Self::key(key);
+    |             --- first assignment to `key`
+...
+248 |             key *= 0x94d049bb133111eb;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+236 |         let mut key = Self::key(key);
+    |             +++
+
+error[E0384]: cannot assign twice to immutable variable `key`
+   --> src/rhbloom.rs:249:13
+    |
+236 |         let key = Self::key(key);
+    |             --- first assignment to `key`
+...
+249 |             key ^= key >> 31;
+    |             ^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+236 |         let mut key = Self::key(key);
+    |             +++
+
+Some errors have detailed explanations: E0277, E0308, E0384, E0425, E0573, E0599, E0658, E0689.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `rhbloom` (lib) due to 27 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib test) due to 27 previous errors

@@ -1,0 +1,61 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rhbloom_s2_c1)
+error[E0384]: cannot assign twice to immutable variable `key`
+   --> src/rhbloom.rs:101:17
+    |
+ 79 |         let key = key & RHBLOOM_KEY_MASK;
+    |             --- first assignment to `key`
+...
+101 |                 key = rhbloom_get_key(tmp);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+ 79 |         let mut key = key & RHBLOOM_KEY_MASK;
+    |             +++
+
+error[E0384]: cannot assign twice to immutable variable `dib`
+   --> src/rhbloom.rs:103:13
+    |
+ 87 |             let dib = rhbloom_get_dib(self.buckets[j]);
+    |                 --- first assignment to `dib`
+...
+103 |             dib += 1;
+    |             ^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+ 87 |             let mut dib = rhbloom_get_dib(self.buckets[j]);
+    |                 +++
+
+error[E0384]: cannot assign twice to immutable variable `key`
+   --> src/rhbloom.rs:184:17
+    |
+169 |         let key = key & RHBLOOM_KEY_MASK;
+    |             --- first assignment to `key`
+...
+184 |                 key = rhbloom_get_key(tmp);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+169 |         let mut key = key & RHBLOOM_KEY_MASK;
+    |             +++
+
+error[E0384]: cannot assign twice to immutable variable `dib`
+   --> src/rhbloom.rs:207:17
+    |
+200 |                 let dib = rhbloom_get_dib(self.buckets[j]);
+    |                     --- first assignment to `dib`
+...
+207 |                 dib += 1;
+    |                 ^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+200 |                 let mut dib = rhbloom_get_dib(self.buckets[j]);
+    |                     +++
+
+For more information about this error, try `rustc --explain E0384`.
+error: could not compile `rhbloom` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib test) due to 4 previous errors

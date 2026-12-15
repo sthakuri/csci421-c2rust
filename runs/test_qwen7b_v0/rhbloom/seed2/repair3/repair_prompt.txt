@@ -1,0 +1,148 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0433]: cannot find module or crate `mem` in this scope
+  --> src/rhbloom.rs:28:80
+   |
+28 |         rhbloom.new_with_allocator(n, p, Box::new(libc::calloc) as _, Box::new(mem::drop) as _);
+   |                                                                                ^^^ use of unresolved module or unlinked crate `mem`
+   |
+   = help: if you wanted to use a crate named `mem`, use `cargo add mem` to add it to your `Cargo.toml`
+help: consider importing this module
+   |
+ 3 + use std::mem;
+   |
+
+
+error[E0433]: cannot find module or crate `mem` in this scope
+   --> src/rhbloom.rs:100:27
+    |
+100 |         let buckets_old = mem::take(&mut self.buckets);
+    |                           ^^^ use of unresolved module or unlinked crate `mem`
+    |
+    = help: if you wanted to use a crate named `mem`, use `cargo add mem` to add it to your `Cargo.toml`
+help: consider importing this module
+    |
+  3 + use std::mem;
+    |
+
+
+error[E0573]: expected type, found module `std::usize`
+   --> src/rhbloom.rs:199:38
+    |
+199 |         malloc: unsafe extern "C" fn(std::usize, std::usize) -> *mut c_void,
+    |                                      ^^^^^^^^^^ not a type
+
+
+error[E0573]: expected type, found module `std::usize`
+   --> src/rhbloom.rs:199:50
+    |
+199 |         malloc: unsafe extern "C" fn(std::usize, std::usize) -> *mut c_void,
+    |                                                  ^^^^^^^^^^ not a type
+
+
+error[E0658]: use of unstable library feature `rustc_private`: this crate is being loaded from the sysroot, an unstable location; did you mean to load this crate from crates.io via `Cargo.toml` instead?
+ --> src/rhbloom.rs:1:1
+  |
+1 | extern crate libc;
+  | ^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #27812 <https://github.com/rust-lang/rust/issues/27812> for more information
+
+
+error[E0658]: use of unstable library feature `rustc_private`: this crate is being loaded from the sysroot, an unstable location; did you mean to load this crate from crates.io via `Cargo.toml` instead?
+  --> src/rhbloom.rs:28:51
+   |
+28 |         rhbloom.new_with_allocator(n, p, Box::new(libc::calloc) as _, Box::new(mem::drop) as _);
+   |                                                   ^^^^^^^^^^^^
+   |
+   = note: see issue #27812 <https://github.com/rust-lang/rust/issues/27812> for more information
+
+
+error[E0658]: use of unstable library feature `rustc_private`: this crate is being loaded from the sysroot, an unstable location; did you mean to load this crate from crates.io via `Cargo.toml` instead?
+  --> src/rhbloom.rs:77:22
+   |
+77 |             unsafe { libc::free(ptr) };
+   |                      ^^^^^^^^^^
+   |
+   = note: see issue #27812 <https://github.com/rust-lang/rust/issues/27812> for more information
+
+
+error[E0658]: use of unstable library feature `rustc_private`: this crate is being loaded from the sysroot, an unstable location; did you mean to load this crate from crates.io via `Cargo.toml` instead?
+  --> src/rhbloom.rs:82:22
+   |
+82 |             unsafe { libc::free(ptr) };
+   |                      ^^^^^^^^^^
+   |
+   = note: see issue #27812 <https://github.com/rust-lang/rust/issues/27812> for more information
+
+
+error[E0599]: no method named `key` found for mutable reference `&mut RHBloom` in the current scope
+   --> src/rhbloom.rs:165:28
+    |
+165 |                 key = self.key(tmp);
+    |                            ^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `RHBloom`
+   --> src/rhbloom.rs:231:5
+    |
+231 |     fn key(bucket: u64) -> u64 {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+165 -                 key = self.key(tmp);
+165 +                 key = RHBloom::key(tmp);
+    |
+help: there is a method `addkey` with a similar name
+    |
+165 |                 key = self.addkey(tmp);
+    |                            +++
+
+
+error[E0689]: can't call method `ln` on ambiguous numeric type `{float}`
+   --> src/rhbloom.rs:209:45
+    |
+209 |         self.m = n as f64 * p.ln() / (-2.0).ln();
+    |                                             ^^
+
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:209:18
+    |
+209 |         self.m = n as f64 * p.ln() / (-2.0).ln();
+    |         ------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `f64`
+    |         |
+    |         expected due to the type of this binding
+
+
+error[E0277]: cannot multiply `usize` by `{float}`
+   --> src/rhbloom.rs:212:26
+    |
+212 |         self.k = (self.m * 2.0 / n as f64).round() as usize;
+    |                          ^ no implementation for `usize * {float}`
+    |
+    = help: the trait `Mul<{float}>` is not implemented for `usize`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Mul<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Mul<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more in
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

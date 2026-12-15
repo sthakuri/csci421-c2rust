@@ -1,0 +1,74 @@
+   Compiling vec v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/vec_s0_c0)
+error[E0308]: mismatched types
+ --> src/vec.rs:6:12
+  |
+6 |     if let Err(_) = data.insert(idx, value) {
+  |            ^^^^^^   ----------------------- this expression has type `()`
+  |            |
+  |            expected `()`, found `Result<_, _>`
+  |
+  = note: expected unit type `()`
+                  found enum `Result<_, _>`
+
+error[E0308]: mismatched types
+  --> src/vec.rs:35:12
+   |
+35 |     if let Err(_) = data.reserve(new_capacity - current_length) {
+   |            ^^^^^^   ------------------------------------------- this expression has type `()`
+   |            |
+   |            expected `()`, found `Result<_, _>`
+   |
+   = note: expected unit type `()`
+                   found enum `Result<_, _>`
+
+error[E0599]: no associated function or constant named `default` found for type parameter `T` in the current scope
+  --> src/vec.rs:44:34
+   |
+42 | pub fn vec_expand<T>(data: &mut Vec<T>) -> i32 {
+   |                   - associated function or constant `default` not found for this type parameter
+43 |     let current_length = data.len();
+44 |     if let Err(_) = data.push(T::default()) {
+   |                                  ^^^^^^^ associated function or constant not found in `T`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `default`, perhaps you need to restrict type parameter `T` with it:
+   |
+42 | pub fn vec_expand<T: Default>(data: &mut Vec<T>) -> i32 {
+   |                    +++++++++
+
+error[E0308]: mismatched types
+  --> src/vec.rs:44:12
+   |
+44 |     if let Err(_) = data.push(T::default()) {
+   |            ^^^^^^   ----------------------- this expression has type `()`
+   |            |
+   |            expected `()`, found `Result<_, _>`
+   |
+   = note: expected unit type `()`
+                   found enum `Result<_, _>`
+
+error[E0308]: mismatched types
+  --> src/vec.rs:53:12
+   |
+53 |     if let Err(_) = data.reserve(n) {
+   |            ^^^^^^   --------------- this expression has type `()`
+   |            |
+   |            expected `()`, found `Result<_, _>`
+   |
+   = note: expected unit type `()`
+                   found enum `Result<_, _>`
+
+error[E0502]: cannot borrow `*data` as immutable because it is also borrowed as mutable
+  --> src/vec.rs:19:22
+   |
+19 |         data.swap(i, data.len() - count + i);
+   |         ---- ----    ^^^^ immutable borrow occurs here
+   |         |    |
+   |         |    mutable borrow later used by call
+   |         mutable borrow occurs here
+
+Some errors have detailed explanations: E0308, E0502, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `vec` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `vec` (lib test) due to 6 previous errors

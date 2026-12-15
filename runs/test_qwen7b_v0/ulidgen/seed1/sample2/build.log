@@ -1,0 +1,70 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ulidgen_s1_c2)
+error[E0432]: unresolved import `rand`
+ --> src/ulid.rs:2:5
+  |
+2 | use rand::RngCore;
+  |     ^^^^ use of unresolved module or unlinked crate `rand`
+  |
+  = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+   --> src/ulidgen.rs:40:55
+    |
+ 40 |             println!("{} {}", String::from_utf8_lossy(&ulid), line.unwrap());
+    |                               ----------------------- ^^^^^ expected `&[u8]`, found `&[char; 27]`
+    |                               |
+    |                               arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&[char; 27]`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:628:12
+    |
+628 |     pub fn from_utf8_lossy(v: &[u8]) -> Cow<'_, str> {
+    |            ^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/ulidgen.rs:45:52
+    |
+ 45 |             println!("{}", String::from_utf8_lossy(&ulid));
+    |                            ----------------------- ^^^^^ expected `&[u8]`, found `&[char; 27]`
+    |                            |
+    |                            arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&[char; 27]`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:628:12
+    |
+628 |     pub fn from_utf8_lossy(v: &[u8]) -> Cow<'_, str> {
+    |            ^^^^^^^^^^^^^^^
+
+error[E0433]: cannot find module or crate `rand` in this scope
+  --> src/ulid.rs:23:19
+   |
+23 |     let mut rng = rand::thread_rng();
+   |                   ^^^^ use of unresolved module or unlinked crate `rand`
+   |
+   = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+  --> src/ulid.rs:28:20
+   |
+28 |     num_to_b32(ts, &mut ulid[..10]);
+   |     ----------     ^^^^^^^^^^^^^^^ expected `&mut [char; 10]`, found `&mut [char]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [char; 10]`
+              found mutable reference `&mut [char]`
+note: function defined here
+  --> src/ulid.rs:9:4
+   |
+ 9 | fn num_to_b32(mut num: u64, buf: &mut [char; 10]) {
+   |    ^^^^^^^^^^               --------------------
+
+Some errors have detailed explanations: E0308, E0432, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `ulidgen` (lib test) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib) due to 5 previous errors

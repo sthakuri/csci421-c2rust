@@ -1,0 +1,181 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rect_pack_h_s2_c0)
+error[E0599]: `&mut BinNode` is not an iterator
+   --> src/rect_pack.rs:178:36
+    |
+118 | struct BinNode {
+    | -------------- doesn't satisfy `BinNode: Iterator`
+...
+178 |         new_root.down.replace(self.take());
+    |                                    ^^^^ `&mut BinNode` is not an iterator
+    |
+    = note: the following trait bounds were not satisfied:
+            `BinNode: Iterator`
+            which is required by `&mut BinNode: Iterator`
+            `&mut BinNode: Iterator`
+            which is required by `&mut &mut BinNode: Iterator`
+note: the trait `Iterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `take`, perhaps you need to implement one of them:
+            candidate #1: `std::io::Read`
+    = note: the trait `Iterator` defines an item `take`, but is explicitly unimplemented
+
+error[E0308]: mismatched types
+    --> src/rect_pack.rs:179:32
+     |
+ 179 |           new_root.right.replace(Some(Box::new(BinNode::new(
+     |  ________________________-------_^
+     | |                        |
+     | |                        arguments to this method are incorrect
+ 180 | |             self.w,
+ 181 | |             0,
+ 182 | |             rect.w,
+ 183 | |             self.h,
+ 184 | |         ))));
+     | |___________^ expected `Box<BinNode>`, found `Option<Box<BinNode>>`
+     |
+     = note: expected struct `Box<_>`
+                  found enum `Option<Box<_>>`
+help: the return type of this call is `Option<Box<BinNode>>` due to the type of the argument passed
+    --> src/rect_pack.rs:179:9
+     |
+ 179 |            new_root.right.replace(Some(Box::new(BinNode::new(
+     |   _________^                      -
+     |  |________________________________|
+ 180 | ||             self.w,
+ 181 | ||             0,
+ 182 | ||             rect.w,
+ 183 | ||             self.h,
+ 184 | ||         ))));
+     | ||___________-^
+     | |____________|
+     |              this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/rect_pack.rs:201:31
+     |
+ 201 |           new_root.down.replace(Some(Box::new(BinNode::new(
+     |  _______________________-------_^
+     | |                       |
+     | |                       arguments to this method are incorrect
+ 202 | |             0,
+ 203 | |             self.h,
+ 204 | |             self.w,
+ 205 | |             rect.h,
+ 206 | |         ))));
+     | |___________^ expected `Box<BinNode>`, found `Option<Box<BinNode>>`
+     |
+     = note: expected struct `Box<_>`
+                  found enum `Option<Box<_>>`
+help: the return type of this call is `Option<Box<BinNode>>` due to the type of the argument passed
+    --> src/rect_pack.rs:201:9
+     |
+ 201 |            new_root.down.replace(Some(Box::new(BinNode::new(
+     |   _________^                     -
+     |  |_______________________________|
+ 202 | ||             0,
+ 203 | ||             self.h,
+ 204 | ||             self.w,
+ 205 | ||             rect.h,
+ 206 | ||         ))));
+     | ||___________-^
+     | |____________|
+     |              this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+
+error[E0599]: `&mut BinNode` is not an iterator
+   --> src/rect_pack.rs:207:37
+    |
+118 | struct BinNode {
+    | -------------- doesn't satisfy `BinNode: Iterator`
+...
+207 |         new_root.right.replace(self.take());
+    |                                     ^^^^ `&mut BinNode` is not an iterator
+    |
+    = note: the following trait bounds were not satisfied:
+            `BinNode: Iterator`
+            which is required by `&mut BinNode: Iterator`
+            `&mut BinNode: Iterator`
+            which is required by `&mut &mut BinNode: Iterator`
+note: the trait `Iterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `take`, perhaps you need to implement one of them:
+            candidate #1: `std::io::Read`
+    = note: the trait `Iterator` defines an item `take`, but is explicitly unimplemented
+
+error[E0594]: cannot assign to `rect.info`, as `rect` is not declared as mutable
+  --> src/rect_pack.rs:86:17
+   |
+86 | /                 rect.info = RectOutInfo {
+87 | |                     x: node.x,
+88 | |                     y: node.y,
+89 | |                     packed: true,
+90 | |                     page,
+91 | |                 };
+   | |_________________^ cannot assign
+   |
+help: consider changing this to be mutable
+   |
+84 |         for mut rect in sorted_rects {
+   |             +++
+
+error[E0502]: cannot borrow `root` as mutable because it is also borrowed as immutable
+  --> src/rect_pack.rs:92:17
+   |
+85 |             if let Some(node) = root.find(rect.w, rect.h) {
+   |                                 ---- immutable borrow occurs here
+...
+92 |                 root.split(node, rect.w, rect.h);
+   |                 ^^^^^-----^^^^^^^^^^^^^^^^^^^^^^
+   |                 |    |
+   |                 |    immutable borrow later used by call
+   |                 mutable borrow occurs here
+
+error[E0594]: cannot assign to `rect.info`, as `rect` is not declared as mutable
+   --> src/rect_pack.rs:103:17
+    |
+103 | /                 rect.info = RectOutInfo {
+104 | |                     x: expanded.as_ref().unwrap().x,
+105 | |                     y: expanded.as_ref().unwrap().y,
+106 | |                     packed: true,
+107 | |                     page,
+108 | |                 };
+    | |_________________^ cannot assign
+    |
+help: consider changing this to be mutable
+    |
+ 84 |         for mut rect in sorted_rects {
+    |             +++
+
+error[E0499]: cannot borrow `root` as mutable more than once at a time
+   --> src/rect_pack.rs:109:17
+    |
+ 94 |                 let mut expanded = root.grow(&rect, max_w, max_h);
+    |                                    ---- first mutable borrow occurs here
+...
+109 |                 root.split(expanded.unwrap(), rect.w, rect.h);
+    |                 ^^^^       -------- first borrow later used here
+    |                 |
+    |                 second mutable borrow occurs here
+
+Some errors have detailed explanations: E0308, E0499, E0502, E0594, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rect_pack_h` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib test) due to 8 previous errors

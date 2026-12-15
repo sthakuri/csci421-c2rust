@@ -1,0 +1,52 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ulidgen_s0_c3)
+error[E0432]: unresolved imports `crate::ulidgen_r`, `crate::ULID_LENGTH`
+ --> src/ulidgen.rs:6:13
+  |
+6 | use crate::{ulidgen_r, ULID_LENGTH};
+  |             ^^^^^^^^^  ^^^^^^^^^^^ no `ULID_LENGTH` in the root
+  |             |
+  |             no `ulidgen_r` in the root
+  |
+help: a similar name exists in the module
+  |
+6 - use crate::{ulidgen_r, ULID_LENGTH};
+6 + use crate::{ulidgen, ULID_LENGTH};
+  |
+
+error[E0433]: cannot find module or crate `clap` in this scope
+  --> src/ulidgen.rs:10:20
+   |
+10 |     let mut opts = clap::App::new("ulidgen")
+   |                    ^^^^ use of unresolved module or unlinked crate `clap`
+   |
+   = help: if you wanted to use a crate named `clap`, use `cargo add clap` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `clap` in this scope
+  --> src/ulidgen.rs:15:13
+   |
+15 |             clap::Arg::with_name("count")
+   |             ^^^^ use of unresolved module or unlinked crate `clap`
+   |
+   = help: if you wanted to use a crate named `clap`, use `cargo add clap` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `clap` in this scope
+  --> src/ulidgen.rs:21:14
+   |
+21 |         .arg(clap::Arg::with_name("tag").short('t').help("print each line of standard input prefixed with an ULID"));
+   |              ^^^^ use of unresolved module or unlinked crate `clap`
+   |
+   = help: if you wanted to use a crate named `clap`, use `cargo add clap` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `getrandom` in this scope
+  --> src/ulid.rs:26:16
+   |
+26 |             if getrandom::getrandom(&mut rnd).is_err() {
+   |                ^^^^^^^^^ use of unresolved module or unlinked crate `getrandom`
+   |
+   = help: if you wanted to use a crate named `getrandom`, use `cargo add getrandom` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0432, E0433.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `ulidgen` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib test) due to 5 previous errors

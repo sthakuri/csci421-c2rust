@@ -1,0 +1,45 @@
+   Compiling vec v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/vec_s0_c2)
+error[E0277]: the trait bound `T: Default` is not satisfied
+  --> src/vec.rs:33:19
+   |
+33 |         data.push(Default::default());
+   |                   ^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `T`
+   |
+help: consider restricting type parameter `T` with trait `Default`
+   |
+31 | pub fn vec_expand<T: std::default::Default>(data: &mut Vec<T>) -> i32 {
+   |                    +++++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/vec.rs:35:19
+    |
+ 31 | pub fn vec_expand<T>(data: &mut Vec<T>) -> i32 {
+    |                   - expected this type parameter
+...
+ 35 |         data.push(data.last().unwrap().clone());
+    |              ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected type parameter `T`, found `&T`
+    |              |
+    |              arguments to this method are incorrect
+    |
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `T` does not implement `Clone`, so `&T` was cloned instead
+   --> src/vec.rs:35:19
+    |
+ 35 |         data.push(data.last().unwrap().clone());
+    |                   ^^^^^^^^^^^^^^^^^^^^
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:962:12
+    |
+962 |     pub fn push(&mut self, value: T) {
+    |            ^^^^
+help: consider restricting type parameter `T` with trait `Clone`
+    |
+ 31 | pub fn vec_expand<T: Clone>(data: &mut Vec<T>) -> i32 {
+    |                    +++++++
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `vec` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `vec` (lib test) due to 2 previous errors

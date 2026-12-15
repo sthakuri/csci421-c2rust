@@ -1,0 +1,188 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rhbloom_s0_c1)
+error: `<<` is interpreted as a start of generic arguments for `u8`, not a shift
+  --> src/rhbloom.rs:65:48
+   |
+65 |                 self.bits[j >> 3] |= add as u8 << (j & 7);
+   |                                                ^^ ------ interpreted as generic arguments
+   |                                                |
+   |                                                not interpreted as shift
+   |
+help: try shifting the cast value
+   |
+65 |                 self.bits[j >> 3] |= (add as u8) << (j & 7);
+   |                                      +         +
+
+error: expected `;`, found keyword `as`
+   --> src/rhbloom.rs:196:38
+    |
+196 |     ($x:expr) => (($x as u64) >> 56) as i32;
+    |                                      ^^ expected `;`
+
+error[E0599]: no associated function or constant named `new_with_allocator` found for struct `RHBloom` in the current scope
+  --> src/rhbloom.rs:35:15
+   |
+ 5 | pub struct RHBloom {
+   | ------------------ associated function or constant `new_with_allocator` not found for this struct
+...
+35 |         Self::new_with_allocator(n, p, Box::new(DefaultAllocator))
+   |               ^^^^^^^^^^^^^^^^^^ associated function or constant not found in `RHBloom`
+   |
+note: if you're trying to build a new `RHBloom`, consider using `RHBloom::new` which returns `RHBloom`
+  --> src/rhbloom.rs:34:5
+   |
+34 |     pub fn new(n: usize, p: f64) -> Self {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+  --> src/rhbloom.rs:60:19
+   |
+60 |         let key = RHBLOOM_KEY(key);
+   |                   ^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+  --> src/rhbloom.rs:82:35
+   |
+82 |         self.allocator.deallocate(self.buckets.as_mut_ptr(), std::alloc::Layout::from_size_align_unchecked(self.buckets.len() * 8, 8));
+   |                        ---------- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut u8`, found `*mut u64`
+   |                        |
+   |                        arguments to this method are incorrect
+   |
+   = note: expected raw pointer `*mut u8`
+              found raw pointer `*mut u64`
+note: method defined here
+  --> src/rhbloom.rs:18:8
+   |
+18 |     fn deallocate(&self, ptr: *mut u8, layout: std::alloc::Layout);
+   |        ^^^^^^^^^^        ---
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:109:64
+    |
+109 |             for bucket in buckets_old.iter().filter(|&&bucket| RHBLOOM_DIB(bucket) != 0) {
+    |                                                                ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:110:30
+    |
+110 |                 self.testadd(RHBLOOM_KEY(*bucket), true);
+    |                              ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:116:64
+    |
+116 |             for bucket in buckets_old.iter().filter(|&&bucket| RHBLOOM_DIB(bucket) != 0) {
+    |                                                                ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:117:29
+    |
+117 |                 self.addkey(RHBLOOM_KEY(*bucket));
+    |                             ^^^^^^^^^^^ not found in this scope
+
+error[E0268]: `continue` outside of a loop
+   --> src/rhbloom.rs:133:13
+    |
+133 |             continue;
+    |             ^^^^^^^^ cannot `continue` outside of a loop
+
+error[E0268]: `break` outside of a loop or labeled block
+   --> src/rhbloom.rs:135:9
+    |
+135 |         break;
+    |         ^^^^^ cannot `break` outside of a loop or labeled block
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:124:40
+    |
+124 |     pub fn add(&mut self, key: u64) -> bool {
+    |            ---                         ^^^^ expected `bool`, found `()`
+    |            |
+    |            implicitly returns `()` as its body has no tail or `return` expression
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:139:19
+    |
+139 |         let key = RHBLOOM_KEY(key);
+    |                   ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:143:16
+    |
+143 |             if RHBLOOM_DIB(self.buckets[i]) == 0 {
+    |                ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_SETKEYDIB` in this scope
+   --> src/rhbloom.rs:144:35
+    |
+144 |                 self.buckets[i] = RHBLOOM_SETKEYDIB(key, dib);
+    |                                   ^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:148:16
+    |
+148 |             if RHBLOOM_KEY(self.buckets[i]) == key {
+    |                ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:151:16
+    |
+151 |             if RHBLOOM_DIB(self.buckets[i]) < dib {
+    |                ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_SETKEYDIB` in this scope
+   --> src/rhbloom.rs:153:35
+    |
+153 |                 self.buckets[i] = RHBLOOM_SETKEYDIB(key, dib);
+    |                                   ^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:154:23
+    |
+154 |                 key = RHBLOOM_KEY(tmp);
+    |                       ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:155:23
+    |
+155 |                 dib = RHBLOOM_DIB(tmp);
+    |                       ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:170:19
+    |
+170 |         let key = RHBLOOM_KEY(key);
+    |                   ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:174:23
+    |
+174 |             let yes = RHBLOOM_KEY(self.buckets[i]) == key;
+    |                       ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:175:22
+    |
+175 |             let no = RHBLOOM_DIB(self.buckets[i]) < dib;
+    |                      ^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:186:35
+    |
+186 |         self.allocator.deallocate(buckets.as_mut_ptr(), layout);
+    |                        ---------- ^^^^^^^^^^^^^^^^^^^^ expected `*mut u8`, found `*mut u64`
+    |                        |
+    |                        arguments to this method are incorrect
+    |
+    = note: expected raw pointer `*mut u8`
+               found raw pointer `*mut u64`
+note: method defined here
+   --> src/rhbloom.rs:18:8
+    |
+ 18 |     fn deallocate(&self, ptr: *mut u8, layout: std::alloc::Layout);
+    |        ^^^^^^^^^^        ---
+
+Some errors have detailed explanations: E0268, E0308, E0425, E0599.
+For more information about an error, try `rustc --explain E0268`.
+error: could not compile `rhbloom` (lib) due to 24 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib test) due to 24 previous errors

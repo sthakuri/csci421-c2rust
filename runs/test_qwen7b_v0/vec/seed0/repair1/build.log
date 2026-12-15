@@ -1,0 +1,26 @@
+   Compiling vec v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/vec_s0_r1)
+error[E0277]: the trait bound `T: Default` is not satisfied
+  --> src/vec.rs:44:15
+   |
+44 |     data.push(Default::default());
+   |               ^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `T`
+   |
+help: consider restricting type parameter `T` with trait `Default`
+   |
+43 | pub fn vec_expand<T: std::default::Default>(data: &mut Vec<T>) -> i32 {
+   |                    +++++++++++++++++++++++
+
+error[E0502]: cannot borrow `*data` as immutable because it is also borrowed as mutable
+  --> src/vec.rs:20:22
+   |
+20 |         data.swap(i, data.len() - count + i);
+   |         ---- ----    ^^^^ immutable borrow occurs here
+   |         |    |
+   |         |    mutable borrow later used by call
+   |         mutable borrow occurs here
+
+Some errors have detailed explanations: E0277, E0502.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `vec` (lib test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `vec` (lib) due to 2 previous errors

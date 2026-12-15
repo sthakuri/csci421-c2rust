@@ -1,0 +1,179 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rect_pack_h_s2_r2)
+error[E0308]: mismatched types
+    --> src/rect_pack.rs:171:31
+     |
+ 171 |         new_root.down.replace(Some(self.take()));
+     |                       ------- ^^^^^^^^^^^^^^^^^ expected `Box<BinNode>`, found `Option<Box<BinNode>>`
+     |                       |
+     |                       arguments to this method are incorrect
+     |
+     = note: expected struct `Box<_>`
+                  found enum `Option<Box<_>>`
+help: the return type of this call is `Option<Box<BinNode>>` due to the type of the argument passed
+    --> src/rect_pack.rs:171:9
+     |
+ 171 |         new_root.down.replace(Some(self.take()));
+     |         ^^^^^^^^^^^^^^^^^^^^^^-----------------^
+     |                               |
+     |                               this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/rect_pack.rs:172:32
+     |
+ 172 |           new_root.right.replace(Some(Box::new(BinNode::new(
+     |  ________________________-------_^
+     | |                        |
+     | |                        arguments to this method are incorrect
+ 173 | |             self.w,
+ 174 | |             0,
+ 175 | |             rect.w,
+ 176 | |             self.h,
+ 177 | |         ))));
+     | |___________^ expected `Box<BinNode>`, found `Option<Box<BinNode>>`
+     |
+     = note: expected struct `Box<_>`
+                  found enum `Option<Box<_>>`
+help: the return type of this call is `Option<Box<BinNode>>` due to the type of the argument passed
+    --> src/rect_pack.rs:172:9
+     |
+ 172 |            new_root.right.replace(Some(Box::new(BinNode::new(
+     |   _________^                      -
+     |  |________________________________|
+ 173 | ||             self.w,
+ 174 | ||             0,
+ 175 | ||             rect.w,
+ 176 | ||             self.h,
+ 177 | ||         ))));
+     | ||___________-^
+     | |____________|
+     |              this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/rect_pack.rs:194:31
+     |
+ 194 |           new_root.down.replace(Some(Box::new(BinNode::new(
+     |  _______________________-------_^
+     | |                       |
+     | |                       arguments to this method are incorrect
+ 195 | |             0,
+ 196 | |             self.h,
+ 197 | |             self.w,
+ 198 | |             rect.h,
+ 199 | |         ))));
+     | |___________^ expected `Box<BinNode>`, found `Option<Box<BinNode>>`
+     |
+     = note: expected struct `Box<_>`
+                  found enum `Option<Box<_>>`
+help: the return type of this call is `Option<Box<BinNode>>` due to the type of the argument passed
+    --> src/rect_pack.rs:194:9
+     |
+ 194 |            new_root.down.replace(Some(Box::new(BinNode::new(
+     |   _________^                     -
+     |  |_______________________________|
+ 195 | ||             0,
+ 196 | ||             self.h,
+ 197 | ||             self.w,
+ 198 | ||             rect.h,
+ 199 | ||         ))));
+     | ||___________-^
+     | |____________|
+     |              this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/rect_pack.rs:200:32
+     |
+ 200 |         new_root.right.replace(Some(self.take()));
+     |                        ------- ^^^^^^^^^^^^^^^^^ expected `Box<BinNode>`, found `Option<Box<BinNode>>`
+     |                        |
+     |                        arguments to this method are incorrect
+     |
+     = note: expected struct `Box<_>`
+                  found enum `Option<Box<_>>`
+help: the return type of this call is `Option<Box<BinNode>>` due to the type of the argument passed
+    --> src/rect_pack.rs:200:9
+     |
+ 200 |         new_root.right.replace(Some(self.take()));
+     |         ^^^^^^^^^^^^^^^^^^^^^^^-----------------^
+     |                                |
+     |                                this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+
+error[E0594]: cannot assign to `rect.info`, as `rect` is not declared as mutable
+  --> src/rect_pack.rs:79:17
+   |
+79 | /                 rect.info = RectOutInfo {
+80 | |                     x: node.x,
+81 | |                     y: node.y,
+82 | |                     packed: true,
+83 | |                     page,
+84 | |                 };
+   | |_________________^ cannot assign
+   |
+help: consider changing this to be mutable
+   |
+77 |         for mut rect in sorted_rects {
+   |             +++
+
+error[E0502]: cannot borrow `root` as mutable because it is also borrowed as immutable
+  --> src/rect_pack.rs:85:17
+   |
+78 |             if let Some(node) = root.find(rect.w, rect.h) {
+   |                                 ---- immutable borrow occurs here
+...
+85 |                 root.split(node, rect.w, rect.h);
+   |                 ^^^^^-----^^^^^^^^^^^^^^^^^^^^^^
+   |                 |    |
+   |                 |    immutable borrow later used by call
+   |                 mutable borrow occurs here
+
+error[E0594]: cannot assign to `rect.info`, as `rect` is not declared as mutable
+   --> src/rect_pack.rs:96:17
+    |
+ 96 | /                 rect.info = RectOutInfo {
+ 97 | |                     x: expanded.as_ref().unwrap().x,
+ 98 | |                     y: expanded.as_ref().unwrap().y,
+ 99 | |                     packed: true,
+100 | |                     page,
+101 | |                 };
+    | |_________________^ cannot assign
+    |
+help: consider changing this to be mutable
+    |
+ 77 |         for mut rect in sorted_rects {
+    |             +++
+
+error[E0499]: cannot borrow `root` as mutable more than once at a time
+   --> src/rect_pack.rs:102:17
+    |
+ 87 |                 let mut expanded = root.grow(&rect, max_w, max_h);
+    |                                    ---- first mutable borrow occurs here
+...
+102 |                 root.split(expanded.unwrap(), rect.w, rect.h);
+    |                 ^^^^       -------- first borrow later used here
+    |                 |
+    |                 second mutable borrow occurs here
+
+Some errors have detailed explanations: E0308, E0499, E0502, E0594.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rect_pack_h` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib test) due to 8 previous errors

@@ -1,0 +1,121 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0223]: ambiguous associated type
+  --> src/rhbloom.rs:12:59
+   |
+12 |     let m = (n as f64 * p.ln()) / (1.0 - (-2.0_f64.ln() / f64::consts::LN_2).powi(2)).ln();
+   |                                                           ^^^^^^^^^^^
+   |
+help: you are looking for the module in `std`, not the primitive type
+   |
+12 |     let m = (n as f64 * p.ln()) / (1.0 - (-2.0_f64.ln() / std::f64::consts::LN_2).powi(2)).ln();
+   |                                                           +++++
+
+
+error[E0308]: mismatched types
+    --> src/rhbloom.rs:13:19
+     |
+  13 |     m.round().max(16) as usize
+     |               --- ^^ expected `f64`, found integer
+     |               |
+     |               arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/f64.rs:1058:18
+     |
+1058 |     pub const fn max(self, other: f64) -> f64 {
+     |                  ^^^
+note: the `max` call is resolved to the method in `core::f64::<impl f64>`, shadowing the methods of the same name on `std::cmp::Ord`
+    --> src/rhbloom.rs:13:15
+     |
+  13 |     m.round().max(16) as usize
+     |               ^^^ refers to `core::f64::<impl f64>::max`
+help: use a float literal
+     |
+  13 |     m.round().max(16.0) as usize
+     |                     ++
+help: you might have meant to call the other method; you can use the fully-qualified path to call it explicitly
+     |
+  13 -     m.round().max(16) as usize
+  13 +     <_ as std::cmp::Ord>::max(m.round(), 16) as usize
+     |
+
+
+error[E0223]: ambiguous associated type
+  --> src/rhbloom.rs:17:30
+   |
+17 |     ((m as f64 / n as f64) * f64::consts::LN_2).round() as usize
+   |                              ^^^^^^^^^^^
+   |
+help: you are looking for the module in `std`, not the primitive type
+   |
+17 |     ((m as f64 / n as f64) * std::f64::consts::LN_2).round() as usize
+   |                              +++++
+
+
+error[E0425]: cannot find function `rhbloom_testadd` in this scope
+  --> src/rhbloom.rs:25:13
+   |
+25 |             rhbloom_testadd(rhbloom, bucket & RHBLOOM_KEY, true);
+   |             ^^^^^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `rhbloom_addkey` in this scope
+  --> src/rhbloom.rs:43:13
+   |
+43 |             rhbloom_addkey(rhbloom, bucket & RHBLOOM_KEY);
+   |             ^^^^^^^^^^^^^^ not found in this scope
+
+
+error[E0308]: mismatched types
+  --> src/rhbloom.rs:57:19
+   |
+57 |         } else if !((rhbloom.bits[j >> 3] >> (j & 7)) & 1) {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `u8`
+
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:186:32
+    |
+186 |             return test_or_add(self, key, false);
+    |                    ----------- ^^^^ types differ in mutability
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut RHBloom`
+                       found reference `&RHBloom`
+note: function defined here
+   --> src/rhbloom.rs:49:4
+    |
+ 49 | fn test_or_add(rhbloom: &mut RHBloom, key: u64, add: bool) -> bool {
+    |    ^^^^^^^^^^^ ---------------------
+
+
+error[E0384]: cannot assign to immutable argument `key`
+  --> src/rhbloom.rs:86:13
+   |
+86 |             key = tmp & RHBLOOM_KEY;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+71 | fn robin_hood_insert(rhbloom: &mut RHBloom, mut key: u64) -> bool {
+   |                                             +++
+
+
+error[E0384]: cannot assign to immutable argument `key`
+   --> src/rhbloom.rs:170:9
+    |
+170 |         key = Self::mix(key);
+    |         ^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+    |
+help: consider making this binding mutable
+    |
+169 |     pub fn add(&mut self, mut key: u64) -> bool {
+    |                           +++
+
+Some errors have detailed explanations: E0223, E0308, E0384, E0425.
+For more information about an error, try `rustc --explain E0223`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,38 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rect_pack_h_s2_c3)
+error[E0106]: missing lifetime specifier
+   --> src/rect_pack.rs:197:13
+    |
+192 |     root: &mut Option<Box<BinNode>>,
+    |           -------------------------
+193 |     rect: &mut Rect,
+    |           ---------
+...
+197 | ) -> (bool, &BinNode) {
+    |             ^ expected named lifetime parameter
+    |
+    = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `root` or `rect`
+help: consider introducing a named lifetime parameter
+    |
+191 ~ fn find_and_split<'a>(
+192 ~     root: &'a mut Option<Box<BinNode>>,
+193 ~     rect: &'a mut Rect,
+194 |     max_w: i32,
+195 |     max_h: i32,
+196 |     page: i32,
+197 ~ ) -> (bool, &'a BinNode) {
+    |
+
+error[E0599]: no associated function or constant named `find_and_split` found for struct `RectPacker` in the current scope
+  --> src/rect_pack.rs:73:46
+   |
+53 | pub struct RectPacker;
+   | --------------------- associated function or constant `find_and_split` not found for this struct
+...
+73 |             let (packed, node) = RectPacker::find_and_split(&mut root, rect, max_w, max_h, page);
+   |                                              ^^^^^^^^^^^^^^ associated function or constant not found in `RectPacker`
+
+Some errors have detailed explanations: E0106, E0599.
+For more information about an error, try `rustc --explain E0106`.
+error: could not compile `rect_pack_h` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib test) due to 2 previous errors

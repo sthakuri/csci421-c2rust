@@ -1,0 +1,188 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rect_pack_h_s2_c1)
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:128:28
+    |
+128 |                 stack.push(split_node);
+    |                       ---- ^^^^^^^^^^ expected `&Box<BinNode>`, found `&BinNode`
+    |                       |
+    |                       arguments to this method are incorrect
+    |
+    = note: expected reference `&Box<BinNode>`
+               found reference `&BinNode`
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:962:12
+    |
+962 |     pub fn push(&mut self, value: T) {
+    |            ^^^^
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:136:32
+    |
+136 |                     stack.push(split_node);
+    |                           ---- ^^^^^^^^^^ expected `&Box<BinNode>`, found `&BinNode`
+    |                           |
+    |                           arguments to this method are incorrect
+    |
+    = note: expected reference `&Box<BinNode>`
+               found reference `&BinNode`
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:962:12
+    |
+962 |     pub fn push(&mut self, value: T) {
+    |            ^^^^
+
+error[E0502]: cannot borrow `*rects` as immutable because it is also borrowed as mutable
+  --> src/rect_pack.rs:74:25
+   |
+68 |           let mut ctx = PackingContext {
+   |  _______________________-
+69 | |             max_width: max_w,
+70 | |             max_height: max_h,
+71 | |             rects,
+   | |             ----- mutable borrow occurs here
+...  |
+74 | |             last_index: rects.len() - 1,
+   | |                         ^^^^^ immutable borrow occurs here
+75 | |         };
+   | |_________- mutable borrow later used here
+   |
+help: try adding a local storing this...
+  --> src/rect_pack.rs:74:25
+   |
+74 |             last_index: rects.len() - 1,
+   |                         ^^^^^^^^^^^
+help: ...and then using that local here
+  --> src/rect_pack.rs:68:23
+   |
+68 |           let mut ctx = PackingContext {
+   |  _______________________^
+69 | |             max_width: max_w,
+70 | |             max_height: max_h,
+71 | |             rects,
+...  |
+74 | |             last_index: rects.len() - 1,
+75 | |         };
+   | |_________^
+
+error[E0499]: cannot borrow `*rects` as mutable more than once at a time
+  --> src/rect_pack.rs:77:9
+   |
+71 |             rects,
+   |             ----- first mutable borrow occurs here
+...
+77 |         rects.sort_by_key(|r| Reverse(r.w.max(r.h)));
+   |         ^^^^^ second mutable borrow occurs here
+...
+80 |             let result = pack_bin_tree(&mut ctx);
+   |                                        -------- first borrow later used here
+
+error[E0507]: cannot move out of `self.right` which is behind a shared reference
+    --> src/rect_pack.rs:181:13
+     |
+ 181 |             self.right.and_then(|right| right.find(w, h)).or_else(|| self.down.as_ref().and_then(|down| down.find(w, h)))
+     |             ^^^^^^^^^^ ---------------------------------- `self.right` moved due to this method call
+     |             |
+     |             move occurs because `self.right` has type `Option<Box<BinNode>>`, which does not implement the `Copy` trait
+     |
+note: `std::option::Option::<T>::and_then` takes ownership of the receiver `self`, which moves `self.right`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1539:33
+     |
+1539 |     pub const fn and_then<U, F>(self, f: F) -> Option<U>
+     |                                 ^^^^
+note: if `BinNode` implemented `Clone`, you could clone the value
+    --> src/rect_pack.rs:154:1
+     |
+ 154 | struct BinNode {
+     | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+ 181 |             self.right.and_then(|right| right.find(w, h)).or_else(|| self.down.as_ref().and_then(|down| down.find(w, h)))
+     |             ---------- you could clone this value
+help: consider calling `.as_ref()` to borrow the value's contents
+     |
+ 181 |             self.right.as_ref().and_then(|right| right.find(w, h)).or_else(|| self.down.as_ref().and_then(|down| down.find(w, h)))
+     |                       +++++++++
+help: consider calling `.as_mut()` to mutably borrow the value's contents
+     |
+ 181 |             self.right.as_mut().and_then(|right| right.find(w, h)).or_else(|| self.down.as_ref().and_then(|down| down.find(w, h)))
+     |                       +++++++++
+help: you could `clone` the value and consume it, if the `BinNode: Clone` trait bound could be satisfied
+     |
+ 181 |             <Option<Box<BinNode>> as Clone>::clone(&self.right).and_then(|right| right.find(w, h)).or_else(|| self.down.as_ref().and_then(|down| down.find(w, h)))
+     |             ++++++++++++++++++++++++++++++++++++++++          +
+
+error[E0515]: cannot return value referencing local data `*right`
+   --> src/rect_pack.rs:181:41
+    |
+181 |             self.right.and_then(|right| right.find(w, h)).or_else(|| self.down.as_ref().and_then(|down| down.find(w, h)))
+    |                                         -----^^^^^^^^^^^
+    |                                         |
+    |                                         returns a value referencing data owned by the current function
+    |                                         `*right` is borrowed here
+
+error[E0507]: cannot move out of `*self` which is behind a mutable reference
+   --> src/rect_pack.rs:199:28
+    |
+199 |         let old = Box::new(*self);
+    |                            ^^^^^ move occurs because `*self` has type `BinNode`, which does not implement the `Copy` trait
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:154:1
+    |
+154 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+199 |         let old = Box::new(*self);
+    |                            ----- you could clone this value
+
+error[E0382]: use of moved value: `old`
+   --> src/rect_pack.rs:206:67
+    |
+199 |         let old = Box::new(*self);
+    |             --- move occurs because `old` has type `Box<BinNode>`, which does not implement the `Copy` trait
+...
+205 |         self.down = Some(old);
+    |                          --- value moved here
+206 |         self.right = Some(Box::new(BinNode::new(old.w, 0, rect.w, old.h)));
+    |                                                                   ^^^^^ value used here after move
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:154:1
+    |
+154 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+205 |         self.down = Some(old);
+    |                          --- you could clone this value
+
+error[E0596]: cannot borrow `*node` as mutable, as it is behind a `&` reference
+   --> src/rect_pack.rs:208:46
+    |
+208 |         self.find(rect.w, rect.h).map(|node| node.split(rect.w, rect.h))
+    |                                              ^^^^ `node` is a `&` reference, so it cannot be borrowed as mutable
+
+error[E0507]: cannot move out of `*self` which is behind a mutable reference
+   --> src/rect_pack.rs:213:28
+    |
+213 |         let old = Box::new(*self);
+    |                            ^^^^^ move occurs because `*self` has type `BinNode`, which does not implement the `Copy` trait
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:154:1
+    |
+154 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+213 |         let old = Box::new(*self);
+    |                            ----- you could clone this value
+
+error[E0596]: cannot borrow `*node` as mutable, as it is behind a `&` reference
+   --> src/rect_pack.rs:222:46
+    |
+222 |         self.find(rect.w, rect.h).map(|node| node.split(rect.w, rect.h))
+    |                                              ^^^^ `node` is a `&` reference, so it cannot be borrowed as mutable
+
+Some errors have detailed explanations: E0308, E0382, E0499, E0502, E0507, E0515, E0596.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rect_pack_h` (lib) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib test) due to 11 previous errors

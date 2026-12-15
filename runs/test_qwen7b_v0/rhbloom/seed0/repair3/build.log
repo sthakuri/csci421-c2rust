@@ -1,0 +1,62 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rhbloom_s0_r3)
+error[E0223]: ambiguous associated type
+  --> src/rhbloom.rs:12:59
+   |
+12 |     let m = (n as f64 * p.ln()) / (1.0 - (-2.0_f64.ln() / f64::consts::LN_2).powi(2)).ln();
+   |                                                           ^^^^^^^^^^^
+   |
+help: you are looking for the module in `std`, not the primitive type
+   |
+12 |     let m = (n as f64 * p.ln()) / (1.0 - (-2.0_f64.ln() / std::f64::consts::LN_2).powi(2)).ln();
+   |                                                           +++++
+
+error[E0223]: ambiguous associated type
+  --> src/rhbloom.rs:17:30
+   |
+17 |     ((m as f64 / n as f64) * f64::consts::LN_2).round() as usize
+   |                              ^^^^^^^^^^^
+   |
+help: you are looking for the module in `std`, not the primitive type
+   |
+17 |     ((m as f64 / n as f64) * std::f64::consts::LN_2).round() as usize
+   |                              +++++
+
+error[E0308]: mismatched types
+  --> src/rhbloom.rs:57:19
+   |
+57 |         } else if !((rhbloom.bits[j >> 3] >> (j & 7)) & 1) {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `u8`
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:102:19
+    |
+102 |         } else if !((rhbloom.bits[j >> 3] >> (j & 7)) & 1) {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `u8`
+
+error[E0384]: cannot assign to immutable argument `key`
+   --> src/rhbloom.rs:215:9
+    |
+215 |         key = Self::mix(key);
+    |         ^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+    |
+help: consider making this binding mutable
+    |
+214 |     pub fn add(&mut self, mut key: u64) -> bool {
+    |                           +++
+
+error[E0384]: cannot assign to immutable argument `key`
+   --> src/rhbloom.rs:229:9
+    |
+229 |         key = Self::mix(key);
+    |         ^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+    |
+help: consider making this binding mutable
+    |
+228 |     pub fn test(&mut self, mut key: u64) -> bool {
+    |                            +++
+
+Some errors have detailed explanations: E0223, E0308, E0384.
+For more information about an error, try `rustc --explain E0223`.
+error: could not compile `rhbloom` (lib test) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib) due to 6 previous errors
