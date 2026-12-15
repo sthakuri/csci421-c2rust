@@ -17,7 +17,7 @@ from crust import (DATA, c_dir, c_files, interface_files, prepare_project, cargo
                    compiler_errors, count_errors, count_unsafe)
 
 ROOT = Path(__file__).parent
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v0"
 PROMPTS = ROOT / "prompts"
 
 

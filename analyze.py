@@ -52,6 +52,9 @@ def summarize(run):
             "tasks_solved_any_seed": sum(any(r[cond]["test_pass"] for r in rows if r["project"] == p) for p in projs),
             "unsafe_total": sum(c["unsafe"] for c in allc),
             "unsafe_outputs": sum(c["unsafe"] > 0 for c in allc),
+            # passes the tests AND contains no `unsafe` (pass alone does not reject unsafe code)
+            "safe_pass_count": sum(c["test_pass"] and c["unsafe"] == 0 for c in allc),
+            "unsafe_in_passing": sum(c["unsafe"] for c in allc if c["test_pass"]),
             "calls_mean": st.mean(c["calls"] for c in allc),
             "prompt_tokens_mean": st.mean(c["prompt_tokens"] for c in allc),
             "completion_tokens_mean": st.mean(c["completion_tokens"] for c in allc),
@@ -69,6 +72,22 @@ def summarize(run):
             b, c, p = mcnemar_exact([r[x][m] for r in rows], [r[y][m] for r in rows])
             tests[f"{x}_vs_{y}_{m}"] = {"x_only": b, "y_only": c, "p": p}
     out["mcnemar_pooled_task_seed"] = tests
+    # seeds of one task are correlated, so also test each seed alone and the task-level majority over seeds
+    per_seed_tests, majority = {}, {}
+    for x, y in (("B", "A"), ("C", "A"), ("B", "C")):
+        for m in ("test_pass", "build_ok"):
+            k = f"{x}_vs_{y}_{m}"
+            per_seed_tests[k] = {}
+            for s in seeds:
+                rs = [r for r in rows if r["seed"] == s]
+                b, c, p = mcnemar_exact([r[x][m] for r in rs], [r[y][m] for r in rs])
+                per_seed_tests[k][s] = {"x_only": b, "y_only": c, "p": p}
+            maj = lambda cond, p: 2 * sum(r[cond][m] for r in rows if r["project"] == p) > \
+                sum(1 for r in rows if r["project"] == p)
+            b, c, p = mcnemar_exact([maj(x, q) for q in projs], [maj(y, q) for q in projs])
+            majority[k] = {"x_only": b, "y_only": c, "p": p}
+    out["mcnemar_per_seed"] = per_seed_tests
+    out["mcnemar_task_majority"] = majority
     # B repair dynamics
     br = [r["B"] for r in rows if not r["A"]["build_ok"]]
     out["B_repair"] = {
@@ -98,6 +117,18 @@ def summarize(run):
     out["first_attempt_build_failures"] = fails
     out["truncated_outputs"] = trunc
     out["error_codes_in_failed_samples"] = codes.most_common(12)
+    # interface drift: a failed build with errors inside the benchmark's test files (src/bin) means the
+    # candidate no longer matches the interface the tests were written against
+    drift = {"sample": [0, 0], "repair": [0, 0]}
+    for d in (ROOT / "runs" / run).glob("*/seed*/*"):
+        kind = "sample" if d.name.startswith("sample") else "repair" if d.name.startswith("repair") else None
+        if kind is None or not (d / "build.log").exists():
+            continue
+        m = json.loads((d / "meta.json").read_text())
+        drift[kind][1] += 1
+        if not m["compiles"] and re.search(r"-->\s*src/bin/", (d / "build.log").read_text(errors="replace")):
+            drift[kind][0] += 1
+    out["interface_drift"] = {k: {"drifted": v[0], "candidates": v[1]} for k, v in drift.items()}
     return out
 
 
@@ -112,13 +143,21 @@ def table(s):
               f"{d['build_rate_mean']:>7.1f} ± {d['build_rate_sd']:<4.1f}{d['calls_mean']:>7.2f}"
               f"{d['total_tokens_mean']:>9.0f}{d['llm_s_mean']:>8.1f}{d['unsafe_total']:>8}")
     print(f"pass@4 (oracle, uses tests): {s['pass_at_4_mean'][0]:.1f} ± {s['pass_at_4_mean'][1]:.1f}")
+    print("safe passes (pass and no unsafe) / unsafe in passing code:",
+          {c: f"{s['conditions'][c]['safe_pass_count']}/{s['n_task_seeds']}, {s['conditions'][c]['unsafe_in_passing']}"
+           for c in "ABC"})
     for k, v in s["mcnemar_pooled_task_seed"].items():
-        print(f"  McNemar {k:<22} x-only={v['x_only']:>2} y-only={v['y_only']:>2} p={v['p']:.3f}")
+        per_seed = "  ".join(f"s{sd}:{t['x_only']}/{t['y_only']} p={t['p']:.2f}"
+                          for sd, t in s["mcnemar_per_seed"][k].items())
+        mj = s["mcnemar_task_majority"][k]
+        print(f"  McNemar {k:<22} pooled x-only={v['x_only']:>2} y-only={v['y_only']:>2} p={v['p']:.3f}"
+              f" | per seed {per_seed} | task-majority {mj['x_only']}/{mj['y_only']} p={mj['p']:.2f}")
     print("B repair:", {k: v for k, v in s["B_repair"].items() if k != "errors_per_round"})
     print("C selected sample:", s["C_selected_sample_hist"], " builds@4:", s["build_at_4_hist"])
     print("first-attempt build failures:", s["first_attempt_build_failures"], "/", s["first_attempt_samples"],
           " truncated outputs:", s["truncated_outputs"])
     print("error codes:", s["error_codes_in_failed_samples"])
+    print("interface drift:", {k: f"{v['drifted']}/{v['candidates']}" for k, v in s["interface_drift"].items()})
     print("per task:")
     for p, v in s["per_task"].items():
         print(f"  {p:<20} {v}")
