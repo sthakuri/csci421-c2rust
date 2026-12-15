@@ -1,0 +1,61 @@
+   Compiling CircularBuffer v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/CircularBuffer_s1_c0)
+error[E0599]: cannot write into `Vec<u8>`
+   --> src/circular_buffer.rs:56:24
+    |
+ 56 |                 write!(str_vec, "{:02X}|", b[i]).unwrap();
+    |                        ^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:331:8
+    |
+331 |     fn write_fmt(&mut self, args: fmt::Arguments<'_>) -> Result<()> {
+    |        --------- the method is available for `Vec<u8>` here
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/circular_buffer.rs:56:24
+    |
+ 56 |                 write!(str_vec, "{:02X}|", b[i]).unwrap();
+    |                        ^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `write_fmt` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+
+error[E0599]: cannot write into `Vec<u8>`
+   --> src/circular_buffer.rs:58:24
+    |
+ 58 |                 write!(str_vec, "{}|", b[i] as char).unwrap();
+    |                        ^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:331:8
+    |
+331 |     fn write_fmt(&mut self, args: fmt::Arguments<'_>) -> Result<()> {
+    |        --------- the method is available for `Vec<u8>` here
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/circular_buffer.rs:58:24
+    |
+ 58 |                 write!(str_vec, "{}|", b[i] as char).unwrap();
+    |                        ^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `write_fmt` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+  --> src/circular_buffer.rs:27:9
+   |
+27 |         self.inter_read(length, data_out, false)
+   |         ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+26 |     pub fn read(&mut self, length: usize, data_out: &mut [u8]) -> usize {
+   |                  +++
+
+Some errors have detailed explanations: E0596, E0599.
+For more information about an error, try `rustc --explain E0596`.
+error: could not compile `CircularBuffer` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `CircularBuffer` (lib test) due to 3 previous errors

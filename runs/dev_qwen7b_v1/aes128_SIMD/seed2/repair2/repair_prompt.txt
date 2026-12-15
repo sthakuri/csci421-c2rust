@@ -1,0 +1,218 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:30:26
+   |
+30 |         let rcon_value = RCON[i / NK];
+   |                          ^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `_mm_setzero_si128` in this scope
+  --> src/base64.rs:56:22
+   |
+56 |     let mut result = _mm_setzero_si128();
+   |                      ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_setzero_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_movemask_epi8` in this scope
+  --> src/base64.rs:59:12
+   |
+59 |         if _mm_movemask_epi8(_mm_and_si128(second, _mm_set1_epi8(0x01))) != 0 {
+   |            ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_movemask_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_and_si128` in this scope
+  --> src/base64.rs:59:30
+   |
+59 |         if _mm_movemask_epi8(_mm_and_si128(second, _mm_set1_epi8(0x01))) != 0 {
+   |                              ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_and_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/base64.rs:59:52
+   |
+59 |         if _mm_movemask_epi8(_mm_and_si128(second, _mm_set1_epi8(0x01))) != 0 {
+   |                                                    ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/base64.rs:60:22
+   |
+60 |             result = _mm_xor_si128(result, first);
+   |                      ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_movemask_epi8` in this scope
+  --> src/base64.rs:62:22
+   |
+62 |         hi_bit_set = _mm_movemask_epi8(_mm_and_si128(first, _mm_set1_epi8(0x80)));
+   |                      ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_movemask_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_and_si128` in this scope
+  --> src/base64.rs:62:40
+   |
+62 |         hi_bit_set = _mm_movemask_epi8(_mm_and_si128(first, _mm_set1_epi8(0x80)));
+   |                                        ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_and_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/base64.rs:62:61
+   |
+62 |         hi_bit_set = _mm_movemask_epi8(_mm_and_si128(first, _mm_set1_epi8(0x80)));
+   |                                                             ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_slli_si128` in this scope
+  --> src/base64.rs:63:17
+   |
+63 |         first = _mm_slli_si128(first, 1);
+   |                 ^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_slli_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/base64.rs:65:21
+   |
+65 |             first = _mm_xor_si128(first, _mm_set1_epi8(0x1B));
+   |                     ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/base64.rs:65:42
+   |
+65 |             first = _mm_xor_si128(first, _mm_set1_epi8(0x1B));
+   |                                          ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/base64.rs:75:19
+   |
+75 |         let col = _mm_loadu_si128(state.as_ptr() as *const __m128i);
+   |                   ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/base64.rs:76:25
+   |
+76 |         let g_mult_02 = _mm_set1_epi8(0x02);
+   |                         ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/base64.rs:77:25
+   |
+77 |         let g_mult_03 = _mm_set1_epi8(0x03);
+   |                         ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/base64.rs:80:29
+   |
+80 |         let col_03_col_02 = _mm_xor_si128(col_03, col_02);
+   |                             ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/base64.rs:81:33
+   |
+81 |         let col_03_col_02_col = _mm_xor_si128(col_03_col_02, col);
+   |                                 ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_extract_epi8` in this scope
+  --> src/base64.rs:82:28
+   |
+82 |         temp_state[0][c] = _mm_extract_epi8(col_03_col_02_col, 0);
+   |                            ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_ext
+... (more errors truncated)
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

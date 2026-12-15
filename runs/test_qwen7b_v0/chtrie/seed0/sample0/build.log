@@ -1,0 +1,133 @@
+   Compiling chtrie v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/chtrie_s0_c0)
+error: `<` is interpreted as a start of generic arguments for `i32`, not a comparison
+  --> src/chtrie.rs:32:58
+   |
+32 |         if MIN(i32::MAX, SZ_MAX as i32) - (n - 1) as i32 < (n - 1) as i32 / 3 {
+   |                                                          ^ ---- interpreted as generic arguments
+   |                                                          |
+   |                                                          not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+32 |         if MIN(i32::MAX, SZ_MAX as i32) - ((n - 1) as i32) < (n - 1) as i32 / 3 {
+   |                                           +              +
+
+error[E0277]: the trait bound `Box<ChtrieEdge>: Clone` is not satisfied
+    --> src/chtrie.rs:36:34
+     |
+  36 |         let mut etab = vec![vec![None; ecap]; m as usize];
+     |                             -----^^^^-------
+     |                             |    |
+     |                             |    the trait `Clone` is not implemented for `Box<ChtrieEdge>`
+     |                             required by a bound introduced by this call
+     |
+     = note: required for `Box<ChtrieEdge>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<ChtrieEdge>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  36 |         let mut etab = vec![vec![&None; ecap]; m as usize];
+     |                                  +
+
+error[E0277]: the trait bound `ChtrieEdge: Clone` is not satisfied
+    --> src/chtrie.rs:36:29
+     |
+  36 |         let mut etab = vec![vec![None; ecap]; m as usize];
+     |                        -----^^^^^^^^^^^^^^^^-------------
+     |                        |    |
+     |                        |    unsatisfied trait bound
+     |                        required by a bound introduced by this call
+     |
+help: the trait `Clone` is not implemented for `ChtrieEdge`
+    --> src/chtrie.rs:7:1
+     |
+   7 | pub struct ChtrieEdge {
+     | ^^^^^^^^^^^^^^^^^^^^^
+     = note: required for `Box<ChtrieEdge>` to implement `Clone`
+     = note: 2 redundant requirements hidden
+     = note: required for `Vec<Option<Box<ChtrieEdge>>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+
+error[E0599]: no method named `unwrap` found for reference `&ChtrieEdge` in the current scope
+  --> src/chtrie.rs:54:30
+   |
+54 |             if edge.as_ref().unwrap().from == from && edge.as_ref().unwrap().sym == sym {
+   |                              ^^^^^^ method not found in `&ChtrieEdge`
+   |
+help: one of the expressions' fields has a method of the same name
+   |
+54 |             if edge.as_ref().next.unwrap().from == from && edge.as_ref().unwrap().sym == sym {
+   |                              +++++
+
+error[E0599]: no method named `unwrap` found for reference `&ChtrieEdge` in the current scope
+  --> src/chtrie.rs:54:69
+   |
+54 |             if edge.as_ref().unwrap().from == from && edge.as_ref().unwrap().sym == sym {
+   |                                                                     ^^^^^^ method not found in `&ChtrieEdge`
+   |
+help: one of the expressions' fields has a method of the same name
+   |
+54 |             if edge.as_ref().unwrap().from == from && edge.as_ref().next.unwrap().sym == sym {
+   |                                                                     +++++
+
+error[E0599]: no method named `unwrap` found for reference `&ChtrieEdge` in the current scope
+  --> src/chtrie.rs:55:38
+   |
+55 |                 return edge.as_ref().unwrap().to;
+   |                                      ^^^^^^ method not found in `&ChtrieEdge`
+   |
+help: one of the expressions' fields has a method of the same name
+   |
+55 |                 return edge.as_ref().next.unwrap().to;
+   |                                      +++++
+
+error[E0614]: type `i32` cannot be dereferenced
+  --> src/chtrie.rs:72:17
+   |
+72 |                 *self.idxptr -= 1;
+   |                 ^^^^^^^^^^^^ can't be dereferenced
+
+error[E0614]: type `i32` cannot be dereferenced
+  --> src/chtrie.rs:73:30
+   |
+73 |                 self.idxpool[*self.idxptr]
+   |                              ^^^^^^^^^^^^ can't be dereferenced
+
+error[E0599]: no method named `pop_back` found for enum `Option<T>` in the current scope
+  --> src/chtrie.rs:81:49
+   |
+81 |             p.next = self.etab[sym as usize][h].pop_back();
+   |                                                 ^^^^^^^^ method not found in `Option<Box<ChtrieEdge>>`
+
+error[E0599]: no method named `push_back` found for enum `Option<T>` in the current scope
+  --> src/chtrie.rs:84:36
+   |
+84 |         self.etab[sym as usize][h].push_back(Some(p));
+   |                                    ^^^^^^^^^ method not found in `Option<Box<ChtrieEdge>>`
+
+error[E0599]: no method named `back` found for enum `Option<T>` in the current scope
+  --> src/chtrie.rs:85:36
+   |
+85 |         self.etab[sym as usize][h].back().as_ref().unwrap().to
+   |                                    ^^^^ method not found in `Option<Box<ChtrieEdge>>`
+
+error[E0599]: no method named `pop_front` found for enum `Option<T>` in the current scope
+  --> src/chtrie.rs:90:48
+   |
+90 |         let mut p = self.etab[sym as usize][h].pop_front();
+   |                                                ^^^^^^^^^ method not found in `Option<Box<ChtrieEdge>>`
+
+Some errors have detailed explanations: E0277, E0599, E0614.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `chtrie` (lib) due to 12 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `chtrie` (lib test) due to 12 previous errors

@@ -1,0 +1,459 @@
+   Compiling Graph_recogniser v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/Graph_recogniser_s1_r2)
+error[E0432]: unresolved imports `crate::check::check`, `crate::check::debugin`
+  --> src/cuckoohash.rs:2:20
+   |
+ 2 | use crate::check::{check, debugin};
+   |                    ^^^^^  ^^^^^^^ no `debugin` in `check`
+   |                    |
+   |                    no `check` in `check`
+   |
+   = help: consider importing this module instead:
+           crate::check
+note: found an item that was configured out
+  --> src/check.rs:8:14
+   |
+ 7 | #[cfg(not(debug_assertions))]
+   |          ------------------ the item is gated here
+ 8 | macro_rules! check {
+   |              ^^^^^
+note: found an item that was configured out
+  --> src/check.rs:20:14
+   |
+19 | #[cfg(not(debug_assertions))]
+   |          ------------------ the item is gated here
+20 | macro_rules! debugin {
+   |              ^^^^^^^
+
+error[E0432]: unresolved imports `crate::check::check`, `crate::check::debugin`
+  --> src/openhash.rs:2:20
+   |
+ 2 | use crate::check::{check, debugin};
+   |                    ^^^^^  ^^^^^^^ no `debugin` in `check`
+   |                    |
+   |                    no `check` in `check`
+   |
+   = help: consider importing this module instead:
+           crate::check
+note: found an item that was configured out
+  --> src/check.rs:8:14
+   |
+ 7 | #[cfg(not(debug_assertions))]
+   |          ------------------ the item is gated here
+ 8 | macro_rules! check {
+   |              ^^^^^
+note: found an item that was configured out
+  --> src/check.rs:20:14
+   |
+19 | #[cfg(not(debug_assertions))]
+   |          ------------------ the item is gated here
+20 | macro_rules! debugin {
+   |              ^^^^^^^
+
+error[E0432]: unresolved imports `crate::check::check`, `crate::check::debugin`
+  --> src/log.rs:4:20
+   |
+ 4 | use crate::check::{check, debugin};
+   |                    ^^^^^  ^^^^^^^ no `debugin` in `check`
+   |                    |
+   |                    no `check` in `check`
+   |
+   = help: consider importing this module instead:
+           crate::check
+note: found an item that was configured out
+  --> src/check.rs:8:14
+   |
+ 7 | #[cfg(not(debug_assertions))]
+   |          ------------------ the item is gated here
+ 8 | macro_rules! check {
+   |              ^^^^^
+note: found an item that was configured out
+  --> src/check.rs:20:14
+   |
+19 | #[cfg(not(debug_assertions))]
+   |          ------------------ the item is gated here
+20 | macro_rules! debugin {
+   |              ^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:120:51
+    |
+120 |         logger.insert_log(LogType::CuckooHash, 2, "The key is not found in the first array.");
+    |                ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+    |                |
+    |                arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/log.rs:37:12
+    |
+ 37 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments) {
+    |            ^^^^^^^^^^                                         ----------------------
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:217:55
+    |
+217 |             logger.insert_log(LogType::CuckooHash, 0, "...success.");
+    |                    ----------                         ^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+    |                    |
+    |                    arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/log.rs:37:12
+    |
+ 37 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments) {
+    |            ^^^^^^^^^^                                         ----------------------
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:223:55
+    |
+223 |             logger.insert_log(LogType::CuckooHash, 0, "...failure.");
+    |                    ----------                         ^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+    |                    |
+    |                    arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/log.rs:37:12
+    |
+ 37 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments) {
+    |            ^^^^^^^^^^                                         ----------------------
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:33:24
+     |
+  33 |         let arr = vec![OpenEntry { key: None, data: None }; initial_size];
+     |                   -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                   |    |
+     |                   |    the trait `Clone` is not implemented for `OpenEntry`
+     |                   required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct OpenEntry {
+     |
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:49:107
+   |
+49 |             logger.insert_log(LogType::OpenHash, 0, format_args!("Trying a cell with hash = {}({}).", h % self.max_size, h));
+   |                                                                                                           ^^^^^^^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `usize`
+  --> src/openhash.rs:49:105
+   |
+49 |             logger.insert_log(LogType::OpenHash, 0, format_args!("Trying a cell with hash = {}({}).", h % self.max_size, h));
+   |                                                                                                         ^ no implementation for `u32 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u32`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u32` implements `Rem<u32>`
+             `&u32` implements `Rem`
+             `u32` implements `Rem<&u32>`
+             `u32` implements `Rem<NonZero<u32>>`
+             `u32` implements `Rem`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:50:39
+   |
+50 |             let entry = &self.arr[h % self.max_size];
+   |                                       ^^^^^^^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `usize`
+  --> src/openhash.rs:50:37
+   |
+50 |             let entry = &self.arr[h % self.max_size];
+   |                                     ^ no implementation for `u32 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u32`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u32` implements `Rem<u32>`
+             `&u32` implements `Rem`
+             `u32` implements `Rem<&u32>`
+             `u32` implements `Rem<NonZero<u32>>`
+             `u32` implements `Rem`
+
+error[E0277]: the type `[OpenEntry]` cannot be indexed by `u32`
+   --> src/openhash.rs:50:35
+    |
+ 50 |             let entry = &self.arr[h % self.max_size];
+    |                                   ^^^^^^^^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[OpenEntry]>` is not implemented for `u32`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `Vec<OpenEntry>` to implement `Index<u32>`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:53:57
+   |
+53 |                 logger.insert_log(LogType::OpenHash, 0, "The cell is empty!");
+   |                        ----------                       ^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                        |
+   |                        arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.rs:37:12
+   |
+37 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments) {
+   |            ^^^^^^^^^^                                         ----------------------
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:54:28
+   |
+54 |                 return h % self.max_size;
+   |                            ^^^^^^^^^^^^^ expected `u32`, found `usize`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:54:24
+   |
+41 |     fn query(&self, key: &str) -> usize {
+   |                                   ----- expected `usize` because of return type
+...
+54 |                 return h % self.max_size;
+   |                        ^^^^^^^^^^^^^^^^^ expected `usize`, found `u32`
+   |
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+   |
+54 |                 return (h % self.max_size).try_into().unwrap();
+   |                        +                 +++++++++++++++++++++
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `usize`
+  --> src/openhash.rs:54:26
+   |
+54 |                 return h % self.max_size;
+   |                          ^ no implementation for `u32 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u32`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u32` implements `Rem<u32>`
+             `&u32` implements `Rem`
+             `u32` implements `Rem<&u32>`
+             `u32` implements `Rem<NonZero<u32>>`
+             `u32` implements `Rem`
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:74:65
+     |
+  74 |             let old_arr = std::mem::replace(&mut self.arr, vec![OpenEntry { key: None, data: None }; self.max_size]);
+     |                                                            -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^----------------
+     |                                                            |    |
+     |                                                            |    the trait `Clone` is not implemented for `OpenEntry`
+     |                                                            required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct OpenEntry {
+     |
+
+error[E0599]: no method named `clone` found for struct `OpenEntry` in the current scope
+  --> src/openhash.rs:79:50
+   |
+10 | pub struct OpenEntry {
+   | -------------------- method `clone` not found for this struct
+...
+79 |                     self.arr[index] = old_arr[h].clone();
+   |                                                  ^^^^^ method not found in `OpenEntry`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following trait defines an item `clone`, perhaps you need to implement it:
+           candidate #1: `Clone`
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:63:12
+   |
+62 |         let first_entry = self.get_first_entry(key);
+   |                           ---- first mutable borrow occurs here
+63 |         if self.try_to_store(key, data, first_entry) {
+   |            ^^^^                         ----------- first borrow later used here
+   |            |
+   |            second mutable borrow occurs here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:67:28
+   |
+62 |         let first_entry = self.get_first_entry(key);
+   |                           ---- first mutable borrow occurs here
+...
+67 |         let second_entry = self.get_second_entry(key);
+   |                            ^^^^ second mutable borrow occurs here
+...
+74 |         let mut first_entry = first_entry;
+   |                               ----------- first borrow later used here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:68:12
+   |
+62 |         let first_entry = self.get_first_entry(key);
+   |                           ---- first mutable borrow occurs here
+...
+68 |         if self.try_to_store(key, data, second_entry) {
+   |            ^^^^ second mutable borrow occurs here
+...
+74 |         let mut first_entry = first_entry;
+   |                               ----------- first borrow later used here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:78:13
+   |
+62 |         let first_entry = self.get_first_entry(key);
+   |                           ---- first mutable borrow occurs here
+...
+78 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+   |             ^^^^ second mutable borrow occurs here        ----------- first borrow later used here
+
+error[E0503]: cannot use `self.cur_marker` because it was mutably borrowed
+  --> src/cuckoohash.rs:79:34
+   |
+62 |         let first_entry = self.get_first_entry(key);
+   |                           ---- `*self` is borrowed here
+...
+79 |             first_entry.marker = self.cur_marker;
+   |             ---------------------^^^^^^^^^^^^^^^
+   |             |                    |
+   |             |                    use of borrowed `*self`
+   |             borrow later used here
+
+error[E0503]: cannot use `self.cur_marker` because it was mutably borrowed
+  --> src/cuckoohash.rs:82:39
+   |
+81 |             second_entry = self.get_second_entry(key);
+   |                            ---- `*self` is borrowed here
+82 |             if second_entry.marker == self.cur_marker {
+   |                                       ^^^^^^^^^^^^^^^ use of borrowed `*self`
+...
+89 |             if self.try_to_store(key, data, second_entry) {
+   |                                             ------------ borrow later used here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:89:16
+   |
+81 |             second_entry = self.get_second_entry(key);
+   |                            ---- first mutable borrow occurs here
+...
+89 |             if self.try_to_store(key, data, second_entry) {
+   |                ^^^^                         ------------ first borrow later used here
+   |                |
+   |                second mutable borrow occurs here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:93:13
+   |
+81 |             second_entry = self.get_second_entry(key);
+   |                            ---- first mutable borrow occurs here
+...
+93 |             self.swap_key_data_entry(&mut key, &mut data, second_entry);
+   |             ^^^^ second mutable borrow occurs here        ------------ first borrow later used here
+
+error[E0503]: cannot use `self.cur_marker` because it was mutably borrowed
+  --> src/cuckoohash.rs:94:35
+   |
+81 |             second_entry = self.get_second_entry(key);
+   |                            ---- `*self` is borrowed here
+...
+94 |             second_entry.marker = self.cur_marker;
+   |             ----------------------^^^^^^^^^^^^^^^
+   |             |                     |
+   |             |                     use of borrowed `*self`
+   |             borrow later used here
+
+error[E0503]: cannot use `self.cur_marker` because it was mutably borrowed
+   --> src/cuckoohash.rs:97:38
+    |
+ 96 |             first_entry = self.get_first_entry(key);
+    |                           ---- `*self` is borrowed here
+ 97 |             if first_entry.marker == self.cur_marker {
+    |                                      ^^^^^^^^^^^^^^^ use of borrowed `*self`
+...
+104 |             if self.try_to_store(key, data, first_entry) {
+    |                                             ----------- borrow later used here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+   --> src/cuckoohash.rs:104:16
+    |
+ 96 |             first_entry = self.get_first_entry(key);
+    |                           ---- first mutable borrow occurs here
+...
+104 |             if self.try_to_store(key, data, first_entry) {
+    |                ^^^^                         ----------- first borrow later used here
+    |                |
+    |                second mutable borrow occurs here
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:170:17
+    |
+168 |     fn get_first_entry(&mut self, key: &str) -> &mut CuckooEntry {
+    |                                   ---  - let's call the lifetime of this reference `'1`
+    |                                   |
+    |                                   `key` is only valid in the method body
+169 |         let logger = Logger::new();
+170 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:181:17
+    |
+179 |     fn get_first_entry_c(&self, key: &str) -> &CuckooEntry {
+    |                                 ---  - let's call the lifetime of this reference `'1`
+    |                                 |
+    |                                 `key` is only valid in the method body
+180 |         let logger = Logger::new();
+181 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:192:17
+    |
+190 |     fn get_second_entry(&mut self, key: &str) -> &mut CuckooEntry {
+    |                                    ---  - let's call the lifetime of this reference `'1`
+    |                                    |
+    |                                    `key` is only valid in the method body
+191 |         let logger = Logger::new();
+192 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:203:17
+    |
+201 |     fn get_second_entry_c(&self, key: &str) -> &CuckooEntry {
+    |                                  ---  - let's call the lifetime of this reference `'1`
+    |                                  |
+    |                                  `key` is only valid in the method body
+202 |         let logger = Logger::new();
+203 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+Some errors have detailed explanations: E0277, E0308, E0432, E0499, E0503, E0521, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Graph_recogniser` (lib test) due to 33 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib) due to 33 previous errors

@@ -1,0 +1,219 @@
+   Compiling Graph_recogniser v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Graph_recogniser_s1_c2)
+error: `self` parameter is only allowed in associated functions
+   --> src/cuckoohash.rs:119:23
+    |
+119 | fn insert_with_resize(&mut self, key: String, data: String) {
+    |                       ^^^^^^^^^ not semantically valid as function parameter
+    |
+    = note: associated functions are those in `impl` or `trait` definitions
+
+error: `self` parameter is only allowed in associated functions
+  --> src/openhash.rs:60:11
+   |
+60 | fn refill(&mut self) {
+   |           ^^^^^^^^^ not semantically valid as function parameter
+   |
+   = note: associated functions are those in `impl` or `trait` definitions
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:29:29
+     |
+  29 |             first_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; initial_size],
+     |                        -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                        required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:30:30
+     |
+  30 |             second_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; initial_size],
+     |                         -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                         |    |
+     |                         |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                         required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0599]: no method named `insert_with_resize` found for mutable reference `&mut CuckooHashTable` in the current scope
+  --> src/cuckoohash.rs:41:14
+   |
+41 |         self.insert_with_resize(key, data);
+   |              ^^^^^^^^^^^^^^^^^^ method not found in `&mut CuckooHashTable`
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:69:73
+     |
+  69 | ...arr, vec![CuckooEntry { key: None, data: None, marker: 0 }; new_size as usize]);
+     |         -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |         |    |
+     |         |    the trait `Clone` is not implemented for `CuckooEntry`
+     |         required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:70:75
+     |
+  70 | ...arr, vec![CuckooEntry { key: None, data: None, marker: 0 }; new_size as usize]);
+     |         -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |         |    |
+     |         |    the trait `Clone` is not implemented for `CuckooEntry`
+     |         required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0599]: no method named `insert_with_resize` found for mutable reference `&mut CuckooHashTable` in the current scope
+  --> src/cuckoohash.rs:74:22
+   |
+74 |                 self.insert_with_resize(key, entry.data.take().unwrap());
+   |                      ^^^^^^^^^^^^^^^^^^ method not found in `&mut CuckooHashTable`
+
+error[E0599]: no method named `insert_with_resize` found for mutable reference `&mut CuckooHashTable` in the current scope
+  --> src/cuckoohash.rs:80:22
+   |
+80 |                 self.insert_with_resize(key, entry.data.take().unwrap());
+   |                      ^^^^^^^^^^^^^^^^^^ method not found in `&mut CuckooHashTable`
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:25:23
+     |
+  25 |             arr: vec![OpenEntry { key: None, data: None }; initial_size],
+     |                  -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                  |    |
+     |                  |    the trait `Clone` is not implemented for `OpenEntry`
+     |                  required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct OpenEntry {
+     |
+
+error[E0599]: no method named `refill` found for mutable reference `&mut OpenHashTable` in the current scope
+  --> src/openhash.rs:46:18
+   |
+46 |             self.refill();
+   |                  ^^^^^^ method not found in `&mut OpenHashTable`
+
+error[E0521]: borrowed data escapes outside of method
+  --> src/cuckoohash.rs:86:17
+   |
+85 |     fn get_first_entry(&self, key: &str) -> Option<&mut CuckooEntry> {
+   |                               ---  - let's call the lifetime of this reference `'1`
+   |                               |
+   |                               `key` is only valid in the method body
+86 |         let h = hash(key);
+   |                 ^^^^^^^^^
+   |                 |
+   |                 `key` escapes the method body here
+   |                 argument requires that `'1` must outlive `'static`
+
+error[E0596]: cannot borrow `self.first_arr` as mutable, as it is behind a `&` reference
+  --> src/cuckoohash.rs:88:19
+   |
+88 |         Some(&mut self.first_arr[hh as usize])
+   |                   ^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+85 |     fn get_first_entry(&mut self, key: &str) -> Option<&mut CuckooEntry> {
+   |                         +++
+
+error[E0521]: borrowed data escapes outside of method
+  --> src/cuckoohash.rs:92:17
+   |
+91 |     fn get_second_entry(&self, key: &str) -> Option<&mut CuckooEntry> {
+   |                                ---  - let's call the lifetime of this reference `'1`
+   |                                |
+   |                                `key` is only valid in the method body
+92 |         let h = hash(key);
+   |                 ^^^^^^^^^
+   |                 |
+   |                 `key` escapes the method body here
+   |                 argument requires that `'1` must outlive `'static`
+
+error[E0596]: cannot borrow `self.second_arr` as mutable, as it is behind a `&` reference
+  --> src/cuckoohash.rs:94:19
+   |
+94 |         Some(&mut self.second_arr[hh as usize])
+   |                   ^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+91 |     fn get_second_entry(&mut self, key: &str) -> Option<&mut CuckooEntry> {
+   |                          +++
+
+error[E0521]: borrowed data escapes outside of method
+  --> src/openhash.rs:31:17
+   |
+30 |     fn query(&self, key: &str) -> usize {
+   |                     ---  - let's call the lifetime of this reference `'1`
+   |                     |
+   |                     `key` is only valid in the method body
+31 |         let h = hash(key);
+   |                 ^^^^^^^^^
+   |                 |
+   |                 `key` escapes the method body here
+   |                 argument requires that `'1` must outlive `'static`
+
+error[E0716]: temporary value dropped while borrowed
+  --> src/log.rs:37:28
+   |
+37 |             let log_info = self.log_info_table.read().unwrap().get(&log_type).unwrap();
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                        - temporary value is freed at the end of this statement
+   |                            |
+   |                            creates a temporary value which is freed while still in use
+38 |             let message = format_args!("{}{}{}", log_info.prefix, format, log_info.suffix);
+   |                                                  --------------- borrow later used here
+   |
+   = note: consider using a `let` binding to create a longer lived value
+
+Some errors have detailed explanations: E0277, E0521, E0596, E0599, E0716.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Graph_recogniser` (lib) due to 17 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib test) due to 17 previous errors

@@ -1,0 +1,50 @@
+   Compiling libvcd v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/libvcd_s0_c2)
+error[E0433]: cannot find module or crate `sscanf` in this scope
+   --> src/vcd.rs:209:9
+    |
+209 |         sscanf::sscanf!(buffer, "{} {}", value, signal_id).unwrap_or(0)
+    |         ^^^^^^ use of unresolved module or unlinked crate `sscanf`
+
+error[E0433]: cannot find module or crate `sscanf` in this scope
+   --> src/vcd.rs:211:9
+    |
+211 |         sscanf::sscanf!(buffer, "{} {}", value, signal_id).unwrap_or(0)
+    |         ^^^^^^ use of unresolved module or unlinked crate `sscanf`
+
+error[E0277]: the trait bound `Signal: Clone` is not satisfied
+    --> src/vcd.rs:62:27
+     |
+  62 |             signals: vec![Signal::default(); VCD_SIGNAL_COUNT],
+     |                      -----^^^^^^^^^^^^^^^^^-------------------
+     |                      |    |
+     |                      |    the trait `Clone` is not implemented for `Signal`
+     |                      required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `Signal` with `#[derive(Clone)]`
+     |
+  38 + #[derive(Clone)]
+  39 | pub struct Signal {
+     |
+
+error[E0277]: the trait bound `VCD: Default` is not satisfied
+  --> src/vcd.rs:63:15
+   |
+63 |             ..Default::default()
+   |               ^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+   |
+help: the trait `Default` is not implemented for `VCD`
+  --> src/vcd.rs:51:1
+   |
+51 | pub struct VCD {
+   | ^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0277, E0433.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libvcd` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libvcd` (lib test) due to 4 previous errors

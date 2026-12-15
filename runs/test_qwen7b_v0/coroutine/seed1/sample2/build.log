@@ -1,0 +1,299 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/coroutine_s1_c2)
+error[E0432]: unresolved imports `nix::unistd::getcontext`, `nix::unistd::setcontext`, `nix::unistd::swapcontext`
+ --> src/coroutine.rs:3:19
+  |
+3 | use nix::unistd::{getcontext, setcontext, swapcontext};
+  |                   ^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^^^^^^ no `swapcontext` in `unistd`
+  |                   |           |
+  |                   |           no `setcontext` in `unistd`
+  |                   no `getcontext` in `unistd`
+
+error[E0425]: cannot find value `mainfunc` in this scope
+   --> src/coroutine.rs:135:30
+    |
+135 |                         Some(mainfunc),
+    |                              ^^^^^^^^ not found in this scope
+...
+180 |     fn mainfunc(arg: usize) {
+    |        -------- an associated function by that name is available on `Self` here
+
+error[E0308]: mismatched types
+  --> src/coroutine.rs:48:23
+   |
+48 |         if self.cap < top as usize - &dummy as usize {
+   |            --------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `isize`, found `usize`
+   |            |
+   |            expected because this is `isize`
+   |
+help: you can convert a `usize` to an `isize` and panic if the converted value doesn't fit
+   |
+48 |         if self.cap < (top as usize - &dummy as usize).try_into().unwrap() {
+   |                       +                              +++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/coroutine.rs:50:24
+   |
+50 |             self.cap = top as usize - &dummy as usize;
+   |             --------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `isize`, found `usize`
+   |             |
+   |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+  --> src/coroutine.rs:60:21
+   |
+60 |         self.size = top as usize - &dummy as usize;
+   |         ---------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `isize`, found `usize`
+   |         |
+   |         expected due to the type of this binding
+
+error[E0606]: casting `&u8` as `usize` is invalid
+  --> src/coroutine.rs:46:32
+   |
+46 |         assert!(top as usize - &dummy as usize <= STACK_SIZE);
+   |                                ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+46 -         assert!(top as usize - &dummy as usize <= STACK_SIZE);
+46 +         assert!(top as usize - dummy as usize <= STACK_SIZE);
+   |
+
+error[E0606]: casting `&u8` as `usize` is invalid
+  --> src/coroutine.rs:48:38
+   |
+48 |         if self.cap < top as usize - &dummy as usize {
+   |                                      ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+48 -         if self.cap < top as usize - &dummy as usize {
+48 +         if self.cap < top as usize - dummy as usize {
+   |
+
+error[E0606]: casting `&u8` as `usize` is invalid
+  --> src/coroutine.rs:49:54
+   |
+49 |             self.stack = Some(vec![0; top as usize - &dummy as usize]);
+   |                                                      ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+49 -             self.stack = Some(vec![0; top as usize - &dummy as usize]);
+49 +             self.stack = Some(vec![0; top as usize - dummy as usize]);
+   |
+
+error[E0606]: casting `&u8` as `usize` is invalid
+  --> src/coroutine.rs:50:39
+   |
+50 |             self.cap = top as usize - &dummy as usize;
+   |                                       ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+50 -             self.cap = top as usize - &dummy as usize;
+50 +             self.cap = top as usize - dummy as usize;
+   |
+
+error[E0606]: casting `&u8` as `usize` is invalid
+  --> src/coroutine.rs:56:36
+   |
+56 |                     top as usize - &dummy as usize,
+   |                                    ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+56 -                     top as usize - &dummy as usize,
+56 +                     top as usize - dummy as usize,
+   |
+
+error[E0606]: casting `&u8` as `usize` is invalid
+  --> src/coroutine.rs:60:36
+   |
+60 |         self.size = top as usize - &dummy as usize;
+   |                                    ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+60 -         self.size = top as usize - &dummy as usize;
+60 +         self.size = top as usize - dummy as usize;
+   |
+
+error[E0277]: the trait bound `Option<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:79:22
+     |
+  79 |             co: vec![None; DEFAULT_COROUTINE],
+     |                 -----^^^^--------------------
+     |                 |    |
+     |                 |    the trait `Clone` is not implemented for `Option<coroutine::Coroutine>`
+     |                 required by a bound introduced by this call
+     |
+     = note: required for `Option<coroutine::Coroutine>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  79 |             co: vec![&None; DEFAULT_COROUTINE],
+     |                      +
+
+error[E0599]: the method `resize` exists for struct `Vec<Option<coroutine::Coroutine>>`, but its trait bounds were not satisfied
+   --> src/coroutine.rs:96:21
+    |
+ 17 | pub struct Coroutine {
+    | -------------------- doesn't satisfy `coroutine::Coroutine: Clone`
+...
+ 96 |             self.co.resize(self.cap * 2, None);
+    |                     ^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 | pub enum Option<T> {
+    | ------------------ doesn't satisfy `Option<coroutine::Coroutine>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `coroutine::Coroutine: Clone`
+            which is required by `Option<coroutine::Coroutine>: Clone`
+help: consider annotating `coroutine::Coroutine` with `#[derive(Clone)]`
+    |
+ 17 + #[derive(Clone)]
+ 18 | pub struct Coroutine {
+    |
+
+error[E0609]: no field `ctx` on type `&mut &mut coroutine::Coroutine`
+   --> src/coroutine.rs:122:43
+    |
+122 |                 getcontext(&mut coroutine.ctx);
+    |                                           ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `ctx` on type `&mut &mut coroutine::Coroutine`
+   --> src/coroutine.rs:123:27
+    |
+123 |                 coroutine.ctx.uc_stack = nix::libc::stack_t {
+    |                           ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `ctx` on type `&mut &mut coroutine::Coroutine`
+   --> src/coroutine.rs:128:27
+    |
+128 |                 coroutine.ctx.uc_link = &mut self.main;
+    |                           ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:128:51
+    |
+128 |                 coroutine.ctx.uc_link = &mut self.main;
+    |                                                   ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `&mut &mut coroutine::Coroutine`
+   --> src/coroutine.rs:134:40
+    |
+134 |                         &mut coroutine.ctx,
+    |                                        ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0277]: the trait bound `stack_t: Default` is not satisfied
+   --> src/coroutine.rs:126:23
+    |
+126 |                     ..Default::default()
+    |                       ^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `stack_t`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:142:39
+    |
+142 |                 swapcontext(&mut self.main, &mut coroutine.ctx);
+    |                                       ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `&mut &mut coroutine::Coroutine`
+   --> src/coroutine.rs:142:60
+    |
+142 |                 swapcontext(&mut self.main, &mut coroutine.ctx);
+    |                                                            ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:148:39
+    |
+148 |                 swapcontext(&mut self.main, &mut coroutine.ctx);
+    |                                       ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `&mut &mut coroutine::Coroutine`
+   --> src/coroutine.rs:148:60
+    |
+148 |                 swapcontext(&mut self.main, &mut coroutine.ctx);
+    |                                                            ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `ctx` on type `&mut &mut coroutine::Coroutine`
+   --> src/coroutine.rs:163:36
+    |
+163 |         swapcontext(&mut coroutine.ctx, &mut self.main);
+    |                                    ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:163:51
+    |
+163 |         swapcontext(&mut coroutine.ctx, &mut self.main);
+    |                                                   ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0599]: no method named `func` found for mutable reference `&mut &mut coroutine::Coroutine` in the current scope
+   --> src/coroutine.rs:184:23
+    |
+184 |         coroutine_ptr.func(schedule_ptr, &mut *(coroutine_ptr.data.as_mut()));
+    |                       ^^^^ field, not a method
+    |
+help: to call the function pointer stored in `func`, surround the field access with parentheses
+    |
+184 |         (coroutine_ptr.func)(schedule_ptr, &mut *(coroutine_ptr.data.as_mut()));
+    |         +                  +
+
+error[E0605]: non-primitive cast: `Schedule` as `usize`
+   --> src/coroutine.rs:183:53
+    |
+183 |         let coroutine_ptr = &mut (*schedule_ptr).co[id as usize].as_mut().unwrap();
+    |                                                     ^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `Schedule` as `usize`
+   --> src/coroutine.rs:186:28
+    |
+186 |         (*schedule_ptr).co[id as usize] = None;
+    |                            ^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0596]: cannot borrow `coroutine` as mutable, as it is not declared as mutable
+  --> src/coroutine.rs:86:17
+   |
+86 |                 coroutine.delete();
+   |                 ^^^^^^^^^ cannot borrow as mutable
+   |
+help: consider changing this to be mutable
+   |
+85 |             if let Some(mut coroutine) = co.take() {
+   |                         +++
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0432, E0596, E0599, E0605, E0606, E0609.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `coroutine` (lib) due to 29 previous errors
+warning: build failed, waiting for other jobs to finish...

@@ -1,0 +1,163 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/utf8_s2_r3)
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:305:13
+    |
+305 |     assert!(is_utf8_char_boundary(&bytes[offset..]));   // H
+    |             ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:204:8
+    |
+204 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+305 |     assert!(is_utf8_char_boundary(&bytes[offset..], /* usize */));   // H
+    |                                                   +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:307:13
+    |
+307 |     assert!(is_utf8_char_boundary(&bytes[offset..]));    // д byte 1
+    |             ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:204:8
+    |
+204 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+307 |     assert!(is_utf8_char_boundary(&bytes[offset..], /* usize */));    // д byte 1
+    |                                                   +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:309:14
+    |
+309 |     assert!(!is_utf8_char_boundary(&bytes[offset..]));   // д byte 2
+    |              ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:204:8
+    |
+204 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+309 |     assert!(!is_utf8_char_boundary(&bytes[offset..], /* usize */));   // д byte 2
+    |                                                    +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:311:13
+    |
+311 |     assert!(is_utf8_char_boundary(&bytes[offset..]));    // こ byte 1
+    |             ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:204:8
+    |
+204 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+311 |     assert!(is_utf8_char_boundary(&bytes[offset..], /* usize */));    // こ byte 1
+    |                                                   +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:313:14
+    |
+313 |     assert!(!is_utf8_char_boundary(&bytes[offset..]));   // こ byte 2
+    |              ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:204:8
+    |
+204 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+313 |     assert!(!is_utf8_char_boundary(&bytes[offset..], /* usize */));   // こ byte 2
+    |                                                    +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:315:14
+    |
+315 |     assert!(!is_utf8_char_boundary(&bytes[offset..]));   // こ byte 3
+    |              ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:204:8
+    |
+204 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+315 |     assert!(!is_utf8_char_boundary(&bytes[offset..], /* usize */));   // こ byte 3
+    |                                                    +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:317:13
+    |
+317 |     assert!(is_utf8_char_boundary(&bytes[offset..]));    // 😁 byte 1
+    |             ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:204:8
+    |
+204 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+317 |     assert!(is_utf8_char_boundary(&bytes[offset..], /* usize */));    // 😁 byte 1
+    |                                                   +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:319:14
+    |
+319 |     assert!(!is_utf8_char_boundary(&bytes[offset..]));   // 😁 byte 2
+    |              ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:204:8
+    |
+204 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+319 |     assert!(!is_utf8_char_boundary(&bytes[offset..], /* usize */));   // 😁 byte 2
+    |                                                    +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:321:14
+    |
+321 |     assert!(!is_utf8_char_boundary(&bytes[offset..]));   // 😁 byte 3
+    |              ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:204:8
+    |
+204 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+321 |     assert!(!is_utf8_char_boundary(&bytes[offset..], /* usize */));   // 😁 byte 3
+    |                                                    +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:323:14
+    |
+323 |     assert!(!is_utf8_char_boundary(&bytes[offset..]));   // 😁 byte 4
+    |              ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:204:8
+    |
+204 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+323 |     assert!(!is_utf8_char_boundary(&bytes[offset..], /* usize */));   // 😁 byte 4
+    |                                                    +++++++++++++
+
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `utf8` (bin "test_utf8" test) due to 10 previous errors

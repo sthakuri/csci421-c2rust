@@ -1,0 +1,163 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/fs_c_s0_c2)
+error[E0432]: unresolved import `libc`
+  --> src/fs.rs:21:5
+   |
+21 | use libc::{chown, fchown, lchown};
+   |     ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/fs.rs:32:9
+   |
+32 |         libc::perror(c_str.as_ptr());
+   |         ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `into_raw_fd` found for struct `File` in the current scope
+   --> src/fs.rs:42:34
+    |
+ 42 |         .map(|f| OwnedFd::from(f.into_raw_fd()))
+    |                                  ^^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:146:8
+    |
+146 |     fn into_raw_fd(self) -> RawFd;
+    |        ----------- the method is available for `File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `IntoRawFd` which provides `into_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::IntoRawFd;
+    |
+help: there is a method `as_raw_fd` with a similar name
+    |
+ 42 -         .map(|f| OwnedFd::from(f.into_raw_fd()))
+ 42 +         .map(|f| OwnedFd::from(f.as_raw_fd()))
+    |
+
+error[E0599]: no method named `into_raw_fd` found for struct `OwnedFd` in the current scope
+   --> src/fs.rs:47:8
+    |
+ 47 |     fd.into_raw_fd();
+    |        ^^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:146:8
+    |
+146 |     fn into_raw_fd(self) -> RawFd;
+    |        ----------- the method is available for `OwnedFd` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `IntoRawFd` which provides `into_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::IntoRawFd;
+    |
+help: there is a method `as_raw_fd` with a similar name
+    |
+ 47 -     fd.into_raw_fd();
+ 47 +     fd.as_raw_fd();
+    |
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+  --> src/fs.rs:76:5
+   |
+76 |     fs::File::from(fd.try_clone()?)?.set_len(length)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `File`
+   |
+   = help: the nightly-only, unstable trait `Try` is not implemented for `File`
+
+error[E0599]: no method named `set_len` found for type `!` in the current scope
+  --> src/fs.rs:76:38
+   |
+76 |     fs::File::from(fd.try_clone()?)?.set_len(length)
+   |                                      ^^^^^^^ method not found in `!`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/fs.rs:91:12
+   |
+91 |         if libc::errno() == 0 {
+   |            ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/fs.rs:108:12
+    |
+108 |         if libc::errno() == 0 {
+    |            ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/fs.rs:124:12
+    |
+124 |         if libc::errno() == 0 {
+    |            ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:139:5
+    |
+139 |     file.seek(SeekFrom::End(0))?.try_into().map_err(|_| io::Error::new(io::ErrorKind::Other, "Invalid file size"))
+    |     ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+138 |     let mut file = fs::File::from(fd.try_clone()?);
+    |         +++
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/fs.rs:123:38
+    |
+123 |         unsafe { lchown(path, uid as libc::uid_t, gid as libc::gid_t) };
+    |                                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/fs.rs:90:37
+   |
+90 |         unsafe { chown(path, uid as libc::uid_t, gid as libc::gid_t) };
+   |                                     ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/fs.rs:90:57
+   |
+90 |         unsafe { chown(path, uid as libc::uid_t, gid as libc::gid_t) };
+   |                                                         ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/fs.rs:123:58
+    |
+123 |         unsafe { lchown(path, uid as libc::uid_t, gid as libc::gid_t) };
+    |                                                          ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/fs.rs:107:40
+    |
+107 |         unsafe { fchown(raw_fd, uid as libc::uid_t, gid as libc::gid_t) };
+    |                                        ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/fs.rs:107:60
+    |
+107 |         unsafe { fchown(raw_fd, uid as libc::uid_t, gid as libc::gid_t) };
+    |                                                            ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0277, E0432, E0433, E0596, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `fs-c` (lib test) due to 16 previous errors; 1 warning emitted
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib) due to 16 previous errors; 1 warning emitted

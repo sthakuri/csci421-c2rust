@@ -1,0 +1,22 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:155:30
+    |
+155 |         if !hecc_decode_impl(&remainder[..16], output) {
+    |             ---------------- ^^^^^^^^^^^^^^^^ expected `&[u8; 16]`, found `&[u8]`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8; 16]`
+               found reference `&[u8]`
+note: function defined here
+   --> src/fast_hamming.rs:52:4
+    |
+ 52 | fn hecc_decode_impl(input: &[u8; 16], output: &mut Vec<u8>) -> bool {
+    |    ^^^^^^^^^^^^^^^^ ----------------
+
+For more information about this error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,159 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find value `se` in this scope
+  --> src/quadtree.rs:39:30
+   |
+39 |                 self.width = se.as_ref().unwrap().x - nw.x;
+   |                              ^^
+   |
+help: you might have meant to use the available field
+   |
+39 |                 self.width = self.se.as_ref().unwrap().x - nw.x;
+   |                              +++++
+
+
+error[E0425]: cannot find value `nw` in this scope
+  --> src/quadtree.rs:43:31
+   |
+43 |                 self.height = nw.y - se.y;
+   |                               ^^
+   |
+help: you might have meant to use the available field
+   |
+43 |                 self.height = self.nw.y - se.y;
+   |                               +++++
+
+
+error[E0599]: the method `clone` exists for struct `Box<QuadtreePoint>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:78:53
+    |
+  3 |       pub struct QuadtreePoint {
+    |       ------------------------ doesn't satisfy `QuadtreePoint: Clone`
+...
+ 78 |                       if ne.node_contains_(Some(point.clone())) {
+    |                                                       ^^^^^ method cannot be called on `Box<QuadtreePoint>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreePoint>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `QuadtreePoint: Clone`
+            which is required by `Box<QuadtreePoint>: Clone`
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+    |
+  3 +     #[derive(Clone)]
+  4 |     pub struct QuadtreePoint {
+    |
+
+
+error[E0599]: the method `clone` exists for struct `Box<QuadtreePoint>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:83:53
+    |
+  3 |       pub struct QuadtreePoint {
+    |       ------------------------ doesn't satisfy `QuadtreePoint: Clone`
+...
+ 83 |                       if nw.node_contains_(Some(point.clone())) {
+    |                                                       ^^^^^ method cannot be called on `Box<QuadtreePoint>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreePoint>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `QuadtreePoint: Clone`
+            which is required by `Box<QuadtreePoint>: Clone`
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+    |
+  3 +     #[derive(Clone)]
+  4 |     pub struct QuadtreePoint {
+    |
+
+
+error[E0599]: the method `clone` exists for struct `Box<QuadtreePoint>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:88:53
+    |
+  3 |       pub struct QuadtreePoint {
+    |       ------------------------ doesn't satisfy `QuadtreePoint: Clone`
+...
+ 88 |                       if se.node_contains_(Some(point.clone())) {
+    |                                                       ^^^^^ method cannot be called on `Box<QuadtreePoint>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreePoint>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `QuadtreePoint: Clone`
+            which is required by `Box<QuadtreePoint>: Clone`
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+    |
+  3 +     #[derive(Clone)]
+  4 |     pub struct QuadtreePoint {
+    |
+
+
+error[E0599]: the method `clone` exists for struct `Box<QuadtreePoint>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:93:53
+    |
+  3 |       pub struct QuadtreePoint {
+    |       ------------------------ doesn't satisfy `QuadtreePoint: Clone`
+...
+ 93 |                       if sw.node_contains_(Some(point.clone())) {
+    |                                                       ^^^^^ method cannot be called on `Box<QuadtreePoint>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreePoint>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `QuadtreePoint: Clone`
+            which is required by `Box<QuadtreePoint>: Clone`
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+    |
+  3 +     #[derive(Clone)]
+  4 |     pub struct QuadtreePoint {
+    |
+
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:164:23
+    |
+164 |             node.ne = ne;
+    |             -------   ^^ expected `Option<Box<QuadtreeNode<T>>>`, found `Option<QuadtreeNode<_>>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected enum `Option<Box<QuadtreeNode<T>>>`
+               found enum `Option<QuadtreeNode<_>>`
+
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:165:23
+    |
+165 |             node.nw = nw;
+    |             -------   ^^ expected `Option<Box<QuadtreeNode<T>>>`, found `Option<QuadtreeNode<_>>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected enum `Option
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

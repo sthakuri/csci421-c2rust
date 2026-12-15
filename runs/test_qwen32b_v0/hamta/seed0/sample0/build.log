@@ -1,0 +1,20 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hamta_s0_c0)
+error: unexpected closing delimiter: `}`
+  --> src/hamta.rs:96:5
+   |
+39 |                 if sub.bitmap & (1 << symbol) != 0 {
+   |                                                    - the nearest open delimiter
+40 |                     let child_index = sub.bitmap & ((1 << symbol) - 1)).count_ones() as usize;
+   |                                                                       - missing open `(` for this delimiter
+...
+76 |                 if sub.bitmap & (1 << symbol) != 0 {
+   |                                                    - the nearest open delimiter
+77 |                     let child_index = sub.bitmap & ((1 << symbol) - 1)).count_ones() as usize;
+   |                                                                       - missing open `(` for this delimiter
+...
+96 |     }
+   |     ^ unexpected closing delimiter
+
+error: could not compile `hamta` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib) due to 1 previous error

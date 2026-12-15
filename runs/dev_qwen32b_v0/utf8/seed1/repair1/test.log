@@ -1,0 +1,77 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 25 tests
+test test_is_utf8_char_boundary ... ok
+test test_make_utf8_string_err ... ok
+test test_make_utf8_string_lossy_completely_invalid ... ok
+test test_make_utf8_string_lossy_ok ... ok
+test test_make_utf8_string_lossy_invalid_sequence ... ok
+test test_make_utf8_string_ok ... ok
+test test_make_utf8_string_slice_end_out_of_bounds_ok ... ok
+test test_make_utf8_string_slice_end_non_boundary_err ... FAILED
+test test_make_utf8_string_slice_ok ... ok
+test test_make_utf8_string_slice_start_non_boundary_err ... FAILED
+test test_make_utf8_string_slice_start_out_of_bounds_ok ... FAILED
+test test_nth_utf8_char_empty_string_err ... ok
+test test_nth_utf8_char_first_index_ok ... ok
+test test_nth_utf8_char_invalid_index_err ... ok
+test test_nth_utf8_char_last_index_ok ... ok
+test test_nth_utf8_char_valid_index_ok ... ok
+test test_surrogate_rejection ... ok
+test test_unicode_code_point ... ok
+test test_utf8_char_count ... ok
+test test_utf8_char_count_zero ... ok
+test test_utf8_char_iter ... ok
+test test_validate_utf8_boundary_ok ... ok
+test test_validate_utf8_err ... ok
+test test_validate_utf8_ok ... ok
+test test_validate_utf8_overlong_encoding_err ... ok
+
+failures:
+
+---- test_make_utf8_string_slice_end_non_boundary_err stdout ----
+
+thread 'test_make_utf8_string_slice_end_non_boundary_err' (862685) panicked at src/bin/test_utf8.rs:256:5:
+assertion `left == right` failed
+  left: "Зд"
+ right: ""
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_make_utf8_string_slice_start_non_boundary_err stdout ----
+
+thread 'test_make_utf8_string_slice_start_non_boundary_err' (862688) panicked at src/bin/test_utf8.rs:248:5:
+assertion `left == right` failed
+  left: "Зд"
+ right: ""
+
+---- test_make_utf8_string_slice_start_out_of_bounds_ok stdout ----
+
+thread 'test_make_utf8_string_slice_start_out_of_bounds_ok' (862689) panicked at src/bin/test_utf8.rs:232:5:
+assertion `left == right` failed
+  left: 4
+ right: 0
+
+
+failures:
+    test_make_utf8_string_slice_end_non_boundary_err
+    test_make_utf8_string_slice_start_non_boundary_err
+    test_make_utf8_string_slice_start_out_of_bounds_ok
+
+test result: FAILED. 22 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen32b_v0/target/utf8_s1_r1/debug/build/utf8/f41ac8417ac2f80d/out/utf8-f41ac8417ac2f80d)
+     Running unittests src/bin/test_utf8.rs (/tmp/suvash.shah/work/dev_qwen32b_v0/target/utf8_s1_r1/debug/build/utf8/2d7126fb289f4e6d/out/test_utf8-2d7126fb289f4e6d)
+error: test failed, to rerun pass `--bin test_utf8`
+   Doc-tests utf8
+error: 1 target failed:
+    `--bin test_utf8`

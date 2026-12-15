@@ -1,0 +1,74 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0277]: the type `[u8]` cannot be indexed by `u8`
+   --> src/fast_hamming.rs:108:20
+    |
+108 |             output[pm] ^= 1 << p2;
+    |                    ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `[u8]` to implement `Index<u8>`
+
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:139:22
+    |
+139 |     x.count_ones() % 2 as u8
+    |                      ^^^^^^^ expected `u32`, found `u8`
+
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:139:5
+    |
+138 | fn parity(x: u8) -> u8 {
+    |                     -- expected `u8` because of return type
+139 |     x.count_ones() % 2 as u8
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+    |
+help: you can convert a `u32` to a `u8` and panic if the converted value doesn't fit
+    |
+139 |     (x.count_ones() % 2 as u8).try_into().unwrap()
+    |     +                        +++++++++++++++++++++
+
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `u8`
+   --> src/fast_hamming.rs:139:20
+    |
+139 |     x.count_ones() % 2 as u8
+    |                    ^ no implementation for `u32 % u8`
+    |
+    = help: the trait `Rem<u8>` is not implemented for `u32`
+    = help: the following other types implement trait `Rem<Rhs>`:
+              `&u32` implements `Rem<u32>`
+              `&u32` implements `Rem`
+              `u32` implements `Rem<&u32>`
+              `u32` implements `Rem<NonZero<u32>>`
+              `u32` implements `Rem`
+
+
+error[E0384]: cannot assign to immutable argument `x`
+   --> src/fast_hamming.rs:127:13
+    |
+127 |             x >>= bit;
+    |             ^^^^^^^^^ cannot assign to immutable argument
+    |
+help: consider making this binding mutable
+    |
+118 | pub fn log2uint8(mut x: u8) -> u8 {
+    |                  +++
+
+Some errors have detailed explanations: E0277, E0308, E0384.
+For more information about an error, try `rustc --explain E0277`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

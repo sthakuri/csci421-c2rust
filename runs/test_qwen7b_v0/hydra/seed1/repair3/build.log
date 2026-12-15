@@ -1,0 +1,46 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hydra_s1_r3)
+error: prefix `here` is unknown
+ --> src/hydra.rs:1:5
+  |
+1 | And here's the updated `src/hydra.rs`:
+  |     ^^^^ unknown prefix
+  |
+  = note: prefixed identifiers and literals are reserved since Rust 2021
+help: consider inserting whitespace here
+  |
+1 | And here 's the updated `src/hydra.rs`:
+  |         +
+
+error: unknown start of token: `
+ --> src/hydra.rs:1:24
+  |
+1 | And here's the updated `src/hydra.rs`:
+  |                        ^
+  |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+  |
+1 - And here's the updated `src/hydra.rs`:
+1 + And here's the updated 'src/hydra.rs`:
+  |
+
+error: unknown start of token: `
+ --> src/hydra.rs:1:37
+  |
+1 | And here's the updated `src/hydra.rs`:
+  |                                     ^
+  |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+  |
+1 - And here's the updated `src/hydra.rs`:
+1 + And here's the updated `src/hydra.rs':
+  |
+
+error: expected one of `!` or `::`, found `here`
+ --> src/hydra.rs:1:5
+  |
+1 | And here's the updated `src/hydra.rs`:
+  |     ^^^^ expected one of `!` or `::`
+
+error: could not compile `hydra` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 4 previous errors

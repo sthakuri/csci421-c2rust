@@ -1,0 +1,5 @@
+   Compiling proj_42_Kocaeli_Printf v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/proj_42_Kocaeli_Printf_s1_r3)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/proj_42_Kocaeli_Printf_s1_r3/debug/build/proj_42_Kocaeli_Printf/b31863feeade0670/out/proj_42_Kocaeli_Printf-b31863feeade0670)
+  Executable unittests src/bin/writenumber_test.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/proj_42_Kocaeli_Printf_s1_r3/debug/build/proj_42_Kocaeli_Printf/c30fd6d44a86de50/out/writenumber_test-c30fd6d44a86de50)
+  Executable unittests src/bin/writestring_test.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/proj_42_Kocaeli_Printf_s1_r3/debug/build/proj_42_Kocaeli_Printf/fa0f066ce795144c/out/writestring_test-fa0f066ce795144c)

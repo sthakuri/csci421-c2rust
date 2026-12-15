@@ -1,0 +1,218 @@
+   Compiling proj_42_Kocaeli_Printf v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/proj_42_Kocaeli_Printf_s1_r2)
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:35:42
+    |
+ 35 |     let string = String::from_utf8_lossy(&arr[..i]);
+    |                  ----------------------- ^^^^^^^^^ expected `&[u8]`, found `&[char]`
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&[char]`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:628:12
+    |
+628 |     pub fn from_utf8_lossy(v: &[u8]) -> Cow<'_, str> {
+    |            ^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:38:21
+   |
+38 |             *len += i;
+   |                     ^ expected `i32`, found `usize`
+
+error[E0277]: cannot add-assign `usize` to `i32`
+   --> src/ft_printf.rs:38:18
+    |
+ 38 |             *len += i;
+    |                  ^^ no implementation for `i32 += usize`
+    |
+    = help: the trait `AddAssign<usize>` is not implemented for `i32`
+help: `i32` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&i32>`
+    = note: this error originates in the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:99:42
+    |
+ 99 |     let string = String::from_utf8_lossy(&arr[..i]);
+    |                  ----------------------- ^^^^^^^^^ expected `&[u8]`, found `&[char]`
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&[char]`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:628:12
+    |
+628 |     pub fn from_utf8_lossy(v: &[u8]) -> Cow<'_, str> {
+    |            ^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:102:21
+    |
+102 |             *len += i;
+    |                     ^ expected `i32`, found `usize`
+
+error[E0277]: cannot add-assign `usize` to `i32`
+   --> src/ft_printf.rs:102:18
+    |
+102 |             *len += i;
+    |                  ^^ no implementation for `i32 += usize`
+    |
+    = help: the trait `AddAssign<usize>` is not implemented for `i32`
+help: `i32` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&i32>`
+    = note: this error originates in the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/ft_printf.rs:131:32
+    |
+131 |             arr[i] = hex_chars[(n % 16) as usize];
+    |                                ^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:137:94
+    |
+137 |     let string = format!("{}{}", if c == 'x' { "0x" } else { "0X" }, String::from_utf8_lossy(&arr[..i]));
+    |                                                                      ----------------------- ^^^^^^^^^ expected `&[u8]`, found `&[char]`
+    |                                                                      |
+    |                                                                      arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&[char]`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:628:12
+    |
+628 |     pub fn from_utf8_lossy(v: &[u8]) -> Cow<'_, str> {
+    |            ^^^^^^^^^^^^^^^
+
+error[E0508]: cannot move out of type `[Box<dyn Any>]`, a non-copy slice
+   --> src/ft_printf.rs:47:27
+    |
+ 47 |         'c' => writechar(*args[0].downcast::<char>().unwrap(), len),
+    |                           ^^^^^^^ ------------------ `args[_]` moved due to this method call
+    |                           |
+    |                           cannot move out of here
+    |                           move occurs because `args[_]` has type `Box<dyn Any>`, which does not implement the `Copy` trait
+    |
+note: `std::boxed::convert::<impl std::boxed::Box<(dyn std::any::Any + 'static), A>>::downcast` takes ownership of the receiver `self`, which moves `args[_]`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed/convert.rs:336:29
+    |
+336 |     pub fn downcast<T: Any>(self) -> Result<Box<T, A>, Self> {
+    |                             ^^^^
+help: you could `clone` the value and consume it, if the following trait bounds could be satisfied: `dyn Any: Sized` and `dyn Any: Clone`
+    |
+ 47 |         'c' => writechar(*<Box<dyn Any> as Clone>::clone(&args[0]).downcast::<char>().unwrap(), len),
+    |                           ++++++++++++++++++++++++++++++++       +
+
+error[E0508]: cannot move out of type `[Box<dyn Any>]`, a non-copy slice
+  --> src/ft_printf.rs:48:29
+   |
+48 |         's' => writestring(&args[0].downcast::<&str>().unwrap(), len),
+   |                             ^^^^^^^ ------------------ `args[_]` moved due to this method call
+   |                             |
+   |                             cannot move out of here
+   |                             move occurs because `args[_]` has type `Box<dyn Any>`, which does not implement the `Copy` trait
+   |
+help: you could `clone` the value and consume it, if the following trait bounds could be satisfied: `dyn Any: Sized` and `dyn Any: Clone`
+   |
+48 |         's' => writestring(&<Box<dyn Any> as Clone>::clone(&args[0]).downcast::<&str>().unwrap(), len),
+   |                             ++++++++++++++++++++++++++++++++       +
+
+error[E0508]: cannot move out of type `[Box<dyn Any>]`, a non-copy slice
+  --> src/ft_printf.rs:49:32
+   |
+49 |         'd' | 'i' => writeint(*args[0].downcast::<i32>().unwrap(), len),
+   |                                ^^^^^^^ ----------------- `args[_]` moved due to this method call
+   |                                |
+   |                                cannot move out of here
+   |                                move occurs because `args[_]` has type `Box<dyn Any>`, which does not implement the `Copy` trait
+   |
+help: you could `clone` the value and consume it, if the following trait bounds could be satisfied: `dyn Any: Sized` and `dyn Any: Clone`
+   |
+49 |         'd' | 'i' => writeint(*<Box<dyn Any> as Clone>::clone(&args[0]).downcast::<i32>().unwrap(), len),
+   |                                ++++++++++++++++++++++++++++++++       +
+
+error[E0508]: cannot move out of type `[Box<dyn Any>]`, a non-copy slice
+  --> src/ft_printf.rs:50:27
+   |
+50 |         'u' => writeuint(*args[0].downcast::<u64>().unwrap(), len),
+   |                           ^^^^^^^ ----------------- `args[_]` moved due to this method call
+   |                           |
+   |                           cannot move out of here
+   |                           move occurs because `args[_]` has type `Box<dyn Any>`, which does not implement the `Copy` trait
+   |
+help: you could `clone` the value and consume it, if the following trait bounds could be satisfied: `dyn Any: Sized` and `dyn Any: Clone`
+   |
+50 |         'u' => writeuint(*<Box<dyn Any> as Clone>::clone(&args[0]).downcast::<u64>().unwrap(), len),
+   |                           ++++++++++++++++++++++++++++++++       +
+
+error[E0508]: cannot move out of type `[Box<dyn Any>]`, a non-copy slice
+  --> src/ft_printf.rs:51:28
+   |
+51 |         'p' => writepoint(*args[0].downcast::<*const std::ffi::c_void>().unwrap(), len),
+   |                            ^^^^^^^ ------------------------------------- `args[_]` moved due to this method call
+   |                            |
+   |                            cannot move out of here
+   |                            move occurs because `args[_]` has type `Box<dyn Any>`, which does not implement the `Copy` trait
+   |
+help: you could `clone` the value and consume it, if the following trait bounds could be satisfied: `dyn Any: Sized` and `dyn Any: Clone`
+   |
+51 |         'p' => writepoint(*<Box<dyn Any> as Clone>::clone(&args[0]).downcast::<*const std::ffi::c_void>().unwrap(), len),
+   |                            ++++++++++++++++++++++++++++++++       +
+
+error[E0508]: cannot move out of type `[Box<dyn Any>]`, a non-copy slice
+  --> src/ft_printf.rs:52:32
+   |
+52 |         'x' | 'X' => writehex(*args[0].downcast::<u64>().unwrap(), c, len),
+   |                                ^^^^^^^ ----------------- `args[_]` moved due to this method call
+   |                                |
+   |                                cannot move out of here
+   |                                move occurs because `args[_]` has type `Box<dyn Any>`, which does not implement the `Copy` trait
+   |
+help: you could `clone` the value and consume it, if the following trait bounds could be satisfied: `dyn Any: Sized` and `dyn Any: Clone`
+   |
+52 |         'x' | 'X' => writehex(*<Box<dyn Any> as Clone>::clone(&args[0]).downcast::<u64>().unwrap(), c, len),
+   |                                ++++++++++++++++++++++++++++++++       +
+
+Some errors have detailed explanations: E0277, E0308, E0508.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `proj_42_Kocaeli_Printf` (lib) due to 14 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `proj_42_Kocaeli_Printf` (lib test) due to 14 previous errors

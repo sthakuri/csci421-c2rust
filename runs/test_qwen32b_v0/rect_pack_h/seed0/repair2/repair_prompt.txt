@@ -1,0 +1,73 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0502]: cannot borrow `*rects` as immutable because it is also borrowed as mutable
+  --> src/rect_pack.rs:90:19
+   |
+84 |           let mut ctx = PackContext {
+   |  _______________________-
+85 | |             max_w,
+86 | |             max_h,
+87 | |             rects,
+   | |             ----- mutable borrow occurs here
+...  |
+90 | |             last: rects.len() - 1,
+   | |                   ^^^^^ immutable borrow occurs here
+91 | |         };
+   | |_________- mutable borrow later used here
+   |
+help: try adding a local storing this...
+  --> src/rect_pack.rs:90:19
+   |
+90 |             last: rects.len() - 1,
+   |                   ^^^^^^^^^^^
+help: ...and then using that local here
+  --> src/rect_pack.rs:84:23
+   |
+84 |           let mut ctx = PackContext {
+   |  _______________________^
+85 | |             max_w,
+86 | |             max_h,
+87 | |             rects,
+...  |
+90 | |             last: rects.len() - 1,
+91 | |         };
+   | |_________^
+
+
+error[E0382]: use of moved value: `old`
+   --> src/rect_pack.rs:196:67
+    |
+188 |         let old = BinNode::new(self.x, self.y, self.w, self.h);
+    |             --- move occurs because `old` has type `BinNode`, which does not implement the `Copy` trait
+...
+195 |         self.down = Some(Box::new(old));
+    |                                   --- value moved here
+196 |         self.right = Some(Box::new(BinNode::new(old.w, 0, rect.w, old.h)));
+    |                                                                   ^^^^^ value used here after move
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:130:1
+    |
+130 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+195 |         self.down = Some(Box::new(old));
+    |                                   --- you could clone this value
+
+
+error[E0507]: cannot move out of `ctx.rects` which is behind a mutable reference
+   --> src/rect_pack.rs:252:17
+    |
+252 |     let rects = ctx.rects;
+    |                 ^^^^^^^^^ move occurs because `ctx.rects` has type `&mut [Rect]`, which does not implement the `Copy` trait
+    |
+help: consider borrowing here
+    |
+252 |     let rects = &ctx.rects;
+    |                 +
+
+Some errors have detailed explanations: E0382, E0502, E0507.
+For more information about an error, try `rustc --explain E0382`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

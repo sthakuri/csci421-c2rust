@@ -1,0 +1,52 @@
+{
+ "project": "libvcd",
+ "seed": 2,
+ "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 2579,
+  "completion_tokens": 1660,
+  "llm_s": 67.4,
+  "build_s": 0.1
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 15728,
+  "completion_tokens": 6815,
+  "llm_s": 253.8,
+  "build_s": 0.4,
+  "rounds_used": 3,
+  "errors_per_round": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "C": {
+  "build_ok": true,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 1,
+  "calls": 4,
+  "prompt_tokens": 10316,
+  "completion_tokens": 7054,
+  "llm_s": 283.8,
+  "build_s": 0.7,
+  "selected_sample": 1
+ },
+ "pass_at_4": false,
+ "build_at_4": 3
+}

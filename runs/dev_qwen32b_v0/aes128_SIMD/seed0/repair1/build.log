@@ -1,0 +1,11 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/aes128_SIMD_s0_r1)
+error[E0432]: unresolved import `crate::cipher_utils::add`
+ --> src/cipher.rs:2:27
+  |
+2 | use crate::cipher_utils::{add, inv_sub, sub};
+  |                           ^^^ no `add` in `cipher_utils`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `aes128_SIMD` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 1 previous error

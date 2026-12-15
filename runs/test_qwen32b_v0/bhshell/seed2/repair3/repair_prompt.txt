@@ -1,0 +1,18 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find value `rx` in this scope
+   --> src/bhshell.rs:102:21
+    |
+102 |         for line in rx {
+    |                     ^^
+    |
+help: the binding `rx` is available in a different scope in the same function
+   --> src/bhshell.rs:83:22
+    |
+ 83 |             let (tx, rx) = mpsc::channel::<String>();
+    |                      ^^
+
+For more information about this error, try `rustc --explain E0425`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

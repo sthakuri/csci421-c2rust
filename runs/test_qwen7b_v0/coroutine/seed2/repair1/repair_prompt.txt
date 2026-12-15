@@ -1,0 +1,168 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `nix::libc::STACK_SIZE`
+ --> src/coroutine.rs:5:79
+  |
+5 | use nix::libc::{getcontext, makecontext, setcontext, swapcontext, ucontext_t, STACK_SIZE};
+  |                                                                               ^^^^^^^^^^ no `STACK_SIZE` in the root
+  |
+help: a similar name exists in the module
+  |
+5 - use nix::libc::{getcontext, makecontext, setcontext, swapcontext, ucontext_t, STACK_SIZE};
+5 + use nix::libc::{getcontext, makecontext, setcontext, swapcontext, ucontext_t, STATX_SIZE};
+  |
+
+
+error[E0432]: unresolved imports `nix::sched::setrlimit`, `nix::sched::Rlim`, `nix::sched::Resource`
+ --> src/coroutine.rs:6:18
+  |
+6 | use nix::sched::{setrlimit, Rlim, Resource};
+  |                  ^^^^^^^^^  ^^^^  ^^^^^^^^ no `Resource` in `sched`
+  |                  |          |
+  |                  |          no `Rlim` in `sched`
+  |                  no `setrlimit` in `sched`
+
+
+error[E0432]: unresolved import `nix::sys::resource`
+ --> src/coroutine.rs:7:15
+  |
+7 | use nix::sys::resource::RLIM_INFINITY;
+  |               ^^^^^^^^ could not find `resource` in `sys`
+
+
+error[E0308]: mismatched types
+  --> src/coroutine.rs:47:23
+   |
+47 |         if self.cap < top_ptr.offset_from(dummy_ptr) as usize {
+   |            --------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `isize`, found `usize`
+   |            |
+   |            expected because this is `isize`
+   |
+help: you can convert a `usize` to an `isize` and panic if the converted value doesn't fit
+   |
+47 |         if self.cap < (top_ptr.offset_from(dummy_ptr) as usize).try_into().unwrap() {
+   |                       +                                       +++++++++++++++++++++
+
+
+error[E0599]: no method named `set_len` found for struct `Box<[{integer}]>` in the current scope
+  --> src/coroutine.rs:71:24
+   |
+71 |         unsafe { stack.set_len(STACK_SIZE); }
+   |                        ^^^^^^^ method not found in `Box<[{integer}]>`
+
+
+error[E0308]: mismatched types
+  --> src/coroutine.rs:75:13
+   |
+75 |             stack,
+   |             ^^^^^ expected `Rc<RefCell<Vec<u8>>>`, found `Rc<RefCell<Box<[{integer}]>>>`
+   |
+   = note: expected struct `Rc<RefCell<Vec<u8>>>`
+              found struct `Rc<RefCell<Box<[{integer}]>>>`
+
+
+error[E0609]: no field `ctx` on type `Ref<'_, coroutine::Coroutine>`
+   --> src/coroutine.rs:123:43
+    |
+123 |                 getcontext(&mut coroutine.ctx);
+    |                                           ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `ctx` on type `Ref<'_, coroutine::Coroutine>`
+   --> src/coroutine.rs:124:27
+    |
+124 |                 coroutine.ctx.uc_stack.ss_sp = self.stack.as_ptr() as *mut _;
+    |                           ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `ctx` on type `Ref<'_, coroutine::Coroutine>`
+   --> src/coroutine.rs:125:27
+    |
+125 |                 coroutine.ctx.uc_stack.ss_size = STACK_SIZE;
+    |                           ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `ctx` on type `Ref<'_, coroutine::Coroutine>`
+   --> src/coroutine.rs:126:27
+    |
+126 |                 coroutine.ctx.uc_link = &self.main;
+    |                           ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:126:47
+    |
+126 |                 coroutine.ctx.uc_link = &self.main;
+    |                                               ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+
+error[E0609]: no field `ctx` on type `Ref<'_, coroutine::Coroutine>`
+   --> src/coroutine.rs:132:36
+    |
+132 |                     &mut coroutine.ctx,
+    |                                    ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:139:35
+    |
+139 |                 swapcontext(&self.main, &mut coroutine.ctx);
+    |                                   ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+
+error[E0609]: no field `ctx` on type `Ref<'_, coroutine::Coroutine>`
+   --> src/coroutine.rs:139:56
+    |
+139 |                 swapcontext(&self.main, &mut coroutine.ctx);
+    |                                                        ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:146:35
+    |
+146 |                 swapcontext(&self.main, &mut coroutine.ctx);
+    |                                   ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+
+error[E0609]: no field `ctx` on type `RefMut<'_, coroutine::Coroutine>`
+   --> src/coroutine.rs:146:56
+    |
+146 |                 swapcontext(&self.main, &mut coroutine.ctx);
+    |                                                        ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0605]: non-primitive cast: `Rc<RefCell<coroutine::Coroutine>>` as `*const coroutine::Coroutine`
+   --> src/coroutine.rs:116:29
+    |
+116 |         let coroutine_ptr = Rc::clone(self.co[id as usize].as_ref().unwrap()) as *const Coroutine;
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+
+error[E0609]: no field `ctx` on type `Ref<'_, coroutine::Coroutine>`
+   --> src/coroutine.rs:160:70
+    |
+160 |  
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

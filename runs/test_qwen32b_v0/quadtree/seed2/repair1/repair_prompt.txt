@@ -1,0 +1,141 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0277]: the trait bound `T: Default` is not satisfied
+  --> src/quadtree.rs:61:64
+   |
+61 |             if self.node_contains_(self.nw.as_ref().unwrap_or(&Box::default()), point) {
+   |                                                                ^^^ the trait `Default` is not implemented for `T`
+   |
+note: required for `QuadtreeNode<T>` to implement `Default`
+  --> src/quadtree.rs:42:16
+   |
+41 |     #[derive(Debug, Default)]
+   |                     ------- in this derive macro expansion
+42 |     pub struct QuadtreeNode<T> {
+   |                ^^^^^^^^^^^^ - type parameter would need to implement `Default`
+   = help: consider manually implementing `Default` to avoid undesired bounds caused by "imperfect derives"
+   = note: to learn more, visit <https://github.com/rust-lang/rust/issues/26925>
+   = note: 1 redundant requirement hidden
+   = note: required for `Box<QuadtreeNode<T>>` to implement `Default`
+help: consider restricting type parameter `T` with trait `Default`
+   |
+51 |     impl <T: std::default::Default> QuadtreeNode<T> {
+   |            +++++++++++++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:61:21
+   |
+61 |             if self.node_contains_(self.nw.as_ref().unwrap_or(&Box::default()), point) {
+   |                     ^^^^^^^^^^^^^^ ------------------------------------------- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:52:12
+   |
+52 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+61 -             if self.node_contains_(self.nw.as_ref().unwrap_or(&Box::default()), point) {
+61 +             if self.node_contains_(point) {
+   |
+
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+  --> src/quadtree.rs:63:71
+   |
+63 |             } else if self.node_contains_(self.ne.as_ref().unwrap_or(&Box::default()), point) {
+   |                                                                       ^^^ the trait `Default` is not implemented for `T`
+   |
+note: required for `QuadtreeNode<T>` to implement `Default`
+  --> src/quadtree.rs:42:16
+   |
+41 |     #[derive(Debug, Default)]
+   |                     ------- in this derive macro expansion
+42 |     pub struct QuadtreeNode<T> {
+   |                ^^^^^^^^^^^^ - type parameter would need to implement `Default`
+   = help: consider manually implementing `Default` to avoid undesired bounds caused by "imperfect derives"
+   = note: to learn more, visit <https://github.com/rust-lang/rust/issues/26925>
+   = note: 1 redundant requirement hidden
+   = note: required for `Box<QuadtreeNode<T>>` to implement `Default`
+help: consider restricting type parameter `T` with trait `Default`
+   |
+51 |     impl <T: std::default::Default> QuadtreeNode<T> {
+   |            +++++++++++++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:63:28
+   |
+63 |             } else if self.node_contains_(self.ne.as_ref().unwrap_or(&Box::default()), point) {
+   |                            ^^^^^^^^^^^^^^ ------------------------------------------- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:52:12
+   |
+52 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+63 -             } else if self.node_contains_(self.ne.as_ref().unwrap_or(&Box::default()), point) {
+63 +             } else if self.node_contains_(point) {
+   |
+
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+  --> src/quadtree.rs:65:71
+   |
+65 |             } else if self.node_contains_(self.sw.as_ref().unwrap_or(&Box::default()), point) {
+   |                                                                       ^^^ the trait `Default` is not implemented for `T`
+   |
+note: required for `QuadtreeNode<T>` to implement `Default`
+  --> src/quadtree.rs:42:16
+   |
+41 |     #[derive(Debug, Default)]
+   |                     ------- in this derive macro expansion
+42 |     pub struct QuadtreeNode<T> {
+   |                ^^^^^^^^^^^^ - type parameter would need to implement `Default`
+   = help: consider manually implementing `Default` to avoid undesired bounds caused by "imperfect derives"
+   = note: to learn more, visit <https://github.com/rust-lang/rust/issues/26925>
+   = note: 1 redundant requirement hidden
+   = note: required for `Box<QuadtreeNode<T>>` to implement `Default`
+help: consider restricting type parameter `T` with trait `Default`
+   |
+51 |     impl <T: std::default::Default> QuadtreeNode<T> {
+   |            +++++++++++++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:65:28
+   |
+65 |             } else if self.node_contains_(self.sw.as_ref().unwrap_or(&Box::default()), point) {
+   |                            ^^^^^^^^^^^^^^ ------------------------------------------- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:52:12
+   |
+52 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+65 -             } else if self.node_contains_(self.sw.as_ref().unwrap_or(&Box::default()), point) {
+65 +             } else if self.node_contains_(point) {
+   |
+
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+  --> src/quadtree.rs:67:71
+   |
+67 |             } else if self.node_contains_(self.se.as_ref().unwrap_or(&Box::default()), point) {
+   |                                                                       ^^^ the trait `Default` is not implemented for `T`
+   |
+note: required for `QuadtreeNode<T>` to implement `Default`
+  --> src/quadtree.rs:42:16
+   |
+41 |     #[derive(Debug, Default)]
+   |                     ------- in this derive macro expansion
+42 |     pub struct Quadtr
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

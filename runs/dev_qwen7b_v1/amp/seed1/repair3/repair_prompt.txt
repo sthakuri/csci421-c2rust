@@ -1,0 +1,29 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0133]: call to unsafe function `from_utf8_unchecked` is unsafe and requires unsafe function or block
+  --> src/amp.rs:31:19
+   |
+31 |         let arg = std::str::from_utf8_unchecked(&self.buf[4..4 + len as usize]);
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+
+error[E0502]: cannot borrow `self.buf` as mutable because it is also borrowed as immutable
+  --> src/amp.rs:32:9
+   |
+29 |     pub fn decode_arg(&mut self) -> &str {
+   |                       - let's call the lifetime of this reference `'1`
+30 |         let len = read_u32_be(&self.buf);
+31 |         let arg = std::str::from_utf8_unchecked(&self.buf[4..4 + len as usize]);
+   |                                                  -------- immutable borrow occurs here
+32 |         self.buf.drain(..(4 + len as usize));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+33 |         arg
+   |         --- returning this value requires that `self.buf` is borrowed for `'1`
+
+Some errors have detailed explanations: E0133, E0502.
+For more information about an error, try `rustc --explain E0133`.
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

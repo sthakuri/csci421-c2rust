@@ -1,0 +1,462 @@
+   Compiling SlothLang v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/SlothLang_s2_c0)
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:76:25
+   |
+76 |                         CompCodes::Eq as u8 => a == b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:77:25
+   |
+77 |                         CompCodes::Neq as u8 => a != b,
+   |                         ^^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:78:25
+   |
+78 |                         CompCodes::Lt as u8 => a < b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:79:25
+   |
+79 |                         CompCodes::Le as u8 => a <= b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:80:25
+   |
+80 |                         CompCodes::Gt as u8 => a > b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:81:25
+   |
+81 |                         CompCodes::Ge as u8 => a >= b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:90:25
+   |
+90 |                         TypeCode::Int as u8 => {
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+90 -                         TypeCode::Int as u8 => {
+90 +                         val if val == TypeCode::Int as u8 => {
+   |
+help: consider extracting the expression into a `const`
+   |
+89 +                     const VAL: /* Type */ = TypeCode::Int as u8;
+90 |                     match program.codes[pc] {
+91 ~                         VAL => {
+   |
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:98:25
+   |
+98 |                         TypeCode::Chr as u8 => {
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+98 -                         TypeCode::Chr as u8 => {
+98 +                         val if val == TypeCode::Chr as u8 => {
+   |
+help: consider extracting the expression into a `const`
+   |
+89 +                     const VAL: /* Type */ = TypeCode::Chr as u8;
+90 |                     match program.codes[pc] {
+91 |                         TypeCode::Int as u8 => {
+...
+98 |                         }
+99 ~                         VAL => {
+   |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:113:25
+    |
+113 |                         TypeCode::Int as u8 => {
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+113 -                         TypeCode::Int as u8 => {
+113 +                         val if val == TypeCode::Int as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+112 +                     const VAL: /* Type */ = TypeCode::Int as u8;
+113 |                     match program.codes[pc] {
+114 ~                         VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:117:25
+    |
+117 |                         TypeCode::Chr as u8 => {
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+117 -                         TypeCode::Chr as u8 => {
+117 +                         val if val == TypeCode::Chr as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+112 +                     const VAL: /* Type */ = TypeCode::Chr as u8;
+113 |                     match program.codes[pc] {
+114 |                         TypeCode::Int as u8 => {
+...
+117 |                         }
+118 ~                         VAL => {
+    |
+
+error[E0433]: cannot find module or crate `stack` in this scope
+  --> src/slothvm.rs:33:21
+   |
+33 |     let mut stack = stack::Stack::new();
+   |                     ^^^^^ use of unresolved module or unlinked crate `stack`
+   |
+help: to make use of source file src/stack.rs, use `mod stack` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod stack;
+   |
+help: consider importing this struct
+   |
+ 1 + use crate::stack::Stack;
+   |
+help: if you import `Stack`, refer to it directly
+   |
+33 -     let mut stack = stack::Stack::new();
+33 +     let mut stack = Stack::new();
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/slothvm.rs:92:29
+   |
+92 | ...                   io::stdout().flush().unwrap();
+   |                       ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+92 -                             io::stdout().flush().unwrap();
+92 +                             i8::stdout().flush().unwrap();
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/slothvm.rs:94:29
+   |
+94 | ...                   io::stdin().read_line(&mut input).unwrap();
+   |                       ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+94 -                             io::stdin().read_line(&mut input).unwrap();
+94 +                             i8::stdin().read_line(&mut input).unwrap();
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:100:29
+    |
+100 | ...                   io::stdout().flush().unwrap();
+    |                       ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+100 -                             io::stdout().flush().unwrap();
+100 +                             i8::stdout().flush().unwrap();
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:102:29
+    |
+102 | ...                   io::stdin().read_line(&mut input).unwrap();
+    |                       ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+102 -                             io::stdin().read_line(&mut input).unwrap();
+102 +                             i8::stdin().read_line(&mut input).unwrap();
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+error[E0599]: the method `clone` exists for struct `Box<ListNode>`, but its trait bounds were not satisfied
+   --> src/stack.rs:20:41
+    |
+  2 |   pub struct ListNode {
+    |   ------------------- doesn't satisfy `ListNode: Clone`
+...
+ 20 |               self.bottom = Some(new_node.clone());
+    |                                           ^^^^^ method cannot be called on `Box<ListNode>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<ListNode>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `ListNode: Clone`
+            which is required by `Box<ListNode>: Clone`
+help: consider annotating `ListNode` with `#[derive(Clone)]`
+    |
+  2 + #[derive(Clone)]
+  3 | pub struct ListNode {
+    |
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:39:17
+   |
+38 |             match program.codes[pc] {
+   |                   ----------------- this expression has type `u8`
+39 |                 Opcodes::Exit => {
+   |                 ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:45:17
+   |
+38 |             match program.codes[pc] {
+   |                   ----------------- this expression has type `u8`
+...
+45 |                 Opcodes::Add => {
+   |                 ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:51:17
+   |
+38 |             match program.codes[pc] {
+   |                   ----------------- this expression has type `u8`
+...
+51 |                 Opcodes::Sub => {
+   |                 ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:57:17
+   |
+38 |             match program.codes[pc] {
+   |                   ----------------- this expression has type `u8`
+...
+57 |                 Opcodes::Mult => {
+   |                 ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:63:17
+   |
+38 |             match program.codes[pc] {
+   |                   ----------------- this expression has type `u8`
+...
+63 |                 Opcodes::Div => {
+   |                 ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:72:17
+   |
+38 |             match program.codes[pc] {
+   |                   ----------------- this expression has type `u8`
+...
+72 |                 Opcodes::Comp => {
+   |                 ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:87:17
+   |
+38 |             match program.codes[pc] {
+   |                   ----------------- this expression has type `u8`
+...
+87 |                 Opcodes::Inp => {
+   |                 ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+   --> src/slothvm.rs:110:17
+    |
+ 38 |             match program.codes[pc] {
+    |                   ----------------- this expression has type `u8`
+...
+110 |                 Opcodes::Out => {
+    |                 ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+   --> src/slothvm.rs:125:17
+    |
+ 38 |             match program.codes[pc] {
+    |                   ----------------- this expression has type `u8`
+...
+125 |                 Opcodes::Goto => {
+    |                 ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+   --> src/slothvm.rs:133:17
+    |
+ 38 |             match program.codes[pc] {
+    |                   ----------------- this expression has type `u8`
+...
+133 |                 Opcodes::Push => {
+    |                 ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+   --> src/slothvm.rs:138:17
+    |
+ 38 |             match program.codes[pc] {
+    |                   ----------------- this expression has type `u8`
+...
+138 |                 Opcodes::Dup => {
+    |                 ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: `match` arms have incompatible types
+  --> src/slothvm.rs:82:30
+   |
+75 |                       let res = match program.codes[pc + 1] {
+   |  _______________________________-
+76 | |                         CompCodes::Eq as u8 => a == b,
+77 | |                         CompCodes::Neq as u8 => a != b,
+78 | |                         CompCodes::Lt as u8 => a < b,
+...  |
+81 | |                         CompCodes::Ge as u8 => a >= b,
+   | |                                                ------ this and all prior arms are found to be of type `bool`
+82 | |                         _ => throw::op_err("comparison", program.codes[pc + 1]),
+   | |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`
+83 | |                     };
+   | |_____________________- `match` arms have incompatible types
+
+error[E0599]: no method named `read_line` found for struct `File` in the current scope
+  --> src/parser.rs:12:19
+   |
+12 |         if s_file.read_line(&mut line).unwrap_or(0) == 0 {
+   |                   ^^^^^^^^^
+   |
+help: there is a method `read_at` with a similar name, but with different arguments
+  --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:61:5
+   |
+61 |     fn read_at(&self, buf: &mut [u8], offset: u64) -> io::Result<usize>;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `seek` found for reference `&File` in the current scope
+  --> src/parser.rs:81:10
+   |
+81 |     file.seek(std::io::SeekFrom::Start(0)).unwrap();
+   |          ^^^^ method not found in `&File`
+   |
+  ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/seek.rs:45:8
+   |
+45 |     fn seek(&mut self, pos: SeekFrom) -> Result<u64>;
+   |        ---- the method is available for `&File` here
+   |
+   = help: items from traits can only be used if the trait is in scope
+help: trait `Seek` which provides `seek` is implemented but not in scope; perhaps you want to import it
+   |
+ 1 + use std::io::Seek;
+   |
+
+error[E0599]: no method named `flush` found for struct `Stderr` in the current scope
+   --> src/throw.rs:5:18
+    |
+  5 |     io::stderr().flush().unwrap();
+    |                  ^^^^^ method not found in `Stderr`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:178:8
+    |
+178 |     fn flush(&mut self) -> Result<()>;
+    |        ----- the method is available for `Stderr` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `flush` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+
+error[E0599]: no method named `flush` found for struct `Stderr` in the current scope
+   --> src/throw.rs:11:18
+    |
+ 11 |     io::stderr().flush().unwrap();
+    |                  ^^^^^ method not found in `Stderr`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:178:8
+    |
+178 |     fn flush(&mut self) -> Result<()>;
+    |        ----- the method is available for `Stderr` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `flush` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+
+error[E0507]: cannot move out of `*current` which is behind a shared reference
+    --> src/stack.rs:45:9
+     |
+  45 |         current.map(|node| node.data)
+     |         ^^^^^^^ --------------------- `*current` moved due to this method call
+     |         |
+     |         move occurs because `*current` has type `Option<Box<ListNode>>`, which does not implement the `Copy` trait
+     |
+note: `std::option::Option::<T>::map` takes ownership of the receiver `self`, which moves `*current`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1160:28
+     |
+1160 |     pub const fn map<U, F>(self, f: F) -> Option<U>
+     |                            ^^^^
+note: if `ListNode` implemented `Clone`, you could clone the value
+    --> src/stack.rs:2:1
+     |
+   2 | pub struct ListNode {
+     | ^^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+  45 |         current.map(|node| node.data)
+     |         ------- you could clone this value
+help: consider calling `.as_ref()` to borrow the value's contents
+     |
+  45 |         current.as_ref().map(|node| node.data)
+     |                +++++++++
+help: consider calling `.as_mut()` to mutably borrow the value's contents
+     |
+  45 |         current.as_mut().map(|node| node.data)
+     |                +++++++++
+help: you could `clone` the value and consume it, if the `ListNode: Clone` trait bound could be satisfied
+     |
+  45 |         <Option<Box<ListNode>> as Clone>::clone(&current).map(|node| node.data)
+     |         +++++++++++++++++++++++++++++++++++++++++       +
+
+Some errors have detailed explanations: E0308, E0433, E0507, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `SlothLang` (lib) due to 33 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `SlothLang` (lib test) due to 33 previous errors

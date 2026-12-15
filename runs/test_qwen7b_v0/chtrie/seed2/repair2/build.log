@@ -1,0 +1,148 @@
+   Compiling chtrie v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/chtrie_s2_r2)
+error[E0308]: mismatched types
+  --> src/chtrie.rs:35:48
+   |
+35 |         if ecap as isize > i32::MAX as isize - (maxn as i32 - 1) {
+   |                                                ^^^^^^^^^^^^^^^^^ expected `isize`, found `i32`
+
+error[E0277]: cannot subtract `i32` from `isize`
+   --> src/chtrie.rs:35:46
+    |
+ 35 |         if ecap as isize > i32::MAX as isize - (maxn as i32 - 1) {
+    |                                              ^ no implementation for `isize - i32`
+    |
+    = help: the trait `Sub<i32>` is not implemented for `isize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `isize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&isize` implements `Sub<isize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `isize` implements `Sub<&isize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&isize` implements `Sub`
+    = note: this error originates in the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `Box<ChtrieEdge>: Clone` is not satisfied
+    --> src/chtrie.rs:39:30
+     |
+  39 |         let etab = vec![vec![None; ecap]; alphsz as usize];
+     |                         -----^^^^-------
+     |                         |    |
+     |                         |    the trait `Clone` is not implemented for `Box<ChtrieEdge>`
+     |                         required by a bound introduced by this call
+     |
+     = note: required for `Box<ChtrieEdge>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<ChtrieEdge>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  39 |         let etab = vec![vec![&None; ecap]; alphsz as usize];
+     |                              +
+
+error[E0277]: the trait bound `ChtrieEdge: Clone` is not satisfied
+    --> src/chtrie.rs:39:25
+     |
+  39 |         let etab = vec![vec![None; ecap]; alphsz as usize];
+     |                    -----^^^^^^^^^^^^^^^^------------------
+     |                    |    |
+     |                    |    unsatisfied trait bound
+     |                    required by a bound introduced by this call
+     |
+help: the trait `Clone` is not implemented for `ChtrieEdge`
+    --> src/chtrie.rs:7:1
+     |
+   7 | pub struct ChtrieEdge {
+     | ^^^^^^^^^^^^^^^^^^^^^
+     = note: required for `Box<ChtrieEdge>` to implement `Clone`
+     = note: 2 redundant requirements hidden
+     = note: required for `Vec<Option<Box<ChtrieEdge>>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+
+error[E0308]: mismatched types
+  --> src/chtrie.rs:56:20
+   |
+56 |             if let Some(edge) = edge {
+   |                    ^^^^^^^^^^   ---- this expression has type `&Box<ChtrieEdge>`
+   |                    |
+   |                    expected `Box<ChtrieEdge>`, found `Option<_>`
+   |
+   = note: expected struct `Box<ChtrieEdge>`
+                found enum `Option<_>`
+
+error[E0614]: type `i32` cannot be dereferenced
+  --> src/chtrie.rs:71:13
+   |
+71 |             *self.idxpool.pop_back().unwrap()
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ can't be dereferenced
+
+error[E0599]: no method named `push` found for enum `Option<T>` in the current scope
+  --> src/chtrie.rs:77:36
+   |
+77 |         self.etab[sym as usize][h].push(Some(Box::new(ChtrieEdge {
+   |                                    ^^^^ method not found in `Option<Box<ChtrieEdge>>`
+
+error[E0308]: mismatched types
+  --> src/chtrie.rs:91:20
+   |
+91 |             if let Some(edge) = edge {
+   |                    ^^^^^^^^^^   ---- this expression has type `&mut Box<ChtrieEdge>`
+   |                    |
+   |                    expected `Box<ChtrieEdge>`, found `Option<_>`
+   |
+   = note: expected struct `Box<ChtrieEdge>`
+                found enum `Option<_>`
+
+error[E0599]: no method named `remove` found for enum `Option<T>` in the current scope
+  --> src/chtrie.rs:96:52
+   |
+96 |                         self.etab[sym as usize][h].remove(h);
+   |                                                    ^^^^^^ method not found in `Option<Box<ChtrieEdge>>`
+
+error[E0308]: mismatched types
+   --> src/chtrie.rs:102:25
+    |
+102 |             prev = Some(edge);
+    |                    ---- ^^^^ expected `&mut Option<Box<ChtrieEdge>>`, found `&mut Box<ChtrieEdge>`
+    |                    |
+    |                    arguments to this enum variant are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+help: the type constructed contains `&mut Box<ChtrieEdge>` due to the type of the argument passed
+   --> src/chtrie.rs:102:20
+    |
+102 |             prev = Some(edge);
+    |                    ^^^^^----^
+    |                         |
+    |                         this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+Some errors have detailed explanations: E0277, E0308, E0599, E0614.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `chtrie` (lib) due to 10 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `chtrie` (lib test) due to 10 previous errors

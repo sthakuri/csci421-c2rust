@@ -1,0 +1,373 @@
+   Compiling SlothLang v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/SlothLang_s2_c3)
+error[E0583]: file not found for module `parser`
+ --> src/stack.rs:1:1
+  |
+1 | mod parser;
+  | ^^^^^^^^^^^
+  |
+  = help: to create the module `parser`, create file "src/stack/parser.rs" or "src/stack/parser/mod.rs"
+  = note: if there is a `mod parser` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0583]: file not found for module `throw`
+ --> src/stack.rs:2:1
+  |
+2 | mod throw;
+  | ^^^^^^^^^^
+  |
+  = help: to create the module `throw`, create file "src/stack/throw.rs" or "src/stack/throw/mod.rs"
+  = note: if there is a `mod throw` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0583]: file not found for module `slothvm`
+ --> src/stack.rs:3:1
+  |
+3 | mod slothvm;
+  | ^^^^^^^^^^^^
+  |
+  = help: to create the module `slothvm`, create file "src/stack/slothvm.rs" or "src/stack/slothvm/mod.rs"
+  = note: if there is a `mod slothvm` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0583]: file not found for module `parser`
+ --> src/slothvm.rs:1:1
+  |
+1 | mod parser;
+  | ^^^^^^^^^^^
+  |
+  = help: to create the module `parser`, create file "src/slothvm/parser.rs" or "src/slothvm/parser/mod.rs"
+  = note: if there is a `mod parser` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0583]: file not found for module `stack`
+ --> src/slothvm.rs:2:1
+  |
+2 | mod stack;
+  | ^^^^^^^^^^
+  |
+  = help: to create the module `stack`, create file "src/slothvm/stack.rs" or "src/slothvm/stack/mod.rs"
+  = note: if there is a `mod stack` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0583]: file not found for module `throw`
+ --> src/slothvm.rs:3:1
+  |
+3 | mod throw;
+  | ^^^^^^^^^^
+  |
+  = help: to create the module `throw`, create file "src/slothvm/throw.rs" or "src/slothvm/throw/mod.rs"
+  = note: if there is a `mod throw` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:109:25
+    |
+109 |                         io::stdin().read_line().unwrap().trim().parse::<i32>().unwrap()
+    |                         ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+109 -                         io::stdin().read_line().unwrap().trim().parse::<i32>().unwrap()
+109 +                         i8::stdin().read_line().unwrap().trim().parse::<i32>().unwrap()
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:113:25
+    |
+113 |                         io::stdin().read_line().unwrap().trim().chars().next().unwrap() as i32
+    |                         ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+113 -                         io::stdin().read_line().unwrap().trim().chars().next().unwrap() as i32
+113 +                         i8::stdin().read_line().unwrap().trim().chars().next().unwrap() as i32
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+error[E0599]: the method `clone` exists for enum `Option<Box<ListNode>>`, but its trait bounds were not satisfied
+   --> src/stack.rs:27:36
+    |
+ 27 |               self.bottom = self.top.clone();
+    |                                      ^^^^^ method cannot be called on `Option<Box<ListNode>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<ListNode>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<ListNode>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<ListNode>: Clone`
+            which is required by `Option<Box<ListNode>>: Clone`
+
+error[E0308]: mismatched types
+  --> src/stack.rs:48:23
+   |
+46 |         let mut current = &self.top;
+   |                           --------- expected due to this value
+47 |         for _ in 0..pos {
+48 |             current = current.as_ref()?.next.as_ref();
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&Option<Box<ListNode>>`, found `Option<&Box<ListNode>>`
+   |
+   = note: expected reference `&Option<Box<_>>`
+                   found enum `Option<&Box<_>>`
+
+error[E0599]: no variant, associated function, or constant named `from_u8` found for enum `Opcodes` in the current scope
+  --> src/slothvm.rs:52:24
+   |
+ 8 | pub enum Opcodes {
+   | ---------------- variant, associated function, or constant `from_u8` not found for this enum
+...
+52 |         match Opcodes::from_u8(program.codes[pc]) {
+   |                        ^^^^^^^ variant, associated function, or constant not found in `Opcodes`
+   |
+help: there is an associated function `from` with a similar name
+   |
+52 -         match Opcodes::from_u8(program.codes[pc]) {
+52 +         match Opcodes::from(program.codes[pc]) {
+   |
+
+error[E0599]: no variant, associated function, or constant named `from_u8` found for enum `Opcodes` in the current scope
+  --> src/slothvm.rs:89:35
+   |
+ 8 | pub enum Opcodes {
+   | ---------------- variant, associated function, or constant `from_u8` not found for this enum
+...
+89 |                 let op = Opcodes::from_u8(program.codes[pc + 1]).unwrap();
+   |                                   ^^^^^^^ variant, associated function, or constant not found in `Opcodes`
+   |
+help: there is an associated function `from` with a similar name
+   |
+89 -                 let op = Opcodes::from_u8(program.codes[pc + 1]).unwrap();
+89 +                 let op = Opcodes::from(program.codes[pc + 1]).unwrap();
+   |
+
+error[E0599]: no variant, associated function, or constant named `Eq` found for enum `Opcodes` in the current scope
+   --> src/slothvm.rs:92:30
+    |
+  8 | pub enum Opcodes {
+    | ---------------- variant, associated function, or constant `Eq` not found for this enum
+...
+ 92 |                     Opcodes::Eq => a == b,
+    |                              ^^ variant, associated function, or constant not found in `Opcodes`
+    |
+help: there is a method `eq` with a similar name
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:261:5
+    |
+261 |     fn eq(&self, other: &Rhs) -> bool;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no variant, associated function, or constant named `Neq` found for enum `Opcodes` in the current scope
+   --> src/slothvm.rs:93:30
+    |
+  8 | pub enum Opcodes {
+    | ---------------- variant, associated function, or constant `Neq` not found for this enum
+...
+ 93 |                     Opcodes::Neq => a != b,
+    |                              ^^^ variant, associated function, or constant not found in `Opcodes`
+    |
+help: there is a method `eq` with a similar name
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:261:5
+    |
+261 |     fn eq(&self, other: &Rhs) -> bool;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no variant, associated function, or constant named `Lt` found for enum `Opcodes` in the current scope
+  --> src/slothvm.rs:94:30
+   |
+ 8 | pub enum Opcodes {
+   | ---------------- variant, associated function, or constant `Lt` not found for this enum
+...
+94 |                     Opcodes::Lt => a < b,
+   |                              ^^ variant, associated function, or constant not found in `Opcodes`
+
+error[E0599]: no variant, associated function, or constant named `Le` found for enum `Opcodes` in the current scope
+   --> src/slothvm.rs:95:30
+    |
+  8 | pub enum Opcodes {
+    | ---------------- variant, associated function, or constant `Le` not found for this enum
+...
+ 95 |                     Opcodes::Le => a <= b,
+    |                              ^^ variant, associated function, or constant not found in `Opcodes`
+    |
+help: there is a method `ne` with a similar name
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:278:5
+    |
+278 |     fn ne(&self, other: &Rhs) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no variant, associated function, or constant named `Gt` found for enum `Opcodes` in the current scope
+  --> src/slothvm.rs:96:30
+   |
+ 8 | pub enum Opcodes {
+   | ---------------- variant, associated function, or constant `Gt` not found for this enum
+...
+96 |                     Opcodes::Gt => a > b,
+   |                              ^^ variant, associated function, or constant not found in `Opcodes`
+
+error[E0599]: no variant, associated function, or constant named `Ge` found for enum `Opcodes` in the current scope
+   --> src/slothvm.rs:97:30
+    |
+  8 | pub enum Opcodes {
+    | ---------------- variant, associated function, or constant `Ge` not found for this enum
+...
+ 97 |                     Opcodes::Ge => a >= b,
+    |                              ^^ variant, associated function, or constant not found in `Opcodes`
+    |
+help: there is a method `ne` with a similar name
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:278:5
+    |
+278 |     fn ne(&self, other: &Rhs) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no variant, associated function, or constant named `from_u8` found for enum `Opcodes` in the current scope
+   --> src/slothvm.rs:104:43
+    |
+  8 | pub enum Opcodes {
+    | ---------------- variant, associated function, or constant `from_u8` not found for this enum
+...
+104 |                 let input_type = Opcodes::from_u8(program.codes[pc]).unwrap();
+    |                                           ^^^^^^^ variant, associated function, or constant not found in `Opcodes`
+    |
+help: there is an associated function `from` with a similar name
+    |
+104 -                 let input_type = Opcodes::from_u8(program.codes[pc]).unwrap();
+104 +                 let input_type = Opcodes::from(program.codes[pc]).unwrap();
+    |
+
+error[E0599]: no variant, associated function, or constant named `Int` found for enum `Opcodes` in the current scope
+   --> src/slothvm.rs:107:30
+    |
+  8 | pub enum Opcodes {
+    | ---------------- variant, associated function, or constant `Int` not found for this enum
+...
+107 |                     Opcodes::Int => {
+    |                              ^^^ variant, associated function, or constant not found in `Opcodes`
+    |
+help: there is a variant with a similar name
+    |
+107 -                     Opcodes::Int => {
+107 +                     Opcodes::Inp => {
+    |
+
+error[E0599]: no variant, associated function, or constant named `Chr` found for enum `Opcodes` in the current scope
+   --> src/slothvm.rs:111:30
+    |
+  8 | pub enum Opcodes {
+    | ---------------- variant, associated function, or constant `Chr` not found for this enum
+...
+111 |                     Opcodes::Chr => {
+    |                              ^^^ variant, associated function, or constant not found in `Opcodes`
+
+error[E0599]: no variant, associated function, or constant named `from_u8` found for enum `Opcodes` in the current scope
+   --> src/slothvm.rs:121:44
+    |
+  8 | pub enum Opcodes {
+    | ---------------- variant, associated function, or constant `from_u8` not found for this enum
+...
+121 |                 let output_type = Opcodes::from_u8(program.codes[pc]).unwrap();
+    |                                            ^^^^^^^ variant, associated function, or constant not found in `Opcodes`
+    |
+help: there is an associated function `from` with a similar name
+    |
+121 -                 let output_type = Opcodes::from_u8(program.codes[pc]).unwrap();
+121 +                 let output_type = Opcodes::from(program.codes[pc]).unwrap();
+    |
+
+error[E0599]: no variant, associated function, or constant named `Int` found for enum `Opcodes` in the current scope
+   --> src/slothvm.rs:124:30
+    |
+  8 | pub enum Opcodes {
+    | ---------------- variant, associated function, or constant `Int` not found for this enum
+...
+124 |                     Opcodes::Int => {
+    |                              ^^^ variant, associated function, or constant not found in `Opcodes`
+    |
+help: there is a variant with a similar name
+    |
+124 -                     Opcodes::Int => {
+124 +                     Opcodes::Inp => {
+    |
+
+error[E0599]: no variant, associated function, or constant named `Chr` found for enum `Opcodes` in the current scope
+   --> src/slothvm.rs:128:30
+    |
+  8 | pub enum Opcodes {
+    | ---------------- variant, associated function, or constant `Chr` not found for this enum
+...
+128 |                     Opcodes::Chr => {
+    |                              ^^^ variant, associated function, or constant not found in `Opcodes`
+
+error[E0599]: no method named `read_line` found for struct `BufReader<R>` in the current scope
+   --> src/parser.rs:48:12
+    |
+ 48 |     reader.read_line(&mut line).ok()?;
+    |            ^^^^^^^^^ method not found in `BufReader<&File>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/buf_read.rs:342:8
+    |
+342 |     fn read_line(&mut self, buf: &mut String) -> Result<usize> {
+    |        --------- the method is available for `BufReader<&File>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `BufRead` which provides `read_line` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::BufRead;
+    |
+
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+  --> src/parser.rs:55:46
+   |
+52 | pub fn prog_len(file: &File) -> usize {
+   | ------------------------------------- this function should return `Result` or `Option` to accept `?`
+...
+55 |     reader.read_to_string(&mut contents).ok()?;
+   |                                              ^ cannot use the `?` operator in a function that returns `usize`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+ --> src/throw.rs:3:14
+  |
+3 |     unsafe { libc::raise(libc::SIGFPE) };
+  |              ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+ --> src/throw.rs:3:26
+  |
+3 |     unsafe { libc::raise(libc::SIGFPE) };
+  |                          ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/throw.rs:12:14
+   |
+12 |     unsafe { libc::raise(libc::SIGILL) };
+   |              ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/throw.rs:12:26
+   |
+12 |     unsafe { libc::raise(libc::SIGILL) };
+   |                          ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0277, E0308, E0433, E0583, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `SlothLang` (lib) due to 30 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `SlothLang` (lib test) due to 30 previous errors

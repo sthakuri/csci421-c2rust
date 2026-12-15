@@ -1,0 +1,520 @@
+pi8(value, _mm_set1_epi8(3)));
+   |                      ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/base64.rs:78:66
+   |
+78 |             col[1] = _mm_xor_si128(col[1], _mm_mullo_epi8(value, _mm_set1_epi8(3)));
+   |                                                                  ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/base64.rs:79:22
+   |
+79 |             col[2] = _mm_xor_si128(col[2], value);
+   |                      ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/base64.rs:80:22
+   |
+80 |             col[3] = _mm_xor_si128(col[3], _mm_mullo_epi8(value, _mm_set1_epi8(2)));
+   |                      ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/base64.rs:80:66
+   |
+80 |             col[3] = _mm_xor_si128(col[3], _mm_mullo_epi8(value, _mm_set1_epi8(2)));
+   |                                                                  ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi8` in this scope
+  --> src/base64.rs:83:27
+   |
+83 |             state[r][c] = _mm_extract_epi8(col[r % 4], 0) as u8;
+   |                           ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi8;
+   |
+
+error[E0425]: cannot find value `SBOX` in module `crate::aes`
+  --> src/cipher_utils.rs:26:73
+   |
+26 |         let subbed_row = _mm_xor_si128(row, _mm_loadu_si128(crate::aes::SBOX.as_ptr()));
+   |                                                                         ^^^^ not found in `crate::aes`
+
+error[E0425]: cannot find value `RSBOX` in module `crate::aes`
+  --> src/cipher_utils.rs:34:73
+   |
+34 |         let subbed_row = _mm_xor_si128(row, _mm_loadu_si128(crate::aes::RSBOX.as_ptr()));
+   |                                                                         ^^^^^ not found in `crate::aes`
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:12:5
+   |
+12 |     add(&mut state, &w[..4 * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:15:9
+   |
+15 |         sub(&mut state);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:16:9
+   |
+16 |         shift(&mut state);
+   |         ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `columns_sse` in this scope
+  --> src/cipher.rs:17:9
+   |
+17 |         columns_sse(&mut state);
+   |         ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::columns_sse;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:18:9
+   |
+18 |         add(&mut state, &w[round * 4 * NB..(round + 1) * 4 * NB]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:21:5
+   |
+21 |     sub(&mut state);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:22:5
+   |
+22 |     shift(&mut state);
+   |     ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:23:5
+   |
+23 |     add(&mut state, &w[NR * 4 * NB..(NR + 1) * 4 * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:40:5
+   |
+40 |     add(&mut state, &w[NR * 4 * NB..(NR + 1) * 4 * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:43:9
+   |
+43 |         inv_shift(&mut state);
+   |         ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:44:9
+   |
+44 |         inv_sub(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:45:9
+   |
+45 |         add(&mut state, &w[round * 4 * NB..(round + 1) * 4 * NB]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:49:5
+   |
+49 |     inv_shift(&mut state);
+   |     ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:50:5
+   |
+50 |     inv_sub(&mut state);
+   |     ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:51:5
+   |
+51 |     add(&mut state, &w[..4 * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0608]: cannot index into a value of type `u32`
+  --> src/keys.rs:27:136
+   |
+27 | ...e_right(24) ^ u32::from_le_bytes([0x01, 0x02, 0x04, 0x08])[i / NK - 1];
+   |                                                              ^^^^^^^^^^^^
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+  --> src/base64.rs:77:44
+   |
+77 |             col[0] = _mm_xor_si128(col[0], _mm_mullo_epi8(value, _mm_set1_epi8(2)));
+   |                                            ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+  --> src/base64.rs:78:44
+   |
+78 |             col[1] = _mm_xor_si128(col[1], _mm_mullo_epi8(value, _mm_set1_epi8(3)));
+   |                                            ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+  --> src/base64.rs:80:44
+   |
+80 |             col[3] = _mm_xor_si128(col[3], _mm_mullo_epi8(value, _mm_set1_epi8(2)));
+   |                                            ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+    --> src/matrix.rs:9:39
+     |
+   9 |             let value = _mm_set1_epi8(state[r][c]);
+     |                         ------------- ^^^^^^^^^^^ expected `i8`, found `u8`
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:1220:14
+     |
+1220 | pub const fn _mm_set1_epi8(a: i8) -> __m128i {
+     |              ^^^^^^^^^^^^^
+help: you can convert a `u8` to an `i8` and panic if the converted value doesn't fit
+     |
+   9 |             let value = _mm_set1_epi8(state[r][c].try_into().unwrap());
+     |                                                  ++++++++++++++++++++
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+   --> src/matrix.rs:10:44
+    |
+ 10 |             col[0] = _mm_xor_si128(col[0], _mm_mullo_epi8(value, _mm_set1_epi8(0x02)));
+    |                                            ^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named function `_mm_mullo_epi16` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:338:1
+    |
+338 | pub const fn _mm_mullo_epi16(a: __m128i, b: __m128i) -> __m128i {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 10 -             col[0] = _mm_xor_si128(col[0], _mm_mullo_epi8(value, _mm_set1_epi8(0x02)));
+ 10 +             col[0] = _mm_xor_si128(col[0], _mm_mullo_epi16(value, _mm_set1_epi8(0x02)));
+    |
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+   --> src/matrix.rs:11:44
+    |
+ 11 |             col[1] = _mm_xor_si128(col[1], _mm_mullo_epi8(value, _mm_set1_epi8(0x03)));
+    |                                            ^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named function `_mm_mullo_epi16` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:338:1
+    |
+338 | pub const fn _mm_mullo_epi16(a: __m128i, b: __m128i) -> __m128i {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 11 -             col[1] = _mm_xor_si128(col[1], _mm_mullo_epi8(value, _mm_set1_epi8(0x03)));
+ 11 +             col[1] = _mm_xor_si128(col[1], _mm_mullo_epi16(value, _mm_set1_epi8(0x03)));
+    |
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+   --> src/matrix.rs:13:44
+    |
+ 13 |             col[3] = _mm_xor_si128(col[3], _mm_mullo_epi8(value, _mm_set1_epi8(0x02)));
+    |                                            ^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named function `_mm_mullo_epi16` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:338:1
+    |
+338 | pub const fn _mm_mullo_epi16(a: __m128i, b: __m128i) -> __m128i {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 13 -             col[3] = _mm_xor_si128(col[3], _mm_mullo_epi8(value, _mm_set1_epi8(0x02)));
+ 13 +             col[3] = _mm_xor_si128(col[3], _mm_mullo_epi16(value, _mm_set1_epi8(0x02)));
+    |
+
+error[E0308]: mismatched types
+    --> src/matrix.rs:26:39
+     |
+  26 |             let value = _mm_set1_epi8(state[r][c]);
+     |                         ------------- ^^^^^^^^^^^ expected `i8`, found `u8`
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:1220:14
+     |
+1220 | pub const fn _mm_set1_epi8(a: i8) -> __m128i {
+     |              ^^^^^^^^^^^^^
+help: you can convert a `u8` to an `i8` and panic if the converted value doesn't fit
+     |
+  26 |             let value = _mm_set1_epi8(state[r][c].try_into().unwrap());
+     |                                                  ++++++++++++++++++++
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+   --> src/matrix.rs:27:44
+    |
+ 27 |             col[0] = _mm_xor_si128(col[0], _mm_mullo_epi8(value, _mm_set1_epi8(0x0E)));
+    |                                            ^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named function `_mm_mullo_epi16` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:338:1
+    |
+338 | pub const fn _mm_mullo_epi16(a: __m128i, b: __m128i) -> __m128i {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 27 -             col[0] = _mm_xor_si128(col[0], _mm_mullo_epi8(value, _mm_set1_epi8(0x0E)));
+ 27 +             col[0] = _mm_xor_si128(col[0], _mm_mullo_epi16(value, _mm_set1_epi8(0x0E)));
+    |
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+   --> src/matrix.rs:28:44
+    |
+ 28 |             col[1] = _mm_xor_si128(col[1], _mm_mullo_epi8(value, _mm_set1_epi8(0x0B)));
+    |                                            ^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named function `_mm_mullo_epi16` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:338:1
+    |
+338 | pub const fn _mm_mullo_epi16(a: __m128i, b: __m128i) -> __m128i {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 28 -             col[1] = _mm_xor_si128(col[1], _mm_mullo_epi8(value, _mm_set1_epi8(0x0B)));
+ 28 +             col[1] = _mm_xor_si128(col[1], _mm_mullo_epi16(value, _mm_set1_epi8(0x0B)));
+    |
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+   --> src/matrix.rs:29:44
+    |
+ 29 |             col[2] = _mm_xor_si128(col[2], _mm_mullo_epi8(value, _mm_set1_epi8(0x0D)));
+    |                                            ^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named function `_mm_mullo_epi16` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:338:1
+    |
+338 | pub const fn _mm_mullo_epi16(a: __m128i, b: __m128i) -> __m128i {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 29 -             col[2] = _mm_xor_si128(col[2], _mm_mullo_epi8(value, _mm_set1_epi8(0x0D)));
+ 29 +             col[2] = _mm_xor_si128(col[2], _mm_mullo_epi16(value, _mm_set1_epi8(0x0D)));
+    |
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+   --> src/matrix.rs:30:44
+    |
+ 30 |             col[3] = _mm_xor_si128(col[3], _mm_mullo_epi8(value, _mm_set1_epi8(0x09)));
+    |                                            ^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named function `_mm_mullo_epi16` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:338:1
+    |
+338 | pub const fn _mm_mullo_epi16(a: __m128i, b: __m128i) -> __m128i {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 30 -             col[3] = _mm_xor_si128(col[3], _mm_mullo_epi8(value, _mm_set1_epi8(0x09)));
+ 30 +             col[3] = _mm_xor_si128(col[3], _mm_mullo_epi16(value, _mm_set1_epi8(0x09)));
+    |
+
+error[E0308]: mismatched types
+  --> src/padding.rs:19:26
+   |
+19 |     for i in input_len - pad_value..input_len {
+   |                          ^^^^^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot subtract `u8` from `usize`
+   --> src/padding.rs:19:24
+    |
+ 19 |     for i in input_len - pad_value..input_len {
+    |                        ^ no implementation for `usize - u8`
+    |
+    = help: the trait `Sub<u8>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/padding.rs:24:17
+   |
+24 |     input_len - pad_value
+   |                 ^^^^^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot subtract `u8` from `usize`
+   --> src/padding.rs:24:15
+    |
+ 24 |     input_len - pad_value
+    |               ^ no implementation for `usize - u8`
+    |
+    = help: the trait `Sub<u8>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0425]: cannot find function `inv_columns_sse` in this scope
+  --> src/cipher.rs:46:9
+   |
+46 |         inv_columns_sse(&mut state);
+   |         ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0384]: cannot assign to immutable argument `first`
+  --> src/base64.rs:49:9
+   |
+49 |         first <<= 1;
+   |         ^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+38 | pub fn g_mult_sse_byte(mut first: u8, second: u8) -> u8 {
+   |                        +++
+
+error[E0384]: cannot assign to immutable argument `first`
+  --> src/cipher_utils.rs:15:9
+   |
+15 |         first <<= 1;
+   |         ^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+ 4 | pub fn g_mult(mut first: u8, second: u8) -> u8 {
+   |               +++
+
+Some errors have detailed explanations: E0277, E0308, E0384, E0425, E0608.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `aes128_SIMD` (lib) due to 68 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 68 previous errors

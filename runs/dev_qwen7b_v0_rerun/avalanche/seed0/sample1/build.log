@@ -1,0 +1,19 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v1/proj/avalanche_s0_c1/src/bin/matrix_test.rs` found to be present in multiple build targets:
+  * `bin` target `matrix_test`
+  * `integration-test` target `matrix_test`
+warning: `avalanche` (manifest) generated 1 warning
+   Compiling avalanche v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/avalanche_s0_c1)
+error: format argument must be a string literal
+  --> src/avalanche.rs:28:30
+   |
+28 |                 write!(fout, format, self.matrix_get(row, col)).unwrap();
+   |                              ^^^^^^
+   |
+help: you might be missing a string literal to format with
+   |
+28 |                 write!(fout, "{} {}", format, self.matrix_get(row, col)).unwrap();
+   |                              ++++++++
+
+error: could not compile `avalanche` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `avalanche` (lib) due to 1 previous error

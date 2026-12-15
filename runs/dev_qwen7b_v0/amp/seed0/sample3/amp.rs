@@ -1,0 +1,76 @@
+/// Protocol version.
+pub const AMP_VERSION: i16 = 1;
+/// Message struct.
+pub struct Amp {
+    /// Protocol version.
+    pub version: i16,
+    /// Number of arguments.
+    pub argc: i16,
+    /// Encoded buffer.
+    pub buf: Vec<u8>,
+}
+impl Amp {
+    /// Decodes the given buffer into this message.
+    ///
+    /// # Arguments
+    ///
+    /// * `buf` - A byte slice containing the encoded message.
+    pub fn decode(&mut self, buf: &[u8]) {
+        self.version = (buf[0] as i16) >> 4;
+        self.argc = (buf[0] as i16) & 0xF;
+        self.buf = buf[1..].to_vec();
+    }
+    /// Decodes and returns the next argument from the message.
+    ///
+    /// # Returns
+    ///
+    /// A string slice representing the next decoded argument.
+    pub fn decode_arg(&mut self) -> Result<&str, &'static str> {
+        let len = u32::from_be_bytes([self.buf[0], self.buf[1], self.buf[2], self.buf[3]]);
+        let arg = std::str::from_utf8(&self.buf[4..(len as usize + 4)]).map_err(|_| "Invalid UTF-8")?;
+        self.buf.drain(..(len as usize + 4));
+        Ok(arg)
+    }
+}
+/// Encodes the given arguments into a message buffer.
+///
+/// # Arguments
+///
+/// * `argv` - A slice of string slices representing the arguments.
+///
+/// # Returns
+///
+/// A `Vec<u8>` containing the encoded message.
+pub fn amp_encode(argv: &[&str]) -> Vec<u8> {
+    let mut len = 1;
+    let mut lens = vec![];
+
+    // length
+    for arg in argv.iter() {
+        len += 4;
+        lens.push(arg.len());
+        len += arg.len();
+    }
+
+    // alloc
+    let mut buf = vec![0; len];
+    let mut ret = buf.as_mut_slice();
+    if ret.is_empty() { return buf; }
+
+    // ver/argc
+    ret[0] = (AMP_VERSION << 4) | (argv.len() as i16);
+
+    // encode
+    let mut pos = 1;
+    for arg in argv.iter() {
+        let len = lens[pos - 1];
+
+        ret[pos..pos + 4].copy_from_slice(&len.to_be_bytes());
+        pos += 4;
+
+        ret[pos..pos + len].copy_from_slice(arg.as_bytes());
+        pos += len;
+    }
+
+    ret.to_vec()
+}

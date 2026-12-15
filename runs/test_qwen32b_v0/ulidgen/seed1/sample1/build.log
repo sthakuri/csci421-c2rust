@@ -1,0 +1,69 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/ulidgen_s1_c1)
+error[E0432]: unresolved import `rand`
+ --> src/ulid.rs:3:5
+  |
+3 | use rand::{Rng, thread_rng};
+  |     ^^^^ use of unresolved module or unlinked crate `rand`
+  |
+  = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+  --> src/ulidgen.rs:13:13
+   |
+12 |         match arg {
+   |               --- this expression has type `&&str`
+13 |             "-n" => {
+   |             ^^^^ expected `&&str`, found `&str`
+   |
+   = note: expected reference `&&_`
+              found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+   |
+12 |         match *arg {
+   |               +
+
+error[E0308]: mismatched types
+  --> src/ulidgen.rs:20:13
+   |
+12 |         match arg {
+   |               --- this expression has type `&&str`
+...
+20 |             "-t" => {
+   |             ^^^^ expected `&&str`, found `&str`
+   |
+   = note: expected reference `&&_`
+              found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+   |
+12 |         match *arg {
+   |               +
+
+error[E0433]: cannot find module or crate `ulidgen` in this scope
+  --> src/ulidgen.rs:36:13
+   |
+36 |             ulidgen::ulidgen_r(&mut ulid);
+   |             ^^^^^^^ use of unresolved module or unlinked crate `ulidgen`
+   |
+help: to make use of source file src/ulidgen.rs, use `mod ulidgen` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod ulidgen;
+   |
+
+error[E0433]: cannot find module or crate `ulidgen` in this scope
+  --> src/ulidgen.rs:42:13
+   |
+42 |             ulidgen::ulidgen_r(&mut ulid);
+   |             ^^^^^^^ use of unresolved module or unlinked crate `ulidgen`
+   |
+help: to make use of source file src/ulidgen.rs, use `mod ulidgen` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod ulidgen;
+   |
+
+Some errors have detailed explanations: E0308, E0432, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `ulidgen` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib test) due to 5 previous errors

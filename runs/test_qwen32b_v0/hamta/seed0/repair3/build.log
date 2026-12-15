@@ -1,0 +1,31 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hamta_s0_r3)
+error: generic parameters may not be used in const operations
+   --> src/hamta.rs:290:81
+    |
+290 |     hamt_fnv1_hash(&(key as *const T as *const u8) as &[u8; std::mem::size_of::<T>()])
+    |                                                                                 ^ cannot perform const operation using `T`
+    |
+    = note: type parameters may not be used in const expressions
+
+error[E0507]: cannot move out of a mutable reference
+   --> src/hamta.rs:256:13
+    |
+256 |             self.root.as_mut().unwrap().hamt_node_destroy();
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ ------------------- value moved due to this method call
+    |             |
+    |             move occurs because value has type `HamtNode<T, U>`, which does not implement the `Copy` trait
+    |
+note: `hamta::HamtNode::<T, U>::hamt_node_destroy` takes ownership of the receiver `self`, which moves value
+   --> src/hamta.rs:137:30
+    |
+137 |     pub fn hamt_node_destroy(self) {
+    |                              ^^^^
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+256 |             <HamtNode<T, U> as Clone>::clone(&self.root.as_mut().unwrap()).hamt_node_destroy();
+    |             ++++++++++++++++++++++++++++++++++                           +
+
+For more information about this error, try `rustc --explain E0507`.
+error: could not compile `hamta` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib test) due to 2 previous errors

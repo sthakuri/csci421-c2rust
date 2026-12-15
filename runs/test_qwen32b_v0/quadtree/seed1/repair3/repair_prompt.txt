@@ -1,0 +1,108 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:74:25
+   |
+74 |                 if self.node_contains_(nw, point) {
+   |                         ^^^^^^^^^^^^^^ -- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:62:12
+   |
+62 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+74 -                 if self.node_contains_(nw, point) {
+74 +                 if self.node_contains_(point) {
+   |
+
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:79:25
+   |
+79 |                 if self.node_contains_(ne, point) {
+   |                         ^^^^^^^^^^^^^^ -- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:62:12
+   |
+62 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+79 -                 if self.node_contains_(ne, point) {
+79 +                 if self.node_contains_(point) {
+   |
+
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:84:25
+   |
+84 |                 if self.node_contains_(sw, point) {
+   |                         ^^^^^^^^^^^^^^ -- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:62:12
+   |
+62 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+84 -                 if self.node_contains_(sw, point) {
+84 +                 if self.node_contains_(point) {
+   |
+
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:89:25
+   |
+89 |                 if self.node_contains_(se, point) {
+   |                         ^^^^^^^^^^^^^^ -- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:62:12
+   |
+62 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+89 -                 if self.node_contains_(se, point) {
+89 +                 if self.node_contains_(point) {
+   |
+
+
+error[E0599]: no method named `unwrap` found for mutable reference `&mut QuadtreeNode<T>` in the current scope
+   --> src/quadtree.rs:216:52
+    |
+216 |                     self.insert_(quadrant.as_mut().unwrap(), point, key)
+    |                                                    ^^^^^^ method not found in `&mut QuadtreeNode<T>`
+
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+   --> src/quadtree.rs:233:17
+    |
+232 |             if let Some(ref mut root) = self.root {
+    |                         ------------ first mutable borrow occurs here
+233 |                 self.reset_node_(root);
+    |                 ^^^^             ---- first borrow later used here
+    |                 |
+    |                 second mutable borrow occurs here
+
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+   --> src/quadtree.rs:248:24
+    |
+246 |             if let Some(ref mut root) = self.root {
+    |                         ------------ first mutable borrow occurs here
+247 |                 if root.node_contains_(&point) {
+248 |                     if self.insert_(root, point, Some(key)) {
+    |                        ^^^^         ---- first borrow later used here
+    |                        |
+    |                        second mutable borrow occurs here
+
+Some errors have detailed explanations: E0061, E0499, E0599.
+For more information about an error, try `rustc --explain E0061`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

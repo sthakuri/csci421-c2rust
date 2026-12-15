@@ -1,0 +1,247 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: expected one of `!`, `.`, `::`, `;`, `?`, `else`, `{`, or an operator, found `then`
+  --> src/base64.rs:11:35
+   |
+11 |         let octet_a = i + 1 < len then input[i] else 0;
+   |                                   ^^^^ expected one of 8 possible tokens
+   |
+help: there is a keyword `let` with a similar name
+   |
+11 -         let octet_a = i + 1 < len then input[i] else 0;
+11 +         let octet_a = i + 1 < let then input[i] else 0;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+ --> src/cipher.rs:8:5
+  |
+8 |     add(&mut state, &w[0..(4 * NB)]);
+  |     ^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::keys::add;
+  |
+
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:10:9
+   |
+10 |         sub(&mut state);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:11:9
+   |
+11 |         shift(&mut state);
+   |         ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+
+error[E0425]: cannot find function `columns` in this scope
+  --> src/cipher.rs:12:9
+   |
+12 |         columns(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::matrix::columns;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:13:9
+   |
+13 |         add(&mut state, &w[round * (4 * NB)..((round + 1) * 4 * NB)]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:15:5
+   |
+15 |     sub(&mut state);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:16:5
+   |
+16 |     shift(&mut state);
+   |     ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:17:5
+   |
+17 |     add(&mut state, &w[NR * (4 * NB)..((NR + 1) * 4 * NB)]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:28:5
+   |
+28 |     add(&mut state, &w[NR * (4 * NB)..((NR + 1) * 4 * NB)]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:30:9
+   |
+30 |         inv_shift(&mut state);
+   |         ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:31:9
+   |
+31 |         inv_sub(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:32:9
+   |
+32 |         add(&mut state, &w[round * (4 * NB)..((round + 1) * 4 * NB)]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `inv_columns` in this scope
+  --> src/cipher.rs:33:9
+   |
+33 |         inv_columns(&mut state);
+   |         ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::matrix::inv_columns;
+   |
+
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:35:5
+   |
+35 |     inv_shift(&mut state);
+   |     ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:36:5
+   |
+36 |     inv_sub(&mut state);
+   |     ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:37:5
+   |
+37 |     add(&mut state, &w[0..(4 * NB)]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `sbox` in this scope
+  --> src/keys.rs:32:42
+   |
+32 |             new_w[4..8].copy_from_slice(&sbox(&prev_w[4..8]));
+   |                                          ^^^^ not found in this scope
+
+
+error[E0308]: mismatched types
+    --> src/keys.rs:33:42
+     |
+  33 |             new_w[8..12].copy_from_slice(prev_w[8..12]);
+     |                          --------------- ^^^^^^^^^^^^^ expected `&[u8]`, found `[u8]`
+     |                          |
+     |                          arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:4337:18
+     |
+4337 |     pub const fn copy_from_slice(&mut self, src: &[T])
+     |                  ^^^^^^^^^^^^^^^
+help: consider borrowing here
+     |
+  33 |             new_w[8..12].copy_from_slice(&prev_w[8..12]);
+     |                                          +
+
+
+error[E0308]: mismatched types
+    --> src/keys.rs:34:43
+     |
+  34 |             new_w[12..16].copy_from_slice(prev_w[12..16]);
+     |                           --------------- ^^^^^^^^^^^^^^ expected `&[u8]`, found `[u8]`
+     |                           |
+     |                           arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

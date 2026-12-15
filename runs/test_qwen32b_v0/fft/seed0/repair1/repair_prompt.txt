@@ -1,0 +1,142 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0608]: cannot index into a value of type `&mut FftComplex`
+   --> src/fft.rs:162:22
+    |
+162 |         let mut t = p[half];
+    |                      ^^^^^^
+
+
+error[E0608]: cannot index into a value of type `&mut FftComplex`
+   --> src/fft.rs:163:22
+    |
+163 |         let mut u = p[0];
+    |                      ^^^
+
+
+error[E0608]: cannot index into a value of type `&mut FftComplex`
+   --> src/fft.rs:164:10
+    |
+164 |         p[0] = u.add(&t);
+    |          ^^^
+
+
+error[E0608]: cannot index into a value of type `&mut FftComplex`
+   --> src/fft.rs:165:10
+    |
+165 |         p[half] = u.sub(&t);
+    |          ^^^^^^
+
+
+error[E0308]: mismatched types
+   --> src/fft.rs:167:17
+    |
+159 |     let mut p = begin;
+    |                 ----- expected due to this value
+...
+167 |             p = (p as *mut FftComplex).add(step);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut FftComplex`, found `*mut FftComplex`
+    |
+    = note: expected mutable reference `&mut FftComplex`
+                     found raw pointer `*mut FftComplex`
+
+
+error[E0608]: cannot index into a value of type `&mut FftComplex`
+   --> src/fft.rs:171:24
+    |
+171 |         t = root.mul(&p[half + 1]);
+    |                        ^^^^^^^^^^
+
+
+error[E0608]: cannot index into a value of type `&mut FftComplex`
+   --> src/fft.rs:172:14
+    |
+172 |         u = p[1];
+    |              ^^^
+
+
+error[E0608]: cannot index into a value of type `&mut FftComplex`
+   --> src/fft.rs:173:10
+    |
+173 |         p[1] = u.add(&t);
+    |          ^^^
+
+
+error[E0608]: cannot index into a value of type `&mut FftComplex`
+   --> src/fft.rs:174:10
+    |
+174 |         p[half + 1] = u.sub(&t);
+    |          ^^^^^^^^^^
+
+
+error[E0608]: cannot index into a value of type `&mut FftComplex`
+   --> src/fft.rs:177:28
+    |
+177 |             t = root.mul(&p[i + half]);
+    |                            ^^^^^^^^^^
+
+
+error[E0608]: cannot index into a value of type `&mut FftComplex`
+   --> src/fft.rs:178:18
+    |
+178 |             u = p[i];
+    |                  ^^^
+
+
+error[E0608]: cannot index into a value of type `&mut FftComplex`
+   --> src/fft.rs:179:14
+    |
+179 |             p[i] = u.add(&t);
+    |              ^^^
+
+
+error[E0608]: cannot index into a value of type `&mut FftComplex`
+   --> src/fft.rs:180:14
+    |
+180 |             p[i + half] = u.sub(&t);
+    |              ^^^^^^^^^^
+
+
+error[E0308]: mismatched types
+   --> src/fft.rs:182:13
+    |
+159 |     let mut p = begin;
+    |                 ----- expected due to this value
+...
+182 |         p = (p as *mut FftComplex).add(step);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut FftComplex`, found `*mut FftComplex`
+    |
+    = note: expected mutable reference `&mut FftComplex`
+                     found raw pointer `*mut FftComplex`
+
+
+error[E0499]: cannot borrow `x[_]` as mutable more than once at a time
+   --> src/fft.rs:115:15
+    |
+114 |     let begin = &mut x[0];
+    |                 --------- first mutable borrow occurs here
+115 |     let end = &mut x[x.len()];
+    |               ^^^^^^^^^^^^^^^ second mutable borrow occurs here
+116 |
+117 |     butterfly(begin, end, 2);
+    |               ----- first borrow later used here
+    |
+    = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices
+
+
+error[E0502]: cannot borrow `*x` as immutable because it is also borrowed as mutable
+   --> src/fft.rs:115:22
+    |
+114 |     let begin = &mut x[0];
+    |                 --------- mutable borrow occurs here
+115 |     let end = &mut x[x.len()];
+    |                      ^ immutable borrow occurs here
+116 |
+117 |     butterfly(begin, end, 2);
+    |               ----- mutable borrow later used here
+
+Some errors have detailed explanations: E0308, E0499, E0502, E0608.
+For more information about an error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

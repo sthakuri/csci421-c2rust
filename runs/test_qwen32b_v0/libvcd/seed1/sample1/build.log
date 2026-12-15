@@ -1,0 +1,29 @@
+   Compiling libvcd v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/libvcd_s1_c1)
+error[E0599]: no method named `as_str` found for struct `Peekable<I>` in the current scope
+  --> src/vcd.rs:71:46
+   |
+71 |                 parse_instruction(&mut chars.as_str(), &mut vcd, &mut state)?;
+   |                                              ^^^^^^ method not found in `Peekable<Chars<'_>>`
+
+error[E0599]: no method named `as_str` found for struct `Peekable<I>` in the current scope
+  --> src/vcd.rs:74:64
+   |
+74 |                 current_timestamp = parse_timestamp(&mut chars.as_str())?;
+   |                                                                ^^^^^^ method not found in `Peekable<Chars<'_>>`
+
+error[E0599]: no method named `as_str` found for struct `Peekable<I>` in the current scope
+  --> src/vcd.rs:77:49
+   |
+77 |                     parse_assignment(&mut chars.as_str(), &mut vcd, &current_timestamp)?;
+   |                                                 ^^^^^^ method not found in `Peekable<Chars<'_>>`
+
+error[E0599]: no method named `as_u32` found for type `char` in the current scope
+   --> src/vcd.rs:211:36
+    |
+211 |         let id = s.chars().next()?.as_u32() - b'!' as u32;
+    |                                    ^^^^^^ method not found in `char`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `libvcd` (lib test) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libvcd` (lib) due to 4 previous errors

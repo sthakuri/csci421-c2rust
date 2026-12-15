@@ -1,0 +1,92 @@
+   Compiling chtrie v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/chtrie_s0_c2)
+error[E0277]: the trait bound `Box<ChtrieEdge>: Clone` is not satisfied
+    --> src/chtrie.rs:38:24
+     |
+  38 |             etab: vec![None; ecap],
+     |                   -----^^^^-------
+     |                   |    |
+     |                   |    the trait `Clone` is not implemented for `Box<ChtrieEdge>`
+     |                   required by a bound introduced by this call
+     |
+     = note: required for `Box<ChtrieEdge>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<ChtrieEdge>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  38 |             etab: vec![&None; ecap],
+     |                        +
+
+error[E0308]: mismatched types
+  --> src/chtrie.rs:51:20
+   |
+51 |             if let Some(edge) = edge {
+   |                    ^^^^^^^^^^   ---- this expression has type `&mut Box<ChtrieEdge>`
+   |                    |
+   |                    expected `Box<ChtrieEdge>`, found `Option<_>`
+   |
+   = note: expected struct `Box<ChtrieEdge>`
+                found enum `Option<_>`
+
+error[E0614]: type `i32` cannot be dereferenced
+  --> src/chtrie.rs:67:57
+   |
+67 |             to: if self.idxptr != 0 { self.idxptr -= 1; *self.idxptr } else { self.idxmax += 1 },
+   |                                                         ^^^^^^^^^^^^ can't be dereferenced
+
+error[E0308]: mismatched types
+  --> src/chtrie.rs:67:79
+   |
+67 |             to: if self.idxptr != 0 { self.idxptr -= 1; *self.idxptr } else { self.idxmax += 1 },
+   |                                                                               ^^^^^^^^^^^^^^^^ expected `i32`, found `()`
+
+error[E0599]: no method named `push_front` found for enum `Option<T>` in the current scope
+  --> src/chtrie.rs:69:22
+   |
+69 |         self.etab[h].push_front(Some(p));
+   |                      ^^^^^^^^^^ method not found in `Option<Box<ChtrieEdge>>`
+
+error[E0599]: no method named `front` found for enum `Option<T>` in the current scope
+  --> src/chtrie.rs:70:22
+   |
+70 |         self.etab[h].front().unwrap().as_ref().unwrap().to
+   |                      ^^^^^ method not found in `Option<Box<ChtrieEdge>>`
+
+error[E0308]: mismatched types
+  --> src/chtrie.rs:77:20
+   |
+77 |             if let Some(edge) = edge {
+   |                    ^^^^^^^^^^   ---- this expression has type `&mut Box<ChtrieEdge>`
+   |                    |
+   |                    expected `Box<ChtrieEdge>`, found `Option<_>`
+   |
+   = note: expected struct `Box<ChtrieEdge>`
+                found enum `Option<_>`
+
+error[E0599]: no method named `push_back` found for type `i32` in the current scope
+  --> src/chtrie.rs:84:33
+   |
+84 |                     self.idxptr.push_back(edge.to);
+   |                                 ^^^^^^^^^ method not found in `i32`
+
+error[E0599]: no method named `pop_front` found for mutable reference `&mut Option<Box<ChtrieEdge>>` in the current scope
+  --> src/chtrie.rs:94:50
+   |
+94 |             while let Some(mut edge) = edge_list.pop_front() {
+   |                                                  ^^^^^^^^^ method not found in `&mut Option<Box<ChtrieEdge>>`
+
+error[E0599]: no method named `extend` found for mutable reference `&mut Option<Box<ChtrieEdge>>` in the current scope
+  --> src/chtrie.rs:95:27
+   |
+95 |                 edge_list.extend(edge.next.take());
+   |                           ^^^^^^ method not found in `&mut Option<Box<ChtrieEdge>>`
+
+Some errors have detailed explanations: E0277, E0308, E0599, E0614.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `chtrie` (lib) due to 10 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `chtrie` (lib test) due to 10 previous errors

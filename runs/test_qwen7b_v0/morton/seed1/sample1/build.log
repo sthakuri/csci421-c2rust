@@ -1,0 +1,16 @@
+   Compiling morton v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/morton_s1_c1)
+error[E0432]: unresolved import `morton::morton::morton`
+ --> src/bin/test.rs:1:22
+  |
+1 | use morton::morton::{morton, unmortoner};
+  |                      ^^^^^^ no `morton` in `morton`
+  |
+help: a similar name exists in the module
+  |
+1 - use morton::morton::{morton, unmortoner};
+1 + use morton::morton::{Morton, unmortoner};
+  |
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `morton` (bin "test" test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

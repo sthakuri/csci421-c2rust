@@ -1,0 +1,58 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen32b_v0/proj/amp_s0_c2/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/amp_s0_c2)
+error[E0308]: mismatched types
+  --> src/amp.rs:73:34
+   |
+73 |     buf[0] = (AMP_VERSION << 4 | argv.len() as u8) as u8;
+   |                                  ^^^^^^^^^^^^^^^^ expected `i16`, found `u8`
+
+error[E0277]: no implementation for `i16 | u8`
+   --> src/amp.rs:73:32
+    |
+ 73 |     buf[0] = (AMP_VERSION << 4 | argv.len() as u8) as u8;
+    |                                ^ no implementation for `i16 | u8`
+    |
+    = help: the trait `BitOr<u8>` is not implemented for `i16`
+help: the following other types implement trait `BitOr<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:278:9
+    |
+278 |         const impl BitOr for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ `i16` implements `BitOr`
+...
+291 | bitor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------ in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i16` implements `BitOr<i16>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i16` implements `BitOr<&i16>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i16` implements `BitOr`
+    = note: this error originates in the macro `bitor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0506]: cannot assign to `self.buf` because it is borrowed
+  --> src/amp.rs:47:9
+   |
+36 |     pub fn decode_arg(&mut self) -> &str {
+   |                       - let's call the lifetime of this reference `'1`
+...
+46 |         let arg = &self.buf[4..4 + len as usize];
+   |                    -------- `self.buf` is borrowed here
+47 |         self.buf = self.buf[4 + len as usize..].to_vec();
+   |         ^^^^^^^^ `self.buf` is assigned to here but it was already borrowed
+48 |
+49 |         str::from_utf8(arg).unwrap_or("")
+   |         --------------------------------- returning this value requires that `self.buf` is borrowed for `'1`
+
+Some errors have detailed explanations: E0277, E0308, E0506.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `amp` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (lib test) due to 3 previous errors

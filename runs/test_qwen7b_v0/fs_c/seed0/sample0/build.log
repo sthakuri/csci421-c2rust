@@ -1,0 +1,176 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/fs_c_s0_c0)
+error[E0425]: cannot find function `create_dir_with` in module `fs`
+    --> src/fs.rs:152:9
+     |
+ 152 |     fs::create_dir_with(path, PermissionsExt::from_mode(mode))?;
+     |         ^^^^^^^^^^^^^^^ not found in `fs`
+     |
+note: similarly named function `create_dir_all` defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/fs.rs:3388:1
+     |
+3388 | pub fn create_dir_all<P: AsRef<Path>>(path: P) -> io::Result<()> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+     |
+ 152 -     fs::create_dir_with(path, PermissionsExt::from_mode(mode))?;
+ 152 +     fs::create_dir_all(path, PermissionsExt::from_mode(mode))?;
+     |
+
+error[E0308]: mismatched types
+  --> src/fs.rs:93:5
+   |
+92 | pub fn fs_size(path: &str) -> Result<u64> {
+   |                               ----------- expected `Result<u64, std::io::Error>` because of return type
+93 |     fs::metadata(path)?.len()
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<u64, Error>`, found `u64`
+   |
+   = note: expected enum `Result<u64, std::io::Error>`
+              found type `u64`
+help: try wrapping the expression in `Ok`
+   |
+93 |     Ok(fs::metadata(path)?.len())
+   |     +++                         +
+
+error[E0308]: mismatched types
+  --> src/fs.rs:98:5
+   |
+96 | pub fn fs_fsize(fd: &OwnedFd) -> Result<u64> {
+   |                                  ----------- expected `Result<u64, std::io::Error>` because of return type
+97 |     let file = unsafe { File::from_raw_fd(fd.as_raw_fd()) };
+98 |     file.metadata()?.len()
+   |     ^^^^^^^^^^^^^^^^^^^^^^ expected `Result<u64, Error>`, found `u64`
+   |
+   = note: expected enum `Result<u64, std::io::Error>`
+              found type `u64`
+help: try wrapping the expression in `Ok`
+   |
+98 |     Ok(file.metadata()?.len())
+   |     +++                      +
+
+error[E0599]: no method named `read_to_end` found for struct `File` in the current scope
+   --> src/fs.rs:104:10
+    |
+104 |     file.read_to_end(&mut buffer)?;
+    |          ^^^^^^^^^^^ method not found in `File`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:290:8
+    |
+290 |     fn read_to_end(&mut self, buf: &mut Vec<u8>) -> Result<usize> {
+    |        ----------- the method is available for `File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_to_end` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0599]: no method named `read_exact` found for struct `File` in the current scope
+   --> src/fs.rs:111:10
+    |
+111 |     file.read_exact(&mut buffer)?;
+    |          ^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `read_at` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:61:5
+    |
+ 61 |     fn read_at(&self, buf: &mut [u8], offset: u64) -> io::Result<usize>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0599]: no method named `read_to_end` found for struct `File` in the current scope
+   --> src/fs.rs:118:10
+    |
+118 |     file.read_to_end(&mut buffer)?;
+    |          ^^^^^^^^^^^ method not found in `File`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:290:8
+    |
+290 |     fn read_to_end(&mut self, buf: &mut Vec<u8>) -> Result<usize> {
+    |        ----------- the method is available for `File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_to_end` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0599]: no method named `read_exact` found for struct `File` in the current scope
+   --> src/fs.rs:125:10
+    |
+125 |     file.read_exact(&mut buffer)?;
+    |          ^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `read_at` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:61:5
+    |
+ 61 |     fn read_at(&self, buf: &mut [u8], offset: u64) -> io::Result<usize>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0599]: no method named `write_all` found for struct `File` in the current scope
+   --> src/fs.rs:141:10
+    |
+141 |     file.write_all(data)?;
+    |          ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:214:8
+    |
+214 |     fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
+    |        --------- the method is available for `File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `write_all_at` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:342:5
+    |
+342 |     fn write_all_at(&self, mut buf: &[u8], mut offset: u64) -> io::Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Write` which provides `write_all` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+
+error[E0599]: no method named `write_all` found for struct `File` in the current scope
+   --> src/fs.rs:147:10
+    |
+147 |     file.write_all(&data[..len as usize])?;
+    |          ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:214:8
+    |
+214 |     fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
+    |        --------- the method is available for `File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `write_all_at` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:342:5
+    |
+342 |     fn write_all_at(&self, mut buf: &[u8], mut offset: u64) -> io::Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Write` which provides `write_all` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+
+Some errors have detailed explanations: E0308, E0425, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `fs-c` (lib test) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib) due to 9 previous errors

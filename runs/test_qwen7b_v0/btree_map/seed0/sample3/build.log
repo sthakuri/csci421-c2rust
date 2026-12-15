@@ -1,0 +1,188 @@
+   Compiling btree_map v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/btree_map_s0_c3)
+error[E0425]: cannot find type `c_void` in this scope
+   --> src/btree.rs:245:44
+    |
+245 |         libc::free(ptr as *const T as *mut c_void);
+    |                                            ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+  1 + use std::ffi::c_void;
+    |
+  1 + use std::os::raw::c_void;
+    |
+  1 + use core::ffi::c_void;
+    |
+
+error[E0308]: mismatched types
+   --> src/btree.rs:72:30
+    |
+ 72 |             self.node = Some(Node::delete_node(node, calc_key_hash(key, key_len), key.clone(), key_len));
+    |                         ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arc<Node>`, found `Option<Arc<Node>>`
+    |                         |
+    |                         arguments to this enum variant are incorrect
+    |
+    = note: expected struct `Arc<_>`
+                 found enum `Option<Arc<_>>`
+help: the type constructed contains `Option<Arc<Node>>` due to the type of the argument passed
+   --> src/btree.rs:72:25
+    |
+ 72 |             self.node = Some(Node::delete_node(node, calc_key_hash(key, key_len), key.clone(), key_len));
+    |                         ^^^^^--------------------------------------------------------------------------^
+    |                              |
+    |                              this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider using `Option::expect` to unwrap the `Option<Arc<Node>>` value, panicking if the value is an `Option::None`
+    |
+ 72 |             self.node = Some(Node::delete_node(node, calc_key_hash(key, key_len), key.clone(), key_len).expect("REASON"));
+    |                                                                                                        +++++++++++++++++
+
+error[E0599]: no method named `find_value` found for reference `&Arc<Node>` in the current scope
+  --> src/btree.rs:86:18
+   |
+86 |             node.find_value(calc_key_hash(key, key_len), key.clone(), key_len)
+   |                  ^^^^^^^^^^ method not found in `&Arc<Node>`
+
+error[E0308]: mismatched types
+    --> src/btree.rs:145:30
+     |
+ 145 |         drop(Arc::try_unwrap(self).ok());
+     |              --------------- ^^^^ expected `Arc<_, _>`, found `&mut Node`
+     |              |
+     |              arguments to this function are incorrect
+     |
+     = note:         expected struct `Arc<_, _>`
+             found mutable reference `&mut Node`
+note: associated function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:1058:12
+     |
+1058 |     pub fn try_unwrap(this: Self) -> Result<T, Self> {
+     |            ^^^^^^^^^^
+help: call `Into::into` on this expression to convert `&mut Node` into `Arc<_, _>`
+     |
+ 145 |         drop(Arc::try_unwrap(self.into()).ok());
+     |                                  +++++++
+
+error[E0308]: mismatched types
+   --> src/btree.rs:176:38
+    |
+176 |                 return Some(Arc::new(left));
+    |                             -------- ^^^^ expected `Node`, found `Arc<Node>`
+    |                             |
+    |                             arguments to this function are incorrect
+    |
+    = note: expected struct `Node`
+               found struct `Arc<Node>`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:444:12
+    |
+444 |     pub fn new(data: T) -> Arc<T> {
+    |            ^^^
+
+error[E0308]: mismatched types
+   --> src/btree.rs:181:38
+    |
+181 |                 return Some(Arc::new(right));
+    |                             -------- ^^^^^ expected `Node`, found `Arc<Node>`
+    |                             |
+    |                             arguments to this function are incorrect
+    |
+    = note: expected struct `Node`
+               found struct `Arc<Node>`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:444:12
+    |
+444 |     pub fn new(data: T) -> Arc<T> {
+    |            ^^^
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/btree.rs:237:19
+    |
+237 |         let ptr = libc::calloc(size, std::mem::size_of::<T>()) as *mut T;
+    |                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/btree.rs:245:9
+    |
+245 |         libc::free(ptr as *const T as *mut c_void);
+    |         ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:51:13
+   |
+51 |             node.add_node(n_node);
+   |             ^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:94:13
+   |
+94 |             node.free_node();
+   |             ^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:124:13
+    |
+124 |             self.child_right.as_mut().unwrap().add_node(n_node);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0507]: cannot move out of an `Arc`
+   --> src/btree.rs:127:30
+    |
+127 |                 self.value = n_node.value;
+    |                              ^^^^^^^^^^^^ move occurs because value has type `Value`, which does not implement the `Copy` trait
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+127 |                 self.value = n_node.value.clone();
+    |                                          ++++++++
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:135:9
+    |
+135 |         self.child_left.as_mut().unwrap().add_node(n_node);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0382]: the type `Arc` does not implement `Copy`
+   --> src/btree.rs:135:52
+    |
+118 |     pub fn add_node(&mut self, n_node: Arc<Node>) {
+    |                                ------ this move could be avoided by cloning the original `Arc`, which is inexpensive
+...
+124 |             self.child_right.as_mut().unwrap().add_node(n_node);
+    |                                                         ------ value moved here
+...
+135 |         self.child_left.as_mut().unwrap().add_node(n_node);
+    |                                                    ^^^^^^ value used here after move
+    |
+    = note: consider using `Arc::clone`
+note: consider changing this parameter type in method `add_node` to borrow instead if owning the value isn't necessary
+   --> src/btree.rs:118:40
+    |
+118 |     pub fn add_node(&mut self, n_node: Arc<Node>) {
+    |            -------- in this method     ^^^^^^^^^ this parameter takes ownership of the value
+help: clone the value to increment its reference count
+    |
+124 |             self.child_right.as_mut().unwrap().add_node(n_node.clone());
+    |                                                               ++++++++
+
+Some errors have detailed explanations: E0308, E0382, E0425, E0433, E0507, E0596, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `btree_map` (lib) due to 14 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `btree_map` (lib test) due to 14 previous errors

@@ -1,0 +1,111 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rect_pack_h_s1_c2)
+error[E0599]: no method named `then_with` found for type `i32` in the current scope
+  --> src/rect_pack.rs:77:62
+   |
+77 |                     let diff = (a.w.max(a.h) - b.w.max(b.h)).then_with(|| a.w.min(a.h) - b.w.min(b.h));
+   |                                                              ^^^^^^^^^ method not found in `i32`
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:92:88
+    |
+ 92 |                 } else if let Some(new_node) = root.as_mut().and_then(|root| root.grow(rect, max_w, max_h)) {
+    |                                                                                   ---- ^^^^ expected `&Rect`, found `Rect`
+    |                                                                                   |
+    |                                                                                   arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/rect_pack.rs:195:8
+    |
+195 |     fn grow(&mut self, rect: &Rect, max_w: i32, max_h: i32) -> Option<&BinNode> {
+    |        ^^^^            -----------
+help: consider borrowing here
+    |
+ 92 |                 } else if let Some(new_node) = root.as_mut().and_then(|root| root.grow(&rect, max_w, max_h)) {
+    |                                                                                        +
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:175:41
+    |
+175 |         self.down.as_mut().and_then(|d| d.split(rect.w, rect.h))
+    |                                         ^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<_>`, found `&BinNode`
+    |
+    = note:   expected enum `Option<_>`
+            found reference `&BinNode`
+help: try wrapping the expression in `Some`
+    |
+175 |         self.down.as_mut().and_then(|d| Some(d.split(rect.w, rect.h)))
+    |                                         +++++                       +
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:191:42
+    |
+191 |         self.right.as_mut().and_then(|r| r.split(rect.w, rect.h))
+    |                                          ^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<_>`, found `&BinNode`
+    |
+    = note:   expected enum `Option<_>`
+            found reference `&BinNode`
+help: try wrapping the expression in `Some`
+    |
+191 |         self.right.as_mut().and_then(|r| Some(r.split(rect.w, rect.h)))
+    |                                          +++++                       +
+
+error[E0507]: cannot move out of `self.right` which is behind a shared reference
+    --> src/rect_pack.rs:146:13
+     |
+ 146 |             self.right.and_then(|r| r.find(w, h)).or_else(|| self.down.as_ref().and_then(|d| d.find(w, h)))
+     |             ^^^^^^^^^^ -------------------------- `self.right` moved due to this method call
+     |             |
+     |             move occurs because `self.right` has type `Option<Box<BinNode>>`, which does not implement the `Copy` trait
+     |
+note: `std::option::Option::<T>::and_then` takes ownership of the receiver `self`, which moves `self.right`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1539:33
+     |
+1539 |     pub const fn and_then<U, F>(self, f: F) -> Option<U>
+     |                                 ^^^^
+note: if `BinNode` implemented `Clone`, you could clone the value
+    --> src/rect_pack.rs:119:1
+     |
+ 119 | struct BinNode {
+     | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+ 146 |             self.right.and_then(|r| r.find(w, h)).or_else(|| self.down.as_ref().and_then(|d| d.find(w, h)))
+     |             ---------- you could clone this value
+help: consider calling `.as_ref()` to borrow the value's contents
+     |
+ 146 |             self.right.as_ref().and_then(|r| r.find(w, h)).or_else(|| self.down.as_ref().and_then(|d| d.find(w, h)))
+     |                       +++++++++
+help: consider calling `.as_mut()` to mutably borrow the value's contents
+     |
+ 146 |             self.right.as_mut().and_then(|r| r.find(w, h)).or_else(|| self.down.as_ref().and_then(|d| d.find(w, h)))
+     |                       +++++++++
+help: you could `clone` the value and consume it, if the `BinNode: Clone` trait bound could be satisfied
+     |
+ 146 |             <Option<Box<BinNode>> as Clone>::clone(&self.right).and_then(|r| r.find(w, h)).or_else(|| self.down.as_ref().and_then(|d| d.find(w, h)))
+     |             ++++++++++++++++++++++++++++++++++++++++          +
+
+error[E0515]: cannot return value referencing local data `*r`
+   --> src/rect_pack.rs:146:37
+    |
+146 |             self.right.and_then(|r| r.find(w, h)).or_else(|| self.down.as_ref().and_then(|d| d.find(w, h)))
+    |                                     -^^^^^^^^^^^
+    |                                     |
+    |                                     returns a value referencing data owned by the current function
+    |                                     `*r` is borrowed here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+   --> src/rect_pack.rs:198:37
+    |
+195 |     fn grow(&mut self, rect: &Rect, max_w: i32, max_h: i32) -> Option<&BinNode> {
+    |             - let's call the lifetime of this reference `'1`
+196 |         if let Some(grown) = self.grow_right(rect, max_w, max_h) {
+    |                              ---- first mutable borrow occurs here
+197 |             return Some(grown);
+    |                    ----------- returning this value requires that `*self` is borrowed for `'1`
+198 |         } else if let Some(grown) = self.grow_down(rect, max_w, max_h) {
+    |                                     ^^^^ second mutable borrow occurs here
+
+Some errors have detailed explanations: E0308, E0499, E0507, E0515, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rect_pack_h` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib) due to 7 previous errors

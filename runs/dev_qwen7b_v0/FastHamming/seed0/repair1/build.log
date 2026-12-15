@@ -1,0 +1,136 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/FastHamming_s0_r1)
+error[E0277]: the `?` operator can only be used on `Option`s, not `Result`s, in a function that returns `Option`
+  --> src/fast_hamming.rs:43:37
+   |
+37 | pub fn hecc_decode(input: &[u8]) -> Option<Vec<u8>> {
+   | --------------------------------------------------- this function returns an `Option`
+...
+43 |     decode_block(input, &mut output)?;
+   |                                     ^ use `.ok()?` if you want to discard the `Result<!, ()>` error information
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+  --> src/fast_hamming.rs:55:13
+   |
+55 |         if !hecc_decode_impl(input, output)? {
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `bool`
+   |
+   = help: the nightly-only, unstable trait `Try` is not implemented for `bool`
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+  --> src/fast_hamming.rs:63:13
+   |
+63 |         if !hecc_decode_impl(input, &mut decoded_block)? {
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `bool`
+   |
+   = help: the nightly-only, unstable trait `Try` is not implemented for `bool`
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+  --> src/fast_hamming.rs:83:24
+   |
+83 |             p2 ^= data.parity();
+   |                        ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+  --> src/fast_hamming.rs:95:24
+   |
+95 |             p2 ^= data.parity();
+   |                        ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+   --> src/fast_hamming.rs:123:24
+    |
+123 |             p2 ^= data.parity();
+    |                        ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+   --> src/fast_hamming.rs:135:24
+    |
+135 |             p2 ^= data.parity();
+    |                        ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+   --> src/fast_hamming.rs:142:47
+    |
+142 |         p2 ^= (input[input.len() - 1] & 0x7F).parity();
+    |                                               ^^^^^^ method not found in `u8`
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:149:39
+    |
+149 |             let error_location = p1 - p1.trailing_zeros() - 2;
+    |                                       ^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+
+error[E0277]: cannot subtract `u32` from `u8`
+   --> src/fast_hamming.rs:149:37
+    |
+149 |             let error_location = p1 - p1.trailing_zeros() - 2;
+    |                                     ^ no implementation for `u8 - u32`
+    |
+    = help: the trait `Sub<u32>` is not implemented for `u8`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Sub<u8>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Sub<&u8>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the type `[u8]` cannot be indexed by `u8`
+   --> src/fast_hamming.rs:152:20
+    |
+152 |             output[pm] ^= 1 << p2;
+    |                    ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `[u8]` to implement `Index<u8>`
+
+error[E0384]: cannot assign to immutable argument `input`
+  --> src/fast_hamming.rs:24:9
+   |
+24 |         input = &input[15..];
+   |         ^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+10 | fn encode_block(mut input: &[u8], output: &mut Vec<u8>) {
+   |                 +++
+
+error[E0384]: cannot assign to immutable argument `x`
+   --> src/fast_hamming.rs:172:13
+    |
+172 |             x >>= bit;
+    |             ^^^^^^^^^ cannot assign to immutable argument
+    |
+help: consider making this binding mutable
+    |
+160 | pub fn log2uint8(mut x: u8) -> u8 {
+    |                  +++
+
+Some errors have detailed explanations: E0277, E0308, E0384, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `FastHamming` (lib test) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib) due to 13 previous errors

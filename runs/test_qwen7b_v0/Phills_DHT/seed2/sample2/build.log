@@ -1,0 +1,148 @@
+   Compiling Phills_DHT v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Phills_DHT_s2_c2)
+error[E0277]: the trait bound `T: Clone` is not satisfied
+    --> src/dht.rs:13:24
+     |
+  13 |             hash_table.resize(0, None);
+     |                        ^^^^^^ the trait `Clone` is not implemented for `T`
+     |
+     = note: required for `Option<T>` to implement `Clone`
+note: required by a bound in `Vec::<T, A>::resize`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3498:9
+     |
+3498 | impl<T: Clone, A: Allocator> Vec<T, A> {
+     |         ^^^^^ required by this bound in `Vec::<T, A>::resize`
+...
+3528 |     pub fn resize(&mut self, new_len: usize, value: T) {
+     |
+help: consider restricting type parameter `T` with trait `Clone`
+     |
+  10 |     impl <T: std::clone::Clone> HASHTABLE<T> {
+     |            +++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/dht.rs:35:61
+   |
+35 |                         let absolute_position = (i as u32 + self.lower_bound) as usize;
+   |                                                             ^^^^^^^^^^^^^^^^ expected `u32`, found `i32`
+
+error[E0277]: cannot add `i32` to `u32`
+   --> src/dht.rs:35:59
+    |
+ 35 |                         let absolute_position = (i as u32 + self.lower_bound) as usize;
+    |                                                           ^ no implementation for `u32 + i32`
+    |
+    = help: the trait `Add<i32>` is not implemented for `u32`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Add<u32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Add<&u32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `Option<_>: Clone` is not satisfied
+    --> src/dht.rs:27:43
+     |
+  27 |             let mut new_hash_table = vec![None; new_size];
+     |                                      -----^^^^-----------
+     |                                      |    |
+     |                                      |    the trait `Clone` is not implemented for `Option<_>`
+     |                                      required by a bound introduced by this call
+     |
+     = note: required for `Option<T>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  27 |             let mut new_hash_table = vec![&None; new_size];
+     |                                           +
+
+error[E0308]: mismatched types
+  --> src/dht.rs:73:42
+   |
+73 |             &self.hash_table[(location - self.lower_bound) as usize]
+   |                                          ^^^^^^^^^^^^^^^^ expected `u32`, found `i32`
+
+error[E0277]: cannot subtract `i32` from `u32`
+   --> src/dht.rs:73:40
+    |
+ 73 |             &self.hash_table[(location - self.lower_bound) as usize]
+    |                                        ^ no implementation for `u32 - i32`
+    |
+    = help: the trait `Sub<i32>` is not implemented for `u32`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub<u32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub<&u32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/dht.rs:80:41
+   |
+80 |             self.hash_table[(location - self.lower_bound) as usize] = Some(data);
+   |                                         ^^^^^^^^^^^^^^^^ expected `u32`, found `i32`
+
+error[E0277]: cannot subtract `i32` from `u32`
+   --> src/dht.rs:80:39
+    |
+ 80 |             self.hash_table[(location - self.lower_bound) as usize] = Some(data);
+    |                                       ^ no implementation for `u32 - i32`
+    |
+    = help: the trait `Sub<i32>` is not implemented for `u32`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub<u32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub<&u32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Phills_DHT` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Phills_DHT` (lib test) due to 8 previous errors

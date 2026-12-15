@@ -1,0 +1,132 @@
+   Compiling libc v0.2.171
+   Compiling cfg-if v1.0.0
+   Compiling bitflags v1.3.2
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s2_r2)
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/coroutine.rs:39:17
+   |
+39 | ...   ptr::copy_nonoverlapping(self.stack.as_ptr().offset(STACK_SIZE as isize - coroutine.size), stack.as_mut_ptr(), coroutine.size ...
+   |       ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+39 -                 ptr::copy_nonoverlapping(self.stack.as_ptr().offset(STACK_SIZE as isize - coroutine.size), stack.as_mut_ptr(), coroutine.size as usize);
+39 +                 str::copy_nonoverlapping(self.stack.as_ptr().offset(STACK_SIZE as isize - coroutine.size), stack.as_mut_ptr(), coroutine.size as usize);
+   |
+help: consider importing this module
+   |
+ 1 + use std::ptr;
+   |
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/coroutine.rs:44:17
+   |
+44 | ...   ptr::copy_nonoverlapping(self.stack.as_ptr().offset(STACK_SIZE as isize - coroutine.size), coroutine.stack.as_mut().unwrap().a...
+   |       ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+44 -                 ptr::copy_nonoverlapping(self.stack.as_ptr().offset(STACK_SIZE as isize - coroutine.size), coroutine.stack.as_mut().unwrap().as_mut_ptr(), coroutine.size as usize);
+44 +                 str::copy_nonoverlapping(self.stack.as_ptr().offset(STACK_SIZE as isize - coroutine.size), coroutine.stack.as_mut().unwrap().as_mut_ptr(), coroutine.size as usize);
+   |
+help: consider importing this module
+   |
+ 1 + use std::ptr;
+   |
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/coroutine.rs:52:17
+   |
+52 | ...   ptr::copy_nonoverlapping(stack.as_ptr(), self.stack.as_mut_ptr().offset(STACK_SIZE as isize - coroutine.size), coroutine.size ...
+   |       ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+52 -                 ptr::copy_nonoverlapping(stack.as_ptr(), self.stack.as_mut_ptr().offset(STACK_SIZE as isize - coroutine.size), coroutine.size as usize);
+52 +                 str::copy_nonoverlapping(stack.as_ptr(), self.stack.as_mut_ptr().offset(STACK_SIZE as isize - coroutine.size), coroutine.size as usize);
+   |
+help: consider importing this module
+   |
+ 1 + use std::ptr;
+   |
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:64:18
+     |
+  64 |         co: vec![None; DEFAULT_COROUTINE],
+     |             -----^^^^--------------------
+     |             |    |
+     |             |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |             required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  64 |         co: vec![&None; DEFAULT_COROUTINE],
+     |                  +
+
+error[E0596]: cannot borrow `coroutine.stack` as mutable, as it is behind a `&` reference
+  --> src/coroutine.rs:71:34
+   |
+71 |             if let Some(stack) = coroutine.stack.take() {
+   |                                  ^^^^^^^^^^^^^^^ `coroutine` is a `&` reference, so it cannot be borrowed as mutable
+
+error[E0499]: cannot borrow `*schedule` as mutable more than once at a time
+   --> src/coroutine.rs:117:34
+    |
+111 |     if let Some(ref mut coroutine) = schedule.co[id as usize] {
+    |                                      ----------- first mutable borrow occurs here
+...
+117 |                 (coroutine.func)(schedule, &mut *coroutine.data);
+    |                                  ^^^^^^^^  -------------------- first borrow later used here
+    |                                  |
+    |                                  second mutable borrow occurs here
+
+error[E0502]: cannot borrow `*schedule` as immutable because it is also borrowed as mutable
+   --> src/coroutine.rs:124:17
+    |
+111 |     if let Some(ref mut coroutine) = schedule.co[id as usize] {
+    |                                      ----------- mutable borrow occurs here
+...
+124 |                 schedule.restore_stack(coroutine);
+    |                 ^^^^^^^^               --------- mutable borrow later used here
+    |                 |
+    |                 immutable borrow occurs here
+
+error[E0499]: cannot borrow `*schedule` as mutable more than once at a time
+   --> src/coroutine.rs:128:34
+    |
+111 |     if let Some(ref mut coroutine) = schedule.co[id as usize] {
+    |                                      ----------- first mutable borrow occurs here
+...
+128 |                 (coroutine.func)(schedule, &mut *coroutine.data);
+    |                                  ^^^^^^^^  -------------------- first borrow later used here
+    |                                  |
+    |                                  second mutable borrow occurs here
+
+error[E0499]: cannot borrow `*schedule` as mutable more than once at a time
+   --> src/coroutine.rs:144:9
+    |
+142 |     if let Some(ref mut coroutine) = schedule.co[id as usize] {
+    |                                      ----------- first mutable borrow occurs here
+143 |         coroutine.size = STACK_SIZE as isize - coroutine.stack.as_ref().map_or(0, |s| s.len() as isize);
+144 |         schedule.save_stack(coroutine);
+    |         ^^^^^^^^            --------- first borrow later used here
+    |         |
+    |         second mutable borrow occurs here
+
+Some errors have detailed explanations: E0277, E0433, E0499, E0502, E0596.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `coroutine` (lib) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...

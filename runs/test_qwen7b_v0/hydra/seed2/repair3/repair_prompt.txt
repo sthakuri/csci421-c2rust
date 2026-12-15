@@ -1,0 +1,125 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: multiple unused formatting arguments
+   --> src/hydra.rs:177:92
+    |
+176 |                 "{}{} {}➔{} {}+{:width$}{},",
+    |                 ---------------------------- multiple missing formatting specifiers
+177 |                 YELLOW, child_cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, BLUE, max_line_width, child_cmd.name, COLOR_OFF
+    |                                                                                            ^^^^^^^^^^^^^^  ^^^^^^^^^ argument never used
+    |                                                                                            |
+    |                                                                                            argument never used
+    |
+    = note: consider adding 2 format specifiers
+
+
+error: multiple unused formatting arguments
+   --> src/hydra.rs:182:70
+    |
+181 |                 "{}{} {}➔{}   {:width$}",
+    |                 ------------------------ multiple missing formatting specifiers
+182 |                 YELLOW, child_cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, max_line_width, child_cmd.name
+    |                                                                      ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^ argument never used
+    |                                                                      |
+    |                                                                      argument never used
+    |
+    = note: consider adding 2 format specifiers
+
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:127:24
+    |
+127 |     let mut settings = termios::Termios::from_fd(0).unwrap();
+    |                        ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+
+error[E0277]: can't compare `[u8]` with `u8`
+   --> src/hydra.rs:34:38
+    |
+ 34 |     while !file.is_empty() && **file != b',' && **file != b'\n' && **file != 0 {
+    |                                      ^^ no implementation for `[u8] == u8`
+    |
+    = help: the trait `PartialEq<u8>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0277]: can't compare `[u8]` with `u8`
+   --> src/hydra.rs:34:56
+    |
+ 34 |     while !file.is_empty() && **file != b',' && **file != b'\n' && **file != 0 {
+    |                                                        ^^ no implementation for `[u8] == u8`
+    |
+    = help: the trait `PartialEq<u8>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0277]: can't compare `[u8]` with `{integer}`
+   --> src/hydra.rs:34:75
+    |
+ 34 |     while !file.is_empty() && **file != b',' && **file != b'\n' && **file != 0 {
+    |                                                                           ^^ no implementation for `[u8] == {integer}`
+    |
+    = help: the trait `PartialEq<{integer}>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |        
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

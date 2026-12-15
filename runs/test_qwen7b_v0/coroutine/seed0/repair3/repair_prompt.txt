@@ -1,0 +1,144 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+   --> src/coroutine.rs:123:92
+    |
+123 |         if coro.inner.stack.is_some() && coro.inner.stack.as_ref().unwrap().len() as isize < top.offset_from(dummy as *const _) {
+    |                                                                                            ^ ---- interpreted as generic arguments
+    |                                                                                            |
+    |                                                                                            not interpreted as comparison
+    |
+help: try comparing the cast value
+    |
+123 |         if coro.inner.stack.is_some() && (coro.inner.stack.as_ref().unwrap().len() as isize) < top.offset_from(dummy as *const _) {
+    |                                          +                                                 +
+
+
+error[E0432]: unresolved imports `nix::unistd::getcontext`, `nix::unistd::makecontext`, `nix::unistd::swapcontext`, `nix::unistd::ucontext_t`
+ --> src/coroutine.rs:5:19
+  |
+5 | use nix::unistd::{getcontext, makecontext, swapcontext, ucontext_t};
+  |                   ^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^ no `ucontext_t` in `unistd`
+  |                   |           |            |
+  |                   |           |            no `swapcontext` in `unistd`
+  |                   |           no `makecontext` in `unistd`
+  |                   no `getcontext` in `unistd`
+
+
+error[E0308]: mismatched types
+  --> src/coroutine.rs:68:32
+   |
+68 |         let coro = schedule.co[id as usize].as_mut().unwrap();
+   |                                ^^^^^^^^^^^ expected `&i32`, found `usize`
+
+
+error[E0599]: no method named `as_mut` found for struct `coroutine::Coroutine` in the current scope
+   --> src/coroutine.rs:68:45
+    |
+ 40 | pub struct Coroutine {
+    | -------------------- method `as_mut` not found for this struct
+...
+ 68 |         let coro = schedule.co[id as usize].as_mut().unwrap();
+    |                                             ^^^^^^ method not found in `coroutine::Coroutine`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:375:8
+    |
+375 |     fn as_mut(&mut self) -> &mut T;
+    |        ------
+    |        |
+    |        the method is available for `Box<coroutine::Coroutine>` here
+    |        the method is available for `Box<&mut coroutine::Coroutine>` here
+    |        the method is available for `Box<&coroutine::Coroutine>` here
+    |
+help: one of the expressions' fields has a method of the same name
+    |
+ 68 |         let coro = schedule.co[id as usize].inner.stack.as_mut().unwrap();
+    |                                             ++++++++++++
+help: consider wrapping the receiver expression with the appropriate type
+    |
+ 68 |         let coro = Box::new(schedule.co[id as usize]).as_mut().unwrap();
+    |                    +++++++++                        +
+help: consider wrapping the receiver expression with the appropriate type
+    |
+ 68 |         let coro = Box::new(&mut schedule.co[id as usize]).as_mut().unwrap();
+    |                    +++++++++++++                         +
+help: consider wrapping the receiver expression with the appropriate type
+    |
+ 68 |         let coro = Box::new(&schedule.co[id as usize]).as_mut().unwrap();
+    |                    ++++++++++                        +
+
+
+error[E0308]: mismatched types
+  --> src/coroutine.rs:71:21
+   |
+71 |         schedule.co[id as usize] = None;
+   |                     ^^^^^^^^^^^ expected `&i32`, found `usize`
+
+
+error[E0308]: mismatched types
+  --> src/coroutine.rs:71:36
+   |
+71 |         schedule.co[id as usize] = None;
+   |         ------------------------   ^^^^ expected `Coroutine`, found `Option<_>`
+   |         |
+   |         expected due to the type of this binding
+   |
+   = note: expected struct `coroutine::Coroutine`
+                found enum `Option<_>`
+
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:103:19
+    |
+101 |             new_co.insert(k, v.clone());
+    |             ------           --------- this argument has type `&coroutine::Coroutine`...
+    |             |
+    |             ... which causes `new_co` to have type `HashMap<i32, &coroutine::Coroutine>`
+102 |         }
+103 |         self.co = new_co;
+    |         -------   ^^^^^^ expected `HashMap<i32, Coroutine>`, found `HashMap<i32, &Coroutine>`
+    |         |
+    |         expected due to the type of this binding
+    |
+    = note: expected struct `HashMap<_, Coroutine>`
+               found struct `HashMap<_, &Coroutine>`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:128:13
+    |
+128 |             libc::memcpy(coro.inner.stack.as_mut().unwrap().as_mut_ptr(), dummy as *const _ as *const _, coro.inner.size as usize);
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0609]: no field `ctx` on type `Box<CoroutineInner>`
+   --> src/coroutine.rs:159:40
+    |
+159 |             getcontext(&mut coro.inner.ctx);
+    |                                        ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `ctx` on type `Box<CoroutineInner>`
+   --> src/coroutine.rs:160:24
+    |
+160 |             coro.inner.ctx.uc_stack.ss_sp = schedule.stack.as_mut_ptr() as *mut c_void;
+    |                        ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `ctx` on type `Box<CoroutineInner>`
+   --> src/coroutine.rs:161:24
+    |
+161 |             coro.inner.ctx.uc_stack.ss_size = STACK_SIZE as size_t;
+    |                        ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,17 @@
+   Compiling bitset v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/bitset_s0_c1)
+error[E0599]: no method named `to_ne_bytes` found for type `bool` in the current scope
+  --> src/bitset.rs:99:35
+   |
+99 |         file.write_all(&self.flip.to_ne_bytes())?;
+   |                                   ^^^^^^^^^^^ method not found in `bool`
+
+error[E0599]: no associated function or constant named `from_ne_bytes` found for type `bool` in the current scope
+   --> src/bitset.rs:119:26
+    |
+119 |         let flip = bool::from_ne_bytes(flip_buf);
+    |                          ^^^^^^^^^^^^^ associated function or constant not found in `bool`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `bitset` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bitset` (lib test) due to 2 previous errors

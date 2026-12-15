@@ -1,0 +1,52 @@
+   Compiling btree_map v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/btree_map_s2_r3)
+error[E0596]: cannot borrow `left` as mutable, as it is not declared as mutable
+   --> src/btree.rs:150:102
+    |
+150 | ..._left.take().and_then(|left| Node::delete_node(&mut left, key_hash, key.clone(), key_len));
+    |                                                   ^^^^^^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+150 |             root_borrow.child_left = root_borrow.child_left.take().and_then(|mut left| Node::delete_node(&mut left, key_hash, key.clone(), key_len));
+    |                                                                              +++
+
+error[E0596]: cannot borrow `right` as mutable, as it is not declared as mutable
+   --> src/btree.rs:152:105
+    |
+152 | ...ght.take().and_then(|right| Node::delete_node(&mut right, key_hash, key.clone(), key_len));
+    |                                                  ^^^^^^^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+152 |             root_borrow.child_right = root_borrow.child_right.take().and_then(|mut right| Node::delete_node(&mut right, key_hash, key.clone(), key_len));
+    |                                                                                +++
+
+error[E0506]: cannot assign to `successor` because it is borrowed
+    --> src/btree.rs:165:21
+     |
+ 164 |                 while let Some(left) = successor.borrow().child_left.as_ref() {
+     |                                        ------------------
+     |                                        |
+     |                                        `successor` is borrowed here
+     |                                        a temporary with access to the borrow is created here ...
+ 165 |                     successor = left.clone();
+     |                     ^^^^^^^^^ `successor` is assigned to here but it was already borrowed
+ 166 |                 }
+     |                 - ... and the borrow might be used here, when that temporary is dropped and runs the destructor for type `Ref<'_, Node>`
+     |
+     = note: borrow occurs due to deref coercion to `RefCell<Node>`
+note: deref defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:2566:5
+     |
+2566 |     type Target = T;
+     |     ^^^^^^^^^^^
+help: consider adding semicolon after the expression so its temporaries are dropped sooner, before the local variables declared by the block are dropped
+     |
+ 166 |                 };
+     |                  +
+
+Some errors have detailed explanations: E0506, E0596.
+For more information about an error, try `rustc --explain E0506`.
+error: could not compile `btree_map` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `btree_map` (lib test) due to 3 previous errors

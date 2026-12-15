@@ -1,0 +1,45 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling Math_Library_in_C v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Math_Library_in_C_s0_r3)
+error[E0689]: can't call method `abs` on ambiguous numeric type `{float}`
+  --> src/castom_math.rs:79:15
+   |
+79 |     while cur.abs() > EPS_10 {
+   |               ^^^
+   |
+help: you must specify a type for this binding, like `f32`
+   |
+76 |     let mut cur: f32 = 1.0;
+   |                +++++
+
+error[E0599]: no method named `is_zero` found for type `f64` in the current scope
+   --> src/castom_math.rs:126:13
+    |
+126 |     if base.is_zero() && !exp.is_zero() {
+    |             ^^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `is_zero` found for type `f64` in the current scope
+   --> src/castom_math.rs:126:31
+    |
+126 |     if base.is_zero() && !exp.is_zero() {
+    |                               ^^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `is_zero` found for type `f64` in the current scope
+   --> src/castom_math.rs:130:55
+    |
+130 |     } else if base.is_sign_negative() && !exp.fract().is_zero() {
+    |                                                       ^^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `is_zero` found for type `f64` in the current scope
+   --> src/castom_math.rs:132:19
+    |
+132 |     } else if exp.is_zero() {
+    |                   ^^^^^^^ method not found in `f64`
+
+Some errors have detailed explanations: E0599, E0689.
+For more information about an error, try `rustc --explain E0599`.
+error: could not compile `Math_Library_in_C` (lib test) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Math_Library_in_C` (lib) due to 5 previous errors

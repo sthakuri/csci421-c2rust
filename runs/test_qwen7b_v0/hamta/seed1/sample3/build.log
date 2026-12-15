@@ -1,0 +1,485 @@
+e parameter `U`, found `Option<U>`
+   |                     |
+   |                     expected due to the type of this binding
+   |
+   = note: expected type parameter `U`
+                        found enum `Option<U>`
+
+error[E0599]: no method named `as_ref` found for type parameter `T` in the current scope
+  --> src/hamta.rs:66:57
+   |
+31 | impl<T, U> HamtNode<T, U> {
+   |      - method `as_ref` not found for this type parameter
+...
+66 |                     let original_hash = hash_fn(&kv.key.as_ref().unwrap());
+   |                                                         ^^^^^^ method not found in `T`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `as_ref`, perhaps you need to restrict type parameter `T` with it:
+   |
+31 | impl<T: AsRef</* T */>, U> HamtNode<T, U> {
+   |       ++++++++++++++++
+
+error[E0277]: the trait bound `HamtNode<_, _>: Clone` is not satisfied
+    --> src/hamta.rs:69:49
+     |
+  69 |                     let mut new_children = vec![HamtNode::Leaf(None); 1];
+     |                                            -----^^^^^^^^^^^^^^^^^^^^----
+     |                                            |    |
+     |                                            |    unsatisfied trait bound
+     |                                            required by a bound introduced by this call
+     |
+help: the trait `Clone` is not implemented for `HamtNode<_, _>`
+    --> src/hamta.rs:26:1
+     |
+  26 | enum HamtNode<T, U> {
+     | ^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:72:26
+   |
+72 |                     self.sub.bitmap = 1 << original_next_symbol;
+   |                          ^^^ unknown field
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:73:26
+   |
+73 |                     self.sub.children = new_children;
+   |                          ^^^ unknown field
+
+error[E0599]: the method `resize` exists for struct `Vec<HamtNode<T, U>>`, but its trait bounds were not satisfied
+  --> src/hamta.rs:88:39
+   |
+26 | enum HamtNode<T, U> {
+   | ------------------- doesn't satisfy `HamtNode<T, U>: Clone`
+...
+88 |                     sub_node.children.resize(child_index + 1, HamtNode::Leaf(None));
+   |                                       ^^^^^^
+   |
+   = note: the following trait bounds were not satisfied:
+           `HamtNode<T, U>: Clone`
+help: consider annotating `HamtNode<T, U>` with `#[derive(Clone)]`
+   |
+26 + #[derive(Clone)]
+27 | enum HamtNode<T, U> {
+   |
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:108:45
+    |
+107 |                 if let Some(conflicting_key_value) = child_conflicting_key_value {
+    |                             --------------------- expected due to the type of this binding
+108 |                     conflicting_key_value = Some(conflicting_key_value);
+    |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `KeyValue<T, U>`, found `Option<KeyValue<T, U>>`
+    |
+    = note: expected struct `KeyValue<_, _>`
+                 found enum `Option<KeyValue<_, _>>`
+
+error[E0599]: no method named `take` found for type parameter `T` in the current scope
+   --> src/hamta.rs:122:67
+    |
+ 31 | impl<T, U> HamtNode<T, U> {
+    |      - method `take` not found for this type parameter
+...
+122 |                     removed_key_value = Some(KeyValue::new(kv.key.take(), kv.value.take()));
+    |                                                                   ^^^^ method cannot be called on `T` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `T` with one of them:
+    |
+ 31 | impl<T: Iterator, U> HamtNode<T, U> {
+    |       ++++++++++
+ 31 | impl<T: std::io::Read, U> HamtNode<T, U> {
+    |       +++++++++++++++
+
+error[E0599]: no method named `take` found for type parameter `U` in the current scope
+   --> src/hamta.rs:122:84
+    |
+ 31 | impl<T, U> HamtNode<T, U> {
+    |         - method `take` not found for this type parameter
+...
+122 |                     removed_key_value = Some(KeyValue::new(kv.key.take(), kv.value.take()));
+    |                                                                                    ^^^^ method cannot be called on `U` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+    |
+ 31 | impl<T, U: Iterator> HamtNode<T, U> {
+    |          ++++++++++
+ 31 | impl<T, U: std::io::Read> HamtNode<T, U> {
+    |          +++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:133:28
+    |
+133 |                     if let Some(ref mut child_node) = sub_node.children[child_index] {
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^   ------------------------------ this expression has type `HamtNode<T, U>`
+    |                            |
+    |                            expected `HamtNode<T, U>`, found `Option<_>`
+    |
+    = note: expected enum `HamtNode<T, U>`
+               found enum `Option<_>`
+help: try wrapping the pattern in `hamta::HamtNode::Leaf`
+    |
+133 |                     if let hamta::HamtNode::Leaf(Some(ref mut child_node)) = sub_node.children[child_index] {
+    |                            ++++++++++++++++++++++                        +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:137:28
+    |
+137 |                     if let Some(ref mut child_node) = sub_node.children[child_index] {
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^   ------------------------------ this expression has type `HamtNode<T, U>`
+    |                            |
+    |                            expected `HamtNode<T, U>`, found `Option<_>`
+    |
+    = note: expected enum `HamtNode<T, U>`
+               found enum `Option<_>`
+help: try wrapping the pattern in `hamta::HamtNode::Leaf`
+    |
+137 |                     if let hamta::HamtNode::Leaf(Some(ref mut child_node)) = sub_node.children[child_index] {
+    |                            ++++++++++++++++++++++                        +
+
+error[E0599]: no method named `unwrap` found for enum `HamtNode<T, U>` in the current scope
+    --> src/hamta.rs:141:85
+     |
+  26 | enum HamtNode<T, U> {
+     | ------------------- method `unwrap` not found for this enum
+...
+ 141 |                             let first_child = sub_node.children.remove(child_index).unwrap();
+     |                                                                                     ^^^^^^ method not found in `HamtNode<T, U>`
+     |
+note: the method `unwrap` exists on the type `Option<KeyValue<T, U>>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1013:5
+     |
+1013 |     pub const fn unwrap(self) -> T {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:146:28
+    |
+146 |                     if let Some(ref mut child_node) = sub_node.children[child_index] {
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^   ------------------------------ this expression has type `HamtNode<T, U>`
+    |                            |
+    |                            expected `HamtNode<T, U>`, found `Option<_>`
+    |
+    = note: expected enum `HamtNode<T, U>`
+               found enum `Option<_>`
+help: try wrapping the pattern in `hamta::HamtNode::Leaf`
+    |
+146 |                     if let hamta::HamtNode::Leaf(Some(ref mut child_node)) = sub_node.children[child_index] {
+    |                            ++++++++++++++++++++++                        +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:178:57
+    |
+ 31 | impl<T, U> HamtNode<T, U> {
+    |      - found this type parameter
+...
+178 |                 println!("{{{}}} -> {{{}}}", str_fn_key(&kv.key), str_fn_val(&kv.value));
+    |                                              ---------- ^^^^^^^ expected `&&T`, found `&T`
+    |                                              |
+    |                                              arguments to this function are incorrect
+    |
+    = note: expected reference `&&_`
+               found reference `&_`
+help: consider borrowing here
+    |
+178 |                 println!("{{{}}} -> {{{}}}", str_fn_key(&&kv.key), str_fn_val(&kv.value));
+    |                                                         +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:178:78
+    |
+ 31 | impl<T, U> HamtNode<T, U> {
+    |         - found this type parameter
+...
+178 |                 println!("{{{}}} -> {{{}}}", str_fn_key(&kv.key), str_fn_val(&kv.value));
+    |                                                                   ---------- ^^^^^^^^^ expected `&&U`, found `&U`
+    |                                                                   |
+    |                                                                   arguments to this function are incorrect
+    |
+    = note: expected reference `&&_`
+               found reference `&_`
+help: consider borrowing here
+    |
+178 |                 println!("{{{}}} -> {{{}}}", str_fn_key(&kv.key), str_fn_val(&&kv.value));
+    |                                                                              +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:181:44
+    |
+181 |                 println!("{}", "{}".repeat(lvl * 2));
+    |                                     ------ ^^^^^^^ expected `usize`, found `i32`
+    |                                     |
+    |                                     arguments to this method are incorrect
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/str.rs:825:12
+    |
+825 |     pub fn repeat(&self, n: usize) -> String {
+    |            ^^^^^^
+help: you can convert an `i32` to a `usize` and panic if the converted value doesn't fit
+    |
+181 |                 println!("{}", "{}".repeat((lvl * 2).try_into().unwrap()));
+    |                                            +       +++++++++++++++++++++
+
+error[E0609]: no field `children` on type `&mut HamtNode<T, U>`
+   --> src/hamta.rs:204:17
+    |
+204 |         if self.children.len() <= child_index {
+    |                 ^^^^^^^^ unknown field
+
+error[E0609]: no field `children` on type `&mut HamtNode<T, U>`
+   --> src/hamta.rs:205:18
+    |
+205 |             self.children.resize(child_index + 1, HamtNode::Leaf(None));
+    |                  ^^^^^^^^ unknown field
+
+error[E0609]: no field `children` on type `&mut HamtNode<T, U>`
+   --> src/hamta.rs:208:48
+    |
+208 |         if let Some(ref mut child_node) = self.children[child_index] {
+    |                                                ^^^^^^^^ unknown field
+
+error[E0609]: no field `children` on type `&mut HamtNode<T, U>`
+   --> src/hamta.rs:223:22
+    |
+223 |                 self.children[child_index] = HamtNode::Leaf(None);
+    |                      ^^^^^^^^ unknown field
+
+error[E0609]: no field `children` on type `&mut HamtNode<T, U>`
+   --> src/hamta.rs:224:22
+    |
+224 |                 self.children[child_index].insert(key, value, hash_fn, equals_fn, conflicting_key_value);
+    |                      ^^^^^^^^ unknown field
+
+error[E0609]: no field `children` on type `&mut HamtNode<T, U>`
+   --> src/hamta.rs:227:18
+    |
+227 |             self.children[child_index] = HamtNode::Leaf(Some(KeyValue::new(key, value)));
+    |                  ^^^^^^^^ unknown field
+
+error[E0308]: arguments to this method are incorrect
+   --> src/hamta.rs:284:76
+    |
+263 | impl<T, U> Hamt<T, U> {
+    |      -  - expected this type parameter
+    |      |
+    |      expected this type parameter
+...
+284 |         let (changed, conflicting_key_value) = self.root.as_mut().unwrap().hamt_node_insert(
+    |                                                                            ^^^^^^^^^^^^^^^^
+    |
+note: expected type parameter `T`, found `&T`
+   --> src/hamta.rs:287:13
+    |
+287 |             key.clone(),
+    |             ^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `T` does not implement `Clone`, so `&T` was cloned instead
+   --> src/hamta.rs:287:13
+    |
+287 |             key.clone(),
+    |             ^^^
+help: the return type of this call is `&T` due to the type of the argument passed
+   --> src/hamta.rs:284:48
+    |
+284 |           let (changed, conflicting_key_value) = self.root.as_mut().unwrap().hamt_node_insert(
+    |  ________________________________________________^
+285 | |             hash,
+286 | |             0,
+287 | |             key.clone(),
+    | |             ----------- this argument influences the return type of `hamt_node_insert`
+...   |
+290 | |             self.equals_fn,
+291 | |         );
+    | |_________^
+note: expected type parameter `U`, found `&U`
+   --> src/hamta.rs:288:13
+    |
+288 |             value.clone(),
+    |             ^^^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `U` does not implement `Clone`, so `&U` was cloned instead
+   --> src/hamta.rs:288:13
+    |
+288 |             value.clone(),
+    |             ^^^^^
+help: the return type of this call is `&U` due to the type of the argument passed
+   --> src/hamta.rs:284:48
+    |
+284 |           let (changed, conflicting_key_value) = self.root.as_mut().unwrap().hamt_node_insert(
+    |  ________________________________________________^
+285 | |             hash,
+286 | |             0,
+287 | |             key.clone(),
+288 | |             value.clone(),
+    | |             ------------- this argument influences the return type of `hamt_node_insert`
+289 | |             self.hash_fn,
+290 | |             self.equals_fn,
+291 | |         );
+    | |_________^
+note: method defined here
+   --> src/hamta.rs:46:12
+    |
+ 46 |     pub fn hamt_node_insert(
+    |            ^^^^^^^^^^^^^^^^
+...
+ 50 |         key: T,
+    |         ------
+ 51 |         value: U,
+    |         --------
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:294:31
+    |
+263 | impl<T, U> Hamt<T, U> {
+    |      - found this type parameter
+...
+294 |             conflict_kv.key = conflicting_key_value.key;
+    |             ---------------   ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&T`, found type parameter `T`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note:   expected reference `&_`
+            found type parameter `_`
+help: consider borrowing here
+    |
+294 |             conflict_kv.key = &conflicting_key_value.key;
+    |                               +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:295:33
+    |
+263 | impl<T, U> Hamt<T, U> {
+    |         - found this type parameter
+...
+295 |             conflict_kv.value = conflicting_key_value.value;
+    |             -----------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&U`, found type parameter `U`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note:   expected reference `&_`
+            found type parameter `_`
+help: consider borrowing here
+    |
+295 |             conflict_kv.value = &conflicting_key_value.value;
+    |                                 +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:314:30
+    |
+263 | impl<T, U> Hamt<T, U> {
+    |      - found this type parameter
+...
+314 |             removed_kv.key = self.root.as_mut().unwrap().hamt_node_remove(hash, 0, key, self.equals_fn).unwrap().key;
+    |             --------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&T`, found type parameter `T`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note:   expected reference `&_`
+            found type parameter `_`
+help: consider borrowing here
+    |
+314 |             removed_kv.key = &self.root.as_mut().unwrap().hamt_node_remove(hash, 0, key, self.equals_fn).unwrap().key;
+    |                              +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:315:32
+    |
+263 | impl<T, U> Hamt<T, U> {
+    |         - found this type parameter
+...
+315 |             removed_kv.value = self.root.as_mut().unwrap().hamt_node_remove(hash, 0, key, self.equals_fn).unwrap().value;
+    |             ----------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&U`, found type parameter `U`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note:   expected reference `&_`
+            found type parameter `_`
+help: consider borrowing here
+    |
+315 |             removed_kv.value = &self.root.as_mut().unwrap().hamt_node_remove(hash, 0, key, self.equals_fn).unwrap().value;
+    |                                +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:322:30
+    |
+263 | impl<T, U> Hamt<T, U> {
+    |      - found this type parameter
+...
+322 |             removed_kv.key = removed.key;
+    |             --------------   ^^^^^^^^^^^ expected `&T`, found type parameter `T`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note:   expected reference `&_`
+            found type parameter `_`
+help: consider borrowing here
+    |
+322 |             removed_kv.key = &removed.key;
+    |                              +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:323:32
+    |
+263 | impl<T, U> Hamt<T, U> {
+    |         - found this type parameter
+...
+323 |             removed_kv.value = removed.value;
+    |             ----------------   ^^^^^^^^^^^^^ expected `&U`, found type parameter `U`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note:   expected reference `&_`
+            found type parameter `_`
+help: consider borrowing here
+    |
+323 |             removed_kv.value = &removed.value;
+    |                                +
+
+error[E0605]: non-primitive cast: `T` as `u32`
+   --> src/hamta.rs:351:5
+    |
+351 |     *key as u32
+    |     ^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:395:5
+    |
+385 | pub fn hamt_get_symbol(hash: u32, lvl: i32) -> i32 {
+    |                                                --- expected `i32` because of return type
+...
+395 |     symbol
+    |     ^^^^^^ expected `i32`, found `u32`
+    |
+help: you can convert a `u32` to an `i32` and panic if the converted value doesn't fit
+    |
+395 |     symbol.try_into().unwrap()
+    |           ++++++++++++++++++++
+
+error[E0507]: cannot move out of `self.root` as enum variant `Some` which is behind a shared reference
+   --> src/hamta.rs:338:29
+    |
+338 |         if let Some(root) = self.root {
+    |                     ----    ^^^^^^^^^
+    |                     |
+    |                     data moved here because `root` has type `Box<HamtNode<T, U>>`, which does not implement the `Copy` trait
+    |
+help: consider borrowing the pattern binding
+    |
+338 |         if let Some(ref root) = self.root {
+    |                     +++
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0507, E0599, E0605, E0609.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hamta` (lib test) due to 38 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib) due to 38 previous errors

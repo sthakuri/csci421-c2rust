@@ -1,0 +1,47 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hamta_s1_r3)
+error[E0277]: the `?` operator can only be used in a method that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> src/hamta.rs:204:31
+    |
+197 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<T, U>) -> bool {
+    |     ------------------------------------------------------------------------------- this function should return `Result` or `Option` to accept `?`
+...
+204 |             self.root.as_ref()?;
+    |                               ^ cannot use the `?` operator in a method that returns `bool`
+
+error[E0277]: the `?` operator can only be used in a method that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> src/hamta.rs:205:96
+    |
+197 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<T, U>) -> bool {
+    |     ------------------------------------------------------------------------------- this function should return `Result` or `Option` to accept `?`
+...
+205 |             let kv = self.root.as_ref().unwrap().hamt_node_search(hash, 0, key, self.equals_fn)?;
+    |                                                                                                ^ cannot use the `?` operator in a method that returns `bool`
+
+error[E0282]: type annotations needed
+   --> src/hamta.rs:240:25
+    |
+240 |     hamt_fnv1_hash(&key.into().to_le_bytes())
+    |                         ^^^^
+    |
+help: try using a fully qualified path to specify the expected types
+    |
+240 -     hamt_fnv1_hash(&key.into().to_le_bytes())
+240 +     hamt_fnv1_hash(&<&T as Into<T>>::into(key).to_le_bytes())
+    |
+
+error[E0594]: cannot assign to `*kv`, which is behind a `&` reference
+  --> src/hamta.rs:55:21
+   |
+55 |                     *kv = KeyValue { key, value };
+   |                     ^^^ `kv` is a `&` reference, so it cannot be written to
+   |
+help: consider changing this to be a mutable reference
+   |
+52 |             HamtNode::Leaf(Some(ref mut kv)) => {
+   |                                     +++
+
+Some errors have detailed explanations: E0277, E0282, E0594.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hamta` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib test) due to 4 previous errors

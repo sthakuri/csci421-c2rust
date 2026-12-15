@@ -1,0 +1,42 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s2_c1/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s2_c1)
+error: expected type, found `4`
+  --> src/amp.rs:56:45
+   |
+56 |     let mut buf = vec![AMP_VERSION as u8 << 4];
+   |                                             ^ expected type
+   |
+  ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/macros.rs:47:6
+   |
+47 |     ($elem:expr; $n:expr) => (
+   |      ---------- while parsing argument for this `expr` macro fragment
+
+error[E0308]: mismatched types
+  --> src/amp.rs:23:21
+   |
+23 |         self.argc = bytes[0] & 0x0F;
+   |         ---------   ^^^^^^^^^^^^^^^ expected `i16`, found `u8`
+   |         |
+   |         expected due to the type of this binding
+
+error[E0502]: cannot borrow `self.buf` as mutable because it is also borrowed as immutable
+  --> src/amp.rs:41:9
+   |
+32 |     pub fn decode_arg(&mut self) -> &str {
+   |                       - let's call the lifetime of this reference `'1`
+...
+40 |         let arg = std::str::from_utf8(&self.buf[4..4 + len as usize]).unwrap_or("");
+   |                                        -------- immutable borrow occurs here
+41 |         self.buf.drain(..(4 + len as usize));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+42 |         arg
+   |         --- returning this value requires that `self.buf` is borrowed for `'1`
+
+Some errors have detailed explanations: E0308, E0502.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `amp` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (lib test) due to 3 previous errors

@@ -1,0 +1,70 @@
+   Compiling c_string v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/c_string_s2_c1)
+error[E0308]: mismatched types
+   --> src/string_t.rs:111:78
+    |
+111 |         StringT::new_from_bytes(&c_str_to_rust(&CStr::from_ptr(rust_to_c_str(&str.bytes[start..end]))))
+    |                                                                ------------- ^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found `&[u8]`
+    |                                                                |
+    |                                                                arguments to this function are incorrect
+    |
+    = note: expected reference `&str`
+               found reference `&[u8]`
+note: function defined here
+   --> src/string_t.rs:24:4
+    |
+ 24 | fn rust_to_c_str(s: &str) -> *const c_char {
+    |    ^^^^^^^^^^^^^ -------
+
+error[E0308]: mismatched types
+   --> src/string_t.rs:115:35
+    |
+115 |         let c_str = rust_to_c_str(&str.bytes);
+    |                     ------------- ^^^^^^^^^^ expected `&str`, found `&Vec<u8>`
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected reference `&str`
+               found reference `&Vec<u8>`
+note: function defined here
+   --> src/string_t.rs:24:4
+    |
+ 24 | fn rust_to_c_str(s: &str) -> *const c_char {
+    |    ^^^^^^^^^^^^^ -------
+
+error[E0308]: mismatched types
+   --> src/string_t.rs:125:35
+    |
+125 |         let c_str = rust_to_c_str(&str.bytes);
+    |                     ------------- ^^^^^^^^^^ expected `&str`, found `&Vec<u8>`
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected reference `&str`
+               found reference `&Vec<u8>`
+note: function defined here
+   --> src/string_t.rs:24:4
+    |
+ 24 | fn rust_to_c_str(s: &str) -> *const c_char {
+    |    ^^^^^^^^^^^^^ -------
+
+error[E0382]: borrow of moved value: `bytes`
+   --> src/string_t.rs:144:19
+    |
+135 |         let mut bytes = Vec::new();
+    |             --------- move occurs because `bytes` has type `Vec<u8>`, which does not implement the `Copy` trait
+...
+143 |             bytes,
+    |             ----- value moved here
+144 |             size: bytes.len(),
+    |                   ^^^^^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+143 |             bytes: bytes.clone(),
+    |                  +++++++++++++++
+
+Some errors have detailed explanations: E0308, E0382.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c_string` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `c_string` (lib test) due to 4 previous errors

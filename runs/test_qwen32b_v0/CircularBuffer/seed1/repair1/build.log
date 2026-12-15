@@ -1,0 +1,40 @@
+   Compiling CircularBuffer v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/CircularBuffer_s1_r1)
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:99:57
+   |
+99 |         if self.tail_offset + 1 + writable_len as isize < self.size as isize {
+   |                                                         ^ ----- interpreted as generic arguments
+   |                                                         |
+   |                                                         not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+99 |         if self.tail_offset + 1 + (writable_len as isize) < self.size as isize {
+   |                                   +                     +
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+  --> src/circular_buffer.rs:27:9
+   |
+27 |         self.inter_read(length, data_out, false)
+   |         ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+26 |     pub fn read(&mut self, length: usize, data_out: &mut [u8]) -> usize {
+   |                  +++
+
+error[E0596]: cannot borrow `*src` as mutable, as it is behind a `&` reference
+  --> src/circular_buffer.rs:90:13
+   |
+90 |             src.copy_from_slice(&temp_src);
+   |             ^^^ `src` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+79 |     pub fn push(&mut self, src: &mut [u8], length: usize) {
+   |                                  +++
+
+For more information about this error, try `rustc --explain E0596`.
+error: could not compile `CircularBuffer` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `CircularBuffer` (lib test) due to 3 previous errors

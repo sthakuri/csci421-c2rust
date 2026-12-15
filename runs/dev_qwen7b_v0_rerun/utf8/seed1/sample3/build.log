@@ -1,0 +1,61 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s1_c3)
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/utf8.rs:67:13
+   |
+67 |             libc::free(self.str.as_ptr() as *mut _);
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: `CString` doesn't implement `std::fmt::Display`
+   --> src/utf8.rs:209:28
+    |
+209 |         str: owned_str.str.to_string(),
+    |                            ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ffi/c_str.rs:104:1
+    |
+104 | pub struct CStr {
+    | --------------- doesn't satisfy `CStr: ToString` or `CStr: std::fmt::Display`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/ffi/c_str.rs:109:1
+    |
+109 | pub struct CString {
+    | ------------------ doesn't satisfy `CString: ToString` or `CString: std::fmt::Display`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CString: std::fmt::Display`
+            which is required by `CString: ToString`
+            `CStr: std::fmt::Display`
+            which is required by `CStr: ToString`
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:266:16
+    |
+266 |         if let Some(_) = next_utf8_char(&mut iter).byte_len {
+    |                ^^^^^^^   ---------------------------------- this expression has type `u8`
+    |                |
+    |                expected `u8`, found `Option<_>`
+    |
+    = note: expected type `u8`
+               found enum `Option<_>`
+
+error[E0384]: cannot assign twice to immutable variable `i`
+   --> src/utf8.rs:249:13
+    |
+246 |     for (i, &byte) in bytes.iter().enumerate() {
+    |          - first assignment to `i`
+...
+249 |             i += 2;
+    |             ^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+246 |     for (mut i, &byte) in bytes.iter().enumerate() {
+    |          +++
+
+Some errors have detailed explanations: E0308, E0384, E0433, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `utf8` (lib test) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib) due to 4 previous errors

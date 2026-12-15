@@ -1,0 +1,76 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+   --> src/utf8.rs:262:45
+    |
+262 |     let byte_len = if is_utf8_char_boundary(curr_boundary) {
+    |                       --------------------- ^^^^^^^^^^^^^ expected `&[u8]`, found `&str`
+    |                       |
+    |                       arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&str`
+note: function defined here
+   --> src/utf8.rs:248:4
+    |
+248 | fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^ ------------
+
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:266:38
+    |
+266 |         while !is_utf8_char_boundary(&curr_boundary[i..]) {
+    |                --------------------- ^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&str`
+    |                |
+    |                arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&str`
+note: function defined here
+   --> src/utf8.rs:248:4
+    |
+248 | fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^ ------------
+
+
+error[E0596]: cannot borrow `buffer` as mutable, as it is not declared as mutable
+   --> src/utf8.rs:202:9
+    |
+202 |     let buffer = vec![0u8; worst_case_size];
+    |         ^^^^^^ not mutable
+...
+212 |             buffer.splice(buffer_offset..buffer_offset, bytes[offset..offset + char_len].to_vec());
+    |             ------ cannot borrow as mutable
+...
+216 |             buffer.splice(buffer_offset..buffer_offset + 3, vec![0xEF, 0xBF, 0xBD]);
+    |             ------ cannot borrow as mutable
+...
+222 |     buffer.push(0); // Null terminator
+    |     ------ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+202 |     let mut buffer = vec![0u8; worst_case_size];
+    |         +++
+
+
+error[E0384]: cannot assign twice to immutable variable `excl_end_byte_index`
+   --> src/utf8.rs:302:9
+    |
+296 |     let excl_end_byte_index = offset + byte_len;
+    |         ------------------- first assignment to `excl_end_byte_index`
+...
+302 |         excl_end_byte_index -= 1;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+296 |     let mut excl_end_byte_index = offset + byte_len;
+    |         +++
+
+Some errors have detailed explanations: E0308, E0384, E0596.
+For more information about an error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

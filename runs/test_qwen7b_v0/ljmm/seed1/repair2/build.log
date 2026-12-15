@@ -1,0 +1,14 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen7b_v0/proj/ljmm_s1_r2/src/bin/test_002.rs` found to be present in multiple build targets:
+  * `bin` target `test_002`
+  * `integration-test` target `test_002`
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen7b_v0/proj/ljmm_s1_r2/src/bin/test_001.rs` found to be present in multiple build targets:
+  * `bin` target `test_001`
+  * `integration-test` target `test_001`
+warning: `ljmm` (manifest) generated 2 warnings
+   Compiling ljmm v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ljmm_s1_r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/ljmm_s1_r2/debug/build/ljmm/cb0066761fd90053/out/ljmm-cb0066761fd90053)
+  Executable unittests src/bin/test_001.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/ljmm_s1_r2/debug/build/ljmm/c3b6f4f1054c486a/out/test_001-c3b6f4f1054c486a)
+  Executable unittests src/bin/test_002.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/ljmm_s1_r2/debug/build/ljmm/800ec178d80dec39/out/test_002-800ec178d80dec39)
+  Executable src/bin/test_001.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/ljmm_s1_r2/debug/build/ljmm/d03931fa655f2af7/out/test_001-d03931fa655f2af7)
+  Executable src/bin/test_002.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/ljmm_s1_r2/debug/build/ljmm/2ffe7642efd08505/out/test_002-2ffe7642efd08505)

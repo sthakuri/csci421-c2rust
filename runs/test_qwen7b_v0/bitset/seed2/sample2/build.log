@@ -1,0 +1,74 @@
+   Compiling bitset v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/bitset_s2_c2)
+error[E0308]: mismatched types
+  --> src/bitset.rs:76:27
+   |
+76 |             self.count -= (new_count - previous_count);
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u32`
+
+error[E0277]: cannot subtract-assign `u32` from `usize`
+   --> src/bitset.rs:76:24
+    |
+ 76 |             self.count -= (new_count - previous_count);
+    |                        ^^ no implementation for `usize -= u32`
+    |
+    = help: the trait `SubAssign<u32>` is not implemented for `usize`
+help: `usize` implements trait `SubAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SubAssign<&usize>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:857:9
+    |
+857 |         const impl SubAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SubAssign`
+...
+870 | sub_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `sub_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/bitset.rs:78:27
+   |
+78 |             self.count += (new_count - previous_count);
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u32`
+
+error[E0277]: cannot add-assign `u32` to `usize`
+   --> src/bitset.rs:78:24
+    |
+ 78 |             self.count += (new_count - previous_count);
+    |                        ^^ no implementation for `usize += u32`
+    |
+    = help: the trait `AddAssign<u32>` is not implemented for `usize`
+help: `usize` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&usize>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: no method named `to_ne_bytes` found for type `bool` in the current scope
+   --> src/bitset.rs:108:35
+    |
+108 |         file.write_all(&self.flip.to_ne_bytes())?;
+    |                                   ^^^^^^^^^^^ method not found in `bool`
+
+error[E0599]: no associated function or constant named `from_ne_bytes` found for type `bool` in the current scope
+   --> src/bitset.rs:123:26
+    |
+123 |         let flip = bool::from_ne_bytes(flip_bytes);
+    |                          ^^^^^^^^^^^^^ associated function or constant not found in `bool`
+
+Some errors have detailed explanations: E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `bitset` (lib test) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bitset` (lib) due to 6 previous errors

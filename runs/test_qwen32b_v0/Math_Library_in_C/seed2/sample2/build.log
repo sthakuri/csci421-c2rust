@@ -1,0 +1,73 @@
+   Compiling Math_Library_in_C v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/Math_Library_in_C_s2_c2)
+error[E0689]: can't call method `abs` on ambiguous numeric type `{float}`
+  --> src/castom_math.rs:66:15
+   |
+66 |     while cur.abs() > EPS_10 {
+   |               ^^^
+   |
+help: you must specify a type for this binding, like `f32`
+   |
+64 |     let mut cur: f32 = 1.0;
+   |                +++++
+
+error[E0277]: cannot divide `f64` by `{integer}`
+   --> src/castom_math.rs:181:23
+    |
+181 |         term *= x * x / ((2 * i + 3) * (2 * i + 2));
+    |                       ^ no implementation for `f64 / {integer}`
+    |
+    = help: the trait `Div<{integer}>` is not implemented for `f64`
+help: the following other types implement trait `Div<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:511:9
+    |
+511 |         const impl Div for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Div`
+...
+524 | div_impl_float! { f16 f32 f64 f128 }
+    | ------------------------------------ in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Div<f64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Div<&f64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Div`
+    = note: this error originates in the macro `div_impl_float` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: cannot divide `f64` by `{integer}`
+   --> src/castom_math.rs:192:24
+    |
+192 |         term *= -x * x / ((2 * i + 2) * (2 * i + 1));
+    |                        ^ no implementation for `f64 / {integer}`
+    |
+    = help: the trait `Div<{integer}>` is not implemented for `f64`
+help: the following other types implement trait `Div<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:511:9
+    |
+511 |         const impl Div for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Div`
+...
+524 | div_impl_float! { f16 f32 f64 f128 }
+    | ------------------------------------ in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Div<f64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Div<&f64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Div`
+    = note: this error originates in the macro `div_impl_float` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0689.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Math_Library_in_C` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Math_Library_in_C` (lib test) due to 3 previous errors

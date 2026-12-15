@@ -1,0 +1,131 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s0_c1)
+error[E0433]: cannot find `slice` in `std`
+ --> src/totp.rs:8:10
+  |
+8 |     std::slice::from_mut(&mut data).copy_from_slice(&counter.to_be_bytes());
+  |          ^^^^^ could not find `slice` in `std`
+  |
+help: consider importing one of these modules
+  |
+2 + use core::slice;
+  |
+2 + use ::std::slice;
+  |
+help: if you import `slice`, refer to it directly
+  |
+8 -     std::slice::from_mut(&mut data).copy_from_slice(&counter.to_be_bytes());
+8 +     slice::from_mut(&mut data).copy_from_slice(&counter.to_be_bytes());
+  |
+
+error[E0433]: cannot find `usize` in `std`
+  --> src/totp.rs:23:19
+   |
+23 |     if len > std::usize::MAX - 9 - 63 || cap < (len + 9 + 63) / 64 * 64 {
+   |                   ^^^^^ could not find `usize` in `std`
+   |
+help: consider importing one of these modules
+   |
+ 2 + use core::usize;
+   |
+ 2 + use ::std::usize;
+   |
+help: if you import `usize`, refer to it directly
+   |
+23 -     if len > std::usize::MAX - 9 - 63 || cap < (len + 9 + 63) / 64 * 64 {
+23 +     if len > usize::MAX - 9 - 63 || cap < (len + 9 + 63) / 64 * 64 {
+   |
+
+error[E0433]: cannot find `slice` in `std`
+  --> src/totp.rs:28:10
+   |
+28 |     std::slice::from_mut(&mut buf[len + 1..len + 9]).copy_from_slice(&counter_to_be_bytes(len as u64 * 8));
+   |          ^^^^^ could not find `slice` in `std`
+   |
+help: consider importing one of these modules
+   |
+ 2 + use core::slice;
+   |
+ 2 + use ::std::slice;
+   |
+help: if you import `slice`, refer to it directly
+   |
+28 -     std::slice::from_mut(&mut buf[len + 1..len + 9]).copy_from_slice(&counter_to_be_bytes(len as u64 * 8));
+28 +     slice::from_mut(&mut buf[len + 1..len + 9]).copy_from_slice(&counter_to_be_bytes(len as u64 * 8));
+   |
+
+error[E0433]: cannot find `slice` in `std`
+  --> src/totp.rs:37:44
+   |
+37 |             w[t] = u32::from_be_bytes(std::slice::from_ref(&buf[i * 64 + t * 4]));
+   |                                            ^^^^^ could not find `slice` in `std`
+   |
+help: consider importing one of these modules
+   |
+ 2 + use core::slice;
+   |
+ 2 + use ::std::slice;
+   |
+help: if you import `slice`, refer to it directly
+   |
+37 -             w[t] = u32::from_be_bytes(std::slice::from_ref(&buf[i * 64 + t * 4]));
+37 +             w[t] = u32::from_be_bytes(slice::from_ref(&buf[i * 64 + t * 4]));
+   |
+
+error[E0433]: cannot find `slice` in `std`
+   --> src/totp.rs:162:10
+    |
+162 |     std::slice::from_mut(&mut buf[64..64 + len]).copy_from_slice(data);
+    |          ^^^^^ could not find `slice` in `std`
+    |
+help: consider importing one of these modules
+    |
+  2 + use core::slice;
+    |
+  2 + use ::std::slice;
+    |
+help: if you import `slice`, refer to it directly
+    |
+162 -     std::slice::from_mut(&mut buf[64..64 + len]).copy_from_slice(data);
+162 +     slice::from_mut(&mut buf[64..64 + len]).copy_from_slice(data);
+    |
+
+error[E0433]: cannot find `slice` in `std`
+   --> src/totp.rs:168:10
+    |
+168 |     std::slice::from_mut(&mut buf[64..64 + 20]).copy_from_slice(hash);
+    |          ^^^^^ could not find `slice` in `std`
+    |
+help: consider importing one of these modules
+    |
+  2 + use core::slice;
+    |
+  2 + use ::std::slice;
+    |
+help: if you import `slice`, refer to it directly
+    |
+168 -     std::slice::from_mut(&mut buf[64..64 + 20]).copy_from_slice(hash);
+168 +     slice::from_mut(&mut buf[64..64 + 20]).copy_from_slice(hash);
+    |
+
+error[E0308]: mismatched types
+   --> src/totp.rs:178:33
+    |
+178 |   const KEY_CONSTANTS: [u32; 5] = [
+    |  ______________________--------___^
+    | |                      |
+    | |                      expected because of the type of the constant
+179 | |     0x5A827999, 0x6ED9EBA1, 0x8F1BBCDC, 0xCA62C1D6,
+180 | | ];
+    | |_^ expected an array with a size of 5, found one with a size of 4
+    |
+help: consider specifying the actual array length
+    |
+178 - const KEY_CONSTANTS: [u32; 5] = [
+178 + const KEY_CONSTANTS: [u32; 4] = [
+    |
+
+Some errors have detailed explanations: E0308, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `totp` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 7 previous errors

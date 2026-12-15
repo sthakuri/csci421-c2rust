@@ -1,0 +1,65 @@
+   Compiling libbase122 v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/libbase122_s0_c3)
+error[E0308]: mismatched types
+   --> src/base122.rs:231:5
+    |
+222 |   fn write_last_7(writer: &mut BitWriter, byte_val: u8, error: &mut Base122Error) -> Result<(), Base122Error> {
+    |                                                                                      ------------------------ expected `Result<(), Base122Error>` because of return type
+...
+231 | /     writer.write(nbits, byte_val).map_err(|e| {
+232 | |         error.message = e.message.clone();
+233 | |         e
+234 | |     })
+    | |______^ expected `Result<(), Base122Error>`, found `Result<usize, Base122Error>`
+    |
+    = note: expected enum `Result<(), _>`
+               found enum `Result<usize, _>`
+
+error[E0382]: borrow of moved value: `output`
+  --> src/base122.rs:90:25
+   |
+85 |     pub fn new(output: Option<&'a mut [u8]>, len: usize) -> Self {
+   |                ------ move occurs because `output` has type `Option<&mut [u8]>`, which does not implement the `Copy` trait
+86 |         BitWriter {
+87 |             output,
+   |             ------ value moved here
+...
+90 |             count_only: output.is_none(),
+   |                         ^^^^^^ value borrowed here after move
+
+error[E0507]: cannot move out of `self.output` as enum variant `Some` which is behind a mutable reference
+   --> src/base122.rs:115:35
+    |
+115 |             if let Some(output) = self.output {
+    |                         ------    ^^^^^^^^^^^
+    |                         |
+    |                         data moved here because `output` has type `&mut [u8]`, which does not implement the `Copy` trait
+    |
+help: consider borrowing the pattern binding
+    |
+115 |             if let Some(ref output) = self.output {
+    |                         +++
+
+error[E0382]: borrow of moved value: `output`
+   --> src/base122.rs:168:45
+    |
+166 | fn encode_internal(input: &[u8], mut output: Option<&mut [u8]>, out_written: &mut usize) -> Result<(), Base122Error> {
+    |                                  ---------- move occurs because `output` has type `Option<&mut [u8]>`, which does not implement the `Copy` trait
+167 |     let mut reader = BitReader::new(input);
+168 |     let mut writer = BitWriter::new(output, output.as_ref().map_or(0, |o| o.len()));
+    |                                     ------  ^^^^^^ value borrowed here after move
+    |                                     |
+    |                                     value moved here
+    |
+note: consider changing this parameter type in method `new` to borrow instead if owning the value isn't necessary
+   --> src/base122.rs:85:24
+    |
+ 85 |     pub fn new(output: Option<&'a mut [u8]>, len: usize) -> Self {
+    |            ---         ^^^^^^^^^^^^^^^^^^^^ this parameter takes ownership of the value
+    |            |
+    |            in this method
+
+Some errors have detailed explanations: E0308, E0382, E0507.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `libbase122` (lib test) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libbase122` (lib) due to 4 previous errors

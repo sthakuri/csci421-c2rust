@@ -1,0 +1,86 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s2_r3)
+error[E0433]: cannot find module or crate `mem` in this scope
+   --> src/coroutine.rs:124:35
+    |
+124 |                 let old_running = mem::replace(&mut schedule.running, -1);
+    |                                   ^^^ use of unresolved module or unlinked crate `mem`
+    |
+    = help: if you wanted to use a crate named `mem`, use `cargo add mem` to add it to your `Cargo.toml`
+help: consider importing this module
+    |
+  1 + use std::mem;
+    |
+
+error[E0433]: cannot find module or crate `mem` in this scope
+   --> src/coroutine.rs:135:35
+    |
+135 |                 let old_running = mem::replace(&mut schedule.running, -1);
+    |                                   ^^^ use of unresolved module or unlinked crate `mem`
+    |
+    = help: if you wanted to use a crate named `mem`, use `cargo add mem` to add it to your `Cargo.toml`
+help: consider importing this module
+    |
+  1 + use std::mem;
+    |
+
+error[E0277]: the trait bound `Option<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:74:18
+     |
+  74 |         co: vec![None; DEFAULT_COROUTINE],
+     |             -----^^^^--------------------
+     |             |    |
+     |             |    the trait `Clone` is not implemented for `Option<coroutine::Coroutine>`
+     |             required by a bound introduced by this call
+     |
+     = note: required for `Option<coroutine::Coroutine>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  74 |         co: vec![&None; DEFAULT_COROUTINE],
+     |                  +
+
+error[E0596]: cannot borrow `*self.stack` as mutable, as it is behind a `&` reference
+  --> src/coroutine.rs:60:21
+   |
+60 |                     self.stack.as_mut_ptr().offset((STACK_SIZE as isize - coroutine.size) as isize),
+   |                     ^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+55 |     fn restore_stack(&mut self, coroutine: &mut Coroutine) {
+   |                       +++
+
+error[E0596]: cannot borrow `schedule.co` as mutable, as `schedule` is not declared as mutable
+  --> src/coroutine.rs:79:29
+   |
+79 |     for coroutine_option in schedule.co.iter_mut() {
+   |                             ^^^^^^^^^^^ cannot borrow as mutable
+   |
+help: consider changing this to be mutable
+   |
+78 | pub fn coroutine_close(mut schedule: Box<Schedule>) {
+   |                        +++
+
+error[E0499]: cannot borrow `*schedule` as mutable more than once at a time
+   --> src/coroutine.rs:152:9
+    |
+150 |     if let Some(ref mut coroutine) = schedule.co[id as usize] {
+    |                                      ----------- first mutable borrow occurs here
+151 |         coroutine.size = STACK_SIZE as isize - coroutine.stack.as_ref().map_or(0, |s| s.len() as isize);
+152 |         schedule.save_stack(coroutine);
+    |         ^^^^^^^^            --------- first borrow later used here
+    |         |
+    |         second mutable borrow occurs here
+
+Some errors have detailed explanations: E0277, E0433, E0499, E0596.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `coroutine` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...

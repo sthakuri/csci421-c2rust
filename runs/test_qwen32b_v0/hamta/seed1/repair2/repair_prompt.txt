@@ -1,0 +1,132 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0689]: can't call method `count_ones` on ambiguous numeric type `{integer}`
+  --> src/hamta.rs:41:80
+   |
+41 |                     let child_position = sub_node.bitmap & ((1 << symbol) - 1).count_ones() as u32;
+   |                                                                                ^^^^^^^^^^
+
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:56:34
+    |
+ 56 |                     (false, Some(old_kv))
+    |                             ---- ^^^^^^ expected `KeyValue<T, U>`, found `&KeyValue<T, U>`
+    |                             |
+    |                             arguments to this enum variant are incorrect
+    |
+    = note: expected struct `KeyValue<_, _>`
+            found reference `&KeyValue<_, _>`
+note: `KeyValue<T, U>` does not implement `Clone`, so `&KeyValue<T, U>` was cloned instead
+   --> src/hamta.rs:54:34
+    |
+ 54 |                     let old_kv = kv.clone();
+    |                                  ^^
+help: `Clone` is not implemented because the some trait bounds could not be satisfied
+   --> src/hamta.rs:14:21
+    |
+ 13 | #[derive(Clone)]
+    |          ----- in this derive macro expansion
+ 14 | pub struct KeyValue<T, U> {
+    |                     ^  ^ derive introduces an implicit unsatisfied trait bound `U: Clone`
+    |                     |
+    |                     derive introduces an implicit unsatisfied trait bound `T: Clone`
+    = help: consider manually implementing `Clone` to avoid the implicit type parameter bounds
+help: the type constructed contains `&KeyValue<T, U>` due to the type of the argument passed
+   --> src/hamta.rs:56:29
+    |
+ 56 |                     (false, Some(old_kv))
+    |                             ^^^^^------^
+    |                                  |
+    |                                  this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:60:69
+    |
+ 60 |                     let mut new_children = vec![HamtNode::Leaf(Some(kv.clone()))];
+    |                                                                ---- ^^^^^^^^^^ expected `KeyValue<_, _>`, found `&KeyValue<T, U>`
+    |                                                                |
+    |                                                                arguments to this enum variant are incorrect
+    |
+    = note: expected struct `KeyValue<_, _>`
+            found reference `&KeyValue<T, U>`
+note: `KeyValue<_, _>` does not implement `Clone`, so `&KeyValue<T, U>` was cloned instead
+   --> src/hamta.rs:60:69
+    |
+ 60 |                     let mut new_children = vec![HamtNode::Leaf(Some(kv.clone()))];
+    |                                                                     ^^
+note: the trait `Clone` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/clone.rs:194:1
+    |
+194 | pub const trait Clone: Sized {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: the type constructed contains `&KeyValue<T, U>` due to the type of the argument passed
+   --> src/hamta.rs:60:64
+    |
+ 60 |                     let mut new_children = vec![HamtNode::Leaf(Some(kv.clone()))];
+    |                                                                ^^^^^----------^
+    |                                                                     |
+    |                                                                     this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+
+error[E0689]: can't call method `count_ones` on ambiguous numeric type `{integer}`
+  --> src/hamta.rs:72:80
+   |
+72 |                     let child_position = sub_node.bitmap & ((1 << symbol) - 1).count_ones() as u32;
+   |                                                                                ^^^^^^^^^^
+
+
+error[E0689]: can't call method `count_ones` on ambiguous numeric type `{integer}`
+  --> src/hamta.rs:75:81
+   |
+75 |                     let children_before = sub_node.bitmap & ((1 << symbol) - 1).count_ones() as u32;
+   |                                                                                 ^^^^^^^^^^
+
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:90:26
+    |
+ 90 |                     Some(old_kv)
+    |                     ---- ^^^^^^ expected `KeyValue<T, U>`, found `&KeyValue<T, U>`
+    |                     |
+    |                     arguments to this enum variant are incorrect
+    |
+    = note: expected struct `KeyValue<_, _>`
+            found reference `&KeyValue<_, _>`
+note: `KeyValue<T, U>` does not implement `Clone`, so `&KeyValue<T, U>` was cloned instead
+   --> src/hamta.rs:88:34
+    |
+ 88 |                     let old_kv = kv.clone();
+    |                                  ^^
+help: `Clone` is not implemented because the some trait bounds could not be satisfied
+   --> src/hamta.rs:14:21
+    |
+ 13 | #[derive(Clone)]
+    |          ----- in this derive macro expansion
+ 14 | pub struct KeyValue<T, U> {
+    |                     ^  ^ derive introduces an implicit unsatisfied trait bound `U: Clone`
+    |                     |
+    |                     derive introduces an implicit unsatisfied trait bound `T: Clone`
+    = help: consider manually implementing `Clone` to avoid the implicit type parameter bounds
+help: the type constructed contains `&KeyValue<T, U>` due to the type of the argument passed
+   --> src/hamta.rs:90:21
+    |
+ 90 |                     Some(old_kv)
+    |                     ^^^^^------^
+    |                          |
+    |                          this argument influences the 
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,200 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/aes128_SIMD_s2_r3)
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:14:9
+   |
+14 |         shift(&mut state);
+   |         ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:19:5
+   |
+19 |     shift(&mut state);
+   |     ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:33:9
+   |
+33 |         inv_shift(&mut state);
+   |         ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:38:5
+   |
+38 |     inv_shift(&mut state);
+   |     ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0599]: no method named `then` found for type `usize` in the current scope
+  --> src/base64.rs:11:35
+   |
+11 |         let octet_a = i + 1 < len.then(|| input[i]).unwrap_or(0);
+   |                                   ^^^^ method not found in `usize`
+
+error[E0599]: no method named `then` found for type `usize` in the current scope
+  --> src/base64.rs:12:35
+   |
+12 |         let octet_b = i + 2 < len.then(|| input[i + 1]).unwrap_or(0);
+   |                                   ^^^^ method not found in `usize`
+
+error[E0599]: no method named `then` found for type `usize` in the current scope
+  --> src/base64.rs:13:35
+   |
+13 |         let octet_c = i + 3 < len.then(|| input[i + 2]).unwrap_or(0);
+   |                                   ^^^^ method not found in `usize`
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+ --> src/matrix.rs:8:32
+  |
+8 |             temp_state[r][c] = g_mult_sse_byte(state[r][c], 0x02) ^
+  |                                ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+ --> src/matrix.rs:9:32
+  |
+9 | ...                   g_mult_sse_byte(state[(r + 1) % 4][c], 0x03) ^
+  |                       ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+  --> src/matrix.rs:21:32
+   |
+21 |             temp_state[r][c] = g_mult_sse_byte(state[r][c], 0x0E) ^
+   |                                ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+  --> src/matrix.rs:22:32
+   |
+22 | ...                   g_mult_sse_byte(state[(r + 1) % 4][c], 0x0B) ^
+   |                       ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+  --> src/matrix.rs:23:32
+   |
+23 | ...                   g_mult_sse_byte(state[(r + 2) % 4][c], 0x0D) ^
+   |                       ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+  --> src/matrix.rs:24:32
+   |
+24 | ...                   g_mult_sse_byte(state[(r + 3) % 4][c], 0x09);
+   |                       ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:11:21
+   |
+11 |     add(&mut state, &w[0..(4 * NB)]);
+   |     ---             ^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:3:8
+   |
+ 3 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:16:25
+   |
+16 |         add(&mut state, &w[round * (4 * NB)..((round + 1) * 4 * NB)]);
+   |         ---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:3:8
+   |
+ 3 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:20:21
+   |
+20 |     add(&mut state, &w[NR * (4 * NB)..((NR + 1) * 4 * NB)]);
+   |     ---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:3:8
+   |
+ 3 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:31:21
+   |
+31 |     add(&mut state, &w[NR * (4 * NB)..((NR + 1) * 4 * NB)]);
+   |     ---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:3:8
+   |
+ 3 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:35:25
+   |
+35 |         add(&mut state, &w[round * (4 * NB)..((round + 1) * 4 * NB)]);
+   |         ---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:3:8
+   |
+ 3 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:40:21
+   |
+40 |     add(&mut state, &w[0..(4 * NB)]);
+   |     ---             ^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:3:8
+   |
+ 3 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+Some errors have detailed explanations: E0308, E0425, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `aes128_SIMD` (lib) due to 19 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 19 previous errors

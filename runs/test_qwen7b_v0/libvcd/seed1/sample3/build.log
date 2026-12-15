@@ -1,0 +1,431 @@
+308]: mismatched types
+    --> src/vcd.rs:81:57
+     |
+  81 |         self.signals.iter().find(|s| s.name.starts_with(signal_name))
+     |                                             ----------- ^^^^^^^^^^^ expected `&[u8]`, found `&str`
+     |                                             |
+     |                                             arguments to this method are incorrect
+     |
+     = note: expected reference `&[u8]`
+                found reference `&str`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:2632:12
+     |
+2632 |     pub fn starts_with(&self, needle: &[T]) -> bool
+     |            ^^^^^^^^^^^
+
+error[E0599]: no method named `seek` found for mutable reference `&mut File` in the current scope
+   --> src/vcd.rs:101:10
+    |
+101 |     file.seek(std::io::SeekFrom::Current(-1))?;
+    |          ^^^^ method not found in `&mut File`
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Seek` which provides `seek` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Seek;
+    |
+
+error[E0599]: no method named `read_line` found for reference `&File` in the current scope
+   --> src/vcd.rs:110:10
+    |
+110 |     file.read_line(&mut instruction)?;
+    |          ^^^^^^^^^
+    |
+help: there is a method `read_at` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:61:5
+    |
+ 61 |     fn read_at(&self, buf: &mut [u8], offset: u64) -> io::Result<usize>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `seek` found for reference `&File` in the current scope
+   --> src/vcd.rs:121:18
+    |
+121 |             file.seek(std::io::SeekFrom::Start(file.stream_position()? + 1))?;
+    |                  ^^^^ method not found in `&File`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/seek.rs:45:8
+    |
+ 45 |     fn seek(&mut self, pos: SeekFrom) -> Result<u64>;
+    |        ---- the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Seek` which provides `seek` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Seek;
+    |
+
+error[E0599]: no method named `stream_position` found for reference `&File` in the current scope
+   --> src/vcd.rs:121:53
+    |
+121 |             file.seek(std::io::SeekFrom::Start(file.stream_position()? + 1))?;
+    |                                                     ^^^^^^^^^^^^^^^ method not found in `&File`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/seek.rs:146:8
+    |
+146 |     fn stream_position(&mut self) -> Result<u64> {
+    |        --------------- the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Seek` which provides `stream_position` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Seek;
+    |
+
+error[E0599]: no method named `seek` found for reference `&File` in the current scope
+   --> src/vcd.rs:124:18
+    |
+124 |             file.seek(std::io::SeekFrom::Start(file.stream_position()? + 1))?; // Skip rest of line
+    |                  ^^^^ method not found in `&File`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/seek.rs:45:8
+    |
+ 45 |     fn seek(&mut self, pos: SeekFrom) -> Result<u64>;
+    |        ---- the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Seek` which provides `seek` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Seek;
+    |
+
+error[E0599]: no method named `stream_position` found for reference `&File` in the current scope
+   --> src/vcd.rs:124:53
+    |
+124 |             file.seek(std::io::SeekFrom::Start(file.stream_position()? + 1))?; // Skip rest of line
+    |                                                     ^^^^^^^^^^^^^^^ method not found in `&File`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/seek.rs:146:8
+    |
+146 |     fn stream_position(&mut self) -> Result<u64> {
+    |        --------------- the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Seek` which provides `stream_position` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Seek;
+    |
+
+error[E0599]: no method named `seek` found for reference `&File` in the current scope
+   --> src/vcd.rs:128:22
+    |
+128 |                 file.seek(std::io::SeekFrom::Start(file.stream_position()? + 1))?; // Skip rest of line
+    |                      ^^^^ method not found in `&File`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/seek.rs:45:8
+    |
+ 45 |     fn seek(&mut self, pos: SeekFrom) -> Result<u64>;
+    |        ---- the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Seek` which provides `seek` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Seek;
+    |
+
+error[E0599]: no method named `stream_position` found for reference `&File` in the current scope
+   --> src/vcd.rs:128:57
+    |
+128 |                 file.seek(std::io::SeekFrom::Start(file.stream_position()? + 1))?; // Skip rest of line
+    |                                                         ^^^^^^^^^^^^^^^ method not found in `&File`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/seek.rs:146:8
+    |
+146 |     fn stream_position(&mut self) -> Result<u64> {
+    |        --------------- the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Seek` which provides `stream_position` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Seek;
+    |
+
+error[E0599]: no method named `read_exact` found for reference `&File` in the current scope
+   --> src/vcd.rs:138:18
+    |
+138 |             file.read_exact(&mut signal.size.to_le_bytes())?;
+    |                  ^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `read_at` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:61:5
+    |
+ 61 |     fn read_at(&self, buf: &mut [u8], offset: u64) -> io::Result<usize>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0599]: no method named `read_exact` found for reference `&File` in the current scope
+   --> src/vcd.rs:139:18
+    |
+139 |             file.read_exact(&mut signal.name)?; // Read up to VCD_NAME_SIZE bytes
+    |                  ^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `read_at` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:61:5
+    |
+ 61 |     fn read_at(&self, buf: &mut [u8], offset: u64) -> io::Result<usize>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0599]: no method named `retain` found for array `[u8; 32]` in the current scope
+   --> src/vcd.rs:140:25
+    |
+140 |             signal.name.retain(|&c| c != 0); // Remove null terminator
+    |                         ^^^^^^
+    |
+help: there is a method `read` with a similar name
+    |
+140 -             signal.name.retain(|&c| c != 0); // Remove null terminator
+140 +             signal.name.read(|&c| c != 0); // Remove null terminator
+    |
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:142:42
+    |
+142 |             let index = get_signal_index(&signal.name)?;
+    |                         ---------------- ^^^^^^^^^^^^ expected `&str`, found `&[u8; 32]`
+    |                         |
+    |                         arguments to this function are incorrect
+    |
+    = note: expected reference `&str`
+               found reference `&[u8; 32]`
+note: function defined here
+   --> src/vcd.rs:210:8
+    |
+210 | pub fn get_signal_index(s: &str) -> Option<usize> {
+    |        ^^^^^^^^^^^^^^^^ -------
+
+error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`
+   --> src/vcd.rs:142:55
+    |
+104 | / pub fn parse_instruction(
+105 | |     file: &File,
+106 | |     vcd: &mut VCD,
+107 | |     state: &mut State,
+108 | | ) -> Result<(), std::io::Error> {
+    | |_______________________________- this function returns a `Result`
+...
+142 |               let index = get_signal_index(&signal.name)?;
+    |                                                         ^ use `.ok_or(...)?` to provide an error compatible with `Result<(), std::io::Error>`
+
+error[E0599]: no method named `read_exact` found for reference `&File` in the current scope
+   --> src/vcd.rs:151:18
+    |
+151 |             file.read_exact(&mut vcd.date)?; // Read up to VCD_DATE_SIZE bytes
+    |                  ^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `read_at` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:61:5
+    |
+ 61 |     fn read_at(&self, buf: &mut [u8], offset: u64) -> io::Result<usize>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0599]: no method named `retain` found for array `[u8; 64]` in the current scope
+   --> src/vcd.rs:152:22
+    |
+152 |             vcd.date.retain(|&c| c != 0); // Remove null terminator
+    |                      ^^^^^^
+    |
+help: there is a method `read` with a similar name
+    |
+152 -             vcd.date.retain(|&c| c != 0); // Remove null terminator
+152 +             vcd.date.read(|&c| c != 0); // Remove null terminator
+    |
+
+error[E0599]: no method named `read_exact` found for reference `&File` in the current scope
+   --> src/vcd.rs:155:18
+    |
+155 |             file.read_exact(&mut vcd.version)?; // Read up to VCD_VERSION_SIZE bytes
+    |                  ^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `read_at` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:61:5
+    |
+ 61 |     fn read_at(&self, buf: &mut [u8], offset: u64) -> io::Result<usize>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0599]: no method named `retain` found for array `[u8; 64]` in the current scope
+   --> src/vcd.rs:156:25
+    |
+156 |             vcd.version.retain(|&c| c != 0); // Remove null terminator
+    |                         ^^^^^^
+    |
+help: there is a method `read` with a similar name
+    |
+156 -             vcd.version.retain(|&c| c != 0); // Remove null terminator
+156 +             vcd.version.read(|&c| c != 0); // Remove null terminator
+    |
+
+error[E0599]: no method named `read_exact` found for reference `&File` in the current scope
+   --> src/vcd.rs:160:18
+    |
+160 |             file.read_exact(&mut vcd.timescale.scale.to_le_bytes())?;
+    |                  ^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `read_at` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:61:5
+    |
+ 61 |     fn read_at(&self, buf: &mut [u8], offset: u64) -> io::Result<usize>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0599]: no method named `read_exact` found for reference `&File` in the current scope
+   --> src/vcd.rs:161:18
+    |
+161 |             file.read_exact(&mut timescale_unit)?; // Read up to VCD_TIME_UNIT_SIZE bytes
+    |                  ^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `read_at` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:61:5
+    |
+ 61 |     fn read_at(&self, buf: &mut [u8], offset: u64) -> io::Result<usize>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0599]: no method named `retain` found for array `[u8; 8]` in the current scope
+   --> src/vcd.rs:162:32
+    |
+162 |             vcd.timescale.unit.retain(|&c| c != 0); // Remove null terminator
+    |                                ^^^^^^
+    |
+help: there is a method `read` with a similar name
+    |
+162 -             vcd.timescale.unit.retain(|&c| c != 0); // Remove null terminator
+162 +             vcd.timescale.unit.read(|&c| c != 0); // Remove null terminator
+    |
+
+error[E0599]: no method named `read_exact` found for reference `&File` in the current scope
+   --> src/vcd.rs:171:10
+    |
+171 |     file.read_exact(&mut buffer)?;
+    |          ^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `read_at` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:61:5
+    |
+ 61 |     fn read_at(&self, buf: &mut [u8], offset: u64) -> io::Result<usize>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0599]: no method named `read` found for reference `&File` in the current scope
+   --> src/vcd.rs:180:27
+    |
+180 |     let bytes_read = file.read(&mut buffer)?;
+    |                           ^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:167:8
+    |
+167 |     fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
+    |        ---- the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `read_at` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:61:5
+    |
+ 61 |     fn read_at(&self, buf: &mut [u8], offset: u64) -> io::Result<usize>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Read` which provides `read` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`
+   --> src/vcd.rs:196:44
+    |
+174 | / pub fn parse_assignment(
+175 | |     file: &File,
+176 | |     vcd: &mut VCD,
+177 | |     timestamp: &Timestamp,
+178 | | ) -> Result<(), std::io::Error> {
+    | |_______________________________- this function returns a `Result`
+...
+196 |       let index = get_signal_index(signal_id)?;
+    |                                              ^ use `.ok_or(...)?` to provide an error compatible with `Result<(), std::io::Error>`
+
+error[E0599]: no method named `is_none` found for type `usize` in the current scope
+   --> src/vcd.rs:198:14
+    |
+198 |     if index.is_none() || index.unwrap() >= vcd.signals.len() {
+    |              ^^^^^^^ method not found in `usize`
+
+error[E0599]: no method named `unwrap` found for type `usize` in the current scope
+   --> src/vcd.rs:198:33
+    |
+198 |     if index.is_none() || index.unwrap() >= vcd.signals.len() {
+    |                                 ^^^^^^ method not found in `usize`
+
+error[E0599]: no method named `unwrap` found for type `usize` in the current scope
+   --> src/vcd.rs:202:41
+    |
+202 |     let signal = &mut vcd.signals[index.unwrap()];
+    |                                         ^^^^^^ method not found in `usize`
+
+Some errors have detailed explanations: E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libvcd` (lib test) due to 28 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libvcd` (lib) due to 28 previous errors

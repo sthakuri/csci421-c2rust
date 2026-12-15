@@ -1,0 +1,69 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s0_c3)
+error[E0425]: cannot find function `unpack64` in module `std`
+  --> src/totp.rs:10:10
+   |
+10 |     std::unpack64(counter, &mut data);
+   |          ^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `hmac_sha1` in module `std`
+  --> src/totp.rs:12:10
+   |
+12 |     std::hmac_sha1(key, &data, 8, &mut hash);
+   |          ^^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find value `SIZE_MAX` in this scope
+  --> src/totp.rs:23:14
+   |
+23 |     if len > SIZE_MAX - 9 - 63 || len > cap {
+   |              ^^^^^^^^ not found in this scope
+   |
+help: consider importing this constant
+   |
+ 2 + use crate::std::SIZE_MAX;
+   |
+
+error[E0425]: cannot find value `new_len` in this scope
+  --> src/totp.rs:34:17
+   |
+34 |     for i in 0..new_len / 64 {
+   |                 ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `k` in this scope
+   --> src/totp.rs:46:83
+    |
+ 46 |             let t = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(k[t / 20]).wrapping_add(w[t]);
+    |                                                                                   ^ not found in this scope
+    |
+note: similarly named tuple variant `Ok` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:562:5
+    |
+562 |     Ok(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^
+help: a tuple variant with a similar name exists
+    |
+ 46 |             let t = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(Ok[t / 20]).wrapping_add(w[t]);
+    |                                                                                   +
+
+error[E0502]: cannot borrow `buf` as immutable because it is also borrowed as mutable
+   --> src/totp.rs:147:30
+    |
+147 |     sha1(&mut buf, 64 + len, buf.len(), hash);
+    |     ---- --------            ^^^ immutable borrow occurs here
+    |     |    |
+    |     |    mutable borrow occurs here
+    |     mutable borrow later used by call
+
+error[E0502]: cannot borrow `buf` as immutable because it is also borrowed as mutable
+   --> src/totp.rs:153:29
+    |
+153 |     sha1(&mut buf, 64 + 20, buf.len(), hash);
+    |     ---- --------           ^^^ immutable borrow occurs here
+    |     |    |
+    |     |    mutable borrow occurs here
+    |     mutable borrow later used by call
+
+Some errors have detailed explanations: E0425, E0502.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `totp` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib) due to 7 previous errors

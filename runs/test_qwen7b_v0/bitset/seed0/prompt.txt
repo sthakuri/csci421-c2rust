@@ -1,0 +1,257 @@
+Translate the C project below into safe Rust by completing the provided Rust interface files.
+
+Rules:
+- Keep every public item of the interface exactly as given: names, signatures, struct and enum definitions, and `use`/`mod` lines. The tests depend on them.
+- Replace every `unimplemented!()` with a working implementation that matches the C behaviour.
+- Do not use `unsafe` anywhere.
+- Use only the Rust standard library and the crates already listed in Cargo.toml: (none).
+- You may add private helper functions, constants and `use` lines.
+- Output every interface file IN FULL. Put each file in its own ```rust code block, directly after a line of the form:
+### FILE: src/<file_name>.rs
+
+## C source files
+### src/bitset.c
+```c
+/*
+ * Copyright (c) 2020 Adil Benhlal <adil.benhlal@outlook.fr>
+ *
+ * bitset is free software; you can redistribute it and/or modify
+ * it under the terms of the MIT license. See LICENSE for details.
+ */
+#include <errno.h>
+#include "./include/cborg/bitset.h"
+
+bitset_t *cb_bitset_new(size_t nb_bits) {
+  bitset_t *bs = (bitset_t *)calloc(1, sizeof(bitset_t));
+  bs->array = (uint8_t *)calloc(__bitset_size(nb_bits), sizeof(uint8_t));
+  bs->size = nb_bits;
+  return bs;
+}
+
+void cb_bitset_delete(bitset_t *bs) {
+  free(bs->array);
+  free(bs);
+}
+
+size_t cb_bitset_count(bitset_t *bs) {
+  return (bs->flip ? (bs->size - bs->count) : bs->count);
+}
+
+size_t cb_bitset_size(bitset_t *bs) { return bs->size; }
+
+bool cb_bitset_test(bitset_t *bs, size_t idx) {
+  return bs->flip ^
+         ((bs->array[__bitset_byte(idx)] & __bitset_bit_mask(idx)) != 0);
+}
+
+bool cb_bitset_any(bitset_t *bs) {
+  return (bs->flip ? (bs->count != bs->size) : (bs->count != 0));
+}
+
+bool cb_bitset_none(bitset_t *bs) { return !(cb_bitset_any(bs)); }
+
+bool cb_bitset_all(bitset_t *bs) {
+  return (bs->flip ? (bs->count == 0) : (bs->count == bs->size));
+}
+
+void cb_bitset_set(bitset_t *bs, size_t idx, bool value) {
+  bool flip_value = bs->flip ? !value : value;
+  size_t previous_count = __builtin_popcount(bs->array[__bitset_byte(idx)]);
+  if (flip_value) {
+    bs->array[__bitset_byte(idx)] |= __bitset_bit_mask(idx);
+  } else {
+    bs->array[__bitset_byte(idx)] &= ~__bitset_bit_mask(idx);
+  }
+  bs->count +=
+      (__builtin_popcount(bs->array[__bitset_byte(idx)]) - previous_count);
+}
+
+void cb_bitset_reset(bitset_t *bs) {
+  memset(bs->array, 0, __bitset_size(bs->size));
+  bs->flip = false;
+  bs->count = 0;
+}
+
+void cb_bitset_flip(bitset_t *bs) { bs->flip = !(bs->flip); }
+
+char *cb_bitset_to_string(bitset_t *bs) {
+  char *res = (char *)malloc(sizeof(char) * (bs->size + 1));
+  for (size_t i = 0; i < bs->size; i++) {
+    res[i] = cb_bitset_test(bs, i) ? '1' : '0';
+  }
+  res[bs->size] = '\0';
+  return res;
+}
+
+void cb_bitset_write(bitset_t *bs, const char *path) {
+  FILE *file = fopen(path, "wb");
+  size_t bytes_to_write = __bitset_size(bs->size);
+  size_t bytes_writen = 0;
+  size_t total_writen = 0;
+
+  if (file == NULL) {
+    fprintf(stdout, "%s\n", strerror(errno));
+    exit(EXIT_FAILURE);
+  }
+
+  fwrite(&(bs->size), sizeof(size_t), 1, file);
+  fwrite(&(bs->count), sizeof(size_t), 1, file);
+  fwrite(&(bs->flip), sizeof(bool), 1, file);
+  while ((bytes_writen = fwrite(bs->array + total_writen, sizeof(uint8_t),
+                                bytes_to_write - total_writen, file)) > 0) {
+    total_writen += bytes_writen;
+  }
+
+  fclose(file);
+}
+
+bitset_t *cb_bitset_read(const char *path) {
+  FILE *file = fopen(path, "rb");
+  size_t size = 0;
+
+  if (file == NULL) {
+    fprintf(stdout, "%s\n", strerror(errno));
+    exit(EXIT_FAILURE);
+  }
+
+  fread(&size, sizeof(size_t), 1, file);
+  bitset_t *bs = cb_bitset_new(size);
+  fread(&(bs->count), sizeof(size_t), 1, file);
+  fread(&(bs->flip), sizeof(bool), 1, file);
+  while (fread(bs->array, sizeof(uint8_t), bs->size, file) > 0);
+
+  fclose(file);
+  return bs;
+}
+
+```
+
+### src/include/cborg/bitset.h
+```c
+/*
+ * Copyright (c) 2020 Adil Benhlal <adil.benhlal@outlook.fr>
+ *
+ * bitset is free software; you can redistribute it and/or modify
+ * it under the terms of the MIT license. See LICENSE for details.
+ */
+
+#ifndef _CBORG_BITSET_H
+#define _CBORG_BITSET_H
+
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+
+// Returns the number of bytes needed to store a number of bits
+#define __bitset_size(nbits) ((nbits + 7) >> 3)
+
+// Returns the index of the bit in bitset->array (=idx/8)
+#define __bitset_byte(idx) ((idx) >> 3)
+
+// Returns the bit mask
+#define __bitset_bit_mask(idx) (1 << ((idx)&0x7))
+
+// TODO: format bitset using cbor
+// TODO: bitset thread-safe
+
+typedef struct bitset_t {
+  bool flip;
+  size_t size;
+  size_t count;
+  uint8_t *array;
+} bitset_t;
+
+bitset_t *cb_bitset_new(size_t nb_bits);
+
+void cb_bitset_delete(bitset_t *bs);
+
+size_t cb_bitset_count(bitset_t *bs);
+
+size_t cb_bitset_size(bitset_t *bs);
+
+bool cb_bitset_test(bitset_t *bs, size_t idx);
+
+bool cb_bitset_any(bitset_t *bs);
+
+bool cb_bitset_none(bitset_t *bs);
+
+bool cb_bitset_all(bitset_t *bs);
+
+void cb_bitset_set(bitset_t *bs, size_t idx, bool value);
+
+void cb_bitset_reset(bitset_t *bs);
+
+void cb_bitset_flip(bitset_t *bs);
+
+char *cb_bitset_to_string(bitset_t *bs);
+
+void cb_bitset_write(bitset_t *bs, const char *path);
+
+bitset_t *cb_bitset_read(const char *path);
+
+#endif
+
+```
+
+
+## Rust interface files to complete
+### FILE: src/bitset.rs
+```rust
+use std::fs::File;
+use std::io::{self, Read, Write};
+use std::path::Path;
+#[derive(Debug)]
+pub struct Bitset {
+    pub flip: bool,
+    pub size: usize,
+    pub count: usize,
+    pub array: Vec<u8>,
+}
+impl Bitset {
+    pub fn new(nb_bits: usize) -> Self {
+       unimplemented!() 
+    }
+    pub fn delete(self) {
+        unimplemented!()
+    }
+    pub fn count(&self) -> usize {
+        unimplemented!()
+    }
+    pub fn size(&self) -> usize {
+        unimplemented!()
+    }
+    pub fn test(&self, idx: usize) -> bool {
+        unimplemented!()
+    }
+    pub fn any(&self) -> bool {
+        unimplemented!()
+    }
+    pub fn none(&self) -> bool {
+        unimplemented!()
+    }
+    pub fn all(&self) -> bool {
+        unimplemented!()
+    }
+    pub fn set(&mut self, idx: usize, value: bool) {
+        unimplemented!()
+    }
+    pub fn reset(&mut self) {
+        unimplemented!()
+    }
+    pub fn flip(&mut self) {
+        unimplemented!()
+    }
+    pub fn to_string(&self) -> String {
+        unimplemented!()
+    }
+    pub fn write(&self, path: &str) -> io::Result<()> {
+        unimplemented!()
+    }
+    pub fn read(path: &str) -> io::Result<Self> {
+        unimplemented!()
+    }
+}
+```
+

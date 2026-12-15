@@ -1,0 +1,330 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s2_c2)
+error[E0432]: unresolved imports `nix::sched::getcontext`, `nix::sched::setcontext`, `nix::sched::swapcontext`, `nix::sched::ucontext_t`
+ --> src/coroutine.rs:5:18
+  |
+5 | use nix::sched::{getcontext, setcontext, swapcontext, ucontext_t};
+  |                  ^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^ no `ucontext_t` in `sched`
+  |                  |           |           |
+  |                  |           |           no `swapcontext` in `sched`
+  |                  |           no `setcontext` in `sched`
+  |                  no `getcontext` in `sched`
+
+error[E0369]: cannot subtract `*const u8` from `*const u8`
+  --> src/coroutine.rs:39:37
+   |
+39 |     assert!(top >= dummy_ptr && top - dummy_ptr <= STACK_SIZE as isize);
+   |                                 --- ^ --------- *const u8
+   |                                 |
+   |                                 *const u8
+   |
+help: consider using `offset_from` for pointer - pointer if the pointers point to the same allocation
+   |
+39 -     assert!(top >= dummy_ptr && top - dummy_ptr <= STACK_SIZE as isize);
+39 +     assert!(top >= dummy_ptr && unsafe { top.offset_from(dummy_ptr) } <= STACK_SIZE as isize);
+   |
+
+error[E0369]: cannot subtract `*const u8` from `*const u8`
+  --> src/coroutine.rs:40:29
+   |
+40 |     if coroutine.cap < (top - dummy_ptr) as isize {
+   |                         --- ^ --------- *const u8
+   |                         |
+   |                         *const u8
+   |
+help: consider using `offset_from` for pointer - pointer if the pointers point to the same allocation
+   |
+40 -     if coroutine.cap < (top - dummy_ptr) as isize {
+40 +     if coroutine.cap < (unsafe { top.offset_from(dummy_ptr) }) as isize {
+   |
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/coroutine.rs:42:13
+    |
+ 42 |             munmap(&stack[..]).unwrap();
+    |             ^^^^^^------------ argument #2 of type `usize` is missing
+    |
+note: types differ in mutability
+   --> src/coroutine.rs:42:20
+    |
+ 42 |             munmap(&stack[..]).unwrap();
+    |                    ^^^^^^^^^^
+    = note: expected raw pointer `*mut c_void`
+                 found reference `&[u8]`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nix-0.20.0/src/sys/mman.rs:359:15
+    |
+359 | pub unsafe fn munmap(addr: *mut c_void, len: size_t) -> Result<()> {
+    |               ^^^^^^
+help: provide the argument
+    |
+ 42 -             munmap(&stack[..]).unwrap();
+ 42 +             munmap(/* *mut c_void */, /* usize */).unwrap();
+    |
+
+error[E0369]: cannot subtract `*const u8` from `*const u8`
+  --> src/coroutine.rs:46:18
+   |
+46 |             (top - dummy_ptr) as usize,
+   |              --- ^ --------- *const u8
+   |              |
+   |              *const u8
+   |
+help: consider using `offset_from` for pointer - pointer if the pointers point to the same allocation
+   |
+46 -             (top - dummy_ptr) as usize,
+46 +             (unsafe { top.offset_from(dummy_ptr) }) as usize,
+   |
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:45:13
+    |
+ 44 |         coroutine.stack = Some(mmap(
+    |                                ---- arguments to this function are incorrect
+ 45 |             None,
+    |             ^^^^ expected `*mut c_void`, found `Option<_>`
+    |
+    = note: expected raw pointer `*mut c_void`
+                      found enum `Option<_>`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nix-0.20.0/src/sys/mman.rs:319:15
+    |
+319 | pub unsafe fn mmap(addr: *mut c_void, length: size_t, prot: ProtFlags, flags: MapFlags, fd: RawFd, offset: off_t) -> Result<*mut c_...
+    |               ^^^^
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:44:32
+    |
+ 44 |           coroutine.stack = Some(mmap(
+    |  ___________________________----_^
+    | |                           |
+    | |                           arguments to this enum variant are incorrect
+ 45 | |             None,
+ 46 | |             (top - dummy_ptr) as usize,
+ 47 | |             ProtFlags::PROT_READ | ProtFlags::PROT_WRITE,
+...   |
+ 50 | |             0,
+ 51 | |         ).unwrap());
+    | |__________________^ expected `Box<[u8]>`, found `*mut c_void`
+    |
+    = note:   expected struct `Box<[u8]>`
+            found raw pointer `*mut c_void`
+help: the type constructed contains `*mut c_void` due to the type of the argument passed
+   --> src/coroutine.rs:44:27
+    |
+ 44 |            coroutine.stack = Some(mmap(
+    |   ___________________________^    -
+    |  |________________________________|
+ 45 | ||             None,
+ 46 | ||             (top - dummy_ptr) as usize,
+ 47 | ||             ProtFlags::PROT_READ | ProtFlags::PROT_WRITE,
+...   ||
+ 50 | ||             0,
+ 51 | ||         ).unwrap());
+    | ||__________________-^
+    | |___________________|
+    |                     this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0369]: cannot subtract `*const u8` from `*const u8`
+  --> src/coroutine.rs:52:30
+   |
+52 |         coroutine.cap = (top - dummy_ptr) as isize;
+   |                          --- ^ --------- *const u8
+   |                          |
+   |                          *const u8
+   |
+help: consider using `offset_from` for pointer - pointer if the pointers point to the same allocation
+   |
+52 -         coroutine.cap = (top - dummy_ptr) as isize;
+52 +         coroutine.cap = (unsafe { top.offset_from(dummy_ptr) }) as isize;
+   |
+
+error[E0369]: cannot subtract `*const u8` from `*const u8`
+  --> src/coroutine.rs:54:26
+   |
+54 |     coroutine.size = top - dummy_ptr;
+   |                      --- ^ --------- *const u8
+   |                      |
+   |                      *const u8
+   |
+help: consider using `offset_from` for pointer - pointer if the pointers point to the same allocation
+   |
+54 -     coroutine.size = top - dummy_ptr;
+54 +     coroutine.size = unsafe { top.offset_from(dummy_ptr) };
+   |
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:74:9
+    |
+ 73 |     let stack = mmap(
+    |                 ---- arguments to this function are incorrect
+ 74 |         None,
+    |         ^^^^ expected `*mut c_void`, found `Option<_>`
+    |
+    = note: expected raw pointer `*mut c_void`
+                      found enum `Option<_>`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nix-0.20.0/src/sys/mman.rs:319:15
+    |
+319 | pub unsafe fn mmap(addr: *mut c_void, length: size_t, prot: ProtFlags, flags: MapFlags, fd: RawFd, offset: off_t) -> Result<*mut c_...
+    |               ^^^^
+
+error[E0599]: no method named `into_boxed_slice` found for raw pointer `*mut c_void` in the current scope
+  --> src/coroutine.rs:83:22
+   |
+83 |         stack: stack.into_boxed_slice(),
+   |                      ^^^^^^^^^^^^^^^^ method not found in `*mut c_void`
+
+error[E0277]: the trait bound `Box<CoroutineContext>: Clone` is not satisfied
+    --> src/coroutine.rs:87:18
+     |
+  87 |         co: vec![None; DEFAULT_COROUTINE],
+     |             -----^^^^--------------------
+     |             |    |
+     |             |    the trait `Clone` is not implemented for `Box<CoroutineContext>`
+     |             required by a bound introduced by this call
+     |
+     = note: required for `Box<CoroutineContext>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<CoroutineContext>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  87 |         co: vec![&None; DEFAULT_COROUTINE],
+     |                  +
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/coroutine.rs:103:17
+    |
+103 |                 munmap(&stack[..]).unwrap();
+    |                 ^^^^^^------------ argument #2 of type `usize` is missing
+    |
+note: types differ in mutability
+   --> src/coroutine.rs:103:24
+    |
+103 |                 munmap(&stack[..]).unwrap();
+    |                        ^^^^^^^^^^
+    = note: expected raw pointer `*mut c_void`
+                 found reference `&[u8]`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nix-0.20.0/src/sys/mman.rs:359:15
+    |
+359 | pub unsafe fn munmap(addr: *mut c_void, len: size_t) -> Result<()> {
+    |               ^^^^^^
+help: provide the argument
+    |
+103 -                 munmap(&stack[..]).unwrap();
+103 +                 munmap(/* *mut c_void */, /* usize */).unwrap();
+    |
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/coroutine.rs:107:5
+    |
+107 |     munmap(&schedule.stack[..]).unwrap();
+    |     ^^^^^^--------------------- argument #2 of type `usize` is missing
+    |
+note: types differ in mutability
+   --> src/coroutine.rs:107:12
+    |
+107 |     munmap(&schedule.stack[..]).unwrap();
+    |            ^^^^^^^^^^^^^^^^^^^
+    = note: expected raw pointer `*mut c_void`
+                 found reference `&[u8]`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nix-0.20.0/src/sys/mman.rs:359:15
+    |
+359 | pub unsafe fn munmap(addr: *mut c_void, len: size_t) -> Result<()> {
+    |               ^^^^^^
+help: provide the argument
+    |
+107 -     munmap(&schedule.stack[..]).unwrap();
+107 +     munmap(/* *mut c_void */, /* usize */).unwrap();
+    |
+
+error[E0277]: the trait bound `Box<CoroutineContext>: Clone` is not satisfied
+    --> src/coroutine.rs:124:31
+     |
+ 124 |         let mut new_co = vec![None; new_cap];
+     |                          -----^^^^----------
+     |                          |    |
+     |                          |    the trait `Clone` is not implemented for `Box<CoroutineContext>`
+     |                          required by a bound introduced by this call
+     |
+     = note: required for `Box<CoroutineContext>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<CoroutineContext>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+ 124 |         let mut new_co = vec![&None; new_cap];
+     |                               +
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:159:25
+    |
+157 |                     nix::libc::makecontext(
+    |                     ---------------------- arguments to this function are incorrect
+158 |                         &mut coroutine.ctx,
+159 |                         mainfunc,
+    |                         ^^^^^^^^ incorrect number of function parameters
+    |
+    = note: expected fn pointer `extern "C" fn()`
+                  found fn item `extern "C" fn(*mut {type error}) {mainfunc}`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.171/src/unix/linux_like/linux/gnu/b64/x86_64/mod.rs:826:12
+    |
+826 |     pub fn makecontext(ucp: *mut ucontext_t, func: extern "C" fn(), argc: c_int, ...);
+    |            ^^^^^^^^^^^
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/coroutine.rs:60:34
+   |
+60 | extern "C" fn mainfunc(ptr: *mut libc::c_void) {
+   |                                  ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/coroutine.rs:92:72
+   |
+92 |     schedule.main_ctx.uc_stack.ss_sp = schedule.stack.as_ptr() as *mut libc::c_void;
+   |                                                                        ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:151:80
+    |
+151 |                 coroutine.ctx.uc_stack.ss_sp = schedule.stack.as_ptr() as *mut libc::c_void;
+    |                                                                                ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:161:59
+    |
+161 |                         schedule as *mut Schedule as *mut libc::c_void,
+    |                                                           ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0061, E0277, E0308, E0369, E0432, E0433, E0599.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `coroutine` (lib) due to 20 previous errors
+warning: build failed, waiting for other jobs to finish...

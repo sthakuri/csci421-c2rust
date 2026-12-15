@@ -1,0 +1,123 @@
+   Compiling libbase122 v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libbase122_s2_c2)
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:211:18
+    |
+211 |     let mask = !(0xFFu << (7 - nbits));
+    |                  ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:272:45
+    |
+272 |             let illegal_index = (byte_val & 0x1Cu) >> 2;
+    |                                             ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error[E0308]: mismatched types
+  --> src/base122.rs:58:50
+   |
+58 |             let to_copy = if nbits - bits_read < remaining_bits {
+   |                              -----------------   ^^^^^^^^^^^^^^ expected `u8`, found `usize`
+   |                              |
+   |                              expected because this is `u8`
+   |
+help: you can convert `nbits - bits_read` from `u8` to `usize`, matching the type of `remaining_bits`
+   |
+58 |             let to_copy = if usize::from(nbits - bits_read) < remaining_bits {
+   |                              ++++++++++++                 +
+
+error[E0308]: `if` and `else` have incompatible types
+  --> src/base122.rs:61:17
+   |
+58 |               let to_copy = if nbits - bits_read < remaining_bits {
+   |  ___________________________-
+59 | |                 nbits - bits_read
+   | |                 ----------------- expected because of this
+60 | |             } else {
+61 | |                 remaining_bits
+   | |                 ^^^^^^^^^^^^^^ expected `u8`, found `usize`
+62 | |             };
+   | |_____________- `if` and `else` have incompatible types
+   |
+help: you can convert a `usize` to a `u8` and panic if the converted value doesn't fit
+   |
+61 |                 remaining_bits.try_into().unwrap()
+   |                               ++++++++++++++++++++
+
+error[E0308]: `?` operator has incompatible types
+   --> src/base122.rs:192:17
+    |
+192 |             if !bit_writer.write(8, b1)? || !bit_writer.write(8, b2)? {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`
+    |
+    = note: `?` operator cannot convert from `()` to `bool`
+
+error[E0308]: `?` operator has incompatible types
+   --> src/base122.rs:192:46
+    |
+192 |             if !bit_writer.write(8, b1)? || !bit_writer.write(8, b2)? {
+    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`
+    |
+    = note: `?` operator cannot convert from `()` to `bool`
+
+error[E0308]: `?` operator has incompatible types
+   --> src/base122.rs:196:17
+    |
+196 |             if !bit_writer.write(8, shifted_bits)? {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`
+    |
+    = note: `?` operator cannot convert from `()` to `bool`
+
+error[E0614]: type `Option<&mut [u8]>` cannot be dereferenced
+   --> src/base122.rs:203:5
+    |
+203 |     *output = Some(bit_writer.output.unwrap());
+    |     ^^^^^^^ can't be dereferenced
+
+error[E0308]: `?` operator has incompatible types
+   --> src/base122.rs:219:9
+    |
+219 |     if !writer.write(7, shifted_byte)? {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`
+    |
+    = note: `?` operator cannot convert from `()` to `bool`
+
+error[E0308]: `?` operator has incompatible types
+   --> src/base122.rs:255:17
+    |
+255 |             if !writer.write(8, cur_byte_val)? {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`
+    |
+    = note: `?` operator cannot convert from `()` to `bool`
+
+error[E0308]: `?` operator has incompatible types
+   --> src/base122.rs:282:21
+    |
+282 |                 if !writer.write(8, last_byte_val)? {
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`
+    |
+    = note: `?` operator cannot convert from `()` to `bool`
+
+error[E0308]: `?` operator has incompatible types
+   --> src/base122.rs:289:21
+    |
+289 |                 if !writer.write(7, ILLEGALS[illegal_index as usize])? {
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`
+    |
+    = note: `?` operator cannot convert from `()` to `bool`
+
+error[E0308]: `?` operator has incompatible types
+   --> src/base122.rs:292:21
+    |
+292 |                 if !writer.write(8, second_byte_val)? {
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`
+    |
+    = note: `?` operator cannot convert from `()` to `bool`
+
+Some errors have detailed explanations: E0308, E0614.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `libbase122` (lib test) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libbase122` (lib) due to 13 previous errors

@@ -1,0 +1,80 @@
+   Compiling quadtree v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/quadtree_s0_r3)
+error[E0596]: cannot borrow `self.nw.0` as mutable, as it is behind a `&` reference
+  --> src/quadtree.rs:57:25
+   |
+57 |             if let Some(ref mut nw) = self.nw {
+   |                         ^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+56 |         fn get_quadrant_(&mut self, point: &QuadtreePoint) -> Option<&mut Box<QuadtreeNode<T>>> {
+   |                           +++
+
+error[E0596]: cannot borrow `self.ne.0` as mutable, as it is behind a `&` reference
+  --> src/quadtree.rs:62:25
+   |
+62 |             if let Some(ref mut ne) = self.ne {
+   |                         ^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+56 |         fn get_quadrant_(&mut self, point: &QuadtreePoint) -> Option<&mut Box<QuadtreeNode<T>>> {
+   |                           +++
+
+error[E0596]: cannot borrow `self.sw.0` as mutable, as it is behind a `&` reference
+  --> src/quadtree.rs:67:25
+   |
+67 |             if let Some(ref mut sw) = self.sw {
+   |                         ^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+56 |         fn get_quadrant_(&mut self, point: &QuadtreePoint) -> Option<&mut Box<QuadtreeNode<T>>> {
+   |                           +++
+
+error[E0596]: cannot borrow `self.se.0` as mutable, as it is behind a `&` reference
+  --> src/quadtree.rs:72:25
+   |
+72 |             if let Some(ref mut se) = self.se {
+   |                         ^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+56 |         fn get_quadrant_(&mut self, point: &QuadtreePoint) -> Option<&mut Box<QuadtreeNode<T>>> {
+   |                           +++
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+   --> src/quadtree.rs:225:33
+    |
+225 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                 ^^^^^-------^---------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                 |    |       |
+    |                                 |    |       first mutable borrow occurs here
+    |                                 |    first borrow later used by call
+    |                                 second mutable borrow occurs here
+
+error[E0499]: cannot borrow `self.root` as mutable more than once at a time
+   --> src/quadtree.rs:225:46
+    |
+225 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                 ---- ------- ^^^^^^^^^ second mutable borrow occurs here
+    |                                 |    |
+    |                                 |    first borrow later used by call
+    |                                 first mutable borrow occurs here
+    |
+help: try adding a local storing this argument...
+   --> src/quadtree.rs:225:46
+    |
+225 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                              ^^^^^^^^^^^^^^^^^^
+help: ...and then using that local as the argument to this call
+   --> src/quadtree.rs:225:33
+    |
+225 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0499, E0596.
+For more information about an error, try `rustc --explain E0499`.
+error: could not compile `quadtree` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `quadtree` (lib test) due to 6 previous errors

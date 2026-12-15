@@ -1,0 +1,52 @@
+{
+ "project": "csyncmers",
+ "seed": 0,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 2150,
+  "completion_tokens": 1397,
+  "llm_s": 25.4,
+  "build_s": 2.4
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 14344,
+  "completion_tokens": 5753,
+  "llm_s": 97.4,
+  "build_s": 5.5,
+  "rounds_used": 3,
+  "errors_per_round": [
+   6,
+   4,
+   1,
+   1
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 8600,
+  "completion_tokens": 5531,
+  "llm_s": 99.6,
+  "build_s": 5.7,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

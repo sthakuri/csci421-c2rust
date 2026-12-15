@@ -1,0 +1,111 @@
+   Compiling CircularBuffer v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/CircularBuffer_s0_c1)
+error: expected one of `,`, `:`, or `}`, found `.`
+  --> src/circular_buffer.rs:41:31
+   |
+40 |                 if i as isize > self.tail_offset && i as isize < self.head_offset {
+   |                                                                       ----------- while parsing this struct
+41 |                     str_buffer.push('_');
+   |                     ----------^ expected one of `,`, `:`, or `}`
+   |                     |
+   |                     while parsing this struct field
+   |
+help: try naming a field
+   |
+41 |                     str_buffer: str_buffer.push('_');
+   |                     +++++++++++
+
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:40:64
+   |
+40 |                 if i as isize > self.tail_offset && i as isize < self.head_offset {
+   |                                                                ^ ----- interpreted as generic arguments
+   |                                                                |
+   |                                                                not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+40 |                 if i as isize > self.tail_offset && (i as isize) < self.head_offset {
+   |                                                     +          +
+
+error: expected one of `,`, `:`, or `}`, found `.`
+  --> src/circular_buffer.rs:47:31
+   |
+46 |                 if i as isize > self.tail_offset || i as isize < self.head_offset {
+   |                                                                       ----------- while parsing this struct
+47 |                     str_buffer.push('_');
+   |                     ----------^ expected one of `,`, `:`, or `}`
+   |                     |
+   |                     while parsing this struct field
+   |
+help: try naming a field
+   |
+47 |                     str_buffer: str_buffer.push('_');
+   |                     +++++++++++
+
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:46:64
+   |
+46 |                 if i as isize > self.tail_offset || i as isize < self.head_offset {
+   |                                                                ^ ----- interpreted as generic arguments
+   |                                                                |
+   |                                                                not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+46 |                 if i as isize > self.tail_offset || (i as isize) < self.head_offset {
+   |                                                     +          +
+
+error[E0599]: cannot write into `String`
+   --> src/circular_buffer.rs:53:24
+    |
+ 53 |                 write!(str_buffer, "{:02X}|", self.buffer[i]).unwrap();
+    |                        ^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:214:8
+    |
+214 |     fn write_fmt(&mut self, args: Arguments<'_>) -> Result {
+    |        --------- the method is available for `String` here
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/circular_buffer.rs:53:24
+    |
+ 53 |                 write!(str_buffer, "{:02X}|", self.buffer[i]).unwrap();
+    |                        ^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `write_fmt` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::fmt::Write;
+    |
+
+error[E0308]: mismatched types
+    --> src/circular_buffer.rs:129:52
+     |
+ 129 | ...d_len].copy_from_slice(&self.buffer[(self.head_offset as usize)..][(self.head_offset as usize + rd_len) % self.size]);
+     |           --------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&u8`
+     |           |
+     |           arguments to this method are incorrect
+     |
+     = note: expected reference `&[u8]`
+                found reference `&u8`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:4337:18
+     |
+4337 |     pub const fn copy_from_slice(&mut self, src: &[T])
+     |                  ^^^^^^^^^^^^^^^
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+  --> src/circular_buffer.rs:27:9
+   |
+27 |         self.inter_read(length, data_out, false)
+   |         ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+26 |     pub fn read(&mut self, length: usize, data_out: &mut [u8]) -> usize {
+   |                  +++
+
+Some errors have detailed explanations: E0308, E0596, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `CircularBuffer` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `CircularBuffer` (lib test) due to 7 previous errors

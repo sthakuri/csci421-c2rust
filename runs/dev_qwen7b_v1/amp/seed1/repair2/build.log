@@ -1,0 +1,31 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s1_r2/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s1_r2)
+error[E0133]: call to unsafe function `from_utf8_unchecked` is unsafe and requires unsafe function or block
+  --> src/amp.rs:31:19
+   |
+31 |         let arg = std::str::from_utf8_unchecked(&self.buf[4..4 + len as usize]);
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0502]: cannot borrow `self.buf` as mutable because it is also borrowed as immutable
+  --> src/amp.rs:32:9
+   |
+29 |     pub fn decode_arg(&mut self) -> &str {
+   |                       - let's call the lifetime of this reference `'1`
+30 |         let len = read_u32_be(&self.buf);
+31 |         let arg = std::str::from_utf8_unchecked(&self.buf[4..4 + len as usize]);
+   |                                                  -------- immutable borrow occurs here
+32 |         self.buf.drain(..(4 + len as usize));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+33 |         arg
+   |         --- returning this value requires that `self.buf` is borrowed for `'1`
+
+Some errors have detailed explanations: E0133, E0502.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `amp` (lib test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (lib) due to 2 previous errors

@@ -1,0 +1,13 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/fs_c_s1_r3)
+error[E0432]: unresolved import `libc`
+  --> src/fs.rs:81:9
+   |
+81 |     use libc::{fchown, c_int};
+   |         ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `fs-c` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib test) due to 1 previous error

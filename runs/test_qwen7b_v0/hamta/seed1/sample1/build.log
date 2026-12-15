@@ -1,0 +1,432 @@
+.unwrap(), &key) {
+   |                                       ^^^^^^ method not found in `T`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `as_ref`, perhaps you need to restrict type parameter `T` with it:
+   |
+21 | impl<T: AsRef</* T */>, U> HamtNode<T, U> {
+   |       ++++++++++++++++
+
+error[E0599]: no method named `take` found for type parameter `T` in the current scope
+  --> src/hamta.rs:48:63
+   |
+21 | impl<T, U> HamtNode<T, U> {
+   |      - method `take` not found for this type parameter
+...
+48 |                     conflict_kv = Some(KeyValue { key: kv.key.take().unwrap(), value: kv.value.take().unwrap() });
+   |                                                               ^^^^ method cannot be called on `T` due to unsatisfied trait bounds
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `T` with one of them:
+   |
+21 | impl<T: Iterator, U> HamtNode<T, U> {
+   |       ++++++++++
+21 | impl<T: std::io::Read, U> HamtNode<T, U> {
+   |       +++++++++++++++
+
+error[E0599]: no method named `take` found for type parameter `U` in the current scope
+  --> src/hamta.rs:48:96
+   |
+21 | impl<T, U> HamtNode<T, U> {
+   |         - method `take` not found for this type parameter
+...
+48 |                     conflict_kv = Some(KeyValue { key: kv.key.take().unwrap(), value: kv.value.take().unwrap() });
+   |                                                                                                ^^^^ method cannot be called on `U` due to unsatisfied trait bounds
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+   |
+21 | impl<T, U: Iterator> HamtNode<T, U> {
+   |          ++++++++++
+21 | impl<T, U: std::io::Read> HamtNode<T, U> {
+   |          +++++++++++++++
+
+error[E0599]: no method named `unwrap` found for type parameter `T` in the current scope
+  --> src/hamta.rs:52:57
+   |
+21 | impl<T, U> HamtNode<T, U> {
+   |      - method `unwrap` not found for this type parameter
+...
+52 |                     let original_hash = hash_fn(&kv.key.unwrap());
+   |                                                         ^^^^^^ method not found in `T`
+
+error[E0599]: no method named `clone` found for mutable reference `&mut HamtNode<T, U>` in the current scope
+  --> src/hamta.rs:55:45
+   |
+55 |                     new_children.push(*self.clone());
+   |                                             ^^^^^ method not found in `&mut HamtNode<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:56:26
+   |
+56 |                     self.sub.bitmap = 1 << original_next_symbol;
+   |                          ^^^ unknown field
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:57:26
+   |
+57 |                     self.sub.children = new_children;
+   |                          ^^^ unknown field
+
+error[E0277]: the trait bound `HamtNode<_, _>: Clone` is not satisfied
+    --> src/hamta.rs:68:49
+     |
+  68 |                     let mut new_children = vec![HamtNode::Leaf(None); sub.children.len() + 1];
+     |                                            -----^^^^^^^^^^^^^^^^^^^^-------------------------
+     |                                            |    |
+     |                                            |    unsatisfied trait bound
+     |                                            required by a bound introduced by this call
+     |
+help: the trait `Clone` is not implemented for `HamtNode<_, _>`
+    --> src/hamta.rs:17:1
+     |
+  17 | pub enum HamtNode<T, U> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+
+error[E0277]: the trait bound `HamtNode<_, _>: Copy` is not satisfied
+    --> src/hamta.rs:69:56
+     |
+  69 |                     new_children[..sub.children.len()].copy_from_slice(&sub.children);
+     |                                                        ^^^^^^^^^^^^^^^ unsatisfied trait bound
+     |
+help: the trait `Copy` is not implemented for `HamtNode<_, _>`
+    --> src/hamta.rs:17:1
+     |
+  17 | pub enum HamtNode<T, U> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `core::slice::<impl [T]>::copy_from_slice`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:4339:12
+     |
+ 103 | impl<T> [T] {
+...
+4337 |     pub const fn copy_from_slice(&mut self, src: &[T])
+4338 |     where
+4339 |         T: Copy,
+     |            ^^^^ required by this bound in `core::slice::<impl [T]>::copy_from_slice`
+
+error[E0308]: `if` and `else` have incompatible types
+  --> src/hamta.rs:72:21
+   |
+63 | /                 if (sub.bitmap & (1 << symbol)) != 0 {
+64 | |                     let child_index = (sub.bitmap.count_ones() as usize) - 1;
+65 | |                     sub.children[child_index].hamt_node_insert(hash, lvl + 1, key, value, hash_fn, equals_fn)
+   | |                     ----------------------------------------------------------------------------------------- expected because of this
+66 | |                 } else {
+...  |
+72 | |                     false
+   | |                     ^^^^^ expected `(bool, Option<KeyValue<T, U>>)`, found `bool`
+73 | |                 }
+   | |_________________- `if` and `else` have incompatible types
+   |
+   = note: expected tuple `(bool, Option<KeyValue<T, U>>)`
+               found type `bool`
+
+error[E0599]: no method named `as_ref` found for type parameter `T` in the current scope
+  --> src/hamta.rs:81:39
+   |
+21 | impl<T, U> HamtNode<T, U> {
+   |      - method `as_ref` not found for this type parameter
+...
+81 |                 if (equals_fn)(kv.key.as_ref().unwrap(), key) {
+   |                                       ^^^^^^ method not found in `T`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `as_ref`, perhaps you need to restrict type parameter `T` with it:
+   |
+21 | impl<T: AsRef</* T */>, U> HamtNode<T, U> {
+   |       ++++++++++++++++
+
+error[E0599]: no method named `take` found for type parameter `T` in the current scope
+  --> src/hamta.rs:82:65
+   |
+21 | impl<T, U> HamtNode<T, U> {
+   |      - method `take` not found for this type parameter
+...
+82 |                     let mut removed_kv = KeyValue { key: kv.key.take().unwrap(), value: kv.value.take().unwrap() };
+   |                                                                 ^^^^ method cannot be called on `T` due to unsatisfied trait bounds
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `T` with one of them:
+   |
+21 | impl<T: Iterator, U> HamtNode<T, U> {
+   |       ++++++++++
+21 | impl<T: std::io::Read, U> HamtNode<T, U> {
+   |       +++++++++++++++
+
+error[E0599]: no method named `take` found for type parameter `U` in the current scope
+  --> src/hamta.rs:82:98
+   |
+21 | impl<T, U> HamtNode<T, U> {
+   |         - method `take` not found for this type parameter
+...
+82 |                     let mut removed_kv = KeyValue { key: kv.key.take().unwrap(), value: kv.value.take().unwrap() };
+   |                                                                                                  ^^^^ method cannot be called on `U` due to unsatisfied trait bounds
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+   |
+21 | impl<T, U: Iterator> HamtNode<T, U> {
+   |          ++++++++++
+21 | impl<T, U: std::io::Read> HamtNode<T, U> {
+   |          +++++++++++++++
+
+error[E0614]: type `Option<Box<HamtNode<T, U>>>` cannot be dereferenced
+   --> src/hamta.rs:152:13
+    |
+152 |             *self.root = Some(Box::new(HamtNode::Leaf(Some(KeyValue { key: std::mem::take(key), value: std::mem::take(value) }))));
+    |             ^^^^^^^^^^ can't be dereferenced
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+   --> src/hamta.rs:152:91
+    |
+152 |             *self.root = Some(Box::new(HamtNode::Leaf(Some(KeyValue { key: std::mem::take(key), value: std::mem::take(value) }))));
+    |                                                                            -------------- ^^^ the trait `Default` is not implemented for `T`
+    |                                                                            |
+    |                                                                            required by a bound introduced by this call
+    |
+note: required by a bound in `std::mem::take`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:896:22
+    |
+896 | pub const fn take<T: [const] Default>(dest: &mut T) -> T {
+    |                      ^^^^^^^^^^^^^^^ required by this bound in `take`
+help: consider restricting type parameter `T` with trait `Default`
+    |
+137 | impl<T: std::default::Default, U> Hamt<T, U> {
+    |       +++++++++++++++++++++++
+
+error[E0277]: the trait bound `U: Default` is not satisfied
+   --> src/hamta.rs:152:119
+    |
+152 |             *self.root = Some(Box::new(HamtNode::Leaf(Some(KeyValue { key: std::mem::take(key), value: std::mem::take(value) }))));
+    |                                                                                                        -------------- ^^^^^ the trait `Default` is not implemented for `U`
+    |                                                                                                        |
+    |                                                                                                        required by a bound introduced by this call
+    |
+note: required by a bound in `std::mem::take`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:896:22
+    |
+896 | pub const fn take<T: [const] Default>(dest: &mut T) -> T {
+    |                      ^^^^^^^^^^^^^^^ required by this bound in `take`
+help: consider restricting type parameter `U` with trait `Default`
+    |
+137 | impl<T, U: std::default::Default> Hamt<T, U> {
+    |          +++++++++++++++++++++++
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+   --> src/hamta.rs:156:119
+    |
+156 | ...ash, 0, std::mem::replace(key, Default::default()), std::mem::replace(value, Default::default()), &self.hash_fn, &self.equals_fn);
+    |                                   ^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `T`
+    |
+help: consider restricting type parameter `T` with trait `Default`
+    |
+137 | impl<T: std::default::Default, U> Hamt<T, U> {
+    |       +++++++++++++++++++++++
+
+error[E0277]: the trait bound `U: Default` is not satisfied
+   --> src/hamta.rs:156:165
+    |
+156 | ...t()), std::mem::replace(value, Default::default()), &self.hash_fn, &self.equals_fn);
+    |                                   ^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `U`
+    |
+help: consider restricting type parameter `U` with trait `Default`
+    |
+137 | impl<T, U: std::default::Default> Hamt<T, U> {
+    |          +++++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:178:12
+    |
+178 |         if removed {
+    |            ^^^^^^^ expected `bool`, found `Option<KeyValue<T, U>>`
+    |
+    = note: expected type `bool`
+               found enum `Option<KeyValue<T, U>>`
+help: use `Option::is_some` to test if the `Option` has a value
+    |
+178 |         if removed.is_some() {
+    |                   ++++++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:186:48
+    |
+186 |                 *self.root.as_mut().unwrap() = HamtNode::Leaf(None);
+    |                 ----------------------------   ^^^^^^^^^^^^^^^^^^^^ expected `Box<HamtNode<T, U>>`, found `HamtNode<_, _>`
+    |                 |
+    |                 expected due to the type of this binding
+    |
+    = note: expected struct `Box<HamtNode<T, U>>`
+                 found enum `HamtNode<_, _>`
+    = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: store this in the heap by calling `Box::new`
+    |
+186 |                 *self.root.as_mut().unwrap() = Box::new(HamtNode::Leaf(None));
+    |                                                +++++++++                    +
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+186 |                 **self.root.as_mut().unwrap() = HamtNode::Leaf(None);
+    |                 +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:189:9
+    |
+172 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<&mut T, &mut U>) -> bool {
+    |                                                                                          ---- expected `bool` because of return type
+...
+189 |         removed
+    |         ^^^^^^^ expected `bool`, found `Option<KeyValue<T, U>>`
+    |
+    = note: expected type `bool`
+               found enum `Option<KeyValue<T, U>>`
+help: use `Option::is_some` to test if the `Option` has a value
+    |
+189 |         removed.is_some()
+    |                ++++++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:214:17
+    |
+214 |         hash ^= *byte as u32;
+    |                 ^^^^^^^^^^^^ expected `u64`, found `u32`
+
+error[E0277]: no implementation for `u64 ^= u32`
+   --> src/hamta.rs:214:14
+    |
+214 |         hash ^= *byte as u32;
+    |              ^^ no implementation for `u64 ^= u32`
+    |
+    = help: the trait `BitXorAssign<u32>` is not implemented for `u64`
+help: `u64` implements trait `BitXorAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitXorAssign<&u64>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:896:9
+    |
+896 |         const impl BitXorAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitXorAssign`
+...
+907 | bitxor_assign_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | -------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `bitxor_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:216:5
+    |
+209 | pub fn hamt_str_hash<T>(key: &T) -> u32 where T: AsRef<str> {
+    |                                     --- expected `u32` because of return type
+...
+216 |     hash
+    |     ^^^^ expected `u32`, found `u64`
+    |
+help: you can convert a `u64` to a `u32` and panic if the converted value doesn't fit
+    |
+216 |     hash.try_into().unwrap()
+    |         ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:228:17
+    |
+228 |         hash ^= *byte as u32;
+    |                 ^^^^^^^^^^^^ expected `u64`, found `u32`
+
+error[E0277]: no implementation for `u64 ^= u32`
+   --> src/hamta.rs:228:14
+    |
+228 |         hash ^= *byte as u32;
+    |              ^^ no implementation for `u64 ^= u32`
+    |
+    = help: the trait `BitXorAssign<u32>` is not implemented for `u64`
+help: `u64` implements trait `BitXorAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitXorAssign<&u64>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:896:9
+    |
+896 |         const impl BitXorAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitXorAssign`
+...
+907 | bitxor_assign_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | -------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `bitxor_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:230:5
+    |
+224 | pub fn hamt_fnv1_hash(key: &[u8]) -> u32 {
+    |                                      --- expected `u32` because of return type
+...
+230 |     hash
+    |     ^^^^ expected `u32`, found `u64`
+    |
+help: you can convert a `u64` to a `u32` and panic if the converted value doesn't fit
+    |
+230 |     hash.try_into().unwrap()
+    |         ++++++++++++++++++++
+
+error[E0004]: non-exhaustive patterns: `&HamtNode::Leaf(None)` not covered
+   --> src/hamta.rs:114:15
+    |
+114 |         match self {
+    |               ^^^^ pattern `&HamtNode::Leaf(None)` not covered
+    |
+note: `HamtNode<T, U>` defined here
+   --> src/hamta.rs:17:10
+    |
+ 17 | pub enum HamtNode<T, U> {
+    |          ^^^^^^^^
+ 18 |     Leaf(Option<KeyValue<T, U>>),
+    |     ---- not covered
+    = note: the matched value is of type `&HamtNode<T, U>`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+123 ~             },
+124 ~             &HamtNode::Leaf(None) => todo!(),
+    |
+
+error[E0384]: cannot assign twice to immutable variable `right`
+   --> src/hamta.rs:237:9
+    |
+235 |     let right = 32 - left_plus_chunk;
+    |         ----- first assignment to `right`
+236 |     if left_plus_chunk > 32 {
+237 |         right = 0;
+    |         ^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+235 |     let mut right = 32 - left_plus_chunk;
+    |         +++
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/hamta.rs:206:56
+    |
+206 | pub fn hamt_int_hash<T>(key: &T) -> u32 where T: AsRef<libc::c_int> {
+    |                                                        ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/hamta.rs:218:64
+    |
+218 | pub fn hamt_int_equals<T>(a: &T, b: &T) -> bool where T: AsRef<libc::c_int> {
+    |                                                                ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0004, E0277, E0308, E0384, E0433, E0599, E0609, E0614.
+For more information about an error, try `rustc --explain E0004`.
+error: could not compile `hamta` (lib test) due to 32 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib) due to 32 previous errors

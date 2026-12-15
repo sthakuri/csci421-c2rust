@@ -1,0 +1,178 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hydra_s0_c2)
+error[E0599]: no method named `read_exact` found for struct `Stdin` in the current scope
+   --> src/hydra.rs:159:17
+    |
+159 |     io::stdin().read_exact(&mut buffer).expect("Failed to read character");
+    |                 ^^^^^^^^^^ method not found in `Stdin`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `Stdin` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0604]: only `u8` can be cast as `char`, not `{integer}`
+   --> src/hydra.rs:160:5
+    |
+160 |     buffer[0] as char
+    |     ^^^^^^^^^^^^^^^^^ invalid cast
+    |
+help: consider using `char::from_u32` instead (via a `u32`)
+   --> src/hydra.rs:160:5
+    |
+160 |     buffer[0] as char
+    |     ^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `get_ref` found for struct `Stdout` in the current scope
+   --> src/hydra.rs:164:29
+    |
+164 |     let size = io::stdout().get_ref().as_raw_fd();
+    |                             ^^^^^^^ method not found in `Stdout`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/hydra.rs:167:9
+    |
+167 |         libc::ioctl(size, libc::TIOCGWINSZ, &mut terminal);
+    |         ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/hydra.rs:167:27
+    |
+167 |         libc::ioctl(size, libc::TIOCGWINSZ, &mut terminal);
+    |                           ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0499]: cannot borrow `*current_command` as mutable more than once at a time
+   --> src/hydra.rs:90:51
+    |
+ 90 |             if let Some(child) = find_command_mut(current_command, key) {
+    |                                                   ^^^^^^^^^^^^^^^
+    |                                                   |
+    |                                                   second mutable borrow occurs here
+    |                                                   first borrow later used here
+...
+100 |             if let Some(child) = find_command_mut(current_command, key) {
+    |                                                   --------------- first mutable borrow occurs here
+
+error[E0499]: cannot borrow `*current_command` as mutable more than once at a time
+   --> src/hydra.rs:95:35
+    |
+ 95 |                 command_add_child(current_command, new_command);
+    |                                   ^^^^^^^^^^^^^^^
+    |                                   |
+    |                                   second mutable borrow occurs here
+    |                                   first borrow later used here
+...
+100 |             if let Some(child) = find_command_mut(current_command, key) {
+    |                                                   --------------- first mutable borrow occurs here
+
+error[E0499]: cannot borrow `*current_command` as mutable more than once at a time
+   --> src/hydra.rs:100:51
+    |
+ 90 |             if let Some(child) = find_command_mut(current_command, key) {
+    |                                                   --------------- first borrow used here, in later iteration of loop
+...
+100 |             if let Some(child) = find_command_mut(current_command, key) {
+    |                                                   ^^^^^^^^^^^^^^^ `*current_command` was mutably borrowed here in the previous iteration of the loop
+
+error[E0499]: cannot borrow `*current_command` as mutable more than once at a time
+   --> src/hydra.rs:106:35
+    |
+100 |             if let Some(child) = find_command_mut(current_command, key) {
+    |                                                   --------------- first mutable borrow occurs here
+...
+106 |                 command_add_child(current_command, new_command);
+    |                                   ^^^^^^^^^^^^^^^
+    |                                   |
+    |                                   second mutable borrow occurs here
+    |                                   first borrow later used here
+
+error[E0499]: cannot borrow `current_command.children` as mutable more than once at a time
+   --> src/hydra.rs:107:35
+    |
+100 |             if let Some(child) = find_command_mut(current_command, key) {
+    |                                                   --------------- first mutable borrow occurs here
+...
+107 |                 current_command = current_command.children.as_mut().unwrap();
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                   |
+    |                                   second mutable borrow occurs here
+    |                                   first borrow later used here
+
+error[E0594]: cannot assign to `new_child.next`, as `new_child` is not declared as mutable
+   --> src/hydra.rs:140:9
+    |
+140 |         new_child.next = mem::replace(&mut c.children, Some(new_child));
+    |         ^^^^^^^^^^^^^^ cannot assign
+    |
+help: consider changing this to be mutable
+    |
+139 |         let mut new_child = Box::new(child);
+    |             +++
+
+error[E0382]: assign to part of moved value: `*new_child`
+   --> src/hydra.rs:140:9
+    |
+139 |         let new_child = Box::new(child);
+    |             --------- move occurs because `new_child` has type `Box<hydra::Command>`, which does not implement the `Copy` trait
+140 |         new_child.next = mem::replace(&mut c.children, Some(new_child));
+    |         ^^^^^^^^^^^^^^                                      --------- value moved here
+    |         |
+    |         value partially assigned here after move
+
+error[E0594]: cannot assign to `new_child.next`, as `new_child` is not declared as mutable
+   --> src/hydra.rs:147:13
+    |
+147 |             new_child.next = mem::replace(&mut last_child.next, Some(new_child));
+    |             ^^^^^^^^^^^^^^ cannot assign
+    |
+help: consider changing this to be mutable
+    |
+146 |             let mut new_child = Box::new(child);
+    |                 +++
+
+error[E0382]: assign to part of moved value: `*new_child`
+   --> src/hydra.rs:147:13
+    |
+146 |             let new_child = Box::new(child);
+    |                 --------- move occurs because `new_child` has type `Box<hydra::Command>`, which does not implement the `Copy` trait
+147 |             new_child.next = mem::replace(&mut last_child.next, Some(new_child));
+    |             ^^^^^^^^^^^^^^ value partially assigned here after move  --------- value moved here
+
+error[E0499]: cannot borrow `last_child.next` as mutable more than once at a time
+   --> src/hydra.rs:147:43
+    |
+144 |     while let Some(next_child) = last_child.next.as_mut() {
+    |                                  --------------- first mutable borrow occurs here
+...
+147 |             new_child.next = mem::replace(&mut last_child.next, Some(new_child));
+    |                                           ^^^^^^^^^^^^^^^^^^^^
+    |                                           |
+    |                                           second mutable borrow occurs here
+    |                                           first borrow later used here
+
+error[E0506]: cannot assign to `last_child.next` because it is borrowed
+   --> src/hydra.rs:153:5
+    |
+144 |     while let Some(next_child) = last_child.next.as_mut() {
+    |                                  --------------- `last_child.next` is borrowed here
+...
+153 |     last_child.next = Some(Box::new(child));
+    |     ^^^^^^^^^^^^^^^
+    |     |
+    |     `last_child.next` is assigned to here but it was already borrowed
+    |     borrow later used here
+
+Some errors have detailed explanations: E0382, E0433, E0499, E0506, E0594, E0599, E0604.
+For more information about an error, try `rustc --explain E0382`.
+error: could not compile `hydra` (lib) due to 16 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 16 previous errors

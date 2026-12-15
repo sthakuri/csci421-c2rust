@@ -1,0 +1,63 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0384]: cannot assign twice to immutable variable `key`
+  --> src/rhbloom.rs:84:13
+   |
+72 |         let key = key & KEY_MASK;
+   |             --- first assignment to `key`
+...
+84 |             key *= 0x94d049bb133111eb;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+72 |         let mut key = key & KEY_MASK;
+   |             +++
+
+
+error[E0384]: cannot assign twice to immutable variable `key`
+  --> src/rhbloom.rs:85:13
+   |
+72 |         let key = key & KEY_MASK;
+   |             --- first assignment to `key`
+...
+85 |             key ^= key >> 31;
+   |             ^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+72 |         let mut key = key & KEY_MASK;
+   |             +++
+
+
+error[E0384]: cannot assign twice to immutable variable `key`
+   --> src/rhbloom.rs:168:17
+    |
+157 |         let key = key & KEY_MASK;
+    |             --- first assignment to `key`
+...
+168 |                 key = Self::key(tmp);
+    |                 ^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+157 |         let mut key = key & KEY_MASK;
+    |             +++
+
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+   --> src/rhbloom.rs:181:20
+    |
+181 |             return self.testadd(key, false);
+    |                    ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+178 |     pub fn test(&mut self, key: u64) -> bool {
+    |                  +++
+
+Some errors have detailed explanations: E0384, E0596.
+For more information about an error, try `rustc --explain E0384`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

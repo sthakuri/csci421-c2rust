@@ -1,0 +1,220 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s0_c3)
+error[E0432]: unresolved import `nix::sys::mman::protect`
+ --> src/coroutine.rs:7:28
+  |
+7 | use nix::sys::mman::{mmap, protect, MapFlags, ProtFlags};
+  |                            ^^^^^^^ no `protect` in `sys::mman`
+  |
+help: a similar name exists in the module
+  |
+7 | use nix::sys::mman::{mmap, mprotect, MapFlags, ProtFlags};
+  |                            +
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:50:40
+    |
+ 50 |             makecontext(&mut self.ctx, mainfunc as *const c_void, 2, ptr as usize as u32, (ptr as usize >> 32) as u32);
+    |             -----------                ^^^^^^^^^^^^^^^^^^^^^^^^^ expected fn pointer, found `*const c_void`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected fn pointer `extern "C" fn()`
+              found raw pointer `*const c_void`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.171/src/unix/linux_like/linux/gnu/b64/x86_64/mod.rs:826:12
+    |
+826 |     pub fn makecontext(ucp: *mut ucontext_t, func: extern "C" fn(), argc: c_int, ...);
+    |            ^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:59:30
+    |
+ 59 |         unsafe { swapcontext(&other.ctx, &self.ctx); }
+    |                  ----------- ^^^^^^^^^^ types differ in mutability
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut ucontext_t`
+                 found reference `&ucontext_t`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.171/src/unix/linux_like/linux/gnu/b64/x86_64/mod.rs:827:12
+    |
+827 |     pub fn swapcontext(uocp: *mut ucontext_t, ucp: *const ucontext_t) -> c_int;
+    |            ^^^^^^^^^^^
+
+error[E0599]: no method named `delete` found for mutable reference `&mut Rc<RefCell<coroutine::Coroutine>>` in the current scope
+   --> src/coroutine.rs:159:16
+    |
+159 |             co.delete();
+    |                ^^^^^^ method not found in `&mut Rc<RefCell<coroutine::Coroutine>>`
+
+error[E0609]: no field `status` on type `&mut Rc<RefCell<coroutine::Coroutine>>`
+   --> src/coroutine.rs:200:29
+    |
+200 |             let status = co.status;
+    |                             ^^^^^^ unknown field
+
+error[E0609]: no field `status` on type `&mut Rc<RefCell<coroutine::Coroutine>>`
+   --> src/coroutine.rs:204:24
+    |
+204 |                     co.status = COROUTINE_RUNNING;
+    |                        ^^^^^^ unknown field
+
+error[E0609]: no field `func` on type `&mut Rc<RefCell<coroutine::Coroutine>>`
+   --> src/coroutine.rs:205:79
+    |
+205 |                     co.borrow_mut().context.as_mut().unwrap().make_context(co.func, &co);
+    |                                                                               ^^^^ unknown field
+
+error[E0609]: no field `size` on type `&mut Rc<RefCell<coroutine::Coroutine>>`
+   --> src/coroutine.rs:209:85
+    |
+209 |                     let stack = self.stack.as_ptr().offset(STACK_SIZE as isize - co.size);
+    |                                                                                     ^^^^ unknown field
+
+error[E0609]: no field `stack` on type `&mut Rc<RefCell<coroutine::Coroutine>>`
+   --> src/coroutine.rs:210:65
+    |
+210 |                     unsafe { ptr::copy_nonoverlapping(stack, co.stack.as_mut().unwrap().as_mut_ptr(), co.size as usize); }
+    |                                                                 ^^^^^ unknown field
+
+error[E0609]: no field `size` on type `&mut Rc<RefCell<coroutine::Coroutine>>`
+   --> src/coroutine.rs:210:106
+    |
+210 |                     unsafe { ptr::copy_nonoverlapping(stack, co.stack.as_mut().unwrap().as_mut_ptr(), co.size as usize); }
+    |                                                                                                          ^^^^ unknown field
+
+error[E0609]: no field `status` on type `&mut Rc<RefCell<coroutine::Coroutine>>`
+   --> src/coroutine.rs:212:24
+    |
+212 |                     co.status = COROUTINE_RUNNING;
+    |                        ^^^^^^ unknown field
+
+error[E0609]: no field `stack` on type `&mut Rc<RefCell<coroutine::Coroutine>>`
+   --> src/coroutine.rs:224:26
+    |
+224 |             let top = co.stack.as_ref().unwrap().as_ptr().offset(co.cap);
+    |                          ^^^^^ unknown field
+
+error[E0609]: no field `cap` on type `&mut Rc<RefCell<coroutine::Coroutine>>`
+   --> src/coroutine.rs:224:69
+    |
+224 |             let top = co.stack.as_ref().unwrap().as_ptr().offset(co.cap);
+    |                                                                     ^^^ unknown field
+
+error[E0599]: no method named `save_stack` found for mutable reference `&mut Rc<RefCell<coroutine::Coroutine>>` in the current scope
+   --> src/coroutine.rs:225:16
+    |
+225 |             co.save_stack(top);
+    |                ^^^^^^^^^^ method not found in `&mut Rc<RefCell<coroutine::Coroutine>>`
+
+error[E0609]: no field `status` on type `&mut Rc<RefCell<coroutine::Coroutine>>`
+   --> src/coroutine.rs:226:16
+    |
+226 |             co.status = COROUTINE_SUSPEND;
+    |                ^^^^^^ unknown field
+
+error[E0609]: no field `status` on type `&Rc<RefCell<coroutine::Coroutine>>`
+   --> src/coroutine.rs:235:16
+    |
+235 |             co.status
+    |                ^^^^^^ unknown field
+
+error[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::offset_from` is unsafe and requires unsafe function or block
+   --> src/coroutine.rs:104:17
+    |
+104 |         assert!(top.offset_from(dummy_addr) as usize <= STACK_SIZE);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::offset_from` is unsafe and requires unsafe function or block
+   --> src/coroutine.rs:105:23
+    |
+105 |         if self.cap < top.offset_from(dummy_addr) {
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::offset_from` is unsafe and requires unsafe function or block
+   --> src/coroutine.rs:106:39
+    |
+106 |             self.stack = Some(vec![0; top.offset_from(dummy_addr) as usize].into_boxed_slice());
+    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::offset_from` is unsafe and requires unsafe function or block
+   --> src/coroutine.rs:107:24
+    |
+107 |             self.cap = top.offset_from(dummy_addr);
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::offset_from` is unsafe and requires unsafe function or block
+   --> src/coroutine.rs:109:21
+    |
+109 |         self.size = top.offset_from(dummy_addr);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0507]: cannot move out of `*self` which is behind a mutable reference
+   --> src/coroutine.rs:115:9
+    |
+115 |         self.delete();
+    |         ^^^^ -------- `*self` moved due to this method call
+    |         |
+    |         move occurs because `*self` has type `coroutine::Coroutine`, which does not implement the `Copy` trait
+    |
+note: `coroutine::Coroutine::delete` takes ownership of the receiver `self`, which moves `*self`
+   --> src/coroutine.rs:86:15
+    |
+ 86 |     fn delete(self) {
+    |               ^^^^
+note: if `coroutine::Coroutine` implemented `Clone`, you could clone the value
+   --> src/coroutine.rs:63:1
+    |
+ 63 | pub struct Coroutine {
+    | ^^^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+115 |         self.delete();
+    |         ---- you could clone this value
+
+error[E0382]: use of moved value: `stack`
+   --> src/coroutine.rs:153:51
+    |
+141 |         let stack = unsafe { Box::from_raw(std::slice::from_raw_parts_mut(stack, STACK_SIZE)) };
+    |             ----- move occurs because `stack` has type `Box<[u8]>`, which does not implement the `Copy` trait
+...
+148 |             stack,
+    |             ----- value moved here
+...
+153 |             main_context: CoroutineContext { ctx, stack },
+    |                                                   ^^^^^ value used here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+148 |             stack: stack.clone(),
+    |                  +++++++++++++++
+
+error[E0502]: cannot borrow `*schedule` as mutable because it is also borrowed as immutable
+   --> src/coroutine.rs:251:5
+    |
+250 |     let co = schedule.co[id].as_ref().unwrap();
+    |              ----------- immutable borrow occurs here
+251 |     co.borrow_mut().run(schedule);
+    |     ---------------^^^^^^^^^^^^^^- ... and the immutable borrow might be used here, when that temporary is dropped and runs the destructor for type `RefMut<'_, coroutine::Coroutine>`
+    |     |
+    |     mutable borrow occurs here
+    |     a temporary with access to the immutable borrow is created here ...
+
+Some errors have detailed explanations: E0133, E0308, E0382, E0432, E0502, E0507, E0599, E0609.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `coroutine` (lib) due to 24 previous errors
+warning: build failed, waiting for other jobs to finish...

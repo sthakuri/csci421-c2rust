@@ -1,0 +1,47 @@
+   Compiling Math_Library_in_C v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/Math_Library_in_C_s0_c2)
+error[E0689]: can't call method `abs` on ambiguous numeric type `{float}`
+  --> src/castom_math.rs:68:15
+   |
+68 |     while cur.abs() > EPS_10 {
+   |               ^^^
+   |
+help: you must specify a type for this binding, like `f32`
+   |
+65 |     let mut cur: f32 = 1.0;
+   |                +++++
+
+error[E0308]: mismatched types
+   --> src/castom_math.rs:139:32
+    |
+139 |         while (c /= S21_M_E) > 1.0 {
+    |               --------------   ^^^ expected `()`, found floating-point number
+    |               |
+    |               expected because this is `()`
+
+error[E0689]: can't call method `abs` on ambiguous numeric type `{float}`
+   --> src/castom_math.rs:184:16
+    |
+184 |     while last.abs() > EPS_10 {
+    |                ^^^
+    |
+help: you must specify a type for this binding, like `f32`
+    |
+182 |     let mut last: f32 = 1.0;
+    |                 +++++
+
+error[E0384]: cannot assign to immutable argument `x`
+  --> src/castom_math.rs:92:9
+   |
+92 |         x *= x;
+   |         ^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+81 | pub fn castom_asin(mut x: f64) -> f64 {
+   |                    +++
+
+Some errors have detailed explanations: E0308, E0384, E0689.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `Math_Library_in_C` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Math_Library_in_C` (lib test) due to 4 previous errors

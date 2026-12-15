@@ -1,0 +1,135 @@
+leftpad                  seed0  A=-  B=b(r1)  C=b  builds@4=1
+file2str                 seed0  A=-  B=-(r3)  C=b  builds@4=2
+bitset                   seed0  A=-  B=b(r1)  C=-  builds@4=0
+Phills_DHT               seed0  A=-  B=b(r2)  C=-  builds@4=0
+morton                   seed0  A=-  B=b(r2)  C=b  builds@4=1
+libqueue                 seed0  A=-  B=-(r3)  C=-  builds@4=0
+chtrie                   seed0  A=-  B=-(r3)  C=-  builds@4=0
+ulidgen                  seed0  A=-  B=-(r3)  C=-  builds@4=0
+fft                      seed0  A=-  B=-(r3)  C=-  builds@4=0
+csyncmers                seed0  A=-  B=-(r3)  C=-  builds@4=0
+vec                      seed0  A=-  B=-(r3)  C=b  builds@4=1
+proj_42_Kocaeli_Printf   seed0  A=-  B=-(r3)  C=-  builds@4=0
+murmurhash_c             seed0  A=-  B=b(r2)  C=b  builds@4=1
+Math_Library_in_C        seed0  A=-  B=-(r3)  C=-  builds@4=0
+libvcd                   seed0  A=-  B=-(r3)  C=-  builds@4=0
+coroutine                seed0  A=-  B=-(r3)  C=-  builds@4=0
+Traceback (most recent call last):
+  File "/home/suvash.shah/csci421-c2rust/run_experiment.py", line 227, in <module>
+    main()
+  File "/home/suvash.shah/csci421-c2rust/run_experiment.py", line 222, in main
+    list(ex.map(lambda j: r.run_task(*j), jobs))
+  File "/tmp/suvash.shah/miniforge3/envs/concurust/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/suvash.shah/miniforge3/envs/concurust/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/suvash.shah/miniforge3/envs/concurust/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/suvash.shah/miniforge3/envs/concurust/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/tmp/suvash.shah/miniforge3/envs/concurust/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suvash.shah/csci421-c2rust/run_experiment.py", line 222, in <lambda>
+    list(ex.map(lambda j: r.run_task(*j), jobs))
+                          ^^^^^^^^^^^^^^
+  File "/home/suvash.shah/csci421-c2rust/run_experiment.py", line 141, in run_task
+    r = self.chat(msgs, 1000 * seed + 100 + k)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/suvash.shah/csci421-c2rust/run_experiment.py", line 80, in chat
+    r = self.client.chat.completions.create(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/suvash.shah/miniforge3/envs/concurust/lib/python3.12/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/suvash.shah/miniforge3/envs/concurust/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/tmp/suvash.shah/miniforge3/envs/concurust/lib/python3.12/site-packages/openai/_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/suvash.shah/miniforge3/envs/concurust/lib/python3.12/site-packages/openai/_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/suvash.shah/miniforge3/envs/concurust/lib/python3.12/site-packages/openai/_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.InternalServerError: Error code: 500 - cannot schedule new futures after shutdown
+=== resumed 2026-12-14 20:45:45 after vLLM server was SIGTERMed at 20:44:45; 16 task-seeds done ===
+CircularBuffer           seed0  A=-  B=-(r3)  C=-  builds@4=0
+c_string                 seed0  A=-  B=-(r3)  C=-  builds@4=0
+rect_pack_h              seed0  A=-  B=-(r3)  C=-  builds@4=0
+hydra                    seed0  A=-  B=-(r3)  C=-  builds@4=0
+btree_map                seed0  A=-  B=-(r3)  C=-  builds@4=0
+rhbloom                  seed0  A=-  B=-(r3)  C=-  builds@4=0
+hamta                    seed0  A=-  B=-(r3)  C=-  builds@4=0
+ljmm                     seed0  A=-  B=-(r3)  C=-  builds@4=0
+file2str                 seed1  A=b  B=b(r0)  C=b  builds@4=3
+leftpad                  seed1  A=-  B=b(r1)  C=b  builds@4=3
+morton                   seed1  A=-  B=b(r2)  C=-  builds@4=0
+fs_c                     seed0  A=-  B=-(r3)  C=-  builds@4=0
+libbase122               seed0  A=-  B=-(r3)  C=-  builds@4=0
+Phills_DHT               seed1  A=-  B=P(r3)  C=-  builds@4=0
+ulidgen                  seed1  A=-  B=-(r3)  C=-  builds@4=0
+bitset                   seed1  A=-  B=-(r3)  C=-  builds@4=0
+SlothLang                seed0  A=-  B=-(r3)  C=-  builds@4=0
+quadtree                 seed0  A=-  B=-(r3)  C=-  builds@4=0
+libqueue                 seed1  A=-  B=P(r1)  C=P  builds@4=1
+chtrie                   seed1  A=-  B=-(r3)  C=-  builds@4=0
+bhshell                  seed0  A=-  B=-(r3)  C=-  builds@4=0
+Math_Library_in_C        seed1  A=b  B=b(r0)  C=b  builds@4=2
+vec                      seed1  A=b  B=b(r0)  C=b  builds@4=2
+Graph_recogniser         seed0  A=-  B=-(r3)  C=-  builds@4=0
+csyncmers                seed1  A=-  B=-(r3)  C=-  builds@4=0
+fft                      seed1  A=-  B=-(r3)  C=-  builds@4=0
+murmurhash_c             seed1  A=b  B=b(r0)  C=b  builds@4=1
+proj_42_Kocaeli_Printf   seed1  A=-  B=-(r3)  C=-  builds@4=0
+CircularBuffer           seed1  A=-  B=-(r3)  C=-  builds@4=0
+hydra                    seed1  A=-  B=-(r3)  C=-  builds@4=0
+libvcd                   seed1  A=-  B=-(r3)  C=-  builds@4=0
+rect_pack_h              seed1  A=-  B=-(r3)  C=-  builds@4=0
+rhbloom                  seed1  A=-  B=-(r3)  C=-  builds@4=0
+ljmm                     seed1  A=-  B=b(r2)  C=-  builds@4=0
+btree_map                seed1  A=-  B=-(r3)  C=-  builds@4=0
+c_string                 seed1  A=-  B=-(r3)  C=-  builds@4=0
+coroutine                seed1  A=-  B=-(r3)  C=-  builds@4=0
+file2str                 seed2  A=b  B=b(r0)  C=b  builds@4=4
+fs_c                     seed1  A=-  B=-(r3)  C=-  builds@4=0
+leftpad                  seed2  A=-  B=b(r1)  C=b  builds@4=1
+morton                   seed2  A=-  B=b(r3)  C=-  builds@4=0
+quadtree                 seed1  A=-  B=-(r3)  C=-  builds@4=0
+hamta                    seed1  A=-  B=-(r3)  C=-  builds@4=0
+libbase122               seed1  A=-  B=-(r3)  C=-  builds@4=0
+ulidgen                  seed2  A=-  B=-(r3)  C=-  builds@4=0
+SlothLang                seed1  A=-  B=-(r3)  C=-  builds@4=0
+Phills_DHT               seed2  A=-  B=P(r3)  C=-  builds@4=0
+bhshell                  seed1  A=-  B=-(r3)  C=-  builds@4=0
+libqueue                 seed2  A=-  B=-(r3)  C=P  builds@4=1
+bitset                   seed2  A=-  B=-(r3)  C=-  builds@4=0
+Graph_recogniser         seed1  A=-  B=-(r3)  C=-  builds@4=0
+chtrie                   seed2  A=-  B=-(r3)  C=-  builds@4=0
+vec                      seed2  A=b  B=b(r0)  C=b  builds@4=1
+murmurhash_c             seed2  A=b  B=b(r0)  C=b  builds@4=3
+fft                      seed2  A=-  B=-(r3)  C=-  builds@4=0
+csyncmers                seed2  A=-  B=-(r3)  C=-  builds@4=0
+proj_42_Kocaeli_Printf   seed2  A=-  B=-(r3)  C=-  builds@4=0
+Math_Library_in_C        seed2  A=-  B=-(r3)  C=-  builds@4=0
+CircularBuffer           seed2  A=-  B=-(r3)  C=-  builds@4=0
+coroutine                seed2  A=-  B=-(r3)  C=-  builds@4=0
+hydra                    seed2  A=-  B=-(r3)  C=-  builds@4=0
+libvcd                   seed2  A=-  B=-(r3)  C=-  builds@4=0
+rect_pack_h              seed2  A=-  B=-(r3)  C=-  builds@4=0
+rhbloom                  seed2  A=-  B=-(r3)  C=-  builds@4=0
+fs_c                     seed2  A=-  B=-(r3)  C=-  builds@4=0
+c_string                 seed2  A=-  B=-(r3)  C=-  builds@4=0
+ljmm                     seed2  A=-  B=-(r3)  C=-  builds@4=0
+hamta                    seed2  A=-  B=-(r3)  C=-  builds@4=0
+libbase122               seed2  A=-  B=-(r3)  C=-  builds@4=0
+btree_map                seed2  A=-  B=-(r3)  C=-  builds@4=0
+quadtree                 seed2  A=-  B=-(r3)  C=-  builds@4=0
+SlothLang                seed2  A=-  B=-(r3)  C=-  builds@4=0
+bhshell                  seed2  A=-  B=-(r3)  C=-  builds@4=0
+Graph_recogniser         seed2  A=-  B=-(r3)  C=-  builds@4=0
+done 90 task-seeds in 1097s

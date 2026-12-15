@@ -1,0 +1,158 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hamta_s1_c1)
+error[E0308]: mismatched types
+   --> src/hamta.rs:58:52
+    |
+ 58 |                     let old_kv = std::mem::replace(kv, KeyValue { key, value });
+    |                                  ----------------- ^^ types differ in mutability
+    |                                  |
+    |                                  arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut KeyValue<_, _>`
+                       found reference `&KeyValue<_, _>`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:963:14
+    |
+963 | pub const fn replace<T>(dest: &mut T, src: T) -> T {
+    |              ^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:63:84
+    |
+ 63 |                     let mut new_children = vec![HamtNode::Leaf(Some(std::mem::take(kv)))];
+    |                                                                     -------------- ^^ types differ in mutability
+    |                                                                     |
+    |                                                                     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut KeyValue<_, _>`
+                       found reference `&KeyValue<T, U>`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:896:14
+    |
+896 | pub const fn take<T: [const] Default>(dest: &mut T) -> T {
+    |              ^^^^
+
+error[E0277]: the trait bound `KeyValue<_, _>: Default` is not satisfied
+   --> src/hamta.rs:63:84
+    |
+ 63 |                     let mut new_children = vec![HamtNode::Leaf(Some(std::mem::take(kv)))];
+    |                                                                     -------------- ^^ unsatisfied trait bound
+    |                                                                     |
+    |                                                                     required by a bound introduced by this call
+    |
+help: the trait `Default` is not implemented for `KeyValue<_, _>`
+   --> src/hamta.rs:14:1
+    |
+ 14 | pub struct KeyValue<T, U> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `std::mem::take`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:896:22
+    |
+896 | pub const fn take<T: [const] Default>(dest: &mut T) -> T {
+    |                      ^^^^^^^^^^^^^^^ required by this bound in `take`
+
+error[E0277]: the trait bound `KeyValue<T, U>: Default` is not satisfied
+   --> src/hamta.rs:101:41
+    |
+101 |                     Some(std::mem::take(kv))
+    |                          -------------- ^^ unsatisfied trait bound
+    |                          |
+    |                          required by a bound introduced by this call
+    |
+help: the trait `Default` is not implemented for `KeyValue<T, U>`
+   --> src/hamta.rs:14:1
+    |
+ 14 | pub struct KeyValue<T, U> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `std::mem::take`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:896:22
+    |
+896 | pub const fn take<T: [const] Default>(dest: &mut T) -> T {
+    |                      ^^^^^^^^^^^^^^^ required by this bound in `take`
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:201:44
+    |
+201 |             *self.root.as_mut().unwrap() = HamtNode::Leaf(Some(KeyValue { key, value }));
+    |             ----------------------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Box<HamtNode<T, U>>`, found `HamtNode<T, U>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected struct `Box<HamtNode<_, _>>`
+                 found enum `HamtNode<_, _>`
+    = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: store this in the heap by calling `Box::new`
+    |
+201 |             *self.root.as_mut().unwrap() = Box::new(HamtNode::Leaf(Some(KeyValue { key, value })));
+    |                                            +++++++++                                             +
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+201 |             **self.root.as_mut().unwrap() = HamtNode::Leaf(Some(KeyValue { key, value }));
+    |             +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:232:69
+    |
+232 |             let kv = std::mem::replace(self.root.as_mut().unwrap(), HamtNode::Leaf(None)).into_leaf().unwrap();
+    |                      -----------------                              ^^^^^^^^^^^^^^^^^^^^ expected `Box<HamtNode<T, U>>`, found `HamtNode<_, _>`
+    |                      |
+    |                      arguments to this function are incorrect
+    |
+    = note: expected struct `Box<HamtNode<T, U>>`
+                 found enum `HamtNode<_, _>`
+    = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: the return type of this call is `HamtNode<_, _>` due to the type of the argument passed
+   --> src/hamta.rs:232:22
+    |
+232 |             let kv = std::mem::replace(self.root.as_mut().unwrap(), HamtNode::Leaf(None)).into_leaf().unwrap();
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------^
+    |                                                                     |
+    |                                                                     this argument influences the return type of `replace`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:963:14
+    |
+963 | pub const fn replace<T>(dest: &mut T, src: T) -> T {
+    |              ^^^^^^^
+help: store this in the heap by calling `Box::new`
+    |
+232 |             let kv = std::mem::replace(self.root.as_mut().unwrap(), Box::new(HamtNode::Leaf(None))).into_leaf().unwrap();
+    |                                                                     +++++++++                    +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:311:25
+    |
+311 |     (symbol >> (right + left as u32)) as i32 & ((1 << CHUNK_SIZE) - 1)
+    |                         ^^^^^^^^^^^ expected `usize`, found `u32`
+
+error[E0277]: cannot add `u32` to `usize`
+   --> src/hamta.rs:311:23
+    |
+311 |     (symbol >> (right + left as u32)) as i32 & ((1 << CHUNK_SIZE) - 1)
+    |                       ^ no implementation for `usize + u32`
+    |
+    = help: the trait `Add<u32>` is not implemented for `usize`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hamta` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib test) due to 8 previous errors

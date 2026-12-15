@@ -1,0 +1,55 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/bhshell_s0_c0)
+error[E0425]: cannot find function `bhshell_read_line` in this scope
+  --> src/bhshell.rs:16:20
+   |
+16 |         let line = bhshell_read_line();
+   |                    ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_read_line;
+   |
+
+error[E0425]: cannot find function `bhshell_parse` in this scope
+  --> src/bhshell.rs:17:23
+   |
+17 |         let mut cmd = bhshell_parse(&line);
+   |                       ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_parse;
+   |
+
+error[E0425]: cannot find function `destroy_command` in this scope
+  --> src/bhshell.rs:24:9
+   |
+24 |         destroy_command(cmd);
+   |         ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::destroy_command;
+   |
+
+error[E0382]: borrow of moved value: `pipe_child`
+    --> src/bhshell.rs:76:9
+     |
+  74 |     let output = if let Some(mut pipe_child) = pipe_child {
+     |                              -------------- move occurs because `pipe_child` has type `Child`, which does not implement the `Copy` trait
+  75 |         let output = pipe_child.wait_with_output().expect("Failed to read pipe output");
+     |                                 ------------------ `pipe_child` moved due to this method call
+  76 |         pipe_child.wait().expect("Failed to wait on pipe child");
+     |         ^^^^^^^^^^ value borrowed here after move
+     |
+note: `std::process::Child::wait_with_output` takes ownership of the receiver `self`, which moves `pipe_child`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/process.rs:2472:33
+     |
+2472 |     pub fn wait_with_output(mut self) -> io::Result<Output> {
+     |                                 ^^^^
+
+Some errors have detailed explanations: E0382, E0425.
+For more information about an error, try `rustc --explain E0382`.
+error: could not compile `bhshell` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib test) due to 4 previous errors

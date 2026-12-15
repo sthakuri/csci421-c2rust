@@ -1,0 +1,31 @@
+   Compiling libqueue v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/libqueue_s1_c1)
+error: expected `{`, found keyword `unsafe`
+  --> src/queue.rs:34:16
+   |
+34 |         } else unsafe {
+   |                ^^^^^^ expected `{`
+   |
+help: you might have meant to write this as part of a block
+   |
+34 ~         } else { unsafe {
+35 |             (*self.tail).next = Some(new_node);
+36 |             self.tail = (*self.tail).next.as_ref().map_or(std::ptr::null_mut(), |node| Box::into_raw(node.clone()));
+37 ~         } }
+   |
+
+error: expected `{`, found keyword `unsafe`
+  --> src/queue.rs:63:16
+   |
+63 |         } else unsafe {
+   |                ^^^^^^ expected `{`
+   |
+help: you might have meant to write this as part of a block
+   |
+63 ~         } else { unsafe {
+64 |             Some(&(*self.tail).value)
+65 ~         } }
+   |
+
+error: could not compile `libqueue` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libqueue` (lib test) due to 2 previous errors

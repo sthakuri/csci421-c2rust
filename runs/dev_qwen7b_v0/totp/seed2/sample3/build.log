@@ -1,0 +1,99 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/totp_s2_c3)
+error: cast cannot be followed by a method call
+  --> src/totp.rs:38:73
+   |
+38 |     std::slice::from_raw_parts_mut(&mut buf[len + 9..new_len], 8).write(len as u64 .to_be_bytes());
+   |                                                                         ^^^^^^^^^^
+   |
+help: try surrounding the expression in parentheses
+   |
+38 |     std::slice::from_raw_parts_mut(&mut buf[len + 9..new_len], 8).write((len as u64) .to_be_bytes());
+   |                                                                         +          +
+
+error[E0433]: cannot find `slice` in `std`
+  --> src/totp.rs:10:10
+   |
+10 |     std::slice::from_raw_parts_mut(data.as_mut_ptr(), 8).write(counter.to_be_bytes());
+   |          ^^^^^ could not find `slice` in `std`
+   |
+help: consider importing one of these modules
+   |
+ 2 + use core::slice;
+   |
+ 2 + use ::std::slice;
+   |
+help: if you import `slice`, refer to it directly
+   |
+10 -     std::slice::from_raw_parts_mut(data.as_mut_ptr(), 8).write(counter.to_be_bytes());
+10 +     slice::from_raw_parts_mut(data.as_mut_ptr(), 8).write(counter.to_be_bytes());
+   |
+
+error[E0433]: cannot find `slice` in `std`
+  --> src/totp.rs:38:10
+   |
+38 |     std::slice::from_raw_parts_mut(&mut buf[len + 9..new_len], 8).write(len as u64 .to_be_bytes());
+   |          ^^^^^ could not find `slice` in `std`
+   |
+help: consider importing this module
+   |
+ 2 + use std::slice;
+   |
+help: if you import `slice`, refer to it directly
+   |
+38 -     std::slice::from_raw_parts_mut(&mut buf[len + 9..new_len], 8).write(len as u64 .to_be_bytes());
+38 +     slice::from_raw_parts_mut(&mut buf[len + 9..new_len], 8).write(len as u64 .to_be_bytes());
+   |
+
+error[E0433]: cannot find `slice` in `std`
+  --> src/totp.rs:48:48
+   |
+48 |             words[i] = u32::from_le_bytes(std::slice::from_raw_parts(&buf[i * 4], 4));
+   |                                                ^^^^^ could not find `slice` in `std`
+   |
+help: consider importing this module
+   |
+ 2 + use std::slice;
+   |
+help: if you import `slice`, refer to it directly
+   |
+48 -             words[i] = u32::from_le_bytes(std::slice::from_raw_parts(&buf[i * 4], 4));
+48 +             words[i] = u32::from_le_bytes(slice::from_raw_parts(&buf[i * 4], 4));
+   |
+
+error[E0433]: cannot find `slice` in `std`
+  --> src/totp.rs:93:14
+   |
+93 |         std::slice::from_raw_parts_mut(&mut hash[i * 4..(i + 1) * 4], 4).write(h.to_le_bytes());
+   |              ^^^^^ could not find `slice` in `std`
+   |
+help: consider importing this module
+   |
+ 2 + use std::slice;
+   |
+help: if you import `slice`, refer to it directly
+   |
+93 -         std::slice::from_raw_parts_mut(&mut hash[i * 4..(i + 1) * 4], 4).write(h.to_le_bytes());
+93 +         slice::from_raw_parts_mut(&mut hash[i * 4..(i + 1) * 4], 4).write(h.to_le_bytes());
+   |
+
+error[E0308]: mismatched types
+   --> src/totp.rs:150:14
+    |
+150 |         sha1(key, key_len, 20, &mut tmp);
+    |         ---- ^^^ types differ in mutability
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8]`
+                       found reference `&[u8; 64]`
+note: function defined here
+   --> src/totp.rs:22:8
+    |
+ 22 | pub fn sha1(buf: &mut [u8], len: usize, cap: usize, hash: &mut [u8; 20]) -> i32 {
+    |        ^^^^ --------------
+
+Some errors have detailed explanations: E0308, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `totp` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 6 previous errors

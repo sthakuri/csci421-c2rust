@@ -1,0 +1,75 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/totp_s1_c3)
+error[E0433]: cannot find `mem` in `std`
+  --> src/totp.rs:31:10
+   |
+31 |     std::mem::set_zeroes(&mut buf[len..new_len]);
+   |          ^^^ could not find `mem` in `std`
+
+error[E0425]: cannot find value `SIZE_MAX` in this scope
+  --> src/totp.rs:27:31
+   |
+27 |     if new_len > cap || len > SIZE_MAX - 9 - 63 {
+   |                               ^^^^^^^^ not found in this scope
+   |
+help: consider importing this constant
+   |
+ 2 + use crate::std::SIZE_MAX;
+   |
+
+error[E0433]: cannot find `mem` in `std`
+   --> src/totp.rs:166:10
+    |
+166 |     std::mem::copy(&data[..len], &mut buf[64..64 + len]);
+    |          ^^^ could not find `mem` in `std`
+    |
+help: consider importing one of these modules
+    |
+  2 + use core::mem;
+    |
+  2 + use ::std::mem;
+    |
+help: if you import `mem`, refer to it directly
+    |
+166 -     std::mem::copy(&data[..len], &mut buf[64..64 + len]);
+166 +     mem::copy(&data[..len], &mut buf[64..64 + len]);
+    |
+
+error[E0433]: cannot find `mem` in `std`
+   --> src/totp.rs:174:10
+    |
+174 |     std::mem::copy(hash, &mut buf[64..64 + 20]);
+    |          ^^^ could not find `mem` in `std`
+    |
+help: consider importing one of these modules
+    |
+  2 + use core::mem;
+    |
+  2 + use ::std::mem;
+    |
+help: if you import `mem`, refer to it directly
+    |
+174 -     std::mem::copy(hash, &mut buf[64..64 + 20]);
+174 +     mem::copy(hash, &mut buf[64..64 + 20]);
+    |
+
+error[E0308]: mismatched types
+   --> src/totp.rs:33:32
+    |
+ 33 |     unpack64((len * 8) as u64, &mut buf[new_len - 8..new_len]);
+    |     --------                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut [u8; 8]`, found `&mut [u8]`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 8]`
+               found mutable reference `&mut [u8]`
+note: function defined here
+   --> src/totp.rs:131:8
+    |
+131 | pub fn unpack64(x: u64, a: &mut [u8; 8]) {
+    |        ^^^^^^^^         ---------------
+
+Some errors have detailed explanations: E0308, E0425, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `totp` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 5 previous errors

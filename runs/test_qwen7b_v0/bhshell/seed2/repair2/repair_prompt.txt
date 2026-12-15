@@ -1,0 +1,29 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0252]: the name `Command` is defined multiple times
+ --> src/bhshell.rs:4:26
+  |
+2 | use std::process::{Command, Stdio};
+  |                    ------- previous import of the type `Command` here
+3 | use std::ffi::OsStr;
+4 | use crate::input::{self, Command};
+  |                          ^^^^^^^ `Command` reimported here
+  |
+  = note: `Command` must be defined only once in the type namespace of this module
+help: you can use `as` to change the binding name of the import
+  |
+4 | use crate::input::{self, Command as OtherCommand};
+  |                                  +++++++++++++++
+
+
+error[E0425]: cannot find function `read_line` in module `io`
+  --> src/input.rs:16:9
+   |
+16 |     io::read_line(&mut io::stdin()).expect("Failed to read line")
+   |         ^^^^^^^^^ not found in `io`
+
+Some errors have detailed explanations: E0252, E0425.
+For more information about an error, try `rustc --explain E0252`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

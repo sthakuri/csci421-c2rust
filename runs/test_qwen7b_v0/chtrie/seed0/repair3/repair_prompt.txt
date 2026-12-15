@@ -1,0 +1,108 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: no method named `unwrap` found for reference `&ChtrieEdge` in the current scope
+  --> src/chtrie.rs:71:30
+   |
+71 |             if edge.as_ref().unwrap().from == from && edge.as_ref().unwrap().sym == sym {
+   |                              ^^^^^^ method not found in `&ChtrieEdge`
+   |
+help: one of the expressions' fields has a method of the same name
+   |
+71 |             if edge.as_ref().next.unwrap().from == from && edge.as_ref().unwrap().sym == sym {
+   |                              +++++
+
+
+error[E0599]: no method named `unwrap` found for reference `&ChtrieEdge` in the current scope
+  --> src/chtrie.rs:71:69
+   |
+71 |             if edge.as_ref().unwrap().from == from && edge.as_ref().unwrap().sym == sym {
+   |                                                                     ^^^^^^ method not found in `&ChtrieEdge`
+   |
+help: one of the expressions' fields has a method of the same name
+   |
+71 |             if edge.as_ref().unwrap().from == from && edge.as_ref().next.unwrap().sym == sym {
+   |                                                                     +++++
+
+
+error[E0599]: no method named `unwrap` found for reference `&ChtrieEdge` in the current scope
+  --> src/chtrie.rs:72:38
+   |
+72 |                 return edge.as_ref().unwrap().to;
+   |                                      ^^^^^^ method not found in `&ChtrieEdge`
+   |
+help: one of the expressions' fields has a method of the same name
+   |
+72 |                 return edge.as_ref().next.unwrap().to;
+   |                                      +++++
+
+
+error[E0614]: type `i32` cannot be dereferenced
+  --> src/chtrie.rs:89:17
+   |
+89 |                 *self.idxptr -= 1;
+   |                 ^^^^^^^^^^^^ can't be dereferenced
+
+
+error[E0614]: type `i32` cannot be dereferenced
+  --> src/chtrie.rs:90:30
+   |
+90 |                 self.idxpool[*self.idxptr]
+   |                              ^^^^^^^^^^^^ can't be dereferenced
+
+
+error[E0599]: no method named `pop_back` found for enum `Option<T>` in the current scope
+  --> src/chtrie.rs:98:49
+   |
+98 |             p.next = self.etab[sym as usize][h].pop_back().unwrap_or(None);
+   |                                                 ^^^^^^^^ method not found in `Option<Box<ChtrieEdge>>`
+
+
+error[E0599]: no method named `push_back` found for enum `Option<T>` in the current scope
+   --> src/chtrie.rs:101:36
+    |
+101 |         self.etab[sym as usize][h].push_back(Some(p));
+    |                                    ^^^^^^^^^ method not found in `Option<Box<ChtrieEdge>>`
+
+
+error[E0599]: no method named `back` found for enum `Option<T>` in the current scope
+   --> src/chtrie.rs:102:36
+    |
+102 |         self.etab[sym as usize][h].back().as_ref().unwrap().to
+    |                                    ^^^^ method not found in `Option<Box<ChtrieEdge>>`
+
+
+error[E0599]: no method named `pop_front` found for enum `Option<T>` in the current scope
+   --> src/chtrie.rs:107:48
+    |
+107 |         let mut p = self.etab[sym as usize][h].pop_front();
+    |                                                ^^^^^^^^^ method not found in `Option<Box<ChtrieEdge>>`
+
+
+error[E0384]: cannot assign to immutable argument `n`
+  --> src/chtrie.rs:43:20
+   |
+43 |         if n < 1 { n = 1; }
+   |                    ^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+42 |     pub fn new(mut n: usize, m: usize) -> Option<Self> {
+   |                +++
+
+
+error[E0384]: cannot assign to immutable argument `m`
+  --> src/chtrie.rs:44:20
+   |
+44 |         if m < 1 { m = 1; }
+   |                    ^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+42 |     pub fn new(n: usize, mut m: usize) -> Option<Self> {
+   |                          +++
+
+Some errors have detailed explanations: E0384, E0599, E0614.
+For more information about an error, try `rustc --explain E0384`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

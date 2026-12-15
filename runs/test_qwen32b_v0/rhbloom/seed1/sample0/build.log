@@ -1,0 +1,128 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/rhbloom_s1_c0)
+error[E0308]: arguments to this function are incorrect
+  --> src/rhbloom.rs:17:9
+   |
+17 | ...   Self::new_with_allocator(n, p, Box::leak(Box::new(|size| vec![0u8; size].into_boxed_slice())), Box::leak(Box::new(|slice: Box<...
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+note: expected fn pointer, found `&mut {closure@rhbloom.rs:17:59}`
+  --> src/rhbloom.rs:17:40
+   |
+17 | ...   Self::new_with_allocator(n, p, Box::leak(Box::new(|size| vec![0u8; size].into_boxed_slice())), Box::leak(Box::new(|slice: Box<...
+   |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note:     expected fn pointer `fn(usize) -> Box<[u8]>`
+           found mutable reference `&mut {closure@src/rhbloom.rs:17:59: 17:65}`
+note: expected fn pointer, found `&mut {closure@rhbloom.rs:17:123}`
+  --> src/rhbloom.rs:17:104
+   |
+17 | ... vec![0u8; size].into_boxed_slice())), Box::leak(Box::new(|slice: Box<[u8]>| drop(slice))))
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note:     expected fn pointer `fn(Box<[u8]>)`
+           found mutable reference `&mut {closure@src/rhbloom.rs:17:123: 17:141}`
+note: associated function defined here
+  --> src/rhbloom.rs:20:12
+   |
+20 |     pub fn new_with_allocator(n: usize, p: f64, malloc: fn(usize) -> Box<[u8]>, free: fn(Box<[u8]>) -> ()) -> Self {
+   |            ^^^^^^^^^^^^^^^^^^                   ------------------------------  -------------------------
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+  --> src/rhbloom.rs:68:19
+   |
+68 |         let key = RHBLOOM_KEY(key);
+   |                   ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:118:20
+    |
+118 |                 if RHBLOOM_DIB(bucket) != 0 {
+    |                    ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:119:34
+    |
+119 |                     self.testadd(RHBLOOM_KEY(bucket), true);
+    |                                  ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:127:20
+    |
+127 |                 if RHBLOOM_DIB(bucket) != 0 {
+    |                    ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:128:33
+    |
+128 |                     self.addkey(RHBLOOM_KEY(bucket));
+    |                                 ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:155:19
+    |
+155 |         let key = RHBLOOM_KEY(key);
+    |                   ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:159:16
+    |
+159 |             if RHBLOOM_DIB(self.buckets[i as usize]) == 0 {
+    |                ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_SETKEYDIB` in this scope
+   --> src/rhbloom.rs:160:44
+    |
+160 |                 self.buckets[i as usize] = RHBLOOM_SETKEYDIB(key, dib);
+    |                                            ^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:164:16
+    |
+164 |             if RHBLOOM_KEY(self.buckets[i as usize]) == key {
+    |                ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:167:16
+    |
+167 |             if RHBLOOM_DIB(self.buckets[i as usize]) < dib {
+    |                ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_SETKEYDIB` in this scope
+   --> src/rhbloom.rs:169:44
+    |
+169 |                 self.buckets[i as usize] = RHBLOOM_SETKEYDIB(key, dib);
+    |                                            ^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:170:27
+    |
+170 |                 let key = RHBLOOM_KEY(tmp);
+    |                           ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:171:23
+    |
+171 |                 dib = RHBLOOM_DIB(tmp);
+    |                       ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:188:19
+    |
+188 |         let key = RHBLOOM_KEY(key);
+    |                   ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:192:30
+    |
+192 |             let bucket_key = RHBLOOM_KEY(self.buckets[i as usize]);
+    |                              ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:196:16
+    |
+196 |             if RHBLOOM_DIB(self.buckets[i as usize]) < dib {
+    |                ^^^^^^^^^^^ not found in this scope
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rhbloom` (lib test) due to 17 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib) due to 17 previous errors

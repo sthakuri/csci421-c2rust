@@ -1,0 +1,87 @@
+   Compiling Phills_DHT v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Phills_DHT_s1_c1)
+error[E0425]: cannot find value `new_upper_bound` in this scope
+  --> src/dht.rs:79:84
+   |
+79 |                     if absolute_position >= new_lower_bound && absolute_position < new_upper_bound {
+   |                                                                                    ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+79 -                     if absolute_position >= new_lower_bound && absolute_position < new_upper_bound {
+79 +                     if absolute_position >= new_lower_bound && absolute_position < new_lower_bound {
+   |
+
+error[E0308]: mismatched types
+  --> src/dht.rs:15:17
+   |
+15 |                 hash_table,
+   |                 ^^^^^^^^^^ expected `Arc<Mutex<Vec<Option<T>>>>`, found `Arc<Mutex<VecDeque<_>>>`
+   |
+   = note: expected struct `Arc<Mutex<Vec<Option<T>>>>`
+              found struct `Arc<Mutex<VecDeque<_>>>`
+
+error[E0277]: the trait bound `Option<_>: Clone` is not satisfied
+    --> src/dht.rs:28:43
+     |
+  28 |             let mut new_hash_table = vec![None; (new_upper_bound - new_lower_bound) as usize];
+     |                                      -----^^^^-----------------------------------------------
+     |                                      |    |
+     |                                      |    the trait `Clone` is not implemented for `Option<_>`
+     |                                      required by a bound introduced by this call
+     |
+     = note: required for `Option<T>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  28 |             let mut new_hash_table = vec![&None; (new_upper_bound - new_lower_bound) as usize];
+     |                                           +
+
+error[E0308]: mismatched types
+   --> src/dht.rs:81:58
+    |
+ 11 |     impl <T> HASHTABLE<T> {
+    |           - expected this type parameter
+...
+ 81 |                         new_hash_table[new_index] = Some(item.clone());
+    |                                                     ---- ^^^^^^^^^^^^ expected type parameter `T`, found `&T`
+    |                                                     |
+    |                                                     arguments to this enum variant are incorrect
+    |
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `T` does not implement `Clone`, so `&T` was cloned instead
+   --> src/dht.rs:81:58
+    |
+ 81 |                         new_hash_table[new_index] = Some(item.clone());
+    |                                                          ^^^^
+help: the type constructed contains `&T` due to the type of the argument passed
+   --> src/dht.rs:81:53
+    |
+ 81 |                         new_hash_table[new_index] = Some(item.clone());
+    |                                                     ^^^^^------------^
+    |                                                          |
+    |                                                          this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0515]: cannot return value referencing temporary value
+  --> src/dht.rs:62:13
+   |
+62 |             Some(&self.hash_table.lock().unwrap()[index])
+   |             ^^^^^^-------------------------------^^^^^^^^
+   |             |     |
+   |             |     temporary value created here
+   |             returns a value referencing data owned by the current function
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0515.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Phills_DHT` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Phills_DHT` (lib test) due to 5 previous errors

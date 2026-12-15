@@ -1,0 +1,157 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: no method named `delete_node` found for mutable reference `&mut Arc<Node>` in the current scope
+   --> src/btree.rs:72:35
+    |
+ 72 |             self.node = Some(root.delete_node(key.hash(), key.clone()));
+    |                                   ^^^^^^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `Node`
+   --> src/btree.rs:151:5
+    |
+151 |     pub fn delete_node(root: &mut Arc<Node>, key_hash: u32, key: Vec<u8>) -> Option<Arc<Node>> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: there is a method `free_node` with a similar name, but with different arguments
+   --> src/btree.rs:139:5
+    |
+139 |     pub fn free_node(&mut self) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+ 72 -             self.node = Some(root.delete_node(key.hash(), key.clone()));
+ 72 +             self.node = Some(Node::delete_node(key.hash(), key.clone()));
+    |
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+   --> src/btree.rs:72:51
+    |
+ 72 |             self.node = Some(root.delete_node(key.hash(), key.clone()));
+    |                                                   ^^^^-- argument #1 of type `&mut _` is missing
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/hash/mod.rs:198:8
+    |
+198 |     fn hash<H: Hasher>(&self, state: &mut H);
+    |        ^^^^
+help: provide the argument
+    |
+ 72 |             self.node = Some(root.delete_node(key.hash(/* state */), key.clone()));
+    |                                                        +++++++++++
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+   --> src/btree.rs:86:33
+    |
+ 86 |             node.find_value(key.hash(), key.clone())
+    |                                 ^^^^-- argument #1 of type `&mut _` is missing
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/hash/mod.rs:198:8
+    |
+198 |     fn hash<H: Hasher>(&self, state: &mut H);
+    |        ^^^^
+help: provide the argument
+    |
+ 86 |             node.find_value(key.hash(/* state */), key.clone())
+    |                                      +++++++++++
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:86:29
+    |
+ 86 |             node.find_value(key.hash(), key.clone())
+    |                  ---------- ^^^^^^^^^^ expected `u32`, found `()`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/btree.rs:229:12
+    |
+229 |     pub fn find_value(&self, key_hash: u32, key: Vec<u8>) -> Option<Value> {
+    |            ^^^^^^^^^^        -------------
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:148:25
+    |
+148 |         drop(Arc::clone(self));
+    |              ---------- ^^^^ expected `&Arc<_, _>`, found `&mut Node`
+    |              |
+    |              arguments to this function are incorrect
+    |
+    = note:      expected reference `&Arc<_, _>`
+            found mutable reference `&mut Node`
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/clone.rs:236:8
+    |
+236 |     fn clone(&self) -> Self;
+    |        ^^^^^
+
+
+error[E0277]: can't compare `[u8; 10]` with `Vec<u8>`
+   --> src/btree.rs:152:52
+    |
+152 |         if root.key_hash == key_hash && root.p_key == key {
+    |                                                    ^^ no implementation for `[u8; 10] == Vec<u8>`
+    |
+    = help: the trait `PartialEq<Vec<u8>>` is not implemented for `[u8; 10]`
+    = note: `Vec<u8>` implements `PartialEq<[u8; 10]>`
+help: consider dereferencing here
+    |
+152 |         if root.key_hash == key_hash && root.p_key == *key {
+    |                                                       +
+help: consider swapping the equality
+    |
+152 -         if root.key_hash == key_hash && root.p_key == key {
+152 +         if root.key_hash == key_hash && key == root.p_key {
+    |
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:175:13
+    |
+152 | /         if root.key_hash == key_hash && root.p_key == key {
+153 | |             let mut result = None;
+154 | |
+155 | |             if root.child_left.is_some() && root.child_right.is_some() {
+...   |
+175 | |             result
+    | |             ^^^^^^ expected `()`, found `Option<Arc<Node>>`
+...   |
+188 | |         }
+    | |_________- expected this to be `()`
+    |
+    = note: expected unit type `()`
+                    found enum `Option<Arc<Node>>`
+help: you might have meant to return this value
+    |
+175 |             return result;
+    |             ++++++       +
+
+
+error[E0599]: no method named `delete_node` found for struct `Arc<Node>` in the current scope
+   --> src/btree.rs:178:41
+    |
+178 |                 let result = child_left.delete_node(&mut child_left, key_hash, key);
+    |                                         ^^^^^^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `Node`
+   --> src/btree.rs:151:5
+    |
+151 |     pub fn delete_node(root: &mut Arc<Node>, key_hash: u32, key: Vec<u8>) -> Option<Arc<Node>> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: there is a method `free_node` with a similar name, but with different arguments
+   --> src/btree.rs:139:5
+    |
+139 |     pub fn free_node(&mut self) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+178 -                 let result = 
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,296 @@
+   Compiling libvcd v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libvcd_s0_c3)
+error[E0308]: mismatched types
+   --> src/vcd.rs:91:9
+    |
+ 90 |       pub fn get_value_at_timestamp(&self, timestamp: Timestamp) -> Option<&[u8; VCD_SIGNAL_SIZE]> {
+    |                                                                     ------------------------------ expected `Option<&[u8; 64]>` because of return type
+ 91 | /         self.value_changes
+ 92 | |             .iter()
+ 93 | |             .rev()
+ 94 | |             .find_map(|change| {
+...   |
+100 | |             })
+    | |______________^ expected `Option<&[u8; 64]>`, found `Option<[u8; 64]>`
+    |
+    = note: expected enum `Option<&_>`
+               found enum `Option<_>`
+help: try using `.as_ref()` to convert `Option<[u8; 64]>` to `Option<&[u8; 64]>`
+    |
+100 |             }).as_ref()
+    |               +++++++++
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:117:14
+    |
+116 |     match parts.first() {
+    |           ------------- this expression has type `Option<&&str>`
+117 |         Some("end") | Some("dumpvars") | Some("dumpall") => return Ok(()),
+    |              ^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:117:28
+    |
+116 |     match parts.first() {
+    |           ------------- this expression has type `Option<&&str>`
+117 |         Some("end") | Some("dumpvars") | Some("dumpall") => return Ok(()),
+    |                            ^^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:117:47
+    |
+116 |     match parts.first() {
+    |           ------------- this expression has type `Option<&&str>`
+117 |         Some("end") | Some("dumpvars") | Some("dumpall") => return Ok(()),
+    |                                               ^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:118:14
+    |
+116 |     match parts.first() {
+    |           ------------- this expression has type `Option<&&str>`
+117 |         Some("end") | Some("dumpvars") | Some("dumpall") => return Ok(()),
+118 |         Some("scope") => {
+    |              ^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:126:14
+    |
+116 |     match parts.first() {
+    |           ------------- this expression has type `Option<&&str>`
+...
+126 |         Some("upscope") | Some("enddefinitions") | Some("comment") => return Ok(()),
+    |              ^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:126:32
+    |
+116 |     match parts.first() {
+    |           ------------- this expression has type `Option<&&str>`
+...
+126 |         Some("upscope") | Some("enddefinitions") | Some("comment") => return Ok(()),
+    |                                ^^^^^^^^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:126:57
+    |
+116 |     match parts.first() {
+    |           ------------- this expression has type `Option<&&str>`
+...
+126 |         Some("upscope") | Some("enddefinitions") | Some("comment") => return Ok(()),
+    |                                                         ^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:127:14
+    |
+116 |     match parts.first() {
+    |           ------------- this expression has type `Option<&&str>`
+...
+127 |         Some("var") if *state == State::InsideInnerModules => return Ok(()),
+    |              ^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:128:14
+    |
+116 |     match parts.first() {
+    |           ------------- this expression has type `Option<&&str>`
+...
+128 |         Some("var") => {
+    |              ^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:146:14
+    |
+116 |     match parts.first() {
+    |           ------------- this expression has type `Option<&&str>`
+...
+146 |         Some("date") => {
+    |              ^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:150:14
+    |
+116 |     match parts.first() {
+    |           ------------- this expression has type `Option<&&str>`
+...
+150 |         Some("version") => {
+    |              ^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:154:14
+    |
+116 |     match parts.first() {
+    |           ------------- this expression has type `Option<&&str>`
+...
+154 |         Some("timescale") => {
+    |              ^^^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+
+error[E0277]: `?` couldn't convert the error to `std::io::Error`
+   --> src/vcd.rs:130:43
+    |
+114 | ) -> Result<(), std::io::Error> {
+    |      -------------------------- expected `std::io::Error` because of this
+...
+130 |             signal.size = parts[1].parse()?;
+    |                                    -------^ the trait `From<ParseIntError>` is not implemented for `std::io::Error`
+    |                                    |
+    |                                    this can't be annotated with `?` because it has type `Result<_, ParseIntError>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+   --> src/vcd.rs:133:25
+    |
+133 |             let index = get_signal_index(signal_id)?;
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `usize`
+    |
+    = help: the nightly-only, unstable trait `Try` is not implemented for `usize`
+
+error[E0277]: `?` couldn't convert the error to `std::io::Error`
+   --> src/vcd.rs:140:56
+    |
+114 | ) -> Result<(), std::io::Error> {
+    |      -------------------------- expected `std::io::Error` because of this
+...
+140 |                 name: signal_name.as_bytes().try_into()?,
+    |                                              ----------^ the trait `From<TryFromSliceError>` is not implemented for `std::io::Error`
+    |                                              |
+    |                                              this can't be annotated with `?` because it has type `Result<_, TryFromSliceError>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+
+error[E0277]: `?` couldn't convert the error to `std::io::Error`
+   --> src/vcd.rs:155:51
+    |
+114 | ) -> Result<(), std::io::Error> {
+    |      -------------------------- expected `std::io::Error` because of this
+...
+155 |             vcd.timescale.scale = parts[1].parse()?;
+    |                                            -------^ the trait `From<ParseIntError>` is not implemented for `std::io::Error`
+    |                                            |
+    |                                            this can't be annotated with `?` because it has type `Result<_, ParseIntError>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+
+error[E0277]: `?` couldn't convert the error to `std::io::Error`
+   --> src/vcd.rs:156:64
+    |
+114 | ) -> Result<(), std::io::Error> {
+    |      -------------------------- expected `std::io::Error` because of this
+...
+156 |             vcd.timescale.unit = parts[2].as_bytes().try_into()?;
+    |                                                      ----------^ the trait `From<TryFromSliceError>` is not implemented for `std::io::Error`
+    |                                                      |
+    |                                                      this can't be annotated with `?` because it has type `Result<_, TryFromSliceError>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+
+error[E0277]: `?` couldn't convert the error to `std::io::Error`
+   --> src/vcd.rs:164:62
+    |
+163 | fn parse_timestamp(line: &str) -> Result<Timestamp, std::io::Error> {
+    |                                   --------------------------------- expected `std::io::Error` because of this
+164 |     let timestamp: Timestamp = line[1..].trim_start().parse()?;
+    |                                                       -------^ the trait `From<ParseIntError>` is not implemented for `std::io::Error`
+    |                                                       |
+    |                                                       this can't be annotated with `?` because it has type `Result<_, ParseIntError>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+   --> src/vcd.rs:184:17
+    |
+184 |     let index = get_signal_index(signal_id)?;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `usize`
+    |
+    = help: the nightly-only, unstable trait `Try` is not implemented for `usize`
+
+error[E0277]: `?` couldn't convert the error to `std::io::Error`
+   --> src/vcd.rs:192:43
+    |
+172 | ) -> Result<(), std::io::Error> {
+    |      -------------------------- expected `std::io::Error` because of this
+...
+192 |         value: value.as_bytes().try_into()?,
+    |                                 ----------^ the trait `From<TryFromSliceError>` is not implemented for `std::io::Error`
+    |                                 |
+    |                                 this can't be annotated with `?` because it has type `Result<_, TryFromSliceError>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libvcd` (lib) due to 21 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libvcd` (lib test) due to 21 previous errors

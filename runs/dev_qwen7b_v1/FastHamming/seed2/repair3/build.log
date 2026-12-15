@@ -1,0 +1,48 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/FastHamming_s2_r3)
+error[E0425]: cannot find value `j` in this scope
+  --> src/fast_hamming.rs:88:12
+   |
+88 |         if j % 8 == 0 {
+   |            ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+88 -         if j % 8 == 0 {
+88 +         if i % 8 == 0 {
+   |
+
+error[E0425]: cannot find value `j` in this scope
+  --> src/fast_hamming.rs:89:27
+   |
+89 |             data = input[(j / 8) as usize];
+   |                           ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+89 -             data = input[(j / 8) as usize];
+89 +             data = input[(i / 8) as usize];
+   |
+
+error[E0425]: cannot find value `j` in this scope
+  --> src/fast_hamming.rs:98:9
+   |
+98 |         j += 1;
+   |         ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+98 -         j += 1;
+98 +         i += 1;
+   |
+
+error[E0599]: no method named `push` found for mutable reference `&mut [u8]` in the current scope
+  --> src/fast_hamming.rs:77:16
+   |
+77 |         output.push(*byte);
+   |                ^^^^ method not found in `&mut [u8]`
+
+Some errors have detailed explanations: E0425, E0599.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `FastHamming` (lib test) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib) due to 4 previous errors

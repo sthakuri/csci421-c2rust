@@ -1,0 +1,74 @@
+   Compiling libbase122 v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/libbase122_s2_c3)
+error[E0308]: mismatched types
+   --> src/base122.rs:212:18
+    |
+212 |     writer.write(nbits, byte_val)?;
+    |            ----- ^^^^^ expected `u8`, found `usize`
+    |            |
+    |            arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/base122.rs:80:12
+    |
+ 80 |     pub fn write(&mut self, nbits: u8, value: u8) -> Result<usize, Base122Error> {
+    |            ^^^^^            ---------
+help: you can convert a `usize` to a `u8` and panic if the converted value doesn't fit
+    |
+212 |     writer.write(nbits.try_into().unwrap(), byte_val)?;
+    |                       ++++++++++++++++++++
+
+error[E0382]: borrow of moved value: `output`
+  --> src/base122.rs:76:58
+   |
+75 |     pub fn new(output: Option<&'a mut [u8]>, len: usize) -> Self {
+   |                ------ move occurs because `output` has type `Option<&mut [u8]>`, which does not implement the `Copy` trait
+76 |         BitWriter { output, len, cur_bit: 0, count_only: output.is_none() }
+   |                     ------ value moved here              ^^^^^^ value borrowed here after move
+
+error[E0382]: borrow of moved value: `output`
+   --> src/base122.rs:155:45
+    |
+153 | fn encode_internal(input: &[u8], mut output: Option<&mut [u8]>, out_written: &mut usize) -> Result<(), Base122Error> {
+    |                                  ---------- move occurs because `output` has type `Option<&mut [u8]>`, which does not implement the `Copy` trait
+154 |     let mut reader = BitReader::new(input);
+155 |     let mut writer = BitWriter::new(output, output.as_ref().map_or(0, |o| o.len()));
+    |                                     ------  ^^^^^^ value borrowed here after move
+    |                                     |
+    |                                     value moved here
+    |
+note: consider changing this parameter type in method `new` to borrow instead if owning the value isn't necessary
+   --> src/base122.rs:75:24
+    |
+ 75 |     pub fn new(output: Option<&'a mut [u8]>, len: usize) -> Self {
+    |            ---         ^^^^^^^^^^^^^^^^^^^^ this parameter takes ownership of the value
+    |            |
+    |            in this method
+
+error[E0502]: cannot borrow `output` as immutable because it is also borrowed as mutable
+   --> src/base122.rs:229:67
+    |
+229 |     decode_internal(input, &mut BitWriter::new(Some(&mut output), output.len()), &mut out_written)?;
+    |                                 --------------      -----------   ^^^^^^ immutable borrow occurs here
+    |                                 |                   |
+    |                                 |                   mutable borrow occurs here
+    |                                 mutable borrow later used by call
+
+error[E0384]: cannot assign twice to immutable variable `cur_byte`
+   --> src/base122.rs:284:13
+    |
+238 |     for cur_byte in 0..input.len() {
+    |         -------- first assignment to `cur_byte`
+...
+284 |             cur_byte += 1; // Skip the next byte as it's part of the two-byte sequence
+    |             ^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+238 |     for mut cur_byte in 0..input.len() {
+    |         +++
+
+Some errors have detailed explanations: E0308, E0382, E0384, E0502.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `libbase122` (lib test) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libbase122` (lib) due to 5 previous errors

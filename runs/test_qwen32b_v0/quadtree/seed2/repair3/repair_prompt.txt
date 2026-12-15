@@ -1,0 +1,119 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:60:25
+   |
+60 |                 if self.node_contains_(nw, point) {
+   |                         ^^^^^^^^^^^^^^ -- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:50:12
+   |
+50 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+60 -                 if self.node_contains_(nw, point) {
+60 +                 if self.node_contains_(point) {
+   |
+
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:65:25
+   |
+65 |                 if self.node_contains_(ne, point) {
+   |                         ^^^^^^^^^^^^^^ -- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:50:12
+   |
+50 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+65 -                 if self.node_contains_(ne, point) {
+65 +                 if self.node_contains_(point) {
+   |
+
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:70:25
+   |
+70 |                 if self.node_contains_(sw, point) {
+   |                         ^^^^^^^^^^^^^^ -- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:50:12
+   |
+50 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+70 -                 if self.node_contains_(sw, point) {
+70 +                 if self.node_contains_(point) {
+   |
+
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:75:25
+   |
+75 |                 if self.node_contains_(se, point) {
+   |                         ^^^^^^^^^^^^^^ -- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:50:12
+   |
+50 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+75 -                 if self.node_contains_(se, point) {
+75 +                 if self.node_contains_(point) {
+   |
+
+
+error[E0596]: cannot borrow `*quadrant` as mutable, as it is behind a `&` reference
+   --> src/quadtree.rs:193:41
+    |
+192 |                 if let Some(quadrant) = node.get_quadrant_(&point) {
+    |                             -------- consider changing this binding's type to be: `&mut Box<QuadtreeNode<T>>`
+193 |                     return self.insert_(quadrant.as_mut(), point, key);
+    |                                         ^^^^^^^^ `quadrant` is a `&` reference, so it cannot be borrowed as mutable
+
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+   --> src/quadtree.rs:220:16
+    |
+220 |             if self.insert_(self.root.as_mut().unwrap(), point, key) {
+    |                ^^^^^-------^---------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                |    |       |
+    |                |    |       first mutable borrow occurs here
+    |                |    first borrow later used by call
+    |                second mutable borrow occurs here
+
+
+error[E0499]: cannot borrow `self.root` as mutable more than once at a time
+   --> src/quadtree.rs:220:29
+    |
+220 |             if self.insert_(self.root.as_mut().unwrap(), point, key) {
+    |                ---- ------- ^^^^^^^^^ second mutable borrow occurs here
+    |                |    |
+    |                |    first borrow later used by call
+    |                first mutable borrow occurs here
+    |
+help: try adding a local storing this argument...
+   --> src/quadtree.rs:220:29
+    |
+220 |             if self.insert_(self.root.as_mut().unwrap(), point, key) {
+    |                             ^^^^^^^^^^^^^^^^^^
+help: ...and then using that local as the argument to this call
+   --> src/quadtree.rs:220:16
+    |
+220 |             if self.insert_(self.root.as_mut().unwrap(), point, key) {
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0061, E0499, E0596.
+For more information about an error, try `rustc --explain E0061`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

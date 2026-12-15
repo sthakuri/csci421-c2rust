@@ -1,0 +1,175 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:77:25
+   |
+77 |                         CompCodes::Eq as u8 => a == b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:78:25
+   |
+78 |                         CompCodes::Neq as u8 => a != b,
+   |                         ^^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:79:25
+   |
+79 |                         CompCodes::Lt as u8 => a < b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:80:25
+   |
+80 |                         CompCodes::Le as u8 => a <= b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:81:25
+   |
+81 |                         CompCodes::Gt as u8 => a > b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:82:25
+   |
+82 |                         CompCodes::Ge as u8 => a >= b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:91:25
+   |
+91 |                         TypeCode::Int as u8 => {
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+91 -                         TypeCode::Int as u8 => {
+91 +                         val if val == TypeCode::Int as u8 => {
+   |
+help: consider extracting the expression into a `const`
+   |
+90 +                     const VAL: /* Type */ = TypeCode::Int as u8;
+91 |                     match program.codes[pc] {
+92 ~                         VAL => {
+   |
+
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:99:25
+    |
+ 99 |                         TypeCode::Chr as u8 => {
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+ 99 -                         TypeCode::Chr as u8 => {
+ 99 +                         val if val == TypeCode::Chr as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+ 90 +                     const VAL: /* Type */ = TypeCode::Chr as u8;
+ 91 |                     match program.codes[pc] {
+ 92 |                         TypeCode::Int as u8 => {
+...
+ 99 |                         }
+100 ~                         VAL => {
+    |
+
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:114:25
+    |
+114 |                         TypeCode::Int as u8 => {
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+114 -                         TypeCode::Int as u8 => {
+114 +                         val if val == TypeCode::Int as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+113 +                     const VAL: /* Type */ = TypeCode::Int as u8;
+114 |                     match program.codes[pc] {
+115 ~                         VAL => {
+    |
+
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:118:25
+    |
+118 |                         TypeCode::Chr as u8 => {
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+118 -                         TypeCode::Chr as u8 => {
+118 +                         val if val == TypeCode::Chr as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+113 +                     const VAL: /* Type */ = TypeCode::Chr as u8;
+114 |                     match program.codes[pc] {
+115 |                         TypeCode::Int as u8 => {
+...
+118 |                         }
+119 ~                         VAL => {
+    |
+
+
+error[E0433]: cannot find module or crate `stack` in this scope
+  --> src/slothvm.rs:34:21
+   |
+34 |     let mut stack = stack::Stack::new();
+   |                     ^^^^^ use of unresolved module or unlinked crate `stack`
+   |
+help: to make use of source file src/stack.rs, use `mod stack` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod stack;
+   |
+help: consider importing this struct
+   |
+ 1 + use crate::stack::Stack;
+   |
+help: if you import `Stack`, refer to it directly
+   |
+34 -     let mut stack = stack::Stack::new();
+34 +     let mut stack = Stack::new();
+   |
+
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/slothvm.rs:93:29
+   |
+93 | ...                   io::stdout().flush().unwrap();
+   |                       ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate nam
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

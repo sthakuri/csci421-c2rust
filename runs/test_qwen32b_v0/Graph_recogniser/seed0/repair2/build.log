@@ -1,0 +1,137 @@
+   Compiling Graph_recogniser v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/Graph_recogniser_s0_r2)
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:107:9
+    |
+107 |         check!(entry.key.is_some() && entry.key.unwrap() == key);
+    |         ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:3:5
+    |
+  3 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:157:13
+    |
+157 |             check!(entry.key.unwrap() != key);
+    |             ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:3:5
+    |
+  3 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:38:9
+   |
+38 |         check!(key != crate::hash::EMPTY_KEY.unwrap());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:62:9
+   |
+62 |         check!((self.cur_size as f32 / self.max_size as f32) < LOAD_FACTOR + EPS);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:78:9
+   |
+78 |         check!(entry.key.is_none());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:89:9
+   |
+89 |         check!(entry.key.is_some());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error[E0499]: cannot borrow `first_entry` as mutable more than once at a time
+  --> src/cuckoohash.rs:62:83
+   |
+62 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                  ------------------- --------------------                         ^^^^^^^^^^^^^^^^ second mutable borrow occurs here
+   |                  |                   |
+   |                  |                   first mutable borrow occurs here
+   |                  first borrow later used by call
+
+error[E0384]: cannot assign twice to immutable variable `second_index`
+  --> src/cuckoohash.rs:66:13
+   |
+55 |         let second_index = self.get_index(key, &self.second_arr);
+   |             ------------ first assignment to `second_index`
+...
+66 |             second_index = self.get_index(key, &self.second_arr);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+55 |         let mut second_index = self.get_index(key, &self.second_arr);
+   |             +++
+
+error[E0499]: cannot borrow `second_entry` as mutable more than once at a time
+  --> src/cuckoohash.rs:77:85
+   |
+77 |             self.swap_key_data_entry(&mut second_entry.key, &mut second_entry.data, &mut second_entry);
+   |                  ------------------- ---------------------                          ^^^^^^^^^^^^^^^^^ second mutable borrow occurs here
+   |                  |                   |
+   |                  |                   first mutable borrow occurs here
+   |                  first borrow later used by call
+
+error[E0384]: cannot assign twice to immutable variable `first_index`
+  --> src/cuckoohash.rs:81:13
+   |
+49 |         let first_index = self.get_index(key, &self.first_arr);
+   |             ----------- first assignment to `first_index`
+...
+81 |             first_index = self.get_index(key, &self.first_arr);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+49 |         let mut first_index = self.get_index(key, &self.first_arr);
+   |             +++
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:142:17
+    |
+141 |     fn get_index(&self, key: &str, arr: &Vec<CuckooEntry>) -> usize {
+    |                         ---  - let's call the lifetime of this reference `'1`
+    |                         |
+    |                         `key` is only valid in the method body
+142 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+Some errors have detailed explanations: E0384, E0499, E0521.
+For more information about an error, try `rustc --explain E0384`.
+error: could not compile `Graph_recogniser` (lib) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib test) due to 11 previous errors

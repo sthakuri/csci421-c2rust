@@ -1,0 +1,353 @@
+   Compiling SlothLang v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/SlothLang_s0_r1)
+error[E0433]: cannot find module or crate `stack` in this scope
+  --> src/slothvm.rs:43:21
+   |
+43 |     let mut stack = stack::Stack::new();
+   |                     ^^^^^ use of unresolved module or unlinked crate `stack`
+   |
+help: to make use of source file src/stack.rs, use `mod stack` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod stack;
+   |
+help: consider importing this struct
+   |
+ 1 + use crate::stack::Stack;
+   |
+help: if you import `Stack`, refer to it directly
+   |
+43 -     let mut stack = stack::Stack::new();
+43 +     let mut stack = Stack::new();
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:113:25
+    |
+113 |                         io::stdout().flush().unwrap();
+    |                         ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+113 -                         io::stdout().flush().unwrap();
+113 +                         i8::stdout().flush().unwrap();
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:114:37
+    |
+114 |                         let input = io::stdin().bytes().next().unwrap().unwrap() as i32;
+    |                                     ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+114 -                         let input = io::stdin().bytes().next().unwrap().unwrap() as i32;
+114 +                         let input = i8::stdin().bytes().next().unwrap().unwrap() as i32;
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:119:25
+    |
+119 |                         io::stdout().flush().unwrap();
+    |                         ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+119 -                         io::stdout().flush().unwrap();
+119 +                         i8::stdout().flush().unwrap();
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:120:37
+    |
+120 |                         let input = io::stdin().bytes().next().unwrap().unwrap() as i32;
+    |                                     ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+120 -                         let input = io::stdin().bytes().next().unwrap().unwrap() as i32;
+120 +                         let input = i8::stdin().bytes().next().unwrap().unwrap() as i32;
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+ --> src/parser.rs:4:40
+  |
+4 | pub fn parse(filename: &str) -> Option<slothvm::SlothProgram> {
+  |                                        ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+  |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+ --> src/lib.rs:1:1
+  |
+1 + mod slothvm;
+  |
+help: consider importing this module
+  |
+1 + use crate::slothvm;
+  |
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+  --> src/parser.rs:46:10
+   |
+46 |     Some(slothvm::SlothProgram {
+   |          ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+   |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod slothvm;
+   |
+help: consider importing this module
+   |
+ 1 + use crate::slothvm;
+   |
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+  --> src/parser.rs:52:38
+   |
+52 | pub fn free_program(_program: Option<slothvm::SlothProgram>) {}
+   |                                      ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+   |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod slothvm;
+   |
+help: consider importing this module
+   |
+ 1 + use crate::slothvm;
+   |
+
+error[E0599]: the method `clone` exists for enum `Option<Box<ListNode>>`, but its trait bounds were not satisfied
+   --> src/stack.rs:35:36
+    |
+ 35 |               self.bottom = self.top.clone();
+    |                                      ^^^^^ method cannot be called on `Option<Box<ListNode>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<ListNode>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<ListNode>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<ListNode>: Clone`
+            which is required by `Option<Box<ListNode>>: Clone`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:49:13
+   |
+48 |         match code[program.pc] {
+   |               ---------------- this expression has type `u8`
+49 |             Opcodes::Exit => {
+   |             ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:56:13
+   |
+48 |         match code[program.pc] {
+   |               ---------------- this expression has type `u8`
+...
+56 |             Opcodes::Push => {
+   |             ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:61:13
+   |
+48 |         match code[program.pc] {
+   |               ---------------- this expression has type `u8`
+...
+61 |             Opcodes::Add => {
+   |             ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:68:13
+   |
+48 |         match code[program.pc] {
+   |               ---------------- this expression has type `u8`
+...
+68 |             Opcodes::Sub => {
+   |             ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:75:13
+   |
+48 |         match code[program.pc] {
+   |               ---------------- this expression has type `u8`
+...
+75 |             Opcodes::Mult => {
+   |             ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:82:13
+   |
+48 |         match code[program.pc] {
+   |               ---------------- this expression has type `u8`
+...
+82 |             Opcodes::Div => {
+   |             ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:92:13
+   |
+48 |         match code[program.pc] {
+   |               ---------------- this expression has type `u8`
+...
+92 |             Opcodes::Comp => {
+   |             ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+   --> src/slothvm.rs:108:13
+    |
+ 48 |         match code[program.pc] {
+    |               ---------------- this expression has type `u8`
+...
+108 |             Opcodes::Inp => {
+    |             ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+   --> src/slothvm.rs:127:13
+    |
+ 48 |         match code[program.pc] {
+    |               ---------------- this expression has type `u8`
+...
+127 |             Opcodes::Out => {
+    |             ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+   --> src/slothvm.rs:142:13
+    |
+ 48 |         match code[program.pc] {
+    |               ---------------- this expression has type `u8`
+...
+142 |             Opcodes::Goto => {
+    |             ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+   --> src/slothvm.rs:151:13
+    |
+ 48 |         match code[program.pc] {
+    |               ---------------- this expression has type `u8`
+...
+151 |             Opcodes::Dup => {
+    |             ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/parser.rs:8:30
+   |
+ 8 |     let num_codes = prog_len(&mut reader);
+   |                     -------- ^^^^^^^^^^^ expected `&File`, found `&mut BufReader<File>`
+   |                     |
+   |                     arguments to this function are incorrect
+   |
+   = note:      expected reference `&File`
+           found mutable reference `&mut BufReader<File>`
+note: function defined here
+  --> src/parser.rs:62:8
+   |
+62 | pub fn prog_len(file: &File) -> usize {
+   |        ^^^^^^^^ -----------
+
+error[E0599]: no method named `by_ref` found for struct `BufReader<R>` in the current scope
+   --> src/parser.rs:65:21
+    |
+ 65 |     for _ in reader.by_ref().lines().flatten() {
+    |                     ^^^^^^ method not found in `BufReader<&File>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:473:8
+    |
+473 |     fn by_ref(&mut self) -> &mut Self
+    |        ------ the method is available for `BufReader<&File>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `by_ref` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0599]: no method named `rewind` found for struct `BufReader<R>` in the current scope
+   --> src/parser.rs:68:12
+    |
+ 68 |     reader.rewind().unwrap();
+    |            ^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/seek.rs:77:8
+    |
+ 77 |     fn rewind(&mut self) -> Result<()> {
+    |        ------ the method is available for `BufReader<&File>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `read` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:167:5
+    |
+167 |     fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Seek` which provides `rewind` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Seek;
+    |
+
+error[E0507]: cannot move out of `*current` which is behind a shared reference
+    --> src/stack.rs:62:9
+     |
+  62 |         current.map(|node| node.data)
+     |         ^^^^^^^ --------------------- `*current` moved due to this method call
+     |         |
+     |         move occurs because `*current` has type `Option<Box<ListNode>>`, which does not implement the `Copy` trait
+     |
+note: `std::option::Option::<T>::map` takes ownership of the receiver `self`, which moves `*current`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1160:28
+     |
+1160 |     pub const fn map<U, F>(self, f: F) -> Option<U>
+     |                            ^^^^
+note: if `ListNode` implemented `Clone`, you could clone the value
+    --> src/stack.rs:3:1
+     |
+   3 | pub struct ListNode {
+     | ^^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+  62 |         current.map(|node| node.data)
+     |         ------- you could clone this value
+help: consider calling `.as_ref()` to borrow the value's contents
+     |
+  62 |         current.as_ref().map(|node| node.data)
+     |                +++++++++
+help: consider calling `.as_mut()` to mutably borrow the value's contents
+     |
+  62 |         current.as_mut().map(|node| node.data)
+     |                +++++++++
+help: you could `clone` the value and consume it, if the `ListNode: Clone` trait bound could be satisfied
+     |
+  62 |         <Option<Box<ListNode>> as Clone>::clone(&current).map(|node| node.data)
+     |         +++++++++++++++++++++++++++++++++++++++++       +
+
+Some errors have detailed explanations: E0308, E0433, E0507, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `SlothLang` (lib test) due to 24 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `SlothLang` (lib) due to 24 previous errors

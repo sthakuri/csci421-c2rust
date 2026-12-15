@@ -1,0 +1,84 @@
+   Compiling proj_42_Kocaeli_Printf v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/proj_42_Kocaeli_Printf_s2_c3)
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:19:32
+   |
+19 |         buf[idx] = match num % base as u8 {
+   |                                ^^^^^^^^^^ expected `u64`, found `u8`
+
+error[E0277]: cannot calculate the remainder of `u64` divided by `u8`
+  --> src/ft_printf.rs:19:30
+   |
+19 |         buf[idx] = match num % base as u8 {
+   |                              ^ no implementation for `u64 % u8`
+   |
+   = help: the trait `Rem<u8>` is not implemented for `u64`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u64` implements `Rem<u64>`
+             `&u64` implements `Rem`
+             `u64` implements `Rem<&u64>`
+             `u64` implements `Rem<NonZero<u64>>`
+             `u64` implements `Rem`
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:20:48
+   |
+20 |             0..=9 => DECIMAL.chars().nth(num % base as usize).unwrap(),
+   |                                                ^^^^^^^^^^^^^ expected `u64`, found `usize`
+
+error[E0277]: cannot calculate the remainder of `u64` divided by `usize`
+  --> src/ft_printf.rs:20:46
+   |
+20 |             0..=9 => DECIMAL.chars().nth(num % base as usize).unwrap(),
+   |                                              ^ no implementation for `u64 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u64`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u64` implements `Rem<u64>`
+             `&u64` implements `Rem`
+             `u64` implements `Rem<&u64>`
+             `u64` implements `Rem<NonZero<u64>>`
+             `u64` implements `Rem`
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:20:42
+    |
+ 20 |             0..=9 => DECIMAL.chars().nth(num % base as usize).unwrap(),
+    |                                      --- ^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |                                      |
+    |                                      arguments to this method are incorrect
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:388:8
+    |
+388 |     fn nth(&mut self, n: usize) -> Option<Self::Item> {
+    |        ^^^
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+ 20 |             0..=9 => DECIMAL.chars().nth((num % base as usize).try_into().unwrap()).unwrap(),
+    |                                          +                   +++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:21:45
+   |
+21 |             _ => HEXALOW.chars().nth((num % base - 10) as usize).unwrap(),
+   |                                             ^^^^ expected `u64`, found `usize`
+
+error[E0277]: cannot calculate the remainder of `u64` divided by `usize`
+  --> src/ft_printf.rs:21:43
+   |
+21 |             _ => HEXALOW.chars().nth((num % base - 10) as usize).unwrap(),
+   |                                           ^ no implementation for `u64 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u64`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u64` implements `Rem<u64>`
+             `&u64` implements `Rem`
+             `u64` implements `Rem<&u64>`
+             `u64` implements `Rem<NonZero<u64>>`
+             `u64` implements `Rem`
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `proj_42_Kocaeli_Printf` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `proj_42_Kocaeli_Printf` (lib) due to 7 previous errors

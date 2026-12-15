@@ -1,0 +1,153 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/bhshell_s2_r3)
+error[E0433]: cannot find `bhshell` in the crate root
+ --> src/main.rs:4:12
+  |
+4 |     crate::bhshell::bhshell_loop();
+  |            ^^^^^^^ could not find `bhshell` in the crate root
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `bhshell` (bin "bhshell" test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error[E0599]: no method named `is_empty` found for enum `Option<T>` in the current scope
+    --> src/bin/test.rs:98:46
+     |
+  98 | assert!(cmd.args.is_empty() && cmd.pipe_args.is_empty() && cmd.redirect_file_name.is_none());
+     |                                              ^^^^^^^^ method not found in `Option<Vec<String>>`
+     |
+note: the method `is_empty` exists on the type `Vec<String>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3079:5
+     |
+3079 |     pub const fn is_empty(&self) -> bool {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<String>` value, panicking if the value is an `Option::None`
+     |
+  98 | assert!(cmd.args.is_empty() && cmd.pipe_args.expect("REASON").is_empty() && cmd.redirect_file_name.is_none());
+     |                                             +++++++++++++++++
+
+error[E0599]: no method named `is_empty` found for enum `Option<T>` in the current scope
+    --> src/bin/test.rs:115:46
+     |
+ 115 | assert!(cmd.args.is_empty() && cmd.pipe_args.is_empty() && cmd.redirect_file_name.is_none());
+     |                                              ^^^^^^^^ method not found in `Option<Vec<String>>`
+     |
+note: the method `is_empty` exists on the type `Vec<String>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3079:5
+     |
+3079 |     pub const fn is_empty(&self) -> bool {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<String>` value, panicking if the value is an `Option::None`
+     |
+ 115 | assert!(cmd.args.is_empty() && cmd.pipe_args.expect("REASON").is_empty() && cmd.redirect_file_name.is_none());
+     |                                             +++++++++++++++++
+
+error[E0608]: cannot index into a value of type `Option<Vec<String>>`
+   --> src/bin/test.rs:148:25
+    |
+148 | assert_eq!(cmd.pipe_args[0], "wow");
+    |                         ^^^
+
+error[E0624]: method `len` is private
+    --> src/bin/test.rs:149:26
+     |
+ 149 | assert_eq!(cmd.pipe_args.len(), 1);
+     |                          ^^^ private method
+     |
+    ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:810:5
+     |
+ 810 |     const fn len(&self) -> usize {
+     |     ---------------------------- private method defined here
+     |
+note: the method `len` exists on the type `Vec<String>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3054:5
+     |
+3054 |     pub const fn len(&self) -> usize {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<String>` value, panicking if the value is an `Option::None`
+     |
+ 149 | assert_eq!(cmd.pipe_args.expect("REASON").len(), 1);
+     |                         +++++++++++++++++
+
+error[E0599]: no method named `is_empty` found for enum `Option<T>` in the current scope
+    --> src/bin/test.rs:158:46
+     |
+ 158 | assert!(cmd.args.is_empty() && cmd.pipe_args.is_empty() && cmd.redirect_file_name.is_none());
+     |                                              ^^^^^^^^ method not found in `Option<Vec<String>>`
+     |
+note: the method `is_empty` exists on the type `Vec<String>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3079:5
+     |
+3079 |     pub const fn is_empty(&self) -> bool {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<String>` value, panicking if the value is an `Option::None`
+     |
+ 158 | assert!(cmd.args.is_empty() && cmd.pipe_args.expect("REASON").is_empty() && cmd.redirect_file_name.is_none());
+     |                                             +++++++++++++++++
+
+error[E0599]: no method named `is_empty` found for enum `Option<T>` in the current scope
+    --> src/bin/test.rs:165:46
+     |
+ 165 | assert!(cmd.args.is_empty() && cmd.pipe_args.is_empty() && cmd.redirect_file_name.is_none());
+     |                                              ^^^^^^^^ method not found in `Option<Vec<String>>`
+     |
+note: the method `is_empty` exists on the type `Vec<String>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3079:5
+     |
+3079 |     pub const fn is_empty(&self) -> bool {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<String>` value, panicking if the value is an `Option::None`
+     |
+ 165 | assert!(cmd.args.is_empty() && cmd.pipe_args.expect("REASON").is_empty() && cmd.redirect_file_name.is_none());
+     |                                             +++++++++++++++++
+
+error[E0599]: no method named `is_empty` found for enum `Option<T>` in the current scope
+    --> src/bin/test.rs:172:46
+     |
+ 172 | assert!(cmd.args.is_empty() && cmd.pipe_args.is_empty() && cmd.redirect_file_name.is_none());
+     |                                              ^^^^^^^^ method not found in `Option<Vec<String>>`
+     |
+note: the method `is_empty` exists on the type `Vec<String>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3079:5
+     |
+3079 |     pub const fn is_empty(&self) -> bool {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<String>` value, panicking if the value is an `Option::None`
+     |
+ 172 | assert!(cmd.args.is_empty() && cmd.pipe_args.expect("REASON").is_empty() && cmd.redirect_file_name.is_none());
+     |                                             +++++++++++++++++
+
+error[E0608]: cannot index into a value of type `Option<Vec<String>>`
+   --> src/bin/test.rs:182:25
+    |
+182 | assert_eq!(cmd.pipe_args[0], "grep");
+    |                         ^^^
+
+error[E0608]: cannot index into a value of type `Option<Vec<String>>`
+   --> src/bin/test.rs:183:25
+    |
+183 | assert_eq!(cmd.pipe_args[1], "idk");
+    |                         ^^^
+
+error[E0624]: method `len` is private
+    --> src/bin/test.rs:184:26
+     |
+ 184 | assert_eq!(cmd.pipe_args.len(), 2);
+     |                          ^^^ private method
+     |
+    ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:810:5
+     |
+ 810 |     const fn len(&self) -> usize {
+     |     ---------------------------- private method defined here
+     |
+note: the method `len` exists on the type `Vec<String>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3054:5
+     |
+3054 |     pub const fn len(&self) -> usize {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<String>` value, panicking if the value is an `Option::None`
+     |
+ 184 | assert_eq!(cmd.pipe_args.expect("REASON").len(), 2);
+     |                         +++++++++++++++++
+
+Some errors have detailed explanations: E0599, E0608, E0624.
+For more information about an error, try `rustc --explain E0599`.
+error: could not compile `bhshell` (bin "test" test) due to 10 previous errors

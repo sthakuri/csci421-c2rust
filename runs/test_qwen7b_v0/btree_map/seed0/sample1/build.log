@@ -1,0 +1,309 @@
+   Compiling btree_map v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/btree_map_s0_c1)
+error[E0308]: mismatched types
+    --> src/btree.rs:73:31
+     |
+  73 |             self.node.replace(Node::delete_node(root, calc_key_hash(key, key_len), key.clone(), key_len));
+     |                       ------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arc<Node>`, found `Option<Arc<Node>>`
+     |                       |
+     |                       arguments to this method are incorrect
+     |
+     = note: expected struct `Arc<_>`
+                  found enum `Option<Arc<_>>`
+help: the return type of this call is `Option<Arc<Node>>` due to the type of the argument passed
+    --> src/btree.rs:73:13
+     |
+  73 |             self.node.replace(Node::delete_node(root, calc_key_hash(key, key_len), key.clone(), key_len));
+     |             ^^^^^^^^^^^^^^^^^^--------------------------------------------------------------------------^
+     |                               |
+     |                               this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+help: consider using `Option::expect` to unwrap the `Option<Arc<Node>>` value, panicking if the value is an `Option::None`
+     |
+  73 |             self.node.replace(Node::delete_node(root, calc_key_hash(key, key_len), key.clone(), key_len).expect("REASON"));
+     |                                                                                                         +++++++++++++++++
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+   --> src/btree.rs:268:27
+    |
+268 |         key_sum = key_sum.wrapping_add((key[i] * (i as u8 + 1)).wrapping_mul(u32::MAX));
+    |                           ^^^^^^^^^^^^
+    |
+help: you must specify a type for this binding, like `i32`
+    |
+266 |     let mut key_sum: i32 = 0;
+    |                    +++++
+
+error[E0308]: mismatched types
+    --> src/btree.rs:268:78
+     |
+ 268 |         key_sum = key_sum.wrapping_add((key[i] * (i as u8 + 1)).wrapping_mul(u32::MAX));
+     |                                                                 ------------ ^^^^^^^^ expected `u8`, found `u32`
+     |                                                                 |
+     |                                                                 arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:2757:22
+     |
+2757 |           pub const fn wrapping_mul(self, rhs: Self) -> Self {
+     |                        ^^^^^^^^^^^^
+     |
+    ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:590:5
+     |
+ 590 | /     uint_impl! {
+ 591 | |         Self = u8,
+ 592 | |         ActualT = u8,
+ 593 | |         SignedT = i8,
+...    |
+ 613 | |         bound_condition = "",
+ 614 | |     }
+     | |_____- in this macro invocation
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u32` to a `u8` and panic if the converted value doesn't fit
+     |
+ 268 |         key_sum = key_sum.wrapping_add((key[i] * (i as u8 + 1)).wrapping_mul(u32::MAX.try_into().unwrap()));
+     |                                                                                      ++++++++++++++++++++
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/btree.rs:275:19
+    |
+275 |         let ptr = libc::calloc(1, size as libc::size_t) as *mut T;
+    |                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/btree.rs:283:9
+    |
+283 |         libc::free(ptr as *const _ as *mut libc::c_void);
+    |         ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:54:17
+   |
+54 |                 root.add_node(n_node);
+   |                 ^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:95:13
+   |
+95 |             root.free_node();
+   |             ^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:128:21
+    |
+128 |                     child_right.add_node(n_node);
+    |                     ^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0507]: cannot move out of an `Arc`
+   --> src/btree.rs:133:36
+    |
+133 |                 self.value.value = n_node.value.value;
+    |                                    ^^^^^^^^^^^^^^^^^^ move occurs because value has type `Vec<u8>`, which does not implement the `Copy` trait
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+133 |                 self.value.value = n_node.value.value.clone();
+    |                                                      ++++++++
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:140:25
+    |
+140 |                         child_left.add_node(n_node);
+    |                         ^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:148:44
+    |
+148 |         self.child_left.take().map(|child| child.free_node());
+    |                                            ^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:149:45
+    |
+149 |         self.child_right.take().map(|child| child.free_node());
+    |                                             ^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:156:36
+    |
+156 |         if let Some(child_right) = root.child_right.as_mut() {
+    |                                    ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:158:17
+    |
+158 |                 root.child_right = Node::delete_node(child_right, key_hash, key.clone(), key_len);
+    |                 ^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:161:47
+    |
+161 |                     if let Some(child_left) = child_right.child_left.take() {
+    |                                               ^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:162:58
+    |
+162 |                         if let Some(child_right_child) = child_right.child_right.take() {
+    |                                                          ^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:163:29
+    |
+163 | ...                   child_left.child_right = Some(child_right_child);
+    |                       ^^^^^^^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:167:32
+    |
+167 |                         return child_right.child_right.take();
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:170:21
+    |
+170 |                     root.child_right = Node::delete_node(child_right, key_hash, key.clone(), key_len);
+    |                     ^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:175:35
+    |
+175 |         if let Some(child_left) = root.child_left.as_mut() {
+    |                                   ^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:177:17
+    |
+177 |                 root.child_left = Node::delete_node(child_left, key_hash, key.clone(), key_len);
+    |                 ^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:180:53
+    |
+180 |                     if let Some(child_left_child) = child_left.child_left.take() {
+    |                                                     ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:181:58
+    |
+181 |                         if let Some(child_right_child) = child_left.child_right.take() {
+    |                                                          ^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:182:29
+    |
+182 | ...                   child_left_child.child_right = Some(child_right_child);
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:186:32
+    |
+186 |                         return child_left.child_right.take();
+    |                                ^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:189:21
+    |
+189 |                     root.child_left = Node::delete_node(child_left, key_hash, key.clone(), key_len);
+    |                     ^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:195:39
+    |
+195 |             if let Some(child_left) = root.child_left.take() {
+    |                                       ^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:196:44
+    |
+196 |                 if let Some(child_right) = root.child_right.take() {
+    |                                            ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:197:21
+    |
+197 |                     child_left.child_right = Some(child_right);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:201:24
+    |
+201 |                 return root.child_right.take();
+    |                        ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/btree.rs:283:44
+    |
+283 |         libc::free(ptr as *const _ as *mut libc::c_void);
+    |                                            ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/btree.rs:275:43
+    |
+275 |         let ptr = libc::calloc(1, size as libc::size_t) as *mut T;
+    |                                           ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0308, E0433, E0507, E0594, E0596, E0689.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `btree_map` (lib) due to 32 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `btree_map` (lib test) due to 32 previous errors

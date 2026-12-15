@@ -1,0 +1,146 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+    --> src/vcd.rs:54:34
+     |
+  54 |             if chars.starts_with('$') {
+     |                      ----------- ^^^ expected `&[char]`, found `char`
+     |                      |
+     |                      arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:2632:12
+     |
+2632 |     pub fn starts_with(&self, needle: &[T]) -> bool
+     |            ^^^^^^^^^^^
+
+
+error[E0308]: mismatched types
+    --> src/vcd.rs:56:41
+     |
+  56 |             } else if chars.starts_with('#') {
+     |                             ----------- ^^^ expected `&[char]`, found `char`
+     |                             |
+     |                             arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:2632:12
+     |
+2632 |     pub fn starts_with(&self, needle: &[T]) -> bool
+     |            ^^^^^^^^^^^
+
+
+error[E0277]: can't compare `[u8; 32]` with `&str`
+  --> src/vcd.rs:66:51
+   |
+66 |         self.signals.iter().find(|&&ref s| s.name == signal_name)
+   |                                                   ^^ no implementation for `[u8; 32] == &str`
+   |
+   = help: the trait `PartialEq<&str>` is not implemented for `[u8; 32]`
+   = help: the following other types implement trait `PartialEq<Rhs>`:
+             `&[T]` implements `PartialEq<Cow<'_, [U]>>`
+             `&[T]` implements `PartialEq<Vec<U, A>>`
+             `&[T]` implements `PartialEq<[U; N]>`
+             `&[u8; N]` implements `PartialEq<ByteStr>`
+             `&[u8; N]` implements `PartialEq<ByteString>`
+             `&[u8]` implements `PartialEq<ByteStr>`
+             `&[u8]` implements `PartialEq<ByteString>`
+             `&mut [T]` implements `PartialEq<Cow<'_, [U]>>`
+           and 13 others
+help: convert the array to a `&[u8]` slice instead
+   |
+66 |         self.signals.iter().find(|&&ref s| s.name == &signal_name[..])
+   |                                                      +           ++++
+
+
+error[E0277]: the trait bound `Signal: Clone` is not satisfied
+    --> src/vcd.rs:72:27
+     |
+  72 |             signals: vec![Signal::default(); VCD_SIGNAL_COUNT],
+     |                      -----^^^^^^^^^^^^^^^^^-------------------
+     |                      |    |
+     |                      |    the trait `Clone` is not implemented for `Signal`
+     |                      required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `Signal` with `#[derive(Clone)]`
+     |
+  25 + #[derive(Clone)]
+  26 | pub struct Signal {
+     |
+
+
+error[E0599]: no method named `trim_start_matches` found for reference `&[char]` in the current scope
+   --> src/vcd.rs:126:41
+    |
+126 |         let _rest = chars.split_at(7).1.trim_start_matches(' ');
+    |                                         ^^^^^^^^^^^^^^^^^^ method not found in `&[char]`
+
+
+error[E0599]: no method named `trim_start_matches` found for reference `&[char]` in the current scope
+   --> src/vcd.rs:134:41
+    |
+134 |         let _rest = chars.split_at(7).1.trim_start_matches(' ');
+    |                                         ^^^^^^^^^^^^^^^^^^ method not found in `&[char]`
+
+
+error[E0599]: no method named `trim_start_matches` found for reference `&[char]` in the current scope
+   --> src/vcd.rs:140:45
+    |
+140 |             let _rest = chars.split_at(4).1.trim_start_matches(' ');
+    |                                             ^^^^^^^^^^^^^^^^^^ method not found in `&[char]`
+
+
+error[E0599]: no method named `split_whitespace` found for reference `&[char]` in the current scope
+    --> src/vcd.rs:144:44
+     |
+ 144 |         let mut iter = chars.split_at(4).1.split_whitespace();
+     |                                            ^^^^^^^^^^^^^^^^
+     |
+help: there is a method `split_at` with a similar name, but with different arguments
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:1963:5
+     |
+1963 |     pub const fn split_at(&self, mid: usize) -> (&[T], &[T]) {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`
+   --> src/vcd.rs:149:48
+    |
+109 | / fn parse_instruction(
+110 | |     chars: &[char],
+111 | |     vcd: &mut VCD,
+112 | |     state: &mut State,
+113 | | ) -> Result<(), std::io::Error> {
+    | |_______________________________- this function returns a `Result`
+...
+149 |           let index = get_signal_index(signal_id)?;
+    |                                                  ^ use `.ok_or(...)?` to provide an error compatible with `Result<(), std::io::Error>`
+
+
+error[E0599]: no method named `trim_start_matches` found for reference `&[char]` in the current scope
+   --> src/vcd.rs:165:40
+    |
+165 |         let rest = chars.split_at(5).1.trim_start_matches(' ');
+    |                                        ^^^^^^^^^^^^^^^^^^ method not found in `&[char]`
+
+
+error[E0599]: no method named `trim_start_matches` found for reference `&[char]` in the current scope
+   --> src/vcd.rs:171:40
+    |
+171 |         let rest = chars.split_at(8).1.trim_start_matches(' ');
+    |                                        ^^^^^^^^^^^^^^^^^^ method not found in `&[char]`
+
+
+error[E0599]: no method named `trim_start_matches` found for reference `&[char]` in the current scope
+   --> src/vcd.rs:177:40
+    |
+177 |         let rest = chars.split_at(9).1.
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,117 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/totp_s0_c3)
+error[E0425]: cannot find function `unpack32` in module `crate::std`
+  --> src/totp.rs:12:17
+   |
+12 |     crate::std::unpack32((x >> 32) as u32, &mut a[0..4]);
+   |                 ^^^^^^^^ not found in `crate::std`
+
+error[E0425]: cannot find function `unpack32` in module `crate::std`
+  --> src/totp.rs:13:17
+   |
+13 |     crate::std::unpack32(x as u32, &mut a[4..8]);
+   |                 ^^^^^^^^ not found in `crate::std`
+
+error[E0308]: mismatched types
+  --> src/totp.rs:45:30
+   |
+45 |     unpack64(len as u64 * 8, &mut buf[new_len - 8..new_len]);
+   |     --------                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut [u8; 8]`, found `&mut [u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 8]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/totp.rs:11:8
+   |
+11 | pub fn unpack64(x: u64, a: &mut [u8; 8]) {
+   |        ^^^^^^^^         ---------------
+
+error[E0308]: mismatched types
+  --> src/totp.rs:54:27
+   |
+54 |             w[t] = pack32(&buf[i * 64 + t * 4..i * 64 + t * 4 + 4]);
+   |                    ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 4]`, found `&[u8]`
+   |                    |
+   |                    arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/totp.rs:16:8
+   |
+16 | pub fn pack32(a: &[u8; 4]) -> u32 {
+   |        ^^^^^^ -----------
+
+error[E0308]: mismatched types
+  --> src/totp.rs:94:24
+   |
+94 |         unpack32(h[i], &mut hash[i * 4..i * 4 + 4]);
+   |         --------       ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 4]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/totp.rs:20:8
+   |
+20 | pub fn unpack32(x: u32, a: &mut [u8; 4]) {
+   |        ^^^^^^^^         ---------------
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+   --> src/totp.rs:110:5
+    |
+110 |     sha1(&mut buf, 64 + len, buf.len(), hash)?;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `i32`
+    |
+    = help: the nightly-only, unstable trait `Try` is not implemented for `i32`
+
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> src/totp.rs:110:46
+    |
+100 | pub fn hmac_sha1(key: &[u8; 64], data: &[u8], len: usize, hash: &mut [u8; 20]) -> i32 {
+    | ------------------------------------------------------------------------------------- this function should return `Result` or `Option` to accept `?`
+...
+110 |     sha1(&mut buf, 64 + len, buf.len(), hash)?;
+    |                                              ^ cannot use the `?` operator in a function that returns `i32`
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+   --> src/totp.rs:116:5
+    |
+116 |     sha1(&mut buf, 64 + 20, buf.len(), hash)?;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `i32`
+    |
+    = help: the nightly-only, unstable trait `Try` is not implemented for `i32`
+
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> src/totp.rs:116:45
+    |
+100 | pub fn hmac_sha1(key: &[u8; 64], data: &[u8], len: usize, hash: &mut [u8; 20]) -> i32 {
+    | ------------------------------------------------------------------------------------- this function should return `Result` or `Option` to accept `?`
+...
+116 |     sha1(&mut buf, 64 + 20, buf.len(), hash)?;
+    |                                             ^ cannot use the `?` operator in a function that returns `i32`
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+   --> src/totp.rs:125:5
+    |
+125 |     hmac_sha1(key, &data, 8, &mut hash)?;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `i32`
+    |
+    = help: the nightly-only, unstable trait `Try` is not implemented for `i32`
+
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> src/totp.rs:125:40
+    |
+121 | pub fn hotp(key: &[u8; 64], counter: u64) -> i32 {
+    | ------------------------------------------------ this function should return `Result` or `Option` to accept `?`
+...
+125 |     hmac_sha1(key, &data, 8, &mut hash)?;
+    |                                        ^ cannot use the `?` operator in a function that returns `i32`
+
+Some errors have detailed explanations: E0277, E0308, E0425.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `totp` (lib) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 11 previous errors

@@ -1,0 +1,111 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rect_pack_h_s0_c1)
+error[E0507]: cannot move out of `*self` which is behind a mutable reference
+   --> src/rect_pack.rs:153:19
+    |
+153 |         let old = *self;
+    |                   ^^^^^ move occurs because `*self` has type `BinNode`, which does not implement the `Copy` trait
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:107:1
+    |
+107 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+153 |         let old = *self;
+    |                   ----- you could clone this value
+help: consider removing the dereference here
+    |
+153 -         let old = *self;
+153 +         let old = self;
+    |
+
+error[E0382]: use of moved value: `old`
+   --> src/rect_pack.rs:156:67
+    |
+153 |         let old = *self;
+    |             --- move occurs because `old` has type `BinNode`, which does not implement the `Copy` trait
+154 |         *self = BinNode::new(0, 0, old.w + rect.w, old.h);
+155 |         self.down = Some(Box::new(old));
+    |                                   --- value moved here
+156 |         self.right = Some(Box::new(BinNode::new(old.w, 0, rect.w, old.h)));
+    |                                                                   ^^^^^ value used here after move
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:107:1
+    |
+107 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+155 |         self.down = Some(Box::new(old));
+    |                                   --- you could clone this value
+
+error[E0596]: cannot borrow `*node` as mutable, as it is behind a `&` reference
+   --> src/rect_pack.rs:159:18
+    |
+158 |         if let Some(node) = self.find(rect.w, rect.h) {
+    |                     ---- consider changing this binding's type to be: `&mut BinNode`
+159 |             Some(node.split(rect.w, rect.h))
+    |                  ^^^^ `node` is a `&` reference, so it cannot be borrowed as mutable
+
+error[E0507]: cannot move out of `*self` which is behind a mutable reference
+   --> src/rect_pack.rs:167:19
+    |
+167 |         let old = *self;
+    |                   ^^^^^ move occurs because `*self` has type `BinNode`, which does not implement the `Copy` trait
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:107:1
+    |
+107 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+167 |         let old = *self;
+    |                   ----- you could clone this value
+help: consider removing the dereference here
+    |
+167 -         let old = *self;
+167 +         let old = self;
+    |
+
+error[E0382]: use of moved value: `old`
+   --> src/rect_pack.rs:170:59
+    |
+167 |         let old = *self;
+    |             --- move occurs because `old` has type `BinNode`, which does not implement the `Copy` trait
+168 |         *self = BinNode::new(0, 0, old.w, old.h + rect.h);
+169 |         self.down = Some(Box::new(old));
+    |                                   --- value moved here
+170 |         self.right = Some(Box::new(BinNode::new(0, old.h, old.w, rect.h)));
+    |                                                           ^^^^^ value used here after move
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:107:1
+    |
+107 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+169 |         self.down = Some(Box::new(old));
+    |                                   --- you could clone this value
+
+error[E0596]: cannot borrow `*node` as mutable, as it is behind a `&` reference
+   --> src/rect_pack.rs:173:18
+    |
+172 |         if let Some(node) = self.find(rect.w, rect.h) {
+    |                     ---- consider changing this binding's type to be: `&mut BinNode`
+173 |             Some(node.split(rect.w, rect.h))
+    |                  ^^^^ `node` is a `&` reference, so it cannot be borrowed as mutable
+
+error[E0596]: cannot borrow `*node` as mutable, as it is behind a `&` reference
+   --> src/rect_pack.rs:207:13
+    |
+202 |         if let Some(node) = self.find(rect.w, rect.h) {
+    |                     ---- consider changing this binding's type to be: `&mut BinNode`
+...
+207 |             node.split(rect.w, rect.h);
+    |             ^^^^ `node` is a `&` reference, so it cannot be borrowed as mutable
+
+Some errors have detailed explanations: E0382, E0507, E0596.
+For more information about an error, try `rustc --explain E0382`.
+error: could not compile `rect_pack_h` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib) due to 7 previous errors

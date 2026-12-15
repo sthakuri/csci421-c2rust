@@ -1,0 +1,370 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hydra_s1_c0)
+error: 4 positional arguments in format string, but there are 3 arguments
+   --> src/hydra.rs:182:20
+    |
+182 |         eprintln!("{}{}:{}{}", BLUE, c.name, COLOR_OFF);
+    |                    ^^^^ ^^^^   ----  ------  ---------
+
+error: multiple unused formatting arguments
+   --> src/hydra.rs:218:17
+    |
+210 |                 "{}{} {}➔{} {}+{:width$}s{}",
+    |                 ---------------------------- multiple missing formatting specifiers
+...
+218 |                 child.name,
+    |                 ^^^^^^^^^^ argument never used
+219 |                 ColorOff
+    |                 ^^^^^^^^ argument never used
+    |
+    = note: consider adding 2 format specifiers
+
+error: multiple unused formatting arguments
+   --> src/hydra.rs:229:17
+    |
+223 |                 "{}{} {}➔{}  {:width$}s",
+    |                 ------------------------ multiple missing formatting specifiers
+...
+229 |                 max_width,
+    |                 ^^^^^^^^^ argument never used
+230 |                 child.name
+    |                 ^^^^^^^^^^ argument never used
+    |
+    = note: consider adding 2 format specifiers
+
+error[E0425]: cannot find value `ColorOff` in this scope
+   --> src/hydra.rs:215:17
+    |
+215 |                 ColorOff,
+    |                 ^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `ColorOff` in this scope
+   --> src/hydra.rs:219:17
+    |
+219 |                 ColorOff
+    |                 ^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `width` in this scope
+   --> src/hydra.rs:210:34
+    |
+210 |                 "{}{} {}➔{} {}+{:width$}s{}",
+    |                                  ^^^^^ not found in this scope
+
+error[E0425]: cannot find value `ColorOff` in this scope
+   --> src/hydra.rs:228:17
+    |
+228 |                 ColorOff,
+    |                 ^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `width` in this scope
+   --> src/hydra.rs:223:32
+    |
+223 |                 "{}{} {}➔{}  {:width$}s",
+    |                                ^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:35:16
+   |
+35 |         if let Some(command) = self.command.as_str().as_bytes() {
+   |                ^^^^^^^^^^^^^   -------------------------------- this expression has type `&[u8]`
+   |                |
+   |                expected `[u8]`, found `Option<_>`
+   |
+   = note: expected slice `[u8]`
+               found enum `Option<_>`
+
+error[E0308]: arguments to this function are incorrect
+   --> src/hydra.rs:50:30
+    |
+ 50 |                 child.next = replace(current, Box::new(child));
+    |                              ^^^^^^^
+    |
+note: expected `&mut Option<Box<Command>>`, found `&mut Box<Command>`
+   --> src/hydra.rs:50:38
+    |
+ 50 |                 child.next = replace(current, Box::new(child));
+    |                                      ^^^^^^^
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+note: expected `Option<Box<Command>>`, found `Box<Command>`
+   --> src/hydra.rs:50:47
+    |
+ 50 |                 child.next = replace(current, Box::new(child));
+    |                                               ^^^^^^^^^^^^^^^
+    = note: expected enum `Option<Box<_>>`
+             found struct `Box<_>`
+help: the return type of this call is `Box<hydra::Command>` due to the type of the argument passed
+   --> src/hydra.rs:50:30
+    |
+ 50 |                 child.next = replace(current, Box::new(child));
+    |                              ^^^^^^^^^^^^^^^^^---------------^
+    |                                               |
+    |                                               this argument influences the return type of `replace`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:963:14
+    |
+963 | pub const fn replace<T>(dest: &mut T, src: T) -> T {
+    |              ^^^^^^^
+help: try wrapping the expression in `Some`
+    |
+ 50 |                 child.next = replace(current, Some(Box::new(child)));
+    |                                               +++++               +
+
+error[E0308]: arguments to this function are incorrect
+   --> src/hydra.rs:57:34
+    |
+ 57 |                     child.next = replace(next_child, Box::new(child));
+    |                                  ^^^^^^^
+    |
+note: expected `&mut Option<Box<Command>>`, found `&mut Box<Command>`
+   --> src/hydra.rs:57:42
+    |
+ 57 |                     child.next = replace(next_child, Box::new(child));
+    |                                          ^^^^^^^^^^
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+note: expected `Option<Box<Command>>`, found `Box<Command>`
+   --> src/hydra.rs:57:54
+    |
+ 57 |                     child.next = replace(next_child, Box::new(child));
+    |                                                      ^^^^^^^^^^^^^^^
+    = note: expected enum `Option<Box<_>>`
+             found struct `Box<_>`
+help: the return type of this call is `Box<hydra::Command>` due to the type of the argument passed
+   --> src/hydra.rs:57:34
+    |
+ 57 |                     child.next = replace(next_child, Box::new(child));
+    |                                  ^^^^^^^^^^^^^^^^^^^^---------------^
+    |                                                      |
+    |                                                      this argument influences the return type of `replace`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:963:14
+    |
+963 | pub const fn replace<T>(dest: &mut T, src: T) -> T {
+    |              ^^^^^^^
+help: try wrapping the expression in `Some`
+    |
+ 57 |                     child.next = replace(next_child, Some(Box::new(child)));
+    |                                                      +++++               +
+
+error[E0599]: no method named `read_exact` found for struct `Stdin` in the current scope
+   --> src/hydra.rs:83:17
+    |
+ 83 |     io::stdin().read_exact(&mut buffer).unwrap();
+    |                 ^^^^^^^^^^ method not found in `Stdin`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `Stdin` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0604]: only `u8` can be cast as `char`, not `{integer}`
+  --> src/hydra.rs:84:5
+   |
+84 |     buffer[0] as char
+   |     ^^^^^^^^^^^^^^^^^ invalid cast
+   |
+help: consider using `char::from_u32` instead (via a `u32`)
+  --> src/hydra.rs:84:5
+   |
+84 |     buffer[0] as char
+   |     ^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:89:47
+   |
+89 |     let mut chars = file.iter().cloned().map(|&ch| ch as char);
+   |                                               ^^^
+   |                                               |
+   |                                               expected `u8`, found `&_`
+   |                                               expected due to this
+   |
+   = note:   expected type `u8`
+           found reference `&_`
+help: consider removing `&` from the pattern
+   |
+89 -     let mut chars = file.iter().cloned().map(|&ch| ch as char);
+89 +     let mut chars = file.iter().cloned().map(|ch| ch as char);
+   |
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:91:45
+   |
+91 |         if ch == ',' || ch == '\n' || ch == 0 {
+   |                                       --    ^ expected `char`, found `u8`
+   |                                       |
+   |                                       expected because this is `char`
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:97:17
+   |
+97 |         *file = chars.collect::<Vec<_>>();
+   |         -----   ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `Vec<char>`
+   |         |
+   |         expected due to the type of this binding
+   |
+   = note: expected reference `&[u8]`
+                 found struct `Vec<char>`
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:100:23
+    |
+ 94 |         result.push(ch);
+    |         ------      -- this argument has type `char`...
+    |         |
+    |         ... which causes `result` to have type `Vec<char>`
+...
+100 |     String::from_utf8(result).unwrap().trim_end_matches('\0').to_string()
+    |     ----------------- ^^^^^^ expected `Vec<u8>`, found `Vec<char>`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected struct `Vec<u8>`
+               found struct `Vec<char>`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:569:12
+    |
+569 |     pub fn from_utf8(vec: Vec<u8>) -> Result<String, FromUtf8Error> {
+    |            ^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:107:22
+    |
+107 |         read_line(c, &mut chars);
+    |         ---------    ^^^^^^^^^^ expected `&mut &[u8]`, found `&mut Peekable<Chars<'_>>`
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut &[u8]`
+               found mutable reference `&mut Peekable<Chars<'_>>`
+note: function defined here
+   --> src/hydra.rs:149:4
+    |
+149 | fn read_line(c: &mut Command, file: &mut &[u8]) {
+    |    ^^^^^^^^^                  ----------------
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:132:23
+    |
+132 |             current = child;
+    |                       ^^^^^ types differ in mutability
+    |
+    = note: expected mutable reference `&mut Command`
+                       found reference `&Command`
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:135:23
+    |
+135 |             current = current.find(key).unwrap();
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected mutable reference `&mut Command`
+                       found reference `&Command`
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:159:47
+    |
+159 |     let mut chars = file.iter().cloned().map(|&ch| ch as char);
+    |                                               ^^^
+    |                                               |
+    |                                               expected `u8`, found `&_`
+    |                                               expected due to this
+    |
+    = note:   expected type `u8`
+            found reference `&_`
+help: consider removing `&` from the pattern
+    |
+159 -     let mut chars = file.iter().cloned().map(|&ch| ch as char);
+159 +     let mut chars = file.iter().cloned().map(|ch| ch as char);
+    |
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:161:32
+    |
+161 |         if ch == '\n' || ch == 0 {
+    |                          --    ^ expected `char`, found `u8`
+    |                          |
+    |                          expected because this is `char`
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:167:17
+    |
+167 |         *file = chars.collect::<Vec<_>>();
+    |         -----   ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `Vec<char>`
+    |         |
+    |         expected due to the type of this binding
+    |
+    = note: expected reference `&[u8]`
+                  found struct `Vec<char>`
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:170:23
+    |
+164 |         result.push(ch);
+    |         ------      -- this argument has type `char`...
+    |         |
+    |         ... which causes `result` to have type `Vec<char>`
+...
+170 |     String::from_utf8(result).unwrap().trim_end_matches('\0').to_string()
+    |     ----------------- ^^^^^^ expected `Vec<u8>`, found `Vec<char>`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected struct `Vec<u8>`
+               found struct `Vec<char>`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:569:12
+    |
+569 |     pub fn from_utf8(vec: Vec<u8>) -> Result<String, FromUtf8Error> {
+    |            ^^^^^^^^^
+
+error[E0433]: cannot find module or crate `term_size` in this scope
+   --> src/hydra.rs:178:24
+    |
+178 |     let (rows, cols) = term_size::dimensions().unwrap_or((80, 24));
+    |                        ^^^^^^^^^ use of unresolved module or unlinked crate `term_size`
+    |
+    = help: if you wanted to use a crate named `term_size`, use `cargo add term_size` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:193:17
+    |
+188 |     while let Some(child) = child {
+    |                    ----- expected due to the type of this binding
+...
+193 |         child = child.next.as_ref();
+    |                 ^^^^^^^^^^^^^^^^^^^ expected `&Box<Command>`, found `Option<&Box<Command>>`
+    |
+    = note: expected reference `&Box<hydra::Command>`
+                    found enum `Option<&Box<hydra::Command>>`
+help: consider using `Option::expect` to unwrap the `Option<&Box<hydra::Command>>` value, panicking if the value is an `Option::None`
+    |
+193 |         child = child.next.as_ref().expect("REASON");
+    |                                    +++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:241:17
+    |
+205 |     while let Some(child) = child {
+    |                    ----- expected due to the type of this binding
+...
+241 |         child = child.next.as_ref();
+    |                 ^^^^^^^^^^^^^^^^^^^ expected `&Box<Command>`, found `Option<&Box<Command>>`
+    |
+    = note: expected reference `&Box<hydra::Command>`
+                    found enum `Option<&Box<hydra::Command>>`
+help: consider using `Option::expect` to unwrap the `Option<&Box<hydra::Command>>` value, panicking if the value is an `Option::None`
+    |
+241 |         child = child.next.as_ref().expect("REASON");
+    |                                    +++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0425, E0433, E0599, E0604.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `hydra` (lib) due to 27 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 27 previous errors

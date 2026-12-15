@@ -1,0 +1,52 @@
+{
+ "project": "coroutine",
+ "seed": 0,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 4,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 1989,
+  "completion_tokens": 1531,
+  "llm_s": 25.7,
+  "build_s": 1.8
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 3,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 17794,
+  "completion_tokens": 5207,
+  "llm_s": 84.8,
+  "build_s": 6.7,
+  "rounds_used": 3,
+  "errors_per_round": [
+   18,
+   21,
+   22,
+   22
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 4,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 7956,
+  "completion_tokens": 6121,
+  "llm_s": 102.8,
+  "build_s": 6.6,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

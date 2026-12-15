@@ -1,0 +1,264 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/totp_s1_c0)
+error[E0428]: the name `hotp` is defined multiple times
+   --> src/totp.rs:194:1
+    |
+126 | fn hotp(key: &[u8; 64], counter: u64) -> i32 {
+    | -------------------------------------------- previous definition of the value `hotp` here
+...
+194 | pub fn hotp(key: &[u8; 64], counter: u64) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `hotp` redefined here
+    |
+    = note: `hotp` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `sha1` is defined multiple times
+   --> src/totp.rs:198:1
+    |
+ 37 | fn sha1(buf: &mut [u8], len: usize, cap: usize, hash: &mut [u8; 20]) -> i32 {
+    | --------------------------------------------------------------------------- previous definition of the value `sha1` here
+...
+198 | pub fn sha1(buf: &mut [u8], len: usize, cap: usize, hash: &mut [u8; 20]) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `sha1` redefined here
+    |
+    = note: `sha1` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `from_base32` is defined multiple times
+   --> src/totp.rs:202:1
+    |
+146 | fn from_base32(s: &str, buf: &mut [u8], cap: usize) -> usize {
+    | ------------------------------------------------------------ previous definition of the value `from_base32` here
+...
+202 | pub fn from_base32(s: &str, buf: &mut [u8], cap: usize) -> usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `from_base32` redefined here
+    |
+    = note: `from_base32` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `unpack64` is defined multiple times
+   --> src/totp.rs:206:1
+    |
+ 12 | fn unpack64(x: u64, a: &mut [u8; 8]) {
+    | ------------------------------------ previous definition of the value `unpack64` here
+...
+206 | pub fn unpack64(x: u64, a: &mut [u8; 8]) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `unpack64` redefined here
+    |
+    = note: `unpack64` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `pack32` is defined multiple times
+   --> src/totp.rs:210:1
+    |
+ 23 | fn pack32(a: &[u8; 4]) -> u32 {
+    | ----------------------------- previous definition of the value `pack32` here
+...
+210 | pub fn pack32(a: &[u8; 4]) -> u32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `pack32` redefined here
+    |
+    = note: `pack32` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `unpack32` is defined multiple times
+   --> src/totp.rs:214:1
+    |
+ 30 | fn unpack32(x: u32, a: &mut [u8; 4]) {
+    | ------------------------------------ previous definition of the value `unpack32` here
+...
+214 | pub fn unpack32(x: u32, a: &mut [u8; 4]) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `unpack32` redefined here
+    |
+    = note: `unpack32` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `totp` is defined multiple times
+   --> src/totp.rs:218:1
+    |
+142 | fn totp(key: &[u8; 64], time: u64) -> i32 {
+    | ----------------------------------------- previous definition of the value `totp` here
+...
+218 | pub fn totp(key: &[u8; 64], time: u64) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `totp` redefined here
+    |
+    = note: `totp` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `hmac_sha1` is defined multiple times
+   --> src/totp.rs:222:1
+    |
+104 | fn hmac_sha1(key: &[u8; 64], data: &[u8], len: usize, hash: &mut [u8; 20]) -> i32 {
+    | --------------------------------------------------------------------------------- previous definition of the value `hmac_sha1` here
+...
+222 | pub fn hmac_sha1(key: &[u8; 64], data: &[u8], len: usize, hash: &mut [u8; 20]) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `hmac_sha1` redefined here
+    |
+    = note: `hmac_sha1` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `rotl` is defined multiple times
+   --> src/totp.rs:226:1
+    |
+  8 | fn rotl(x: u32, n: i32) -> u32 {
+    | ------------------------------ previous definition of the value `rotl` here
+...
+226 | pub fn rotl(x: u32, n: i32) -> u32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `rotl` redefined here
+    |
+    = note: `rotl` must be defined only once in the value namespace of this module
+
+error[E0433]: cannot find `slice` in `std`
+  --> src/totp.rs:52:10
+   |
+52 |     std::slice::from_raw_parts_mut(buf.as_mut_ptr().add(len + 1), new_len - len - 1).fill(0);
+   |          ^^^^^ could not find `slice` in `std`
+   |
+help: consider importing this module
+   |
+ 2 + use std::slice;
+   |
+help: if you import `slice`, refer to it directly
+   |
+52 -     std::slice::from_raw_parts_mut(buf.as_mut_ptr().add(len + 1), new_len - len - 1).fill(0);
+52 +     slice::from_raw_parts_mut(buf.as_mut_ptr().add(len + 1), new_len - len - 1).fill(0);
+   |
+
+error[E0433]: cannot find `slice` in `std`
+  --> src/totp.rs:53:10
+   |
+53 |     std::slice::from_raw_parts_mut(buf.as_mut_ptr().add(len + 8), 8).copy_from_slice(&(len as u64 * 8).to_be_bytes());
+   |          ^^^^^ could not find `slice` in `std`
+   |
+help: consider importing this module
+   |
+ 2 + use std::slice;
+   |
+help: if you import `slice`, refer to it directly
+   |
+53 -     std::slice::from_raw_parts_mut(buf.as_mut_ptr().add(len + 8), 8).copy_from_slice(&(len as u64 * 8).to_be_bytes());
+53 +     slice::from_raw_parts_mut(buf.as_mut_ptr().add(len + 8), 8).copy_from_slice(&(len as u64 * 8).to_be_bytes());
+   |
+
+error[E0433]: cannot find `slice` in `std`
+  --> src/totp.rs:60:44
+   |
+60 |             w[t] = u32::from_be_bytes(std::slice::from_raw_parts(buf.as_ptr().add(i * 64 + t * 4), 4));
+   |                                            ^^^^^ could not find `slice` in `std`
+   |
+help: consider importing this module
+   |
+ 2 + use std::slice;
+   |
+help: if you import `slice`, refer to it directly
+   |
+60 -             w[t] = u32::from_be_bytes(std::slice::from_raw_parts(buf.as_ptr().add(i * 64 + t * 4), 4));
+60 +             w[t] = u32::from_be_bytes(slice::from_raw_parts(buf.as_ptr().add(i * 64 + t * 4), 4));
+   |
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:82:27
+   |
+82 |             let t_val = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(K[t / 20]).wrapping_add(w[t]);
+   |                           ^^^^^^^^^^^
+   |
+help: you must specify a type for this binding, like `i32`
+   |
+66 |         let mut a: i32 = h[0];
+   |                  +++++
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:85:19
+   |
+85 |             c = b.rotate_left(30);
+   |                   ^^^^^^^^^^^
+   |
+help: you must specify a type for this binding, like `i32`
+   |
+67 |         let mut b: i32 = h[1];
+   |                  +++++
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:90:21
+   |
+90 |         h[0] = h[0].wrapping_add(a);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:91:21
+   |
+91 |         h[1] = h[1].wrapping_add(b);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:92:21
+   |
+92 |         h[2] = h[2].wrapping_add(c);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:93:21
+   |
+93 |         h[3] = h[3].wrapping_add(d);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:94:21
+   |
+94 |         h[4] = h[4].wrapping_add(e);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `to_be_bytes` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:98:56
+   |
+98 |         hash[i * 4..(i + 1) * 4].copy_from_slice(&h[i].to_be_bytes());
+   |                                                        ^^^^^^^^^^^
+
+error[E0599]: no method named `copy_to_slice` found for array `[u8; 8]` in the current scope
+   --> src/totp.rs:130:27
+    |
+130 |     counter.to_be_bytes().copy_to_slice(&mut data);
+    |                           ^^^^^^^^^^^^^
+    |
+help: there is a method `copy_from_slice` with a similar name
+    |
+130 -     counter.to_be_bytes().copy_to_slice(&mut data);
+130 +     counter.to_be_bytes().copy_from_slice(&mut data);
+    |
+
+error[E0308]: mismatched types
+   --> src/totp.rs:137:29
+    |
+137 | ...                   hash[(offset + 3) as usize]) & 0x7fffffff;
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `u8`
+
+error[E0277]: no implementation for `u32 | u8`
+   --> src/totp.rs:136:70
+    |
+134 |       let truncated_hash = ((hash[offset as usize] as u32) << 24 |
+    |  ___________________________-
+135 | |                            (hash[(offset + 1) as usize] as u32) << 16 |
+136 | |                            (hash[(offset + 2) as usize] as u32) << 8 |
+    | |                                                                    - ^ no implementation for `u32 | u8`
+    | |____________________________________________________________________|
+    |
+137 |                               hash[(offset + 3) as usize]) & 0x7fffffff;
+    |                               ---------------------------
+    |
+    = help: the trait `BitOr<u8>` is not implemented for `u32`
+help: the following other types implement trait `BitOr<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `BitOr<u32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `BitOr<&u32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `BitOr`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:278:9
+    |
+278 |         const impl BitOr for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `BitOr`
+...
+291 | bitor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------ in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0308, E0428, E0433, E0599, E0689.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `totp` (lib) due to 23 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 23 previous errors

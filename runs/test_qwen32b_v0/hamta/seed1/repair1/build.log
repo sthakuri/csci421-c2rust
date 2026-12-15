@@ -1,0 +1,288 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hamta_s1_r1)
+error[E0689]: can't call method `count_ones` on ambiguous numeric type `{integer}`
+  --> src/hamta.rs:41:80
+   |
+41 |                     let child_position = sub_node.bitmap & ((1 << symbol) - 1).count_ones() as u32;
+   |                                                                                ^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:56:34
+    |
+ 56 |                     (false, Some(old_kv))
+    |                             ---- ^^^^^^ expected `KeyValue<T, U>`, found `&KeyValue<T, U>`
+    |                             |
+    |                             arguments to this enum variant are incorrect
+    |
+    = note: expected struct `KeyValue<_, _>`
+            found reference `&KeyValue<_, _>`
+note: `KeyValue<T, U>` does not implement `Clone`, so `&KeyValue<T, U>` was cloned instead
+   --> src/hamta.rs:54:34
+    |
+ 54 |                     let old_kv = kv.clone();
+    |                                  ^^
+help: `Clone` is not implemented because the some trait bounds could not be satisfied
+   --> src/hamta.rs:14:21
+    |
+ 13 | #[derive(Clone)]
+    |          ----- in this derive macro expansion
+ 14 | pub struct KeyValue<T, U> {
+    |                     ^  ^ derive introduces an implicit unsatisfied trait bound `U: Clone`
+    |                     |
+    |                     derive introduces an implicit unsatisfied trait bound `T: Clone`
+    = help: consider manually implementing `Clone` to avoid the implicit type parameter bounds
+help: the type constructed contains `&KeyValue<T, U>` due to the type of the argument passed
+   --> src/hamta.rs:56:29
+    |
+ 56 |                     (false, Some(old_kv))
+    |                             ^^^^^------^
+    |                                  |
+    |                                  this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:60:69
+    |
+ 60 |                     let mut new_children = vec![HamtNode::Leaf(Some(kv.clone()))];
+    |                                                                ---- ^^^^^^^^^^ expected `KeyValue<_, _>`, found `&KeyValue<T, U>`
+    |                                                                |
+    |                                                                arguments to this enum variant are incorrect
+    |
+    = note: expected struct `KeyValue<_, _>`
+            found reference `&KeyValue<T, U>`
+note: `KeyValue<_, _>` does not implement `Clone`, so `&KeyValue<T, U>` was cloned instead
+   --> src/hamta.rs:60:69
+    |
+ 60 |                     let mut new_children = vec![HamtNode::Leaf(Some(kv.clone()))];
+    |                                                                     ^^
+note: the trait `Clone` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/clone.rs:194:1
+    |
+194 | pub const trait Clone: Sized {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: the type constructed contains `&KeyValue<T, U>` due to the type of the argument passed
+   --> src/hamta.rs:60:64
+    |
+ 60 |                     let mut new_children = vec![HamtNode::Leaf(Some(kv.clone()))];
+    |                                                                ^^^^^----------^
+    |                                                                     |
+    |                                                                     this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0689]: can't call method `count_ones` on ambiguous numeric type `{integer}`
+  --> src/hamta.rs:72:80
+   |
+72 |                     let child_position = sub_node.bitmap & ((1 << symbol) - 1).count_ones() as u32;
+   |                                                                                ^^^^^^^^^^
+
+error[E0689]: can't call method `count_ones` on ambiguous numeric type `{integer}`
+  --> src/hamta.rs:75:81
+   |
+75 |                     let children_before = sub_node.bitmap & ((1 << symbol) - 1).count_ones() as u32;
+   |                                                                                 ^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:90:26
+    |
+ 90 |                     Some(old_kv)
+    |                     ---- ^^^^^^ expected `KeyValue<T, U>`, found `&KeyValue<T, U>`
+    |                     |
+    |                     arguments to this enum variant are incorrect
+    |
+    = note: expected struct `KeyValue<_, _>`
+            found reference `&KeyValue<_, _>`
+note: `KeyValue<T, U>` does not implement `Clone`, so `&KeyValue<T, U>` was cloned instead
+   --> src/hamta.rs:88:34
+    |
+ 88 |                     let old_kv = kv.clone();
+    |                                  ^^
+help: `Clone` is not implemented because the some trait bounds could not be satisfied
+   --> src/hamta.rs:14:21
+    |
+ 13 | #[derive(Clone)]
+    |          ----- in this derive macro expansion
+ 14 | pub struct KeyValue<T, U> {
+    |                     ^  ^ derive introduces an implicit unsatisfied trait bound `U: Clone`
+    |                     |
+    |                     derive introduces an implicit unsatisfied trait bound `T: Clone`
+    = help: consider manually implementing `Clone` to avoid the implicit type parameter bounds
+help: the type constructed contains `&KeyValue<T, U>` due to the type of the argument passed
+   --> src/hamta.rs:90:21
+    |
+ 90 |                     Some(old_kv)
+    |                     ^^^^^------^
+    |                          |
+    |                          this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0689]: can't call method `count_ones` on ambiguous numeric type `{integer}`
+  --> src/hamta.rs:99:80
+   |
+99 |                     let child_position = sub_node.bitmap & ((1 << symbol) - 1).count_ones() as u32;
+   |                                                                                ^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:173:75
+    |
+156 | impl<T, U> Hamt<T, U> {
+    |      - expected this type parameter
+...
+173 |             self.root = Some(Box::new(HamtNode::Leaf(Some(KeyValue { key: key.clone(), value: value.clone() }))));
+    |                                                                           ^^^^^^^^^^^ expected type parameter `T`, found `&T`
+    |
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `T` does not implement `Clone`, so `&T` was cloned instead
+   --> src/hamta.rs:173:75
+    |
+173 |             self.root = Some(Box::new(HamtNode::Leaf(Some(KeyValue { key: key.clone(), value: value.clone() }))));
+    |                                                                           ^^^
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:173:95
+    |
+156 | impl<T, U> Hamt<T, U> {
+    |         - expected this type parameter
+...
+173 |             self.root = Some(Box::new(HamtNode::Leaf(Some(KeyValue { key: key.clone(), value: value.clone() }))));
+    |                                                                                               ^^^^^^^^^^^^^ expected type parameter `U`, found `&U`
+    |
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `U` does not implement `Clone`, so `&U` was cloned instead
+   --> src/hamta.rs:173:95
+    |
+173 |             self.root = Some(Box::new(HamtNode::Leaf(Some(KeyValue { key: key.clone(), value: value.clone() }))));
+    |                                                                                               ^^^^^
+
+error[E0308]: arguments to this method are incorrect
+   --> src/hamta.rs:178:43
+    |
+156 | impl<T, U> Hamt<T, U> {
+    |      -  - expected this type parameter
+    |      |
+    |      expected this type parameter
+...
+178 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |                                           ^^^^^^^^^^^^^^^^
+    |
+note: expected type parameter `T`, found `&T`
+   --> src/hamta.rs:178:69
+    |
+178 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |                                                                     ^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `T` does not implement `Clone`, so `&T` was cloned instead
+   --> src/hamta.rs:178:69
+    |
+178 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |                                                                     ^^^
+help: the return type of this call is `&T` due to the type of the argument passed
+   --> src/hamta.rs:178:15
+    |
+178 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-----------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                                                     |
+    |                                                                     this argument influences the return type of `hamt_node_insert`
+note: expected type parameter `U`, found `&U`
+   --> src/hamta.rs:178:82
+    |
+178 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |                                                                                  ^^^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `U` does not implement `Clone`, so `&U` was cloned instead
+   --> src/hamta.rs:178:82
+    |
+178 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |                                                                                  ^^^^^
+help: the return type of this call is `&U` due to the type of the argument passed
+   --> src/hamta.rs:178:15
+    |
+178 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-------------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                                                                  |
+    |                                                                                  this argument influences the return type of `hamt_node_insert`
+note: method defined here
+   --> src/hamta.rs:50:12
+    |
+ 50 |     pub fn hamt_node_insert(&mut self, hash: u32, lvl: i32, key: T, value: U, hash_fn: HashFn<T>, equals_fn: EqualsFn<T>) -> (bool,...
+    |            ^^^^^^^^^^^^^^^^                                 ------  --------
+
+error[E0277]: the `?` operator can only be used in a method that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> src/hamta.rs:204:31
+    |
+197 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<T, U>) -> bool {
+    |     ------------------------------------------------------------------------------- this function should return `Result` or `Option` to accept `?`
+...
+204 |             self.root.as_ref()?;
+    |                               ^ cannot use the `?` operator in a method that returns `bool`
+
+error[E0277]: the `?` operator can only be used in a method that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> src/hamta.rs:205:96
+    |
+197 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<T, U>) -> bool {
+    |     ------------------------------------------------------------------------------- this function should return `Result` or `Option` to accept `?`
+...
+205 |             let kv = self.root.as_ref().unwrap().hamt_node_search(hash, 0, key, self.equals_fn)?;
+    |                                                                                                ^ cannot use the `?` operator in a method that returns `bool`
+
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+   --> src/hamta.rs:206:37
+    |
+156 | impl<T, U> Hamt<T, U> {
+    |      - method `clone` not found for this type parameter
+...
+206 |             removed_kv.key = kv.key.clone();
+    |                                     ^^^^^ method not found in `T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+156 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+   --> src/hamta.rs:207:41
+    |
+156 | impl<T, U> Hamt<T, U> {
+    |         - method `clone` not found for this type parameter
+...
+207 |             removed_kv.value = kv.value.clone();
+    |                                         ^^^^^ method not found in `U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+156 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0282]: type annotations needed
+   --> src/hamta.rs:240:25
+    |
+240 |     hamt_fnv1_hash(&key.into().to_le_bytes())
+    |                         ^^^^
+    |
+help: try using a fully qualified path to specify the expected types
+    |
+240 -     hamt_fnv1_hash(&key.into().to_le_bytes())
+240 +     hamt_fnv1_hash(&<&T as Into<T>>::into(key).to_le_bytes())
+    |
+
+Some errors have detailed explanations: E0277, E0282, E0308, E0599, E0689.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hamta` (lib) due to 15 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib test) due to 15 previous errors

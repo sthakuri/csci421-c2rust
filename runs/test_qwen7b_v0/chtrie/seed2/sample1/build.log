@@ -1,0 +1,34 @@
+   Compiling chtrie v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/chtrie_s2_c1)
+error[E0614]: type `i32` cannot be dereferenced
+  --> src/chtrie.rs:72:21
+   |
+72 |                     *self.idxpool.pop_back().unwrap()
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ can't be dereferenced
+
+error[E0384]: cannot assign to immutable argument `n`
+  --> src/chtrie.rs:30:13
+   |
+30 |             n = 1;
+   |             ^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+28 |     pub fn new(mut n: usize, m: usize) -> Option<Self> {
+   |                +++
+
+error[E0384]: cannot assign to immutable argument `m`
+  --> src/chtrie.rs:33:13
+   |
+33 |             m = 1;
+   |             ^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+28 |     pub fn new(n: usize, mut m: usize) -> Option<Self> {
+   |                          +++
+
+Some errors have detailed explanations: E0384, E0614.
+For more information about an error, try `rustc --explain E0384`.
+error: could not compile `chtrie` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `chtrie` (lib test) due to 3 previous errors

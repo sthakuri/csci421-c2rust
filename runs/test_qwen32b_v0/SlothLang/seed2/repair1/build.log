@@ -1,0 +1,53 @@
+   Compiling SlothLang v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/SlothLang_s2_r1)
+error[E0433]: cannot find module or crate `stack` in this scope
+  --> src/slothvm.rs:34:21
+   |
+34 |     let mut stack = stack::Stack::new();
+   |                     ^^^^^ use of unresolved module or unlinked crate `stack`
+   |
+help: to make use of source file src/stack.rs, use `mod stack` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod stack;
+   |
+help: consider importing this struct
+   |
+ 1 + use crate::stack::Stack;
+   |
+help: if you import `Stack`, refer to it directly
+   |
+34 -     let mut stack = stack::Stack::new();
+34 +     let mut stack = Stack::new();
+   |
+
+error[E0599]: the method `clone` exists for struct `Box<ListNode>`, but its trait bounds were not satisfied
+   --> src/stack.rs:17:35
+    |
+  3 |   pub struct ListNode {
+    |   ------------------- doesn't satisfy `ListNode: Clone`
+...
+ 17 |               top: Some(bottom_node.clone()),
+    |                                     ^^^^^ method cannot be called on `Box<ListNode>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<ListNode>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `ListNode: Clone`
+            which is required by `Box<ListNode>: Clone`
+help: consider annotating `ListNode` with `#[derive(Clone)]`
+    |
+  3 + #[derive(Clone)]
+  4 | pub struct ListNode {
+    |
+
+Some errors have detailed explanations: E0433, E0599.
+For more information about an error, try `rustc --explain E0433`.
+error: could not compile `SlothLang` (lib test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `SlothLang` (lib) due to 2 previous errors

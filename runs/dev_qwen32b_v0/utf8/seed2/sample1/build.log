@@ -1,0 +1,42 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/utf8_s2_c1)
+error[E0308]: mismatched types
+   --> src/utf8.rs:171:42
+    |
+171 |             str: String::from_utf8_lossy(bytes[..validity.valid_upto].to_vec()).into_owned(),
+    |                  ----------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `Vec<u8>`
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+                  found struct `Vec<u8>`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:628:12
+    |
+628 |     pub fn from_utf8_lossy(v: &[u8]) -> Cow<'_, str> {
+    |            ^^^^^^^^^^^^^^^
+help: consider borrowing here
+    |
+171 |             str: String::from_utf8_lossy(&bytes[..validity.valid_upto].to_vec()).into_owned(),
+    |                                          +
+
+error[E0382]: borrow of moved value: `buffer`
+   --> src/utf8.rs:260:19
+    |
+243 |     let mut buffer = Vec::new();
+    |         ---------- move occurs because `buffer` has type `Vec<u8>`, which does not implement the `Copy` trait
+...
+259 |         str: String::from_utf8(buffer).unwrap_or_else(|_| "".to_string()),
+    |                                ------ value moved here
+260 |         byte_len: buffer.len(),
+    |                   ^^^^^^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+259 |         str: String::from_utf8(buffer.clone()).unwrap_or_else(|_| "".to_string()),
+    |                                      ++++++++
+
+Some errors have detailed explanations: E0308, E0382.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `utf8` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 2 previous errors

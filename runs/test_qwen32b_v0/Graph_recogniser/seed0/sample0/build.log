@@ -1,0 +1,433 @@
+h;
+   |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:33:29
+     |
+  33 |             first_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; max_size as usize],
+     |                        -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                        required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:34:30
+     |
+  34 |             second_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; max_size as usize],
+     |                         -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |                         |    |
+     |                         |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                         required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct CuckooEntry {
+     |
+
+error[E0599]: the method `clone` exists for struct `Vec<CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:107:40
+    |
+ 10 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+107 |           let old_first = self.first_arr.clone();
+    |                                          ^^^^^ method cannot be called on `Vec<CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `Vec<CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+ 10 + #[derive(Clone)]
+ 11 | pub struct CuckooEntry {
+    |
+
+error[E0599]: the method `clone` exists for struct `Vec<CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:108:42
+    |
+ 10 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+108 |           let old_second = self.second_arr.clone();
+    |                                            ^^^^^ method cannot be called on `Vec<CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `Vec<CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+ 10 + #[derive(Clone)]
+ 11 | pub struct CuckooEntry {
+    |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:111:31
+     |
+ 111 |         self.first_arr = vec![CuckooEntry { key: None, data: None, marker: 0 }; new_size as usize];
+     |                          -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |                          |    |
+     |                          |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                          required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:112:32
+     |
+ 112 |         self.second_arr = vec![CuckooEntry { key: None, data: None, marker: 0 }; new_size as usize];
+     |                           -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |                           |    |
+     |                           |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                           required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:28:23
+     |
+  28 |             arr: vec![OpenEntry { key: None, data: None }; initial_size],
+     |                  -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                  |    |
+     |                  |    the trait `Clone` is not implemented for `OpenEntry`
+     |                  required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct OpenEntry {
+     |
+
+error[E0599]: the method `clone` exists for struct `Vec<OpenEntry>`, but its trait bounds were not satisfied
+   --> src/openhash.rs:66:36
+    |
+ 10 |   pub struct OpenEntry {
+    |   -------------------- doesn't satisfy `OpenEntry: Clone`
+...
+ 66 |               let old_arr = self.arr.clone();
+    |                                      ^^^^^ method cannot be called on `Vec<OpenEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<OpenEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `OpenEntry: Clone`
+            which is required by `Vec<OpenEntry>: Clone`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+    |
+ 10 + #[derive(Clone)]
+ 11 | pub struct OpenEntry {
+    |
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:67:29
+     |
+  67 |             self.arr = vec![OpenEntry { key: None, data: None }; self.max_size];
+     |                        -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^----------------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `OpenEntry`
+     |                        required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct OpenEntry {
+     |
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+  --> src/cuckoohash.rs:49:12
+   |
+48 |         let mut first_entry = self.get_first_entry(key);
+   |                               ---- immutable borrow occurs here
+49 |         if self.try_to_store(key, data, &mut first_entry) {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+...
+57 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                                      -------------------- immutable borrow later used here
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/cuckoohash.rs:49:41
+   |
+49 |         if self.try_to_store(key, data, &mut first_entry) {
+   |                                         ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+  --> src/cuckoohash.rs:53:12
+   |
+48 |         let mut first_entry = self.get_first_entry(key);
+   |                               ---- immutable borrow occurs here
+...
+53 |         if self.try_to_store(key, data, &mut second_entry) {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+...
+57 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                                      -------------------- immutable borrow later used here
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/cuckoohash.rs:53:41
+   |
+53 |         if self.try_to_store(key, data, &mut second_entry) {
+   |                                         ^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+  --> src/cuckoohash.rs:57:13
+   |
+48 |         let mut first_entry = self.get_first_entry(key);
+   |                               ---- immutable borrow occurs here
+...
+57 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+58 |             first_entry.marker = self.cur_marker;
+   |             ------------------------------------ immutable borrow later used here
+
+error[E0596]: cannot borrow `first_entry.key` as mutable, as it is behind a `&` reference
+  --> src/cuckoohash.rs:57:38
+   |
+57 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                                      ^^^^^^^^^^^^^^^^^^^^ `first_entry` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+   |
+10 + #[derive(Clone)]
+11 | pub struct CuckooEntry {
+   |
+help: consider specifying this binding's type
+   |
+48 |         let mut first_entry: &mut CuckooEntry = self.get_first_entry(key);
+   |                            ++++++++++++++++++
+
+error[E0596]: cannot borrow `first_entry.data` as mutable, as it is behind a `&` reference
+  --> src/cuckoohash.rs:57:60
+   |
+57 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                                                            ^^^^^^^^^^^^^^^^^^^^^ `first_entry` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+   |
+10 + #[derive(Clone)]
+11 | pub struct CuckooEntry {
+   |
+help: consider specifying this binding's type
+   |
+48 |         let mut first_entry: &mut CuckooEntry = self.get_first_entry(key);
+   |                            ++++++++++++++++++
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/cuckoohash.rs:57:83
+   |
+57 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                                                                                   ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0594]: cannot assign to `first_entry.marker`, which is behind a `&` reference
+  --> src/cuckoohash.rs:58:13
+   |
+58 |             first_entry.marker = self.cur_marker;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `first_entry` is a `&` reference, so it cannot be written to
+   |
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+   |
+10 + #[derive(Clone)]
+11 | pub struct CuckooEntry {
+   |
+help: consider specifying this binding's type
+   |
+48 |         let mut first_entry: &mut CuckooEntry = self.get_first_entry(key);
+   |                            ++++++++++++++++++
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+  --> src/cuckoohash.rs:65:16
+   |
+59 |             second_entry = self.get_second_entry(key);
+   |                            ---- immutable borrow occurs here
+...
+65 |             if self.try_to_store(key, data, &mut second_entry) {
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+...
+68 |             self.swap_key_data_entry(&mut second_entry.key, &mut second_entry.data, &mut second_entry);
+   |                                      --------------------- immutable borrow later used here
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/cuckoohash.rs:65:45
+   |
+65 |             if self.try_to_store(key, data, &mut second_entry) {
+   |                                             ^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+  --> src/cuckoohash.rs:68:13
+   |
+59 |             second_entry = self.get_second_entry(key);
+   |                            ---- immutable borrow occurs here
+...
+68 |             self.swap_key_data_entry(&mut second_entry.key, &mut second_entry.data, &mut second_entry);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+69 |             second_entry.marker = self.cur_marker;
+   |             ------------------------------------- immutable borrow later used here
+
+error[E0596]: cannot borrow `second_entry.key` as mutable, as it is behind a `&` reference
+  --> src/cuckoohash.rs:68:38
+   |
+68 |             self.swap_key_data_entry(&mut second_entry.key, &mut second_entry.data, &mut second_entry);
+   |                                      ^^^^^^^^^^^^^^^^^^^^^ `second_entry` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+   |
+10 + #[derive(Clone)]
+11 | pub struct CuckooEntry {
+   |
+help: consider specifying this binding's type
+   |
+52 |         let mut second_entry: &mut CuckooEntry = self.get_second_entry(key);
+   |                             ++++++++++++++++++
+
+error[E0596]: cannot borrow `second_entry.data` as mutable, as it is behind a `&` reference
+  --> src/cuckoohash.rs:68:61
+   |
+68 |             self.swap_key_data_entry(&mut second_entry.key, &mut second_entry.data, &mut second_entry);
+   |                                                             ^^^^^^^^^^^^^^^^^^^^^^ `second_entry` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+   |
+10 + #[derive(Clone)]
+11 | pub struct CuckooEntry {
+   |
+help: consider specifying this binding's type
+   |
+52 |         let mut second_entry: &mut CuckooEntry = self.get_second_entry(key);
+   |                             ++++++++++++++++++
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/cuckoohash.rs:68:85
+   |
+68 |             self.swap_key_data_entry(&mut second_entry.key, &mut second_entry.data, &mut second_entry);
+   |                                                                                     ^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0594]: cannot assign to `second_entry.marker`, which is behind a `&` reference
+  --> src/cuckoohash.rs:69:13
+   |
+69 |             second_entry.marker = self.cur_marker;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `second_entry` is a `&` reference, so it cannot be written to
+   |
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+   |
+10 + #[derive(Clone)]
+11 | pub struct CuckooEntry {
+   |
+help: consider specifying this binding's type
+   |
+52 |         let mut second_entry: &mut CuckooEntry = self.get_second_entry(key);
+   |                             ++++++++++++++++++
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+  --> src/cuckoohash.rs:76:16
+   |
+57 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                                      -------------------- immutable borrow later used here
+...
+70 |             first_entry = self.get_first_entry(key);
+   |                           ---- immutable borrow occurs here
+...
+76 |             if self.try_to_store(key, data, &mut first_entry) {
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/cuckoohash.rs:76:45
+   |
+76 |             if self.try_to_store(key, data, &mut first_entry) {
+   |                                             ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:127:17
+    |
+126 |     fn get_first_entry(&self, key: &str) -> &CuckooEntry {
+    |                               ---  - let's call the lifetime of this reference `'1`
+    |                               |
+    |                               `key` is only valid in the method body
+127 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:134:17
+    |
+133 |     fn get_second_entry(&self, key: &str) -> &CuckooEntry {
+    |                                ---  - let's call the lifetime of this reference `'1`
+    |                                |
+    |                                `key` is only valid in the method body
+134 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+Some errors have detailed explanations: E0277, E0502, E0521, E0573, E0594, E0596, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Graph_recogniser` (lib) due to 37 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib test) due to 37 previous errors

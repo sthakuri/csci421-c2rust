@@ -1,0 +1,459 @@
+nhash.rs:2:5
+   |
+ 2 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:74:9
+   |
+74 |         check!(cell.key == crate::hash::EMPTY_KEY);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:2:5
+   |
+ 2 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:84:9
+   |
+84 |         check!(cell.key != crate::hash::EMPTY_KEY);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:2:5
+   |
+ 2 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/log.rs:37:9
+   |
+37 |         check!(log_type as usize < HASH_TYPE_COUNT && priority <= 10);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/log.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/log.rs:46:9
+   |
+46 |         check!(log_type as usize < HASH_TYPE_COUNT);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/log.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:32:29
+     |
+  32 |             first_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; initial_size as usize],
+     |                        -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^------------------------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                        required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:33:30
+     |
+  33 |             second_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; initial_size as usize],
+     |                         -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^------------------------
+     |                         |    |
+     |                         |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                         required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct CuckooEntry {
+     |
+
+error[E0599]: the method `clone` exists for struct `Vec<CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:117:40
+    |
+ 10 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+117 |           let old_first = self.first_arr.clone();
+    |                                          ^^^^^ method cannot be called on `Vec<CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `Vec<CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+ 10 + #[derive(Clone)]
+ 11 | pub struct CuckooEntry {
+    |
+
+error[E0599]: the method `clone` exists for struct `Vec<CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:118:42
+    |
+ 10 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+118 |           let old_second = self.second_arr.clone();
+    |                                            ^^^^^ method cannot be called on `Vec<CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `Vec<CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+ 10 + #[derive(Clone)]
+ 11 | pub struct CuckooEntry {
+    |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:120:31
+     |
+ 120 |         self.first_arr = vec![CuckooEntry { key: None, data: None, marker: 0 }; new_size as usize];
+     |                          -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |                          |    |
+     |                          |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                          required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:121:32
+     |
+ 121 |         self.second_arr = vec![CuckooEntry { key: None, data: None, marker: 0 }; new_size as usize];
+     |                           -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |                           |    |
+     |                           |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                           required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:28:23
+     |
+  28 |             arr: vec![OpenEntry { key: None, data: None }; initial_size as usize],
+     |                  -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^------------------------
+     |                  |    |
+     |                  |    the trait `Clone` is not implemented for `OpenEntry`
+     |                  required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct OpenEntry {
+     |
+
+error[E0599]: the method `clone` exists for struct `Vec<OpenEntry>`, but its trait bounds were not satisfied
+   --> src/openhash.rs:62:36
+    |
+ 10 |   pub struct OpenEntry {
+    |   -------------------- doesn't satisfy `OpenEntry: Clone`
+...
+ 62 |               let old_arr = self.arr.clone();
+    |                                      ^^^^^ method cannot be called on `Vec<OpenEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<OpenEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `OpenEntry: Clone`
+            which is required by `Vec<OpenEntry>: Clone`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+    |
+ 10 + #[derive(Clone)]
+ 11 | pub struct OpenEntry {
+    |
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:63:29
+     |
+  63 |             self.arr = vec![OpenEntry { key: None, data: None }; self.max_size as usize];
+     |                        -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-------------------------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `OpenEntry`
+     |                        required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct OpenEntry {
+     |
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:52:12
+   |
+51 |         let first_entry = self.get_first_entry(key);
+   |                           ---- first mutable borrow occurs here
+52 |         if self.try_to_store(key, data, first_entry) {
+   |            ^^^^                         ----------- first borrow later used here
+   |            |
+   |            second mutable borrow occurs here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:55:28
+   |
+51 |         let first_entry = self.get_first_entry(key);
+   |                           ---- first mutable borrow occurs here
+...
+55 |         let second_entry = self.get_second_entry(key);
+   |                            ^^^^ second mutable borrow occurs here
+...
+62 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+   |                                                           ----------- first borrow later used here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:56:12
+   |
+51 |         let first_entry = self.get_first_entry(key);
+   |                           ---- first mutable borrow occurs here
+...
+56 |         if self.try_to_store(key, data, second_entry) {
+   |            ^^^^ second mutable borrow occurs here
+...
+62 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+   |                                                           ----------- first borrow later used here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:62:13
+   |
+51 |         let first_entry = self.get_first_entry(key);
+   |                           ---- first mutable borrow occurs here
+...
+62 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+   |             ^^^^ second mutable borrow occurs here        ----------- first borrow later used here
+
+error[E0503]: cannot use `self.cur_marker` because it was mutably borrowed
+  --> src/cuckoohash.rs:63:34
+   |
+51 |         let first_entry = self.get_first_entry(key);
+   |                           ---- `*self` is borrowed here
+...
+63 |             first_entry.marker = self.cur_marker;
+   |             ---------------------^^^^^^^^^^^^^^^
+   |             |                    |
+   |             |                    use of borrowed `*self`
+   |             borrow later used here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:64:32
+   |
+51 |         let first_entry = self.get_first_entry(key);
+   |                           ---- first mutable borrow occurs here
+...
+62 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+   |                                                           ----------- first borrow later used here
+63 |             first_entry.marker = self.cur_marker;
+64 |             let second_entry = self.get_second_entry(key);
+   |                                ^^^^ second mutable borrow occurs here
+
+error[E0503]: cannot use `self.cur_marker` because it was mutably borrowed
+  --> src/cuckoohash.rs:65:39
+   |
+51 |         let first_entry = self.get_first_entry(key);
+   |                           ---- `*self` is borrowed here
+...
+62 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+   |                                                           ----------- borrow later used here
+...
+65 |             if second_entry.marker == self.cur_marker {
+   |                                       ^^^^^^^^^^^^^^^ use of borrowed `*self`
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:71:16
+   |
+51 |         let first_entry = self.get_first_entry(key);
+   |                           ---- first mutable borrow occurs here
+...
+62 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+   |                                                           ----------- first borrow later used here
+...
+71 |             if self.try_to_store(key, data, second_entry) {
+   |                ^^^^ second mutable borrow occurs here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:74:13
+   |
+51 |         let first_entry = self.get_first_entry(key);
+   |                           ---- first mutable borrow occurs here
+...
+62 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+   |                                                           ----------- first borrow later used here
+...
+74 |             self.swap_key_data_entry(&mut key, &mut data, second_entry);
+   |             ^^^^ second mutable borrow occurs here
+
+error[E0503]: cannot use `self.cur_marker` because it was mutably borrowed
+  --> src/cuckoohash.rs:75:35
+   |
+51 |         let first_entry = self.get_first_entry(key);
+   |                           ---- `*self` is borrowed here
+...
+62 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+   |                                                           ----------- borrow later used here
+...
+75 |             second_entry.marker = self.cur_marker;
+   |                                   ^^^^^^^^^^^^^^^ use of borrowed `*self`
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:76:31
+   |
+51 |         let first_entry = self.get_first_entry(key);
+   |                           ---- first mutable borrow occurs here
+...
+62 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+   |                                                           ----------- first borrow later used here
+...
+76 |             let first_entry = self.get_first_entry(key);
+   |                               ^^^^ second mutable borrow occurs here
+
+error[E0503]: cannot use `self.cur_marker` because it was mutably borrowed
+  --> src/cuckoohash.rs:77:38
+   |
+51 |         let first_entry = self.get_first_entry(key);
+   |                           ---- `*self` is borrowed here
+...
+62 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+   |                                                           ----------- borrow later used here
+...
+77 |             if first_entry.marker == self.cur_marker {
+   |                                      ^^^^^^^^^^^^^^^ use of borrowed `*self`
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:83:16
+   |
+51 |         let first_entry = self.get_first_entry(key);
+   |                           ---- first mutable borrow occurs here
+...
+62 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+   |                                                           ----------- first borrow later used here
+...
+83 |             if self.try_to_store(key, data, first_entry) {
+   |                ^^^^ second mutable borrow occurs here
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:138:17
+    |
+137 |     fn get_first_entry(&mut self, key: &str) -> &mut CuckooEntry {
+    |                                   ---  - let's call the lifetime of this reference `'1`
+    |                                   |
+    |                                   `key` is only valid in the method body
+138 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:145:17
+    |
+144 |     fn get_first_entry_c(&self, key: &str) -> &CuckooEntry {
+    |                                 ---  - let's call the lifetime of this reference `'1`
+    |                                 |
+    |                                 `key` is only valid in the method body
+145 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:152:17
+    |
+151 |     fn get_second_entry(&mut self, key: &str) -> &mut CuckooEntry {
+    |                                    ---  - let's call the lifetime of this reference `'1`
+    |                                    |
+    |                                    `key` is only valid in the method body
+152 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:159:17
+    |
+158 |     fn get_second_entry_c(&self, key: &str) -> &CuckooEntry {
+    |                                  ---  - let's call the lifetime of this reference `'1`
+    |                                  |
+    |                                  `key` is only valid in the method body
+159 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+Some errors have detailed explanations: E0277, E0432, E0499, E0503, E0521, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Graph_recogniser` (lib) due to 42 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib test) due to 42 previous errors

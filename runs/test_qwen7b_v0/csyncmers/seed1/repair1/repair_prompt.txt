@@ -1,0 +1,127 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find function `base_to_bits` in this scope
+  --> src/closed_syncmers_naive.rs:22:28
+   |
+22 |                 let base = base_to_bits(sequence.chars().nth(s_mer_pos + l).unwrap());
+   |                            ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 2 + use crate::closed_syncmers::base_to_bits;
+   |
+
+
+error[E0425]: cannot find function `base_to_bits` in this scope
+  --> src/closed_syncmers_naive.rs:29:28
+   |
+29 |                 let base = base_to_bits(sequence.chars().nth(pos).unwrap());
+   |                            ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 2 + use crate::closed_syncmers::base_to_bits;
+   |
+
+
+error[E0425]: cannot find function `complement_base` in this scope
+  --> src/closed_syncmers_naive.rs:30:33
+   |
+30 |                 let comp_base = complement_base(base);
+   |                                 ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 2 + use crate::closed_syncmers::complement_base;
+   |
+
+
+error[E0425]: cannot find value `K` in this scope
+  --> src/closed_syncmers.rs:65:61
+   |
+65 |             if min_pos == kmer_pos || min_pos == kmer_pos + K - S {
+   |                                                             ^ not found in this scope
+   |
+help: a local variable with a similar name exists (notice the capitalization)
+   |
+65 -             if min_pos == kmer_pos || min_pos == kmer_pos + K - S {
+65 +             if min_pos == kmer_pos || min_pos == kmer_pos + k - S {
+   |
+help: you might be missing a const parameter
+   |
+14 | pub fn compute_closed_syncmers<const K: /* Type */>(sequence_input: &str, len: i32, k: i32, s: i32, results: &mut Vec<MinimizerResult>, num_results: &mut i32) {
+   |                               +++++++++++++++++++++
+
+
+error[E0425]: cannot find value `S` in this scope
+  --> src/closed_syncmers.rs:65:65
+   |
+65 |             if min_pos == kmer_pos || min_pos == kmer_pos + K - S {
+   |                                                                 ^ not found in this scope
+   |
+help: a local variable with a similar name exists (notice the capitalization)
+   |
+65 -             if min_pos == kmer_pos || min_pos == kmer_pos + K - S {
+65 +             if min_pos == kmer_pos || min_pos == kmer_pos + K - s {
+   |
+help: you might be missing a const parameter
+   |
+14 | pub fn compute_closed_syncmers<const S: /* Type */>(sequence_input: &str, len: i32, k: i32, s: i32, results: &mut Vec<MinimizerResult>, num_results: &mut i32) {
+   |                               +++++++++++++++++++++
+
+
+error[E0614]: type `char` cannot be dereferenced
+  --> src/closed_syncmers.rs:34:33
+   |
+34 |         let base = base_to_bits(*base_char);
+   |                                 ^^^^^^^^^^ can't be dereferenced
+
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers.rs:35:39
+   |
+35 |         hash_fwd = ((hash_fwd << 2) | base) & mask;
+   |                                       ^^^^ expected `u128`, found `u8`
+
+
+error[E0277]: no implementation for `u128 | u8`
+  --> src/closed_syncmers.rs:35:37
+   |
+35 |         hash_fwd = ((hash_fwd << 2) | base) & mask;
+   |                                     ^ no implementation for `u128 | u8`
+   |
+   = help: the trait `BitOr<u8>` is not implemented for `u128`
+   = help: the following other types implement trait `BitOr<Rhs>`:
+             `&u128` implements `BitOr<u128>`
+             `&u128` implements `BitOr`
+             `u128` implements `BitOr<&u128>`
+             `u128` implements `BitOr<zerocopy::U128<O>>`
+             `u128` implements `BitOr`
+
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers.rs:37:39
+   |
+37 |         hash_rev = ((hash_rev >> 2) | (comp_base << rc_shift)) & mask;
+   |                                       ^^^^^^^^^^^^^^^^^^^^^^^ expected `u128`, found `u8`
+
+
+error[E0277]: no implementation for `u128 | u8`
+  --> src/closed_syncmers.rs:37:37
+   |
+37 |         hash_rev = ((hash_rev >> 2) | (comp_base << rc_shift)) & mask;
+   |                                     ^ no implementation for `u128 | u8`
+   |
+   = help: the trait `BitOr<u8>` is not implemented for `u128`
+   = help: the following other types implement trait `BitOr<Rhs>`:
+             `&u128` implements `BitOr<u128>`
+             `&u128` implements `BitOr`
+             `u128` implements `BitOr<&u128>`
+             `u128` implements `BitOr<zerocopy::U128<O>>`
+             `u128` implements `BitOr`
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0614.
+For more information about an error, try `rustc --explain E0277`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

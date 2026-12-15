@@ -1,0 +1,248 @@
+   Compiling btree_map v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/btree_map_s1_r3)
+error[E0308]: mismatched types
+    --> src/btree.rs:129:30
+     |
+ 129 |         drop(Arc::try_unwrap(self).expect("Failed to unwrap Arc"));
+     |              --------------- ^^^^ expected `Arc<_, _>`, found `&mut Node`
+     |              |
+     |              arguments to this function are incorrect
+     |
+     = note:         expected struct `Arc<_, _>`
+             found mutable reference `&mut Node`
+note: associated function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:1058:12
+     |
+1058 |     pub fn try_unwrap(this: Self) -> Result<T, Self> {
+     |            ^^^^^^^^^^
+help: call `Into::into` on this expression to convert `&mut Node` into `Arc<_, _>`
+     |
+ 129 |         drop(Arc::try_unwrap(self.into()).expect("Failed to unwrap Arc"));
+     |                                  +++++++
+
+error[E0599]: no method named `read` found for reference `&Node` in the current scope
+   --> src/btree.rs:215:27
+    |
+215 |                 key: self.read().unwrap().p_key.to_vec(),
+    |                           ^^^^ method not found in `&Node`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `read`, perhaps you need to implement it:
+            candidate #1: `std::io::Read`
+
+error[E0599]: no method named `read` found for reference `&Node` in the current scope
+   --> src/btree.rs:216:27
+    |
+216 |                 len: self.read().unwrap().key_len,
+    |                           ^^^^ method not found in `&Node`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `read`, perhaps you need to implement it:
+            candidate #1: `std::io::Read`
+
+error[E0599]: no method named `read` found for reference `&Node` in the current scope
+   --> src/btree.rs:218:25
+    |
+218 |             value: self.read().unwrap().value.clone(),
+    |                         ^^^^ method not found in `&Node`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `read`, perhaps you need to implement it:
+            candidate #1: `std::io::Read`
+
+error[E0599]: no method named `read` found for reference `&Node` in the current scope
+   --> src/btree.rs:229:17
+    |
+229 |         if self.read().unwrap().key_hash == key_hash && self.read().unwrap().p_key.iter().zip(key.iter()).all(|(&a, &b)| a == b) {
+    |                 ^^^^ method not found in `&Node`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `read`, perhaps you need to implement it:
+            candidate #1: `std::io::Read`
+
+error[E0599]: no method named `read` found for reference `&Node` in the current scope
+   --> src/btree.rs:229:62
+    |
+229 |         if self.read().unwrap().key_hash == key_hash && self.read().unwrap().p_key.iter().zip(key.iter()).all(|(&a, &b)| a == b) {
+    |                                                              ^^^^ method not found in `&Node`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `read`, perhaps you need to implement it:
+            candidate #1: `std::io::Read`
+
+error[E0599]: no method named `read` found for reference `&Node` in the current scope
+   --> src/btree.rs:230:30
+    |
+230 |             return Some(self.read().unwrap().value.clone());
+    |                              ^^^^ method not found in `&Node`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `read`, perhaps you need to implement it:
+            candidate #1: `std::io::Read`
+
+error[E0599]: no method named `read` found for reference `&Node` in the current scope
+   --> src/btree.rs:233:28
+    |
+233 |         if key_hash > self.read().unwrap().key_hash {
+    |                            ^^^^ method not found in `&Node`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `read`, perhaps you need to implement it:
+            candidate #1: `std::io::Read`
+
+error[E0506]: cannot assign to `current` because it is borrowed
+    --> src/btree.rs:145:21
+     |
+ 143 |                 if let Some(left) = current.read().unwrap().child_left.clone() {
+     |                                     -----------------------
+     |                                     |
+     |                                     `current` is borrowed here
+     |                                     a temporary with access to the borrow is created here ...
+ 144 |                     is_left_child = true;
+ 145 |                     current = left;
+     |                     ^^^^^^^ `current` is assigned to here but it was already borrowed
+...
+ 149 |             } else {
+     |             - ... and the borrow might be used here, when that temporary is dropped and runs the `Drop` code for type `std::sync::RwLockReadGuard`
+     |
+     = note: borrow occurs due to deref coercion to `std::sync::RwLock<Node>`
+note: deref defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:2566:5
+     |
+2566 |     type Target = T;
+     |     ^^^^^^^^^^^
+help: consider adding semicolon after the expression so its temporaries are dropped sooner, before the local variables declared by the block are dropped
+     |
+ 148 |                 };
+     |                  +
+
+error[E0506]: cannot assign to `current` because it is borrowed
+    --> src/btree.rs:151:21
+     |
+ 150 |                 if let Some(right) = current.read().unwrap().child_right.clone() {
+     |                                      -----------------------
+     |                                      |
+     |                                      `current` is borrowed here
+     |                                      a temporary with access to the borrow is created here ...
+ 151 |                     current = right;
+     |                     ^^^^^^^ `current` is assigned to here but it was already borrowed
+...
+ 155 |             }
+     |             - ... and the borrow might be used here, when that temporary is dropped and runs the `Drop` code for type `std::sync::RwLockReadGuard`
+     |
+     = note: borrow occurs due to deref coercion to `std::sync::RwLock<Node>`
+note: deref defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:2566:5
+     |
+2566 |     type Target = T;
+     |     ^^^^^^^^^^^
+help: consider adding semicolon after the expression so its temporaries are dropped sooner, before the local variables declared by the block are dropped
+     |
+ 154 |                 };
+     |                  +
+
+error[E0507]: cannot move out of dereference of `std::sync::RwLockReadGuard<'_, Node>`
+    --> src/btree.rs:159:31
+     |
+ 159 |             let replacement = current.read().unwrap().child_left.or_else(|| current.read().unwrap().child_right);
+     |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ----------------------------------------------- value moved due to this method call
+     |                               |
+     |                               move occurs because value has type `Option<Arc<std::sync::RwLock<Node>>>`, which does not implement the `Copy` trait
+     |
+note: `std::option::Option::<T>::or_else` takes ownership of the receiver `self`, which moves value
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1645:29
+     |
+1645 |     pub const fn or_else<F>(self, f: F) -> Option<T>
+     |                             ^^^^
+help: consider calling `.as_ref()` to borrow the value's contents
+     |
+ 159 |             let replacement = current.read().unwrap().child_left.as_ref().or_else(|| current.read().unwrap().child_right);
+     |                                                                 +++++++++
+help: consider calling `.as_mut()` to mutably borrow the value's contents
+     |
+ 159 |             let replacement = current.read().unwrap().child_left.as_mut().or_else(|| current.read().unwrap().child_right);
+     |                                                                 +++++++++
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+     |
+ 159 |             let replacement = <Option<Arc<std::sync::RwLock<Node>>> as Clone>::clone(&current.read().unwrap().child_left).or_else(|| current.read().unwrap().child_right);
+     |                               ++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                  +
+
+error[E0507]: cannot move out of dereference of `std::sync::RwLockReadGuard<'_, Node>`
+   --> src/btree.rs:159:77
+    |
+159 |             let replacement = current.read().unwrap().child_left.or_else(|| current.read().unwrap().child_right);
+    |                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ move occurs because value has type `Option<Arc<std::sync::RwLock<Node>>>`, which does not implement the `Copy` trait
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+159 |             let replacement = current.read().unwrap().child_left.or_else(|| current.read().unwrap().child_right.clone());
+    |                                                                                                                ++++++++
+
+error[E0506]: cannot assign to `successor` because it is borrowed
+    --> src/btree.rs:176:17
+     |
+ 176 |                 successor = successor.read().unwrap().child_left.as_ref().unwrap().clone();
+     |                 ^^^^^^^^^   -------------------------                                     - ... and the borrow might be used here, when that temporary is dropped and runs the `Drop` code for type `std::sync::RwLockReadGuard`
+     |                 |           |
+     |                 |           `successor` is borrowed here
+     |                 |           a temporary with access to the borrow is created here ...
+     |                 `successor` is assigned to here but it was already borrowed
+     |
+     = note: borrow occurs due to deref coercion to `std::sync::RwLock<Node>`
+note: deref defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:2566:5
+     |
+2566 |     type Target = T;
+     |     ^^^^^^^^^^^
+
+error[E0596]: cannot borrow data in dereference of `std::sync::RwLockReadGuard<'_, Node>` as mutable
+   --> src/btree.rs:180:54
+    |
+180 |                 parent.write().unwrap().child_left = successor.read().unwrap().child_right.take();
+    |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `std::sync::RwLockReadGuard<'_, Node>`
+
+error[E0596]: cannot borrow data in dereference of `std::sync::RwLockReadGuard<'_, Node>` as mutable
+   --> src/btree.rs:182:56
+    |
+182 |                 current.write().unwrap().child_right = successor.read().unwrap().child_right.take();
+    |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `std::sync::RwLockReadGuard<'_, Node>`
+
+error[E0596]: cannot borrow data in dereference of `std::sync::RwLockReadGuard<'_, Node>` as mutable
+   --> src/btree.rs:185:53
+    |
+185 |             successor.write().unwrap().child_left = current.read().unwrap().child_left.take();
+    |                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `std::sync::RwLockReadGuard<'_, Node>`
+
+error[E0596]: cannot borrow data in dereference of `std::sync::RwLockReadGuard<'_, Node>` as mutable
+   --> src/btree.rs:186:54
+    |
+186 |             successor.write().unwrap().child_right = current.read().unwrap().child_right.take();
+    |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `std::sync::RwLockReadGuard<'_, Node>`
+
+error[E0507]: cannot move out of a raw pointer
+   --> src/btree.rs:266:9
+    |
+266 |         *(std::ptr::addr_of_mut!(*(ptr.cast::<T>())) as *mut T)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ move occurs because value has type `T`, which does not implement the `Copy` trait
+    |
+help: if `T` implemented `Clone`, you could clone the value
+   --> src/btree.rs:262:21
+    |
+262 | pub fn btree_malloc<T: Any>(size: usize) -> T {
+    |                     ^ consider constraining this type parameter with `Clone`
+...
+266 |         *(std::ptr::addr_of_mut!(*(ptr.cast::<T>())) as *mut T)
+    |         ------------------------------------------------------- you could clone this value
+
+Some errors have detailed explanations: E0308, E0506, E0507, E0596, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `btree_map` (lib) due to 18 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `btree_map` (lib test) due to 18 previous errors

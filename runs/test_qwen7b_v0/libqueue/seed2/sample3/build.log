@@ -1,0 +1,28 @@
+   Compiling libqueue v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libqueue_s2_c3)
+error[E0599]: the method `clone` exists for enum `Option<Box<QueueNode<T>>>`, but its trait bounds were not satisfied
+   --> src/queue.rs:30:42
+    |
+ 30 |               None => self.head = new_tail.clone(),
+    |                                            ^^^^^ method cannot be called on `Option<Box<QueueNode<T>>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<QueueNode<T>>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QueueNode<T>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<QueueNode<T>>: Clone`
+            which is required by `Option<Box<QueueNode<T>>>: Clone`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `libqueue` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libqueue` (lib test) due to 1 previous error

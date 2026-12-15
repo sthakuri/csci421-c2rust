@@ -1,0 +1,166 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: cannot find macro `CHECK` in this scope
+  --> src/cuckoohash.rs:28:9
+   |
+28 |         CHECK!(initial_size >= 2);
+   |         ^^^^^
+
+
+error: cannot find macro `CHECK` in this scope
+  --> src/cuckoohash.rs:29:9
+   |
+29 |         CHECK!(initial_size != 131 && initial_size != 171);
+   |         ^^^^^
+
+
+error: cannot find macro `CHECK` in this scope
+   --> src/cuckoohash.rs:133:9
+    |
+133 |         CHECK!(new_size > 0);
+    |         ^^^^^
+
+
+error: cannot find macro `CHECK` in this scope
+   --> src/cuckoohash.rs:134:9
+    |
+134 |         CHECK!((new_size as f32) * LOAD_FACTOR > self.cur_size as f32);
+    |         ^^^^^
+
+
+error: cannot find macro `CHECK` in this scope
+   --> src/cuckoohash.rs:181:13
+    |
+181 |             CHECK!(compare_keys(entry.key.as_ref().unwrap(), key) != 0);
+    |             ^^^^^
+
+
+error: cannot find macro `CHECK` in this scope
+   --> src/cuckoohash.rs:189:9
+    |
+189 |         CHECK!(key.len() > 0 && data.len() > 0 && entry.key.is_some() && entry.data.is_some());
+    |         ^^^^^
+
+
+error: cannot find macro `CHECK` in this scope
+  --> src/openhash.rs:25:9
+   |
+25 |         CHECK!(initial_size != 0);
+   |         ^^^^^
+
+
+error: cannot find macro `CHECK` in this scope
+  --> src/openhash.rs:26:9
+   |
+26 |         CHECK!(initial_size != 131 && initial_size != 718841);
+   |         ^^^^^
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:26:51
+   |
+26 |         logger.insert_log(LogType::CuckooHash, 5, format!("Creating a new table with max size = {}", initial_size));
+   |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:35:29
+     |
+  35 |             first_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; initial_size],
+     |                        -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                        required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:36:30
+     |
+  36 |             second_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; initial_size],
+     |                         -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                         |    |
+     |                         |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                         required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:42:51
+   |
+42 |         logger.insert_log(LogType::CuckooHash, 4, format!("Inserting key = {}, data = {}", key, data));
+   |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:45:55
+   |
+45 |             logger.insert_log(LogType::CuckooHash, 4, "Table fillness is above the load factor and it needs to be resized.");
+   |                    ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                    |
+   |                    arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.rs:36:12
+   |
+36 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments<'_>) {
+   |            ^^^^^^^^^^                                         --------------------------
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:47:55
+   |
+47 | ...2, format!("Finished with resizing, continuing with key = {}, data = {}", key, data));
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:52:43
+    |
+ 52 |         if self.try_to_store(&key, &data, first_entry) {
+    |                 ------------              ^^^^^^^^^^^ types differ in mutability
+    |                 |
+    |                 arguments to this method are incorrect
+    |
+    = note: expected mutable reference `&mut CuckooEntry`
+                       found reference `&CuckooEntry`
+note: method defined here
+   --> src/cuckoohash.rs:171:8
+    |
+171 |     fn try_to_store(&mut self, key: &str, data: &str, entry: &mut CuckooEntry) -> bool {
+    |        ^^^^^^^^^^^^                                   -----------------------
+
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:57:43
+    |
+ 57 |         if self.try_to_store(&key, &data, second_entry) {
+    |                 ------------              ^^^^^^^^^^^^ types differ in mutability
+    |                 |
+    |                 arguments to this method are incorrect
+    |
+    = note: expected mutable reference `&mut 
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

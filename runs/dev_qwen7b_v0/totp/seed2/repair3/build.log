@@ -1,0 +1,143 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/totp_s2_r3)
+error[E0432]: unresolved import `crate::std::mem`
+ --> src/totp.rs:2:24
+  |
+2 | use crate::std::{self, mem};
+  |                        ^^^ no `mem` in `std`
+  |
+  = help: consider importing one of these modules instead:
+          core::mem
+          ::std::mem
+
+error[E0432]: unresolved import `std::io`
+ --> src/totp.rs:3:10
+  |
+3 | use std::io::{self, Write};
+  |          ^^ could not find `io` in `std`
+
+error[E0432]: unresolved import `std::convert`
+ --> src/totp.rs:4:10
+  |
+4 | use std::convert::TryInto;
+  |          ^^^^^^^ could not find `convert` in `std`
+
+error[E0435]: attempt to use a non-constant value in a constant
+  --> src/totp.rs:14:39
+   |
+14 |     sha1(&mut data, 8, mem::size_of::<data>(), &mut hash).unwrap();
+   |                                       ^^^^ non-constant value
+   |
+help: consider using `const` instead of `let`
+   |
+11 -     let mut data = [0u8; 8];
+11 +     const data: /* Type */ = [0u8; 8];
+   |
+
+error[E0435]: attempt to use a non-constant value in a constant
+   --> src/totp.rs:185:50
+    |
+185 |     sha1(&mut buf, 64 + len, std::mem::size_of::<buf>(), hash)?;
+    |                                                  ^^^ non-constant value
+    |
+help: consider using `const` instead of `let`
+    |
+173 -     let mut buf = [0u8; 196];
+173 +     const buf: /* Type */ = [0u8; 196];
+    |
+
+error[E0435]: attempt to use a non-constant value in a constant
+   --> src/totp.rs:191:49
+    |
+191 |     sha1(&mut buf, 64 + 20, std::mem::size_of::<buf>(), hash)?;
+    |                                                 ^^^ non-constant value
+    |
+help: consider using `const` instead of `let`
+    |
+173 -     let mut buf = [0u8; 196];
+173 +     const buf: /* Type */ = [0u8; 196];
+    |
+
+error[E0433]: cannot find `mem` in `std`
+   --> src/totp.rs:185:35
+    |
+185 |     sha1(&mut buf, 64 + len, std::mem::size_of::<buf>(), hash)?;
+    |                                   ^^^ could not find `mem` in `std`
+    |
+help: consider importing one of these modules
+    |
+  2 + use core::mem;
+    |
+  2 + use ::std::mem;
+    |
+help: if you import `mem`, refer to it directly
+    |
+185 -     sha1(&mut buf, 64 + len, std::mem::size_of::<buf>(), hash)?;
+185 +     sha1(&mut buf, 64 + len, mem::size_of::<buf>(), hash)?;
+    |
+
+error[E0433]: cannot find `mem` in `std`
+   --> src/totp.rs:191:34
+    |
+191 |     sha1(&mut buf, 64 + 20, std::mem::size_of::<buf>(), hash)?;
+    |                                  ^^^ could not find `mem` in `std`
+    |
+help: consider importing one of these modules
+    |
+  2 + use core::mem;
+    |
+  2 + use ::std::mem;
+    |
+help: if you import `mem`, refer to it directly
+    |
+191 -     sha1(&mut buf, 64 + 20, std::mem::size_of::<buf>(), hash)?;
+191 +     sha1(&mut buf, 64 + 20, mem::size_of::<buf>(), hash)?;
+    |
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:63:21
+   |
+63 |         h[0] = h[0].wrapping_add(a);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:64:21
+   |
+64 |         h[1] = h[1].wrapping_add(b);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:65:21
+   |
+65 |         h[2] = h[2].wrapping_add(c);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:66:21
+   |
+66 |         h[3] = h[3].wrapping_add(d);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:67:21
+   |
+67 |         h[4] = h[4].wrapping_add(e);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `to_be_bytes` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:70:47
+   |
+70 |     hash.copy_from_slice(&h.iter().map(|&x| x.to_be_bytes()).flatten().collect::<Vec<_>>()[..20]);
+   |                                          -    ^^^^^^^^^^^
+   |                                          |
+   |                                          you must specify a type for this binding
+   |
+help: specify the type in the closure argument list
+   |
+70 |     hash.copy_from_slice(&h.iter().map(|&x: &i32| x.to_be_bytes()).flatten().collect::<Vec<_>>()[..20]);
+   |                                           ++++++
+
+Some errors have detailed explanations: E0432, E0433, E0435, E0689.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `totp` (lib) due to 14 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 14 previous errors

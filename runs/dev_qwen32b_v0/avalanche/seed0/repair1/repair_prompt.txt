@@ -1,0 +1,16 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: format argument must be a string literal
+  --> src/avalanche.rs:89:30
+   |
+89 |                 write!(fout, format, self.matrix_get(r, c)).unwrap();
+   |                              ^^^^^^
+   |
+help: you might be missing a string literal to format with
+   |
+89 |                 write!(fout, "{} {}", format, self.matrix_get(r, c)).unwrap();
+   |                              ++++++++
+
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

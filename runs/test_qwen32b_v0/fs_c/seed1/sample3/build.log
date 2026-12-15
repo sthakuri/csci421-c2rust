@@ -1,0 +1,441 @@
+c argument was supplied
+   --> src/fs.rs:24:44
+    |
+ 24 | pub fn fs_open(path: &str, flags: &str) -> Result<File> {
+    |                                            ^^^^^^ ---- supplied 1 generic argument
+    |                                            |
+    |                                            expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+ 24 | pub fn fs_open(path: &str, flags: &str) -> Result<File, E> {
+    |                                                       +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:35:32
+    |
+ 35 | pub fn fs_close(file: File) -> Result<()> {
+    |                                ^^^^^^ -- supplied 1 generic argument
+    |                                |
+    |                                expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+ 35 | pub fn fs_close(file: File) -> Result<(), E> {
+    |                                         +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:40:43
+    |
+ 40 | pub fn fs_rename(from: &str, to: &str) -> Result<()> {
+    |                                           ^^^^^^ -- supplied 1 generic argument
+    |                                           |
+    |                                           expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+ 40 | pub fn fs_rename(from: &str, to: &str) -> Result<(), E> {
+    |                                                    +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:44:31
+    |
+ 44 | pub fn fs_stat(path: &str) -> Result<fs::Metadata> {
+    |                               ^^^^^^ ------------ supplied 1 generic argument
+    |                               |
+    |                               expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+ 44 | pub fn fs_stat(path: &str) -> Result<fs::Metadata, E> {
+    |                                                  +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:48:33
+    |
+ 48 | pub fn fs_fstat(file: &File) -> Result<fs::Metadata> {
+    |                                 ^^^^^^ ------------ supplied 1 generic argument
+    |                                 |
+    |                                 expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+ 48 | pub fn fs_fstat(file: &File) -> Result<fs::Metadata, E> {
+    |                                                    +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:53:32
+    |
+ 53 | pub fn fs_lstat(path: &str) -> Result<fs::Metadata> {
+    |                                ^^^^^^ ------------ supplied 1 generic argument
+    |                                |
+    |                                expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+ 53 | pub fn fs_lstat(path: &str) -> Result<fs::Metadata, E> {
+    |                                                   +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:63:50
+    |
+ 63 | pub fn fs_ftruncate(file: &File, length: u64) -> Result<()> {
+    |                                                  ^^^^^^ -- supplied 1 generic argument
+    |                                                  |
+    |                                                  expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+ 63 | pub fn fs_ftruncate(file: &File, length: u64) -> Result<(), E> {
+    |                                                           +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:67:48
+    |
+ 67 | pub fn fs_truncate(path: &str, length: u64) -> Result<()> {
+    |                                                ^^^^^^ -- supplied 1 generic argument
+    |                                                |
+    |                                                expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+ 67 | pub fn fs_truncate(path: &str, length: u64) -> Result<(), E> {
+    |                                                         +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:72:52
+    |
+ 72 | pub fn fs_chown(path: &str, uid: u32, gid: u32) -> Result<()> {
+    |                                                    ^^^^^^ -- supplied 1 generic argument
+    |                                                    |
+    |                                                    expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+ 72 | pub fn fs_chown(path: &str, uid: u32, gid: u32) -> Result<(), E> {
+    |                                                             +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:86:54
+    |
+ 86 | pub fn fs_fchown(file: &File, uid: u32, gid: u32) -> Result<()> {
+    |                                                      ^^^^^^ -- supplied 1 generic argument
+    |                                                      |
+    |                                                      expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+ 86 | pub fn fs_fchown(file: &File, uid: u32, gid: u32) -> Result<(), E> {
+    |                                                               +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:100:53
+    |
+100 | pub fn fs_lchown(path: &str, uid: u32, gid: u32) -> Result<()> {
+    |                                                     ^^^^^^ -- supplied 1 generic argument
+    |                                                     |
+    |                                                     expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+100 | pub fn fs_lchown(path: &str, uid: u32, gid: u32) -> Result<(), E> {
+    |                                                              +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:110:31
+    |
+110 | pub fn fs_size(path: &str) -> Result<u64> {
+    |                               ^^^^^^ --- supplied 1 generic argument
+    |                               |
+    |                               expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+110 | pub fn fs_size(path: &str) -> Result<u64, E> {
+    |                                         +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:115:33
+    |
+115 | pub fn fs_fsize(file: &File) -> Result<u64> {
+    |                                 ^^^^^^ --- supplied 1 generic argument
+    |                                 |
+    |                                 expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+115 | pub fn fs_fsize(file: &File) -> Result<u64, E> {
+    |                                           +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:123:31
+    |
+123 | pub fn fs_read(path: &str) -> Result<Vec<u8>> {
+    |                               ^^^^^^ ------- supplied 1 generic argument
+    |                               |
+    |                               expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+123 | pub fn fs_read(path: &str) -> Result<Vec<u8>, E> {
+    |                                             +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:127:42
+    |
+127 | pub fn fs_nread(path: &str, len: u64) -> Result<Vec<u8>> {
+    |                                          ^^^^^^ ------- supplied 1 generic argument
+    |                                          |
+    |                                          expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+127 | pub fn fs_nread(path: &str, len: u64) -> Result<Vec<u8>, E> {
+    |                                                        +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:132:33
+    |
+132 | pub fn fs_fread(file: &File) -> Result<Vec<u8>> {
+    |                                 ^^^^^^ ------- supplied 1 generic argument
+    |                                 |
+    |                                 expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+132 | pub fn fs_fread(file: &File) -> Result<Vec<u8>, E> {
+    |                                               +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:136:44
+    |
+136 | pub fn fs_fnread(file: &File, len: u64) -> Result<Vec<u8>> {
+    |                                            ^^^^^^ ------- supplied 1 generic argument
+    |                                            |
+    |                                            expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+136 | pub fn fs_fnread(file: &File, len: u64) -> Result<Vec<u8>, E> {
+    |                                                          +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:143:45
+    |
+143 | pub fn fs_write(path: &str, data: &[u8]) -> Result<u64> {
+    |                                             ^^^^^^ --- supplied 1 generic argument
+    |                                             |
+    |                                             expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+143 | pub fn fs_write(path: &str, data: &[u8]) -> Result<u64, E> {
+    |                                                       +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:147:56
+    |
+147 | pub fn fs_nwrite(path: &str, data: &[u8], len: u64) -> Result<u64> {
+    |                                                        ^^^^^^ --- supplied 1 generic argument
+    |                                                        |
+    |                                                        expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+147 | pub fn fs_nwrite(path: &str, data: &[u8], len: u64) -> Result<u64, E> {
+    |                                                                  +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:152:47
+    |
+152 | pub fn fs_fwrite(file: &File, data: &[u8]) -> Result<u64> {
+    |                                               ^^^^^^ --- supplied 1 generic argument
+    |                                               |
+    |                                               expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+152 | pub fn fs_fwrite(file: &File, data: &[u8]) -> Result<u64, E> {
+    |                                                         +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:156:58
+    |
+156 | pub fn fs_fnwrite(file: &File, data: &[u8], len: u64) -> Result<u64> {
+    |                                                          ^^^^^^ --- supplied 1 generic argument
+    |                                                          |
+    |                                                          expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+156 | pub fn fs_fnwrite(file: &File, data: &[u8], len: u64) -> Result<u64, E> {
+    |                                                                    +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:161:43
+    |
+161 | pub fn fs_mkdir(path: &str, mode: u32) -> Result<()> {
+    |                                           ^^^^^^ -- supplied 1 generic argument
+    |                                           |
+    |                                           expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+161 | pub fn fs_mkdir(path: &str, mode: u32) -> Result<(), E> {
+    |                                                    +++
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:176:32
+    |
+176 | pub fn fs_rmdir(path: &str) -> Result<()> {
+    |                                ^^^^^^ -- supplied 1 generic argument
+    |                                |
+    |                                expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+176 | pub fn fs_rmdir(path: &str) -> Result<(), E> {
+    |                                         +++
+
+error[E0599]: no method named `set_mode` found for struct `Permissions` in the current scope
+   --> src/fs.rs:167:21
+    |
+167 |         permissions.set_mode(mode);
+    |                     ^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:462:8
+    |
+462 |     fn set_mode(&mut self, mode: u32);
+    |        -------- the method is available for `Permissions` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `mode` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:458:5
+    |
+458 |     fn mode(&self) -> u32;
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+help: trait `PermissionsExt` which provides `set_mode` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::unix::fs::PermissionsExt;
+    |
+
+Some errors have detailed explanations: E0107, E0433, E0599.
+For more information about an error, try `rustc --explain E0107`.
+error: could not compile `fs-c` (lib) due to 27 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib test) due to 27 previous errors

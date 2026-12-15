@@ -1,0 +1,171 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find function `compare_keys` in this scope
+  --> src/cuckoohash.rs:49:23
+   |
+49 |             } else if compare_keys(entry.key.unwrap(), key) != std::cmp::Ordering::Equal {
+   |                       ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::hash::compare_keys;
+   |
+
+
+error[E0425]: cannot find function `compare_keys` in this scope
+  --> src/cuckoohash.rs:61:23
+   |
+61 |             } else if compare_keys(entry.key.unwrap(), key) != std::cmp::Ordering::Equal {
+   |                       ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::hash::compare_keys;
+   |
+
+
+error[E0425]: cannot find function `compare_keys` in this scope
+  --> src/cuckoohash.rs:82:27
+   |
+82 |                 } else if compare_keys(entry.key.unwrap(), key) != std::cmp::Ordering::Equal {
+   |                           ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::hash::compare_keys;
+   |
+
+
+error[E0425]: cannot find function `compare_keys` in this scope
+   --> src/cuckoohash.rs:102:27
+    |
+102 |                 } else if compare_keys(entry.key.unwrap(), key) != std::cmp::Ordering::Equal {
+    |                           ^^^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this function
+    |
+  1 + use crate::hash::compare_keys;
+    |
+
+
+error[E0425]: cannot find function `compare_keys` in this scope
+   --> src/cuckoohash.rs:113:39
+    |
+113 |             if entry.key.is_some() && compare_keys(entry.key.unwrap(), key) == std::cmp::Ordering::Equal {
+    |                                       ^^^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this function
+    |
+  1 + use crate::hash::compare_keys;
+    |
+
+
+error[E0425]: cannot find function `compare_keys` in this scope
+   --> src/cuckoohash.rs:120:39
+    |
+120 |             if entry.key.is_some() && compare_keys(entry.key.unwrap(), key) == std::cmp::Ordering::Equal {
+    |                                       ^^^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this function
+    |
+  1 + use crate::hash::compare_keys;
+    |
+
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:27:29
+     |
+  27 |             first_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; initial_size],
+     |                        -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                        required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:28:30
+     |
+  28 |             second_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; initial_size],
+     |                         -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                         |    |
+     |                         |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                         required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:44:16
+   |
+44 |         if let Some(entry) = first_entry {
+   |                ^^^^^^^^^^^   ----------- this expression has type `&mut CuckooEntry`
+   |                |
+   |                expected `CuckooEntry`, found `Option<_>`
+   |
+   = note: expected struct `CuckooEntry`
+                found enum `Option<_>`
+
+
+error[E0599]: no method named `insert_inner` found for mutable reference `&mut CuckooHashTable` in the current scope
+  --> src/cuckoohash.rs:50:22
+   |
+50 |                 self.insert_inner(key, data, entry);
+   |                      ^^^^^^^^^^^^
+   |
+help: there is a method `insert` with a similar name, but with different arguments
+  --> src/cuckoohash.rs:36:5
+   |
+36 |     pub fn insert(&mut self, key: &'static str, data: &'static str) {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:56:16
+   |
+56 |         if let Some(entry) = second_entry {
+   |                ^^^^^^^^^^^   ------------ this expression has type `&mut CuckooEntry`
+   |                |
+   |                expected `CuckooEntry`, found `Option<_>`
+   |
+   = note: expected struct `CuckooEntry`
+                found enum `Option<_>`
+
+
+error[E0599]: no method named `insert_inner` found for mutable reference `&mut CuckooHashTable` in the current scope
+  --> src/cuckoohash.rs:62:22
+   |
+62 |                 self.insert_inner(key, data, entry);
+   |                      ^^^^^^^^^^^^
+   |
+help: there is a method `insert` with a similar name, but with different arguments
+  --> src/cuckoohash.rs:36:5
+   |
+36 |     pub fn insert(&mut self, key: &'static str, data: &'static str) {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+error[E0599]: no method named `unw
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

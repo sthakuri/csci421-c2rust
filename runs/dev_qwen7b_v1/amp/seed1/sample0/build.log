@@ -1,0 +1,108 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s1_c0/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s1_c0)
+error[E0277]: the type `[u8]` cannot be indexed by `std::ops::Range<u32>`
+   --> src/amp.rs:31:49
+    |
+ 31 |         let arg = std::str::from_utf8(&self.buf[4..4 + len]).unwrap();
+    |                                                 ^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `std::ops::Range<u32>`
+help: `std::ops::Range<usize>` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:331:1
+    |
+331 | const unsafe impl<T> SliceIndex<[T]> for ops::Range<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:234:9
+    |
+234 |         unsafe impl SliceIndex<ByteStr> for $index {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+...
+267 | impl_slice_index!(ops::Range<usize>);
+    | ------------------------------------ in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/traits.rs:189:1
+    |
+189 | const unsafe impl SliceIndex<str> for ops::Range<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<str>`
+    = note: required for `Vec<u8>` to implement `Index<std::ops::Range<u32>>`
+    = note: this error originates in the macro `impl_slice_index` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the type `[u8]` cannot be indexed by `std::ops::RangeFrom<u32>`
+   --> src/amp.rs:32:29
+    |
+ 32 |         self.buf = self.buf[4 + len..].to_vec();
+    |                             ^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `std::ops::RangeFrom<u32>`
+help: `std::ops::RangeFrom<usize>` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:516:1
+    |
+516 | const unsafe impl<T> SliceIndex<[T]> for ops::RangeFrom<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:234:9
+    |
+234 |         unsafe impl SliceIndex<ByteStr> for $index {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+...
+270 | impl_slice_index!(ops::RangeFrom<usize>);
+    | ---------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/traits.rs:491:1
+    |
+491 | const unsafe impl SliceIndex<str> for ops::RangeFrom<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<str>`
+    = note: required for `Vec<u8>` to implement `Index<std::ops::RangeFrom<u32>>`
+    = note: this error originates in the macro `impl_slice_index` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/amp.rs:57:37
+   |
+57 |     buf[pos] = (AMP_VERSION << 4) | argv.len() as u8;
+   |                                     ^^^^^^^^^^^^^^^^ expected `i16`, found `u8`
+
+error[E0308]: mismatched types
+  --> src/amp.rs:57:16
+   |
+57 |     buf[pos] = (AMP_VERSION << 4) | argv.len() as u8;
+   |     --------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `i16`
+   |     |
+   |     expected due to the type of this binding
+
+error[E0277]: no implementation for `i16 | u8`
+   --> src/amp.rs:57:35
+    |
+ 57 |     buf[pos] = (AMP_VERSION << 4) | argv.len() as u8;
+    |                                   ^ no implementation for `i16 | u8`
+    |
+    = help: the trait `BitOr<u8>` is not implemented for `i16`
+help: the following other types implement trait `BitOr<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:278:9
+    |
+278 |         const impl BitOr for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ `i16` implements `BitOr`
+...
+291 | bitor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------ in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i16` implements `BitOr<i16>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i16` implements `BitOr<&i16>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i16` implements `BitOr`
+    = note: this error originates in the macro `bitor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `amp` (lib test) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (lib) due to 5 previous errors

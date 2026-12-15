@@ -1,0 +1,27 @@
+   Compiling SlothLang v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/SlothLang_s0_r3)
+error[E0596]: cannot borrow `*reader` as mutable, as it is behind a `&` reference
+   --> src/parser.rs:101:15
+    |
+101 |         match reader.read(&mut buffer) {
+    |               ^^^^^^ `reader` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+ 96 | pub fn prog_len(reader: &mut BufReader<File>) -> usize {
+    |                          +++
+
+error[E0596]: cannot borrow `*reader` as mutable, as it is behind a `&` reference
+   --> src/parser.rs:114:5
+    |
+114 |     reader.seek(SeekFrom::Start(0)).expect("Failed to seek to start of file");
+    |     ^^^^^^ `reader` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+ 96 | pub fn prog_len(reader: &mut BufReader<File>) -> usize {
+    |                          +++
+
+For more information about this error, try `rustc --explain E0596`.
+error: could not compile `SlothLang` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `SlothLang` (lib test) due to 2 previous errors

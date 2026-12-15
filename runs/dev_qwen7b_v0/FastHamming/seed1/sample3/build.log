@@ -1,0 +1,115 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/FastHamming_s1_c3)
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+  --> src/fast_hamming.rs:54:24
+   |
+54 |             p2 ^= data.parity();
+   |                        ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+  --> src/fast_hamming.rs:65:16
+   |
+65 |     p2 ^= data.parity();
+   |                ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+  --> src/fast_hamming.rs:69:18
+   |
+69 |         p2 ^= pm.parity();
+   |                  ^^^^^^ method not found in `u8`
+
+error[E0277]: the type `[_]` cannot be indexed by `u8`
+   --> src/fast_hamming.rs:79:23
+    |
+ 79 |         encoded_block[pm] ^= 1 << p2;
+    |                       ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[_]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `Vec<_>` to implement `Index<u8>`
+
+error[E0308]: mismatched types
+    --> src/fast_hamming.rs:81:41
+     |
+  81 |         encoded_block.extend_from_slice(&input);
+     |                       ----------------- ^^^^^^ expected `&[_]`, found `&&[u8; 15]`
+     |                       |
+     |                       arguments to this method are incorrect
+     |
+     = note: expected reference `&[_]`
+                found reference `&&[u8; 15]`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3562:12
+     |
+3562 |     pub fn extend_from_slice(&mut self, other: &[T]) {
+     |            ^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+   --> src/fast_hamming.rs:143:24
+    |
+143 |             p2 ^= data.parity();
+    |                        ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+   --> src/fast_hamming.rs:158:18
+    |
+158 |         p2 ^= pm.parity();
+    |                  ^^^^^^ method not found in `u8`
+
+error[E0277]: the type `[u8]` cannot be indexed by `u8`
+   --> src/fast_hamming.rs:168:22
+    |
+168 |         decoded_data[pm] ^= 1 << p2;
+    |                      ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `Vec<u8>` to implement `Index<u8>`
+
+error[E0384]: cannot assign twice to immutable variable `insize`
+   --> src/fast_hamming.rs:107:9
+    |
+ 91 |     let insize = input.len();
+    |         ------ first assignment to `insize`
+...
+107 |         insize -= 16;
+    |         ^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+ 91 |     let mut insize = input.len();
+    |         +++
+
+error[E0384]: cannot assign to immutable argument `x`
+   --> src/fast_hamming.rs:184:13
+    |
+184 |             x >>= bit;
+    |             ^^^^^^^^^ cannot assign to immutable argument
+    |
+help: consider making this binding mutable
+    |
+175 | pub fn log2uint8(mut x: u8) -> u8 {
+    |                  +++
+
+Some errors have detailed explanations: E0277, E0308, E0384, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `FastHamming` (lib) due to 10 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib test) due to 10 previous errors

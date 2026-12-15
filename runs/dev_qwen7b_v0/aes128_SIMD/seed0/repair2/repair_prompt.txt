@@ -1,0 +1,203 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:63:27
+   |
+63 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                           ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:63:45
+   |
+63 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                                             ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:63:57
+   |
+63 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                                                         ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+
+error[E0425]: cannot find function `_mm_or_si128` in this scope
+  --> src/cipher_utils.rs:31:15
+   |
+31 |         row = _mm_or_si128(row, _mm_and_si128(row, _mm_cmpeq_epi8(row, sbox)));
+   |               ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_or_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_and_si128` in this scope
+  --> src/cipher_utils.rs:31:33
+   |
+31 |         row = _mm_or_si128(row, _mm_and_si128(row, _mm_cmpeq_epi8(row, sbox)));
+   |                                 ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_and_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_cmpeq_epi8` in this scope
+  --> src/cipher_utils.rs:31:52
+   |
+31 |         row = _mm_or_si128(row, _mm_and_si128(row, _mm_cmpeq_epi8(row, sbox)));
+   |                                                    ^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_cmpeq_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_extract_epi8` in this scope
+  --> src/cipher_utils.rs:33:31
+   |
+33 |             state[i][j * 4] = _mm_extract_epi8(row, j * 4) as u8;
+   |                               ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_or_si128` in this scope
+  --> src/cipher_utils.rs:60:15
+   |
+60 |         row = _mm_or_si128(row, _mm_and_si128(row, _mm_cmpeq_epi8(row, sbox_inv)));
+   |               ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_or_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_and_si128` in this scope
+  --> src/cipher_utils.rs:60:33
+   |
+60 |         row = _mm_or_si128(row, _mm_and_si128(row, _mm_cmpeq_epi8(row, sbox_inv)));
+   |                                 ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_and_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_cmpeq_epi8` in this scope
+  --> src/cipher_utils.rs:60:52
+   |
+60 |         row = _mm_or_si128(row, _mm_and_si128(row, _mm_cmpeq_epi8(row, sbox_inv)));
+   |                                                    ^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_cmpeq_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_extract_epi8` in this scope
+  --> src/cipher_utils.rs:62:31
+   |
+62 |             state[i][j * 4] = _mm_extract_epi8(row, j * 4) as u8;
+   |                               ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi8;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:6:28
+  |
+6 |         temp_state[0][c] = g_mult(0x02, state[0][c]) ^ g_mult(0x03, state[1][c]) ^ state[2][c] ^ state[3][c];
+  |                            ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:6:56
+  |
+6 |         temp_state[0][c] = g_mult(0x02, state[0][c]) ^ g_mult(0x03, state[1][c]) ^ state[2][c] ^ state[3][c];
+  |                                                        ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:7:42
+  |
+7 |         temp_state[1][c] = state[0][c] ^ g_mult(0x02, state[1][c]) ^ g_mult(0x03, state[2][c]) ^ state[3][c];
+  |                                          ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:7:70
+  |
+7 |         temp_state[1][c] = state[0][c] ^ g_mult(0x02, state[1][c]) ^ g_mult(0x03, state[2][c]) ^ state[3][c];
+  |                                                                      ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:8:56
+  |
+8 |         temp_state[2][c] = state[0][c] ^ state[1][c] ^ g_mult(0x02, state[2][c]) ^ g_mult(0x03, state[3][c]);
+  |                                                        ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:8:84
+  |
+8 |         temp_state[2][c] = state[0][c] ^ state[1][c] ^ g_mult(0x02, state[2][c]) ^ g_mult(0x03, state[3][c]);
+  |                                                        
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

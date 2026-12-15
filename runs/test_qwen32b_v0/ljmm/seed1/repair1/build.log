@@ -1,0 +1,137 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s1_r1/src/bin/test_002.rs` found to be present in multiple build targets:
+  * `bin` target `test_002`
+  * `integration-test` target `test_002`
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s1_r1/src/bin/test_001.rs` found to be present in multiple build targets:
+  * `bin` target `test_001`
+  * `integration-test` target `test_001`
+warning: `ljmm` (manifest) generated 2 warnings
+   Compiling ljmm v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s1_r1)
+error[E0432]: unresolved import `libc`
+ --> src/ljmm.rs:9:5
+  |
+9 | use libc::{self, off_t};
+  |     ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no associated function or constant named `from_bytes_with_nul_unchecked` found for struct `OsStr` in the current scope
+   --> src/ljmm.rs:106:31
+    |
+106 |         let map_file = OsStr::from_bytes_with_nul_unchecked(LJMM.map_file);
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ associated function or constant not found in `OsStr`
+
+error[E0599]: no method named `as_raw_fd` found for struct `File` in the current scope
+   --> src/ljmm.rs:108:33
+    |
+108 |         let len = libc::read(fd.as_raw_fd(), LJMM.buffer.cast(), BUFFER_SZ - 1);
+    |                                 ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+108 -         let len = libc::read(fd.as_raw_fd(), LJMM.buffer.cast(), BUFFER_SZ - 1);
+108 +         let len = libc::read(fd.as_fd(), LJMM.buffer.cast(), BUFFER_SZ - 1);
+    |
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:176:21
+    |
+176 |             ofst += advance + 1;
+    |                     ^^^^^^^^^^^ expected `isize`, found `usize`
+
+error[E0277]: cannot add-assign `usize` to `isize`
+   --> src/ljmm.rs:176:18
+    |
+176 |             ofst += advance + 1;
+    |                  ^^ no implementation for `isize += usize`
+    |
+    = help: the trait `AddAssign<usize>` is not implemented for `isize`
+help: `isize` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&isize>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:184:21
+    |
+184 |             ofst += advance + 1;
+    |                     ^^^^^^^^^^^ expected `isize`, found `usize`
+
+error[E0277]: cannot add-assign `usize` to `isize`
+   --> src/ljmm.rs:184:18
+    |
+184 |             ofst += advance + 1;
+    |                  ^^ no implementation for `isize += usize`
+    |
+    = help: the trait `AddAssign<usize>` is not implemented for `isize`
+help: `isize` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&isize>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+   --> src/ljmm.rs:132:17
+    |
+132 |         let c = *p;
+    |                 ^^ dereference of raw pointer
+    |
+    = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::offset` is unsafe and requires unsafe function or block
+   --> src/ljmm.rs:135:17
+    |
+135 |             p = p.offset(1);
+    |                 ^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::offset` is unsafe and requires unsafe function or block
+   --> src/ljmm.rs:142:17
+    |
+142 |             p = p.offset(1);
+    |                 ^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::offset_from` is unsafe and requires unsafe function or block
+   --> src/ljmm.rs:147:16
+    |
+147 |         return p.offset_from(addr_str) as usize;
+    |                ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+Some errors have detailed explanations: E0133, E0277, E0308, E0432, E0599.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `ljmm` (lib) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ljmm` (lib test) due to 11 previous errors

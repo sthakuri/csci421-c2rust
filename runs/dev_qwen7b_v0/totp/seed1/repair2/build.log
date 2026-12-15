@@ -1,0 +1,157 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/totp_s1_r2)
+error[E0428]: the name `hotp` is defined multiple times
+   --> src/totp.rs:185:1
+    |
+129 | fn hotp(key: &[u8; 64], counter: u64) -> i32 {
+    | -------------------------------------------- previous definition of the value `hotp` here
+...
+185 | pub fn hotp(key: &[u8; 64], counter: u64) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `hotp` redefined here
+    |
+    = note: `hotp` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `sha1` is defined multiple times
+   --> src/totp.rs:189:1
+    |
+ 40 | fn sha1(buf: &mut [u8], len: usize, cap: usize, hash: &mut [u8; 20]) -> i32 {
+    | --------------------------------------------------------------------------- previous definition of the value `sha1` here
+...
+189 | pub fn sha1(buf: &mut [u8], len: usize, cap: usize, hash: &mut [u8; 20]) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `sha1` redefined here
+    |
+    = note: `sha1` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `from_base32` is defined multiple times
+   --> src/totp.rs:193:1
+    |
+149 | fn from_base32(s: &str, buf: &mut [u8], cap: usize) -> usize {
+    | ------------------------------------------------------------ previous definition of the value `from_base32` here
+...
+193 | pub fn from_base32(s: &str, buf: &mut [u8], cap: usize) -> usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `from_base32` redefined here
+    |
+    = note: `from_base32` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `unpack64` is defined multiple times
+   --> src/totp.rs:197:1
+    |
+ 15 | fn unpack64(x: u64, a: &mut [u8; 8]) {
+    | ------------------------------------ previous definition of the value `unpack64` here
+...
+197 | pub fn unpack64(x: u64, a: &mut [u8; 8]) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `unpack64` redefined here
+    |
+    = note: `unpack64` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `pack32` is defined multiple times
+   --> src/totp.rs:201:1
+    |
+ 26 | fn pack32(a: &[u8; 4]) -> u32 {
+    | ----------------------------- previous definition of the value `pack32` here
+...
+201 | pub fn pack32(a: &[u8; 4]) -> u32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `pack32` redefined here
+    |
+    = note: `pack32` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `unpack32` is defined multiple times
+   --> src/totp.rs:205:1
+    |
+ 33 | fn unpack32(x: u32, a: &mut [u8; 4]) {
+    | ------------------------------------ previous definition of the value `unpack32` here
+...
+205 | pub fn unpack32(x: u32, a: &mut [u8; 4]) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `unpack32` redefined here
+    |
+    = note: `unpack32` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `totp` is defined multiple times
+   --> src/totp.rs:209:1
+    |
+145 | fn totp(key: &[u8; 64], time: u64) -> i32 {
+    | ----------------------------------------- previous definition of the value `totp` here
+...
+209 | pub fn totp(key: &[u8; 64], time: u64) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `totp` redefined here
+    |
+    = note: `totp` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `hmac_sha1` is defined multiple times
+   --> src/totp.rs:213:1
+    |
+107 | fn hmac_sha1(key: &[u8; 64], data: &[u8], len: usize, hash: &mut [u8; 20]) -> i32 {
+    | --------------------------------------------------------------------------------- previous definition of the value `hmac_sha1` here
+...
+213 | pub fn hmac_sha1(key: &[u8; 64], data: &[u8], len: usize, hash: &mut [u8; 20]) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `hmac_sha1` redefined here
+    |
+    = note: `hmac_sha1` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `rotl` is defined multiple times
+   --> src/totp.rs:217:1
+    |
+  9 | fn rotl<T: std::ops::Shl<u32>, R: From<T>>(x: T, n: i32) -> R {
+    | ------------------------------------------------------------- previous definition of the value `rotl` here
+...
+217 | pub fn rotl(x: u32, n: i32) -> u32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `rotl` redefined here
+    |
+    = note: `rotl` must be defined only once in the value namespace of this module
+
+error[E0432]: unresolved import `std::slice`
+ --> src/totp.rs:3:5
+  |
+3 | use std::slice;
+  |     ^^^^^-----
+  |          |
+  |          no `slice` in `std`
+  |
+help: consider importing one of these modules instead
+  |
+3 - use std::slice;
+3 + use core::slice;
+  |
+3 | use ::std::slice;
+  |     ++
+
+error[E0433]: cannot find `ops` in `std`
+ --> src/totp.rs:9:17
+  |
+9 | fn rotl<T: std::ops::Shl<u32>, R: From<T>>(x: T, n: i32) -> R {
+  |                 ^^^ could not find `ops` in `std`
+  |
+help: consider importing one of these modules
+  |
+2 + use core::ops;
+  |
+2 + use ::std::ops;
+  |
+help: if you import `ops`, refer to it directly
+  |
+9 - fn rotl<T: std::ops::Shl<u32>, R: From<T>>(x: T, n: i32) -> R {
+9 + fn rotl<T: ops::Shl<u32>, R: From<T>>(x: T, n: i32) -> R {
+  |
+
+error[E0433]: cannot find `mem` in `std`
+  --> src/totp.rs:11:33
+   |
+11 |     let mask = (T::MAX >> (std::mem::size_of::<T>() * 8 - n as usize)) as T;
+   |                                 ^^^ could not find `mem` in `std`
+   |
+help: consider importing one of these modules
+   |
+ 2 + use core::mem;
+   |
+ 2 + use ::std::mem;
+   |
+help: if you import `mem`, refer to it directly
+   |
+11 -     let mask = (T::MAX >> (std::mem::size_of::<T>() * 8 - n as usize)) as T;
+11 +     let mask = (T::MAX >> (mem::size_of::<T>() * 8 - n as usize)) as T;
+   |
+
+Some errors have detailed explanations: E0428, E0432, E0433.
+For more information about an error, try `rustc --explain E0428`.
+error: could not compile `totp` (lib) due to 12 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 12 previous errors

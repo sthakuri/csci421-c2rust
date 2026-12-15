@@ -1,0 +1,144 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/aes128_SIMD_s0_c1)
+error[E0432]: unresolved imports `crate::aes::sbox`, `crate::aes::rcon`
+ --> src/keys.rs:2:18
+  |
+2 | use crate::aes::{sbox, rcon};
+  |                  ^^^^  ^^^^ no `rcon` in `aes`
+  |                  |
+  |                  no `sbox` in `aes`
+
+error[E0432]: unresolved imports `crate::aes::sbox`, `crate::aes::rsbox`
+ --> src/cipher_utils.rs:2:18
+  |
+2 | use crate::aes::{sbox, rsbox};
+  |                  ^^^^  ^^^^^ no `rsbox` in `aes`
+  |                  |
+  |                  no `sbox` in `aes`
+
+error[E0432]: unresolved imports `crate::cipher_utils::shift`, `crate::cipher_utils::columns`, `crate::cipher_utils::add`
+ --> src/cipher.rs:2:32
+  |
+2 | use crate::cipher_utils::{sub, shift, columns, add};
+  |                                ^^^^^  ^^^^^^^  ^^^ no `add` in `cipher_utils`
+  |                                |      |
+  |                                |      no `columns` in `cipher_utils`
+  |                                no `shift` in `cipher_utils`
+
+error[E0432]: unresolved imports `crate::matrix::inv_shift`, `crate::matrix::inv_sub`
+ --> src/cipher.rs:3:34
+  |
+3 | use crate::matrix::{inv_columns, inv_shift, inv_sub};
+  |                                  ^^^^^^^^^  ^^^^^^^ no `inv_sub` in `matrix`
+  |                                  |
+  |                                  no `inv_shift` in `matrix`
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:36:27
+   |
+36 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                           ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:36:45
+   |
+36 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                                             ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:36:57
+   |
+36 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                                                         ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:10:26
+   |
+10 |     add(&mut state, &[[w[i]; NB]; 4]);
+   |                          ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+10 -     add(&mut state, &[[w[i]; NB]; 4]);
+10 +     add(&mut state, &[[w[w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:15:47
+   |
+15 |         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+   |                                               ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+15 -         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+15 +         add(&mut state, &[[w[round * 4 * NB + w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:19:40
+   |
+19 |     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+   |                                        ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+19 -     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+19 +     add(&mut state, &[[w[NR * 4 * NB + w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:30:40
+   |
+30 |     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+   |                                        ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+30 -     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+30 +     add(&mut state, &[[w[NR * 4 * NB + w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:34:47
+   |
+34 |         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+   |                                               ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+34 -         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+34 +         add(&mut state, &[[w[round * 4 * NB + w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:39:26
+   |
+39 |     add(&mut state, &[[w[i]; NB]; 4]);
+   |                          ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+39 -     add(&mut state, &[[w[i]; NB]; 4]);
+39 +     add(&mut state, &[[w[w]; NB]; 4]);
+   |
+
+Some errors have detailed explanations: E0425, E0432.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `aes128_SIMD` (lib test) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib) due to 13 previous errors

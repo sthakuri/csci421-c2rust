@@ -1,0 +1,311 @@
+   Compiling btree_map v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/btree_map_s0_r2)
+error[E0599]: no method named `delete_node` found for mutable reference `&mut Arc<Node>` in the current scope
+   --> src/btree.rs:72:35
+    |
+ 72 |             self.node = Some(root.delete_node(&key_hash(key, key_len), key.clone()));
+    |                                   ^^^^^^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `Node`
+   --> src/btree.rs:151:5
+    |
+151 |     pub fn delete_node(root: &mut Arc<Node>, key_hash: &u32, key: Vec<u8>) -> Option<Arc<Node>> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: there is a method `free_node` with a similar name, but with different arguments
+   --> src/btree.rs:139:5
+    |
+139 |     pub fn free_node(&self) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+ 72 -             self.node = Some(root.delete_node(&key_hash(key, key_len), key.clone()));
+ 72 +             self.node = Some(Node::delete_node(&key_hash(key, key_len), key.clone()));
+    |
+
+error[E0308]: mismatched types
+   --> src/btree.rs:148:25
+    |
+148 |         drop(Arc::clone(self));
+    |              ---------- ^^^^ expected `&Arc<_, _>`, found `&Node`
+    |              |
+    |              arguments to this function are incorrect
+    |
+    = note: expected reference `&Arc<_, _>`
+               found reference `&Node`
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/clone.rs:236:8
+    |
+236 |     fn clone(&self) -> Self;
+    |        ^^^^^
+
+error[E0308]: mismatched types
+   --> src/btree.rs:152:29
+    |
+152 |         if root.key_hash == key_hash && root.p_key == key {
+    |            -------------    ^^^^^^^^ expected `u32`, found `&u32`
+    |            |
+    |            expected because this is `u32`
+    |
+help: consider dereferencing the borrow
+    |
+152 |         if root.key_hash == *key_hash && root.p_key == key {
+    |                             +
+
+error[E0277]: can't compare `[u8; 10]` with `Vec<u8>`
+   --> src/btree.rs:152:52
+    |
+152 |         if root.key_hash == key_hash && root.p_key == key {
+    |                                                    ^^ no implementation for `[u8; 10] == Vec<u8>`
+    |
+    = help: the trait `PartialEq<Vec<u8>>` is not implemented for `[u8; 10]`
+    = note: `Vec<u8>` implements `PartialEq<[u8; 10]>`
+help: consider dereferencing here
+    |
+152 |         if root.key_hash == key_hash && root.p_key == *key {
+    |                                                       +
+help: consider swapping the equality
+    |
+152 -         if root.key_hash == key_hash && root.p_key == key {
+152 +         if root.key_hash == key_hash && key == root.p_key {
+    |
+
+error[E0308]: mismatched types
+   --> src/btree.rs:175:13
+    |
+152 | /         if root.key_hash == key_hash && root.p_key == key {
+153 | |             let mut result = None;
+154 | |
+155 | |             if root.child_left.is_some() && root.child_right.is_some() {
+...   |
+175 | |             result
+    | |             ^^^^^^ expected `()`, found `Option<Arc<Node>>`
+...   |
+188 | |         }
+    | |_________- expected this to be `()`
+    |
+    = note: expected unit type `()`
+                    found enum `Option<Arc<Node>>`
+help: you might have meant to return this value
+    |
+175 |             return result;
+    |             ++++++       +
+
+error[E0308]: mismatched types
+   --> src/btree.rs:176:35
+    |
+176 |         } else if root.key_hash > key_hash {
+    |                   -------------   ^^^^^^^^ expected `u32`, found `&u32`
+    |                   |
+    |                   expected because this is `u32`
+    |
+help: consider dereferencing the borrow
+    |
+176 |         } else if root.key_hash > *key_hash {
+    |                                   +
+
+error[E0599]: no method named `delete_node` found for struct `Arc<Node>` in the current scope
+   --> src/btree.rs:178:41
+    |
+178 |                 let result = child_left.delete_node(&mut child_left, key_hash, key);
+    |                                         ^^^^^^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `Node`
+   --> src/btree.rs:151:5
+    |
+151 |     pub fn delete_node(root: &mut Arc<Node>, key_hash: &u32, key: Vec<u8>) -> Option<Arc<Node>> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: there is a method `free_node` with a similar name, but with different arguments
+   --> src/btree.rs:139:5
+    |
+139 |     pub fn free_node(&self) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+178 -                 let result = child_left.delete_node(&mut child_left, key_hash, key);
+178 +                 let result = Node::delete_node(&mut child_left, key_hash, key);
+    |
+
+error[E0308]: mismatched types
+   --> src/btree.rs:182:35
+    |
+182 |         } else if root.key_hash < key_hash {
+    |                   -------------   ^^^^^^^^ expected `u32`, found `&u32`
+    |                   |
+    |                   expected because this is `u32`
+    |
+help: consider dereferencing the borrow
+    |
+182 |         } else if root.key_hash < *key_hash {
+    |                                   +
+
+error[E0599]: no method named `delete_node` found for struct `Arc<Node>` in the current scope
+   --> src/btree.rs:184:42
+    |
+184 |                 let result = child_right.delete_node(&mut child_right, key_hash, key);
+    |                                          ^^^^^^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `Node`
+   --> src/btree.rs:151:5
+    |
+151 |     pub fn delete_node(root: &mut Arc<Node>, key_hash: &u32, key: Vec<u8>) -> Option<Arc<Node>> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: there is a method `free_node` with a similar name, but with different arguments
+   --> src/btree.rs:139:5
+    |
+139 |     pub fn free_node(&self) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+184 -                 let result = child_right.delete_node(&mut child_right, key_hash, key);
+184 +                 let result = Node::delete_node(&mut child_right, key_hash, key);
+    |
+
+error[E0308]: mismatched types
+   --> src/btree.rs:230:29
+    |
+230 |         if self.key_hash == key_hash && self.p_key == key {
+    |            -------------    ^^^^^^^^ expected `u32`, found `&u32`
+    |            |
+    |            expected because this is `u32`
+    |
+help: consider dereferencing the borrow
+    |
+230 |         if self.key_hash == *key_hash && self.p_key == key {
+    |                             +
+
+error[E0277]: can't compare `[u8; 10]` with `Vec<u8>`
+   --> src/btree.rs:230:52
+    |
+230 |         if self.key_hash == key_hash && self.p_key == key {
+    |                                                    ^^ no implementation for `[u8; 10] == Vec<u8>`
+    |
+    = help: the trait `PartialEq<Vec<u8>>` is not implemented for `[u8; 10]`
+    = note: `Vec<u8>` implements `PartialEq<[u8; 10]>`
+help: consider dereferencing here
+    |
+230 |         if self.key_hash == key_hash && self.p_key == *key {
+    |                                                       +
+help: consider swapping the equality
+    |
+230 -         if self.key_hash == key_hash && self.p_key == key {
+230 +         if self.key_hash == key_hash && key == self.p_key {
+    |
+
+error[E0308]: mismatched types
+   --> src/btree.rs:231:13
+    |
+230 | /         if self.key_hash == key_hash && self.p_key == key {
+231 | |             Some(self.value.clone())
+    | |             ^^^^^^^^^^^^^^^^^^^^^^^^ expected `()`, found `Option<Value>`
+232 | |         } else if self.key_hash > key_hash {
+233 | |             if let Some(child_left) = &self.child_left {
+...   |
+240 | |         }
+    | |_________- expected this to be `()`
+    |
+    = note: expected unit type `()`
+                    found enum `Option<Value>`
+help: consider using a semicolon here
+    |
+231 |             Some(self.value.clone());
+    |                                     +
+help: you might have meant to return this value
+    |
+231 |             return Some(self.value.clone());
+    |             ++++++                         +
+
+error[E0308]: mismatched types
+   --> src/btree.rs:232:35
+    |
+232 |         } else if self.key_hash > key_hash {
+    |                   -------------   ^^^^^^^^ expected `u32`, found `&u32`
+    |                   |
+    |                   expected because this is `u32`
+    |
+help: consider dereferencing the borrow
+    |
+232 |         } else if self.key_hash > *key_hash {
+    |                                   +
+
+error[E0308]: mismatched types
+   --> src/btree.rs:236:35
+    |
+236 |         } else if self.key_hash < key_hash {
+    |                   -------------   ^^^^^^^^ expected `u32`, found `&u32`
+    |                   |
+    |                   expected because this is `u32`
+    |
+help: consider dereferencing the borrow
+    |
+236 |         } else if self.key_hash < *key_hash {
+    |                                   +
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:51:27
+   |
+51 |             Some(root) => root.add_node(n_node),
+   |                           ^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:119:17
+    |
+119 |                 self.child_right.as_mut().unwrap().add_node(n_node);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:135:13
+    |
+135 |             self.child_left.as_mut().unwrap().add_node(n_node);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0382]: the type `Arc` does not implement `Copy`
+   --> src/btree.rs:135:56
+    |
+114 |     pub fn add_node(&mut self, n_node: Arc<Node>) {
+    |                                ------ this move could be avoided by cloning the original `Arc`, which is inexpensive
+...
+117 |                 self.child_right = Some(n_node);
+    |                                         ------ value moved here
+118 |             } else {
+119 |                 self.child_right.as_mut().unwrap().add_node(n_node);
+    |                                                             ------ value moved here
+...
+135 |             self.child_left.as_mut().unwrap().add_node(n_node);
+    |                                                        ^^^^^^ value used here after move
+    |
+    = note: consider using `Arc::clone`
+note: consider changing this parameter type in method `add_node` to borrow instead if owning the value isn't necessary
+   --> src/btree.rs:114:40
+    |
+114 |     pub fn add_node(&mut self, n_node: Arc<Node>) {
+    |            -------- in this method     ^^^^^^^^^ this parameter takes ownership of the value
+help: clone the value to increment its reference count
+    |
+119 |                 self.child_right.as_mut().unwrap().add_node(n_node.clone());
+    |                                                                   ++++++++
+help: clone the value to increment its reference count
+    |
+117 |                 self.child_right = Some(n_node.clone());
+    |                                               ++++++++
+
+error[E0133]: call to unsafe function `std::ptr::mut_ptr::<impl *mut T>::read` is unsafe and requires unsafe function or block
+   --> src/btree.rs:273:5
+    |
+273 |     unsafe { std::alloc::alloc(std::alloc::Layout::from_size_align_unchecked(size, std::mem::align_of::<T>())) as *mut T }.read()
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+Some errors have detailed explanations: E0133, E0277, E0308, E0382, E0596, E0599.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `btree_map` (lib) due to 19 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `btree_map` (lib test) due to 19 previous errors

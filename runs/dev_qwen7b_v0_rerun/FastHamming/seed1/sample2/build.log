@@ -1,0 +1,18 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/FastHamming_s1_c2)
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:153:5
+    |
+152 | fn parity(x: u8) -> u8 {
+    |                     -- expected `u8` because of return type
+153 |     x.count_ones() % 2
+    |     ^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+    |
+help: you can convert a `u32` to a `u8` and panic if the converted value doesn't fit
+    |
+153 |     (x.count_ones() % 2).try_into().unwrap()
+    |     +                  +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `FastHamming` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib) due to 1 previous error

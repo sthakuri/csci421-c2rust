@@ -1,0 +1,47 @@
+   Compiling bitset v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/bitset_s0_c2)
+error[E0277]: no implementation for `{integer} ^ bool`
+  --> src/bitset.rs:44:44
+   |
+44 |         (self.array[byte_idx] & mask) != 0 ^ self.flip
+   |                                            ^ no implementation for `{integer} ^ bool`
+   |
+   = help: the trait `BitXor<bool>` is not implemented for `{integer}`
+   = help: the following other types implement trait `BitXor<Rhs>`:
+             `&i128` implements `BitXor<i128>`
+             `&i128` implements `BitXor`
+             `&i16` implements `BitXor<i16>`
+             `&i16` implements `BitXor`
+             `&i32` implements `BitXor<i32>`
+             `&i32` implements `BitXor`
+             `&i64` implements `BitXor<i64>`
+             `&i64` implements `BitXor`
+           and 40 others
+
+error[E0277]: the trait bound `usize: Neg` is not satisfied
+  --> src/bitset.rs:78:49
+   |
+78 |             self.count += if value { 1 } else { -1 };
+   |                                                 ^^ the trait `Neg` is not implemented for `usize`
+   |
+help: consider specifying an integer type that can be negative
+   |
+78 |             self.count += if value { 1 } else { -1isize };
+   |                                                   +++++
+
+error[E0599]: no method named `to_le_bytes` found for type `bool` in the current scope
+   --> src/bitset.rs:108:35
+    |
+108 |         file.write_all(&self.flip.to_le_bytes())?; // Write the flip flag as little-endian bytes
+    |                                   ^^^^^^^^^^^ method not found in `bool`
+
+error[E0599]: no associated function or constant named `from_le_bytes` found for type `bool` in the current scope
+   --> src/bitset.rs:126:26
+    |
+126 |         let flip = bool::from_le_bytes(flip_buf);
+    |                          ^^^^^^^^^^^^^ associated function or constant not found in `bool`
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `bitset` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bitset` (lib test) due to 4 previous errors

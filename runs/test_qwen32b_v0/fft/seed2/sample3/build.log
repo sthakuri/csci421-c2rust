@@ -1,0 +1,21 @@
+   Compiling fft v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/fft_s2_c3)
+error[E0369]: cannot add `{integer}` to `(usize, usize)`
+   --> src/fft.rs:134:60
+    |
+134 |             for (i, j) in (1..half).enumerate().map(|i| (i + 1, i + 1 + half)) {
+    |                                                          - ^ - {integer}
+    |                                                          |
+    |                                                          (usize, usize)
+
+error[E0369]: cannot add `{integer}` to `(usize, usize)`
+   --> src/fft.rs:134:67
+    |
+134 |             for (i, j) in (1..half).enumerate().map(|i| (i + 1, i + 1 + half)) {
+    |                                                                 - ^ - {integer}
+    |                                                                 |
+    |                                                                 (usize, usize)
+
+For more information about this error, try `rustc --explain E0369`.
+error: could not compile `fft` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fft` (lib test) due to 2 previous errors

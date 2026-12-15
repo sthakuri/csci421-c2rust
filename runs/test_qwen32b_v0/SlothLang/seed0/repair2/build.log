@@ -1,0 +1,31 @@
+   Compiling SlothLang v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/SlothLang_s0_r2)
+error[E0277]: can't compare `&Box<ListNode>` with `Box<ListNode>`
+  --> src/stack.rs:60:62
+   |
+60 |         while current.is_some() && current.as_ref().unwrap() != self.bottom.as_ref().unwrap() {
+   |                                                              ^^ no implementation for `&Box<ListNode> == Box<ListNode>`
+   |
+   = help: the trait `PartialEq<Box<ListNode>>` is not implemented for `&Box<ListNode>`
+   = note: required for `&&Box<ListNode>` to implement `PartialEq<&Box<ListNode>>`
+help: consider dereferencing here
+   |
+60 |         while current.is_some() && *current.as_ref().unwrap() != self.bottom.as_ref().unwrap() {
+   |                                    +
+
+error[E0599]: no method named `read` found for reference `&BufReader<File>` in the current scope
+   --> src/parser.rs:101:22
+    |
+101 |         match reader.read(&mut buffer) {
+    |                      ^^^^ method not found in `&BufReader<File>`
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `SlothLang` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `SlothLang` (lib test) due to 2 previous errors

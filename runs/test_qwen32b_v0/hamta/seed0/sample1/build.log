@@ -1,0 +1,201 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hamta_s0_c1)
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+  --> src/hamta.rs:55:42
+   |
+55 |                     let conflict_kv = kv.clone();
+   |                                          ^^^^^ method not found in `&mut KeyValue<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+  --> src/hamta.rs:62:72
+   |
+62 |                     let mut new_children = vec![HamtNode::Leaf(Some(kv.clone()))];
+   |                                                                        ^^^^^ method not found in `&mut KeyValue<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0599]: no method named `Sub` found for mutable reference `&mut HamtNode<T, U>` in the current scope
+  --> src/hamta.rs:63:26
+   |
+63 |                     self.Sub(SubNode {
+   |                          ^^^ method not found in `&mut HamtNode<T, U>`
+
+error[E0277]: the type `[HamtNode<T, U>]` cannot be indexed by `u32`
+   --> src/hamta.rs:86:61
+    |
+ 86 |                         new_children.push(sub_node.children[i].clone());
+    |                                                             ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[HamtNode<T, U>]>` is not implemented for `u32`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `Vec<HamtNode<T, U>>` to implement `Index<u32>`
+
+error[E0599]: no method named `clone` found for enum `HamtNode<T, U>` in the current scope
+  --> src/hamta.rs:92:73
+   |
+22 | pub enum HamtNode<T, U> {
+   | ----------------------- method `clone` not found for this enum
+...
+92 |                         new_children.push(sub_node.children[i as usize].clone());
+   |                                                                         ^^^^^ method not found in `HamtNode<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following trait defines an item `clone`, perhaps you need to implement it:
+           candidate #1: `Clone`
+
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+   --> src/hamta.rs:110:41
+    |
+110 |                     let removed_kv = kv.clone();
+    |                                         ^^^^^ method not found in `&mut KeyValue<T, U>`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:197:22
+    |
+177 | impl<T, U> Hamt<T, U> {
+    |      - expected this type parameter
+...
+197 |                 key: key.clone(),
+    |                      ^^^^^^^^^^^ expected type parameter `T`, found `&T`
+    |
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `T` does not implement `Clone`, so `&T` was cloned instead
+   --> src/hamta.rs:197:22
+    |
+197 |                 key: key.clone(),
+    |                      ^^^
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:198:24
+    |
+177 | impl<T, U> Hamt<T, U> {
+    |         - expected this type parameter
+...
+198 |                 value: value.clone(),
+    |                        ^^^^^^^^^^^^^ expected type parameter `U`, found `&U`
+    |
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `U` does not implement `Clone`, so `&U` was cloned instead
+   --> src/hamta.rs:198:24
+    |
+198 |                 value: value.clone(),
+    |                        ^^^^^
+
+error[E0308]: arguments to this method are incorrect
+   --> src/hamta.rs:204:43
+    |
+177 | impl<T, U> Hamt<T, U> {
+    |      -  - expected this type parameter
+    |      |
+    |      expected this type parameter
+...
+204 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |                                           ^^^^^^^^^^^^^^^^
+    |
+note: expected type parameter `T`, found `&T`
+   --> src/hamta.rs:204:69
+    |
+204 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |                                                                     ^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `T` does not implement `Clone`, so `&T` was cloned instead
+   --> src/hamta.rs:204:69
+    |
+204 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |                                                                     ^^^
+help: the return type of this call is `&T` due to the type of the argument passed
+   --> src/hamta.rs:204:15
+    |
+204 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-----------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                                                     |
+    |                                                                     this argument influences the return type of `hamt_node_insert`
+note: expected type parameter `U`, found `&U`
+   --> src/hamta.rs:204:82
+    |
+204 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |                                                                                  ^^^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `U` does not implement `Clone`, so `&U` was cloned instead
+   --> src/hamta.rs:204:82
+    |
+204 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |                                                                                  ^^^^^
+help: the return type of this call is `&U` due to the type of the argument passed
+   --> src/hamta.rs:204:15
+    |
+204 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-------------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                                                                  |
+    |                                                                                  this argument influences the return type of `hamt_node_insert`
+note: method defined here
+   --> src/hamta.rs:51:12
+    |
+ 51 |     pub fn hamt_node_insert(&mut self, hash: u32, lvl: i32, key: T, value: U, hash_fn: HashFn<T>, equals_fn: EqualsFn<T>) -> (bool,...
+    |            ^^^^^^^^^^^^^^^^                                 ------  --------
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:236:24
+    |
+236 |                 if let HamtNode::Leaf(Some(kv)) = node {
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^   ---- this expression has type `&mut Box<HamtNode<T, U>>`
+    |                        |
+    |                        expected `Box<HamtNode<T, U>>`, found `HamtNode<_, _>`
+    |
+    = note: expected struct `Box<HamtNode<T, U>>`
+                 found enum `HamtNode<_, _>`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+236 |                 if let HamtNode::Leaf(Some(kv)) = &**node {
+    |                                                   +++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:239:29
+    |
+239 |                     *node = HamtNode::Leaf(None);
+    |                     -----   ^^^^^^^^^^^^^^^^^^^^ expected `Box<HamtNode<T, U>>`, found `HamtNode<_, _>`
+    |                     |
+    |                     expected due to the type of this binding
+    |
+    = note: expected struct `Box<HamtNode<T, U>>`
+                 found enum `HamtNode<_, _>`
+    = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: store this in the heap by calling `Box::new`
+    |
+239 |                     *node = Box::new(HamtNode::Leaf(None));
+    |                             +++++++++                    +
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+239 |                     **node = HamtNode::Leaf(None);
+    |                     +
+
+error[E0599]: no method named `to_le_bytes` found for reference `&T` in the current scope
+   --> src/hamta.rs:275:25
+    |
+275 |     hamt_fnv1_hash(&key.to_le_bytes())
+    |                         ^^^^^^^^^^^ method not found in `&T`
+
+Some errors have detailed explanations: E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hamta` (lib test) due to 12 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib) due to 12 previous errors

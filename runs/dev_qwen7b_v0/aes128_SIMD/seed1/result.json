@@ -1,0 +1,52 @@
+{
+ "project": "aes128_SIMD",
+ "seed": 1,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 1,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 7490,
+  "completion_tokens": 3614,
+  "llm_s": 81.8,
+  "build_s": 0.1
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 1,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 45819,
+  "completion_tokens": 15284,
+  "llm_s": 343.4,
+  "build_s": 0.4,
+  "rounds_used": 3,
+  "errors_per_round": [
+   103,
+   85,
+   53,
+   23
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 1,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 29960,
+  "completion_tokens": 14738,
+  "llm_s": 334.3,
+  "build_s": 0.5,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

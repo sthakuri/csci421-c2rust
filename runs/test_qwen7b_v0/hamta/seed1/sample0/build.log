@@ -1,0 +1,413 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hamta_s1_c0)
+error[E0658]: guard patterns are experimental
+   --> src/hamta.rs:324:15
+    |
+324 |         (x if x.downcast_ref::<i32>().is_some(), y if y.downcast_ref::<i32>().is_some()) => {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #129967 <https://github.com/rust-lang/rust/issues/129967> for more information
+    = help: consider using match arm guards
+
+error[E0658]: guard patterns are experimental
+   --> src/hamta.rs:324:55
+    |
+324 |         (x if x.downcast_ref::<i32>().is_some(), y if y.downcast_ref::<i32>().is_some()) => {
+    |                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #129967 <https://github.com/rust-lang/rust/issues/129967> for more information
+    = help: consider using match arm guards
+
+error[E0658]: guard patterns are experimental
+   --> src/hamta.rs:334:15
+    |
+334 |         (x if x.downcast_ref::<&str>().is_some(), y if y.downcast_ref::<&str>().is_some()) => {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #129967 <https://github.com/rust-lang/rust/issues/129967> for more information
+    = help: consider using match arm guards
+
+error[E0658]: guard patterns are experimental
+   --> src/hamta.rs:334:56
+    |
+334 |         (x if x.downcast_ref::<&str>().is_some(), y if y.downcast_ref::<&str>().is_some()) => {
+    |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #129967 <https://github.com/rust-lang/rust/issues/129967> for more information
+    = help: consider using match arm guards
+
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+  --> src/hamta.rs:46:57
+   |
+24 | impl<T, U> HamtNode<T, U> {
+   |      - method `clone` not found for this type parameter
+...
+46 |                 conflict_kv = Some(KeyValue::new(kv.key.clone(), kv.value.clone()));
+   |                                                         ^^^^^ method not found in `T`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+   |
+24 | impl<T: Clone, U> HamtNode<T, U> {
+   |       +++++++
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+  --> src/hamta.rs:46:75
+   |
+24 | impl<T, U> HamtNode<T, U> {
+   |         - method `clone` not found for this type parameter
+...
+46 |                 conflict_kv = Some(KeyValue::new(kv.key.clone(), kv.value.clone()));
+   |                                                                           ^^^^^ method not found in `U`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+   |
+24 | impl<T, U: Clone> HamtNode<T, U> {
+   |          +++++++
+
+error[E0609]: no field `size` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:66:18
+   |
+66 |             self.size += 1;
+   |                  ^^^^ unknown field
+
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+  --> src/hamta.rs:82:56
+   |
+24 | impl<T, U> HamtNode<T, U> {
+   |      - method `clone` not found for this type parameter
+...
+82 |                 removed_kv = Some(KeyValue::new(kv.key.clone(), kv.value.clone()));
+   |                                                        ^^^^^ method not found in `T`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+   |
+24 | impl<T: Clone, U> HamtNode<T, U> {
+   |       +++++++
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+  --> src/hamta.rs:82:74
+   |
+24 | impl<T, U> HamtNode<T, U> {
+   |         - method `clone` not found for this type parameter
+...
+82 |                 removed_kv = Some(KeyValue::new(kv.key.clone(), kv.value.clone()));
+   |                                                                          ^^^^^ method not found in `U`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+   |
+24 | impl<T, U: Clone> HamtNode<T, U> {
+   |          +++++++
+
+error[E0609]: no field `size` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:84:22
+   |
+84 |                 self.size -= 1;
+   |                      ^^^^ unknown field
+
+error[E0599]: the method `is_empty` exists for mutable reference `&mut SubNode<T, U>`, but its trait bounds were not satisfied
+   --> src/hamta.rs:89:33
+    |
+ 89 |                     if sub_node.is_empty() {
+    |                                 ^^^^^^^^ method cannot be called on `&mut SubNode<T, U>` due to unsatisfied trait bounds
+...
+128 | pub struct SubNode<T, U> {
+    | ------------------------ doesn't satisfy `SubNode<T, U>: ExactSizeIterator`
+    |
+    = note: the following trait bounds were not satisfied:
+            `SubNode<T, U>: ExactSizeIterator`
+            which is required by `&mut SubNode<T, U>: ExactSizeIterator`
+note: the trait `ExactSizeIterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/exact_size.rs:86:1
+    |
+ 86 | pub trait ExactSizeIterator: Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `is_empty`, perhaps you need to implement one of them:
+            candidate #1: `ExactSizeIterator`
+            candidate #2: `RangeBounds`
+
+error[E0609]: no field `size` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:91:30
+   |
+91 |                         self.size -= 1;
+   |                              ^^^^ unknown field
+
+error[E0599]: no method named `clone` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:252:17
+    |
+252 |             key.clone(),
+    |                 ^^^^^ method not found in `&mut T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+230 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:253:19
+    |
+253 |             value.clone(),
+    |                   ^^^^^ method not found in `&mut U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+230 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:255:13
+    |
+249 |         let (mut inserted, mut conflict) = self.root.as_mut().unwrap().hamt_node_insert(
+    |                                                                        ---------------- arguments to this method are incorrect
+...
+255 |             &self.equals_fn,
+    |             ^^^^^^^^^^^^^^^ expected a tuple with 2 elements, found one with 1 element
+    |
+    = note: expected reference `&Box<(dyn for<'a, 'b> Fn(&'a T, &'b T) -> bool + 'static)>`
+               found reference `&Box<(dyn for<'a> Fn(&'a Box<(dyn for<'a, 'b> Fn(&'a T, &'b T) -> bool + 'static)>) -> u32 + 'static)>`
+note: method defined here
+   --> src/hamta.rs:32:12
+    |
+ 32 |     pub fn hamt_node_insert(
+    |            ^^^^^^^^^^^^^^^^
+...
+ 39 |         equals_fn: &EqualsFn<T>,
+    |         -----------------------
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:259:28
+    |
+230 | impl<T, U> Hamt<T, U> {
+    |      - found this type parameter
+...
+259 |             *conflict_kv = c;
+    |             ------------   ^ expected `KeyValue<&mut T, &mut U>`, found `KeyValue<T, U>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected struct `KeyValue<&mut _, &mut _>`
+               found struct `KeyValue<_, _>`
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:267:68
+    |
+267 |         self.root.as_ref().unwrap().hamt_node_search(hash, 0, key, &self.equals_fn).cloned()
+    |                                     ----------------               ^^^^^^^^^^^^^^^ expected a tuple with 2 elements, found one with 1 element
+    |                                     |
+    |                                     arguments to this method are incorrect
+    |
+    = note: expected reference `&Box<(dyn for<'a, 'b> Fn(&'a T, &'b T) -> bool + 'static)>`
+               found reference `&Box<(dyn for<'a> Fn(&'a Box<(dyn for<'a, 'b> Fn(&'a T, &'b T) -> bool + 'static)>) -> u32 + 'static)>`
+note: method defined here
+   --> src/hamta.rs:25:12
+    |
+ 25 |     pub fn hamt_node_search(&self, hash: u32, lvl: i32, key: &T, equals_fn: &EqualsFn<T>) -> Option<&KeyValue<T, U>> {
+    |            ^^^^^^^^^^^^^^^^                                      -----------------------
+
+error[E0277]: the trait bound `KeyValue<T, U>: Clone` is not satisfied
+    --> src/hamta.rs:267:85
+     |
+ 267 |         self.root.as_ref().unwrap().hamt_node_search(hash, 0, key, &self.equals_fn).cloned()
+     |                                                                                     ^^^^^^ unsatisfied trait bound
+     |
+help: the trait `Clone` is not implemented for `KeyValue<T, U>`
+    --> src/hamta.rs:11:1
+     |
+  11 | pub struct KeyValue<T, U> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `Option::<&T>::cloned`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2164:12
+     |
+2119 | impl<T> Option<&T> {
+...
+2162 |     pub fn cloned(self) -> Option<T>
+2163 |     where
+2164 |         T: Clone,
+     |            ^^^^^ required by this bound in `Option::<&T>::cloned`
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:267:9
+    |
+230 | impl<T, U> Hamt<T, U> {
+    |      - found this type parameter
+...
+265 |     pub fn hamt_search(&self, key: &T) -> Option<KeyValue<&T, &U>> {
+    |                                           ------------------------ expected `Option<KeyValue<&T, &U>>` because of return type
+266 |         let hash = (self.hash_fn)(key);
+267 |         self.root.as_ref().unwrap().hamt_node_search(hash, 0, key, &self.equals_fn).cloned()
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<KeyValue<&T, &U>>`, found `Option<KeyValue<T, U>>`
+    |
+    = note: expected enum `Option<KeyValue<&_, &_>>`
+               found enum `Option<KeyValue<_, _>>`
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:271:91
+    |
+271 |         if let Some(removed) = self.root.as_mut().unwrap().hamt_node_remove(hash, 0, key, &self.equals_fn) {
+    |                                                            ----------------               ^^^^^^^^^^^^^^^ expected a tuple with 2 elements, found one with 1 element
+    |                                                            |
+    |                                                            arguments to this method are incorrect
+    |
+    = note: expected reference `&Box<(dyn for<'a, 'b> Fn(&'a T, &'b T) -> bool + 'static)>`
+               found reference `&Box<(dyn for<'a> Fn(&'a Box<(dyn for<'a, 'b> Fn(&'a T, &'b T) -> bool + 'static)>) -> u32 + 'static)>`
+note: method defined here
+   --> src/hamta.rs:71:12
+    |
+ 71 |     pub fn hamt_node_remove(
+    |            ^^^^^^^^^^^^^^^^
+...
+ 76 |         equals_fn: &EqualsFn<T>,
+    |         -----------------------
+
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+   --> src/hamta.rs:272:53
+    |
+230 | impl<T, U> Hamt<T, U> {
+    |      - method `clone` not found for this type parameter
+...
+272 |             *removed_kv = KeyValue::new(removed.key.clone(), removed.value.clone());
+    |                                                     ^^^^^ method not found in `T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+230 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+   --> src/hamta.rs:272:76
+    |
+230 | impl<T, U> Hamt<T, U> {
+    |         - method `clone` not found for this type parameter
+...
+272 |             *removed_kv = KeyValue::new(removed.key.clone(), removed.value.clone());
+    |                                                                            ^^^^^ method not found in `U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+230 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0599]: no method named `downcast_ref` found for reference `&T` in the current scope
+   --> src/hamta.rs:296:16
+    |
+296 |         x if x.downcast_ref::<i32>().is_some() => {
+    |                ^^^^^^^^^^^^ method not found in `&T`
+
+error[E0599]: no method named `downcast_ref` found for reference `&T` in the current scope
+   --> src/hamta.rs:297:23
+    |
+297 |             let v = x.downcast_ref::<i32>().unwrap();
+    |                       ^^^^^^^^^^^^ method not found in `&T`
+
+error[E0599]: no method named `downcast_ref` found for reference `&T` in the current scope
+   --> src/hamta.rs:310:16
+    |
+310 |         x if x.downcast_ref::<&str>().is_some() => {
+    |                ^^^^^^^^^^^^ method not found in `&T`
+
+error[E0599]: no method named `downcast_ref` found for reference `&T` in the current scope
+   --> src/hamta.rs:311:23
+    |
+311 |             let s = x.downcast_ref::<&str>().unwrap();
+    |                       ^^^^^^^^^^^^ method not found in `&T`
+
+error[E0599]: no method named `downcast_ref` found for reference `&T` in the current scope
+   --> src/hamta.rs:324:17
+    |
+324 |         (x if x.downcast_ref::<i32>().is_some(), y if y.downcast_ref::<i32>().is_some()) => {
+    |                 ^^^^^^^^^^^^ method not found in `&T`
+
+error[E0599]: no method named `downcast_ref` found for reference `&T` in the current scope
+   --> src/hamta.rs:324:57
+    |
+324 |         (x if x.downcast_ref::<i32>().is_some(), y if y.downcast_ref::<i32>().is_some()) => {
+    |                                                         ^^^^^^^^^^^^ method not found in `&T`
+
+error[E0599]: no method named `downcast_ref` found for reference `&T` in the current scope
+   --> src/hamta.rs:325:24
+    |
+325 |             let va = x.downcast_ref::<i32>().unwrap();
+    |                        ^^^^^^^^^^^^ method not found in `&T`
+
+error[E0599]: no method named `downcast_ref` found for reference `&T` in the current scope
+   --> src/hamta.rs:326:24
+    |
+326 |             let vb = y.downcast_ref::<i32>().unwrap();
+    |                        ^^^^^^^^^^^^ method not found in `&T`
+
+error[E0599]: no method named `downcast_ref` found for reference `&T` in the current scope
+   --> src/hamta.rs:334:17
+    |
+334 |         (x if x.downcast_ref::<&str>().is_some(), y if y.downcast_ref::<&str>().is_some()) => {
+    |                 ^^^^^^^^^^^^ method not found in `&T`
+
+error[E0599]: no method named `downcast_ref` found for reference `&T` in the current scope
+   --> src/hamta.rs:334:58
+    |
+334 |         (x if x.downcast_ref::<&str>().is_some(), y if y.downcast_ref::<&str>().is_some()) => {
+    |                                                          ^^^^^^^^^^^^ method not found in `&T`
+
+error[E0599]: no method named `downcast_ref` found for reference `&T` in the current scope
+   --> src/hamta.rs:335:24
+    |
+335 |             let sa = x.downcast_ref::<&str>().unwrap();
+    |                        ^^^^^^^^^^^^ method not found in `&T`
+
+error[E0599]: no method named `downcast_ref` found for reference `&T` in the current scope
+   --> src/hamta.rs:336:24
+    |
+336 |             let sb = y.downcast_ref::<&str>().unwrap();
+    |                        ^^^^^^^^^^^^ method not found in `&T`
+
+error[E0004]: non-exhaustive patterns: `HamtNode::Leaf(None)` not covered
+   --> src/hamta.rs:101:15
+    |
+101 |         match self {
+    |               ^^^^ pattern `HamtNode::Leaf(None)` not covered
+    |
+note: `HamtNode<T, U>` defined here
+   --> src/hamta.rs:20:10
+    |
+ 20 | pub enum HamtNode<T, U> {
+    |          ^^^^^^^^
+ 21 |     Leaf(Option<KeyValue<T, U>>),
+    |     ---- not covered
+    = note: the matched value is of type `HamtNode<T, U>`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+103 ~             HamtNode::Sub(sub_node) => sub_node.hamt_node_destroy(),
+104 ~             HamtNode::Leaf(None) => todo!(),
+    |
+
+error[E0004]: non-exhaustive patterns: `&HamtNode::Leaf(None)` not covered
+   --> src/hamta.rs:110:15
+    |
+110 |         match self {
+    |               ^^^^ pattern `&HamtNode::Leaf(None)` not covered
+    |
+note: `HamtNode<T, U>` defined here
+   --> src/hamta.rs:20:10
+    |
+ 20 | pub enum HamtNode<T, U> {
+    |          ^^^^^^^^
+ 21 |     Leaf(Option<KeyValue<T, U>>),
+    |     ---- not covered
+    = note: the matched value is of type `&HamtNode<T, U>`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+121 ~             },
+122 +             &HamtNode::Leaf(None) => todo!()
+    |
+
+Some errors have detailed explanations: E0004, E0277, E0308, E0599, E0609, E0658.
+For more information about an error, try `rustc --explain E0004`.
+error: could not compile `hamta` (lib) due to 36 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib test) due to 36 previous errors

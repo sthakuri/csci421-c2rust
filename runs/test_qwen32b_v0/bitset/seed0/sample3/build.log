@@ -1,0 +1,32 @@
+   Compiling bitset v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/bitset_s0_c3)
+error[E0277]: no implementation for `bool ^ u8`
+  --> src/bitset.rs:44:19
+   |
+44 |         self.flip ^ (self.array[idx / 8] & (1 << (idx % 8))) != 0
+   |                   ^ no implementation for `bool ^ u8`
+   |
+   = help: the trait `BitXor<u8>` is not implemented for `bool`
+   = help: the following other types implement trait `BitXor<Rhs>`:
+             `&bool` implements `BitXor<bool>`
+             `&bool` implements `BitXor`
+             `bool` implements `BitXor<&bool>`
+             `bool` implements `BitXor<Mask<T, N>>`
+             `bool` implements `BitXor`
+
+error[E0599]: no method named `to_le_bytes` found for type `bool` in the current scope
+   --> src/bitset.rs:109:35
+    |
+109 |         file.write_all(&self.flip.to_le_bytes())?;
+    |                                   ^^^^^^^^^^^ method not found in `bool`
+
+error[E0599]: no associated function or constant named `from_le_bytes` found for type `bool` in the current scope
+   --> src/bitset.rs:126:26
+    |
+126 |         let flip = bool::from_le_bytes(flip_bytes);
+    |                          ^^^^^^^^^^^^^ associated function or constant not found in `bool`
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `bitset` (lib test) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bitset` (lib) due to 3 previous errors

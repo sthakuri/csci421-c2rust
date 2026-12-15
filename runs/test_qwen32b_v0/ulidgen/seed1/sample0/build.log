@@ -1,0 +1,39 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/ulidgen_s1_c0)
+error[E0432]: unresolved import `rand`
+ --> src/ulid.rs:3:5
+  |
+3 | use rand::Rng;
+  |     ^^^^ use of unresolved module or unlinked crate `rand`
+  |
+  = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `flush` found for struct `Stdout` in the current scope
+   --> src/ulidgen.rs:41:21
+    |
+ 41 |     if io::stdout().flush().is_err() {
+    |                     ^^^^^ method not found in `Stdout`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:178:8
+    |
+178 |     fn flush(&mut self) -> Result<()>;
+    |        ----- the method is available for `Stdout` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `flush` is implemented but not in scope; perhaps you want to import it
+    |
+  2 + use std::io::Write;
+    |
+
+error[E0433]: cannot find module or crate `rand` in this scope
+  --> src/ulid.rs:18:19
+   |
+18 |     let mut rng = rand::thread_rng();
+   |                   ^^^^ use of unresolved module or unlinked crate `rand`
+   |
+   = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0432, E0433, E0599.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `ulidgen` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib test) due to 3 previous errors

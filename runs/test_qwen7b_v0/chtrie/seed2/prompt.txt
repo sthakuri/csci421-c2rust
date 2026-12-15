@@ -1,0 +1,224 @@
+Translate the C project below into safe Rust by completing the provided Rust interface files.
+
+Rules:
+- Keep every public item of the interface exactly as given: names, signatures, struct and enum definitions, and `use`/`mod` lines. The tests depend on them.
+- Replace every `unimplemented!()` with a working implementation that matches the C behaviour.
+- Do not use `unsafe` anywhere.
+- Use only the Rust standard library and the crates already listed in Cargo.toml: (none).
+- You may add private helper functions, constants and `use` lines.
+- Output every interface file IN FULL. Put each file in its own ```rust code block, directly after a line of the form:
+### FILE: src/<file_name>.rs
+
+## C source files
+### src/chtrie.c
+```c
+#include <stddef.h>
+#include <stdlib.h>
+#include <limits.h>
+#include <errno.h>
+#include "chtrie.h"
+#define SZ_MAX ((size_t)-1)
+#define MIN(x, y) ((x)<(y)?(x):(y))
+
+chtrie *chtrie_alloc(size_t n, size_t m)
+{
+	chtrie *tr;
+
+	if (n < 1) n = 1;
+	if (m < 1) m = 1;
+	if (n > INT_MAX || m > INT_MAX) {
+		errno = ERANGE;
+		goto err;
+	}
+	if (MIN(INT_MAX, SZ_MAX) - (n-1) < (n-1) / 3) {
+		errno = ERANGE;
+		goto err;
+	}
+	if (!(tr = calloc(1, sizeof *tr)))
+		goto err;
+	tr->maxn = n;
+	tr->alphsz = m;
+	tr->ecap = (n-1) + (n-1)/3;
+	if (!(tr->etab = calloc(tr->ecap, sizeof tr->etab[0])))
+		goto free_tr;
+	if (!(tr->idxpool = calloc(n, sizeof tr->idxpool[0])))
+		goto free_ecap;
+	tr->idxmax = 1;
+	tr->idxptr = tr->idxpool;
+	return tr;
+free_ecap:
+	free(tr->etab);
+free_tr:
+	free(tr);
+err:
+	return NULL;
+}
+
+int chtrie_walk(chtrie *tr, int from, int sym, int creat)
+{
+	struct chtrie_edge *p;
+	unsigned long h;
+
+	h = (unsigned long)from*tr->alphsz + sym;
+	h %= tr->ecap;
+	for (p = tr->etab[h]; p; p = p->next)
+		if (p->from == from && p->sym == sym)
+			return p->to;
+	if (creat) {
+		if (tr->idxptr == tr->idxpool && tr->idxmax >= tr->maxn) {
+			errno = ENOMEM;
+			return -1;
+		}
+		if (!(p = malloc(sizeof *p)))
+			return -1;
+		p->next = tr->etab[h];
+		tr->etab[h] = p;
+		p->from = from;
+		p->sym = sym;
+		if (tr->idxptr != tr->idxpool)
+			p->to = *--tr->idxptr;
+		else
+			p->to = tr->idxmax++;
+		return p->to;
+	}
+	return -1;
+}
+
+void chtrie_del(chtrie *tr, int from, int sym)
+{
+	struct chtrie_edge *p, *q;
+	unsigned long h;
+
+	h = (unsigned long)from*tr->alphsz + sym;
+	h %= tr->ecap;
+	for (p = tr->etab[h], q = NULL; p; q = p, p = p->next)
+		if (p->from == from && p->sym == sym)
+			break;
+	if (!p)
+		return;
+	if (q)
+		q->next = p->next;
+	else
+		tr->etab[h] = NULL;
+	*tr->idxptr++ = p->to;
+	free(p);
+}
+
+void chtrie_free(chtrie *tr)
+{
+	struct chtrie_edge *p, *q;
+	int i;
+
+	for (i = 0; i < tr->ecap; i++) {
+		p = tr->etab[i];
+		while (p) {
+			q = p->next;
+			free(p);
+			p = q;
+		}
+	}
+	free(tr->etab);
+	free(tr->idxpool);
+	free(tr);
+}
+
+```
+
+### src/chtrie.h
+```c
+#ifndef CHTRIE
+#define CHTRIE
+
+struct chtrie_edge {
+	struct chtrie_edge *next;
+	int from, sym, to;
+};
+
+typedef struct {
+	struct chtrie_edge **etab;
+	int *idxpool, *idxptr, idxmax;	/* pool of available node indexes */
+	int maxn, alphsz, ecap;
+} chtrie;
+
+/* Allocate a trie with at most `n` nodes, and the alphabet size `m`.
+ *
+ * If `n` or `m` is less than 1, they will be regulated to 1.
+ *
+ * Nodes in the trie are indexed by non-negative integers less than `n`.
+ * The root node is indexed by 0.
+ * Symbols are non-negative integers less than `m`.
+ *
+ * Upon success, return a pointer to the trie.
+ * Otherwise, return `NULL` and set `errno`.
+ */
+chtrie *chtrie_alloc(size_t n, size_t m);
+
+/* Walk from one node to its child.
+ *
+ * If the child didn't exist and `creat` is non-zero,
+ * a new node will be created.
+ *
+ * Upon the child is found or created, return the index of the child.
+ * Otherwise, return -1.
+ * If `creat` is non-zero and this routine fails, `errno` will be set.
+ */
+int chtrie_walk(chtrie *tr, int from, int sym, int creat);
+
+/* Delete a child node.
+ *
+ * If the child doesn't exist, the trie shall be left unchanged.
+ */
+void chtrie_del(chtrie *tr, int from, int sym);
+
+/* free the trie */
+void chtrie_free(chtrie *tr);
+
+#endif
+
+```
+
+
+## Rust interface files to complete
+### FILE: src/chtrie.rs
+```rust
+// Generated Rust Code
+use std::collections::VecDeque;
+pub const SZ_MAX: usize = usize::MAX;
+// Struct Definitions
+pub struct ChtrieEdge {
+    pub next: Option<Box<ChtrieEdge>>,
+    pub from: i32,
+    pub sym: i32,
+    pub to: i32,
+}
+pub struct Chtrie {
+    pub etab: Vec<Option<Box<ChtrieEdge>>>,
+    pub idxpool: VecDeque<i32>,
+    pub idxptr: i32,
+    pub idxmax: i32,
+    pub maxn: i32,
+    pub alphsz: i32,
+    pub ecap: i32,
+}
+impl Chtrie {
+    pub fn new(n: usize, m: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    pub fn walk(&mut self, from: i32, sym: i32, creat: i32) -> i32 {
+        unimplemented!()
+    }
+    pub fn del(&mut self, from: i32, sym: i32) {
+        unimplemented!()
+    }
+    pub fn free(&mut self) {
+        unimplemented!()
+    }
+}
+pub fn chtrie_walk(trie: &mut Chtrie, from: i32, sym: i32, creat: i32) -> i32 {
+    unimplemented!()
+}
+pub fn chtrie_del(trie: &mut Chtrie, from: i32, sym: i32) {
+    unimplemented!()
+}
+```
+

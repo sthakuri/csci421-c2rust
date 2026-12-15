@@ -1,0 +1,44 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s0_r3)
+error[E0308]: mismatched types
+   --> src/totp.rs:108:39
+    |
+108 |             buf[i * 5 + j] = (value / 32_u32.pow(j.try_into().unwrap_or_default())) as u8;
+    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+
+error[E0277]: cannot divide `u8` by `u32`
+   --> src/totp.rs:108:37
+    |
+108 |             buf[i * 5 + j] = (value / 32_u32.pow(j.try_into().unwrap_or_default())) as u8;
+    |                                     ^ no implementation for `u8 / u32`
+    |
+    = help: the trait `Div<u32>` is not implemented for `u8`
+    = help: the following other types implement trait `Div<Rhs>`:
+              `&u8` implements `Div<u8>`
+              `&u8` implements `Div`
+              `u8` implements `Div<&u8>`
+              `u8` implements `Div<NonZero<u8>>`
+              `u8` implements `Div`
+
+error[E0308]: mismatched types
+   --> src/totp.rs:147:35
+    |
+147 |     sha1(&mut [ipad.as_ref()[..], data, &data[len..]].concat(), len + data.len(), inner_hash.len(), &mut inner_hash)?;
+    |                                   ^^^^ expected `[u8]`, found `&[u8]`
+
+error[E0308]: mismatched types
+   --> src/totp.rs:148:35
+    |
+148 |     sha1(&mut [opad.as_ref()[..], &inner_hash].concat(), inner_hash.len() + opad.len(), hash.len(), hash)?;
+    |                                   ^^^^^^^^^^^ expected `[u8]`, found `&[u8; 20]`
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/totp.rs:11:15
+   |
+11 |     sha1(&mut data.as_ref()[..], data.len(), hash.len(), &mut hash).unwrap();
+   |               ^^^^^^^^^^^^^ cannot borrow as mutable
+
+Some errors have detailed explanations: E0277, E0308, E0596.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `totp` (lib test) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib) due to 5 previous errors

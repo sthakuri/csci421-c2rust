@@ -1,0 +1,307 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/bhshell_s0_c1)
+error: cast cannot be followed by a method call
+  --> src/bhshell.rs:31:26
+   |
+31 |     if let Some(index) = bhshell_num_builtins() as usize.checked_sub(1) {
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: try surrounding the expression in parentheses
+   |
+31 |     if let Some(index) = (bhshell_num_builtins() as usize).checked_sub(1) {
+   |                          +                               +
+
+error[E0425]: cannot find value `DA_ARG` in module `dynamicarr`
+  --> src/input.rs:23:35
+   |
+23 |     let mut current = dynamicarr::DA_ARG;
+   |                                   ^^^^^^ not found in `dynamicarr`
+
+error[E0531]: cannot find unit struct, unit variant or constant `DA_ARG` in module `dynamicarr`
+  --> src/input.rs:27:25
+   |
+27 |             dynamicarr::DA_ARG => {
+   |                         ^^^^^^ not found in `dynamicarr`
+
+error[E0425]: cannot find value `DA_PIPE_ARG` in module `dynamicarr`
+  --> src/input.rs:30:43
+   |
+30 |                     current = dynamicarr::DA_PIPE_ARG;
+   |                                           ^^^^^^^^^^^ not found in `dynamicarr`
+
+error[E0425]: cannot find value `DA_REDIRECT` in module `dynamicarr`
+  --> src/input.rs:32:43
+   |
+32 |                     current = dynamicarr::DA_REDIRECT;
+   |                                           ^^^^^^^^^^^ not found in `dynamicarr`
+
+error[E0531]: cannot find unit struct, unit variant or constant `DA_PIPE_ARG` in module `dynamicarr`
+  --> src/input.rs:35:25
+   |
+35 |             dynamicarr::DA_PIPE_ARG => {
+   |                         ^^^^^^^^^^^ not found in `dynamicarr`
+
+error[E0425]: cannot find value `DA_REDIRECT` in module `dynamicarr`
+  --> src/input.rs:38:43
+   |
+38 |                     current = dynamicarr::DA_REDIRECT;
+   |                                           ^^^^^^^^^^^ not found in `dynamicarr`
+
+error[E0531]: cannot find unit struct, unit variant or constant `DA_REDIRECT` in module `dynamicarr`
+  --> src/input.rs:41:25
+   |
+41 |             dynamicarr::DA_REDIRECT => {
+   |                         ^^^^^^^^^^^ not found in `dynamicarr`
+
+error[E0425]: cannot find value `DA_ARG` in module `dynamicarr`
+  --> src/input.rs:43:39
+   |
+43 |                 current = dynamicarr::DA_ARG;
+   |                                       ^^^^^^ not found in `dynamicarr`
+
+error[E0425]: cannot find value `bhshell_builtin_str` in this scope
+  --> src/bhshell.rs:32:27
+   |
+32 |         if cmd.args[0] == bhshell_builtin_str[index] {
+   |                           ^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `bhshell_builtin_func` in this scope
+  --> src/bhshell.rs:33:26
+   |
+33 |             return match bhshell_builtin_func[index](cmd.args.as_mut_slice()) {
+   |                          ^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `bhshell_builtin_str` in this scope
+   --> src/bhshell.rs:124:21
+    |
+124 |     for (i, cmd) in bhshell_builtin_str.iter().enumerate() {
+    |                     ^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `bhshell_builtin_str` in this scope
+   --> src/bhshell.rs:139:5
+    |
+139 |     bhshell_builtin_str.len() as i32
+    |     ^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:15:31
+   |
+15 |         match execute_command(&cmd) {
+   |               --------------- ^^^^ types differ in mutability
+   |               |
+   |               arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut Command`
+                      found reference `&Command`
+note: function defined here
+  --> src/bhshell.rs:26:4
+   |
+26 | fn execute_command(cmd: &mut Command) -> Result<i32, ()> {
+   |    ^^^^^^^^^^^^^^^ -----------------
+
+error[E0308]: `?` operator has incompatible types
+  --> src/bhshell.rs:47:65
+   |
+47 |         let redirect_fd = std::os::unix::io::AsRawFd::as_raw_fd(std::fs::File::create(file_name).map_err(|_| ())?);
+   |                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&_`, found `File`
+   |
+   = note: `?` operator cannot convert from `File` to `&_`
+   = note: expected reference `&_`
+                 found struct `File`
+help: consider borrowing here
+   |
+47 |         let redirect_fd = std::os::unix::io::AsRawFd::as_raw_fd(&std::fs::File::create(file_name).map_err(|_| ())?);
+   |                                                                 +
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:53:38
+   |
+53 |     let (mut pipe_fd, pipe) = if let Some(args) = &cmd.pipe_args {
+   |                                      ^^^^^^^^^^   -------------- this expression has type `&Vec<String>`
+   |                                      |
+   |                                      expected `Vec<String>`, found `Option<_>`
+   |
+   = note: expected struct `Vec<String>`
+                found enum `Option<_>`
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:55:51
+   |
+55 |             std::os::unix::io::AsRawFd::as_raw_fd(std::process::Stdio::piped()),
+   |             ------------------------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&_`, found `Stdio`
+   |             |
+   |             arguments to this function are incorrect
+   |
+   = note: expected reference `&_`
+                 found struct `Stdio`
+note: method defined here
+  --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+   |
+70 |     fn as_raw_fd(&self) -> RawFd;
+   |        ^^^^^^^^^
+help: consider borrowing here
+   |
+55 |             std::os::unix::io::AsRawFd::as_raw_fd(&std::process::Stdio::piped()),
+   |                                                   +
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:56:51
+   |
+56 |             std::os::unix::io::AsRawFd::as_raw_fd(std::process::Stdio::piped()),
+   |             ------------------------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&_`, found `Stdio`
+   |             |
+   |             arguments to this function are incorrect
+   |
+   = note: expected reference `&_`
+                 found struct `Stdio`
+note: method defined here
+  --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+   |
+70 |     fn as_raw_fd(&self) -> RawFd;
+   |        ^^^^^^^^^
+help: consider borrowing here
+   |
+56 |             std::os::unix::io::AsRawFd::as_raw_fd(&std::process::Stdio::piped()),
+   |                                                   +
+
+error[E0277]: the trait bound `Stdio: From<i32>` is not satisfied
+  --> src/bhshell.rs:61:21
+   |
+61 |             .stdout(std::process::Stdio::from(pipe_fd[1]))
+   |                     ^^^^^^^^^^^^^^^^^^^ the trait `From<i32>` is not implemented for `Stdio`
+   |
+   = help: `Stdio` implements trait `From<T>`:
+             From<ChildStderr>
+             From<ChildStdin>
+             From<ChildStdout>
+             From<File>
+             From<OwnedFd>
+             From<PipeReader>
+             From<PipeWriter>
+             From<Stderr>
+             From<Stdout>
+
+error[E0277]: the trait bound `Stdio: From<i32>` is not satisfied
+  --> src/bhshell.rs:72:80
+   |
+72 |         .stdin(if pipe_fd.is_empty() { std::process::Stdio::inherit() } else { std::process::Stdio::from(pipe_fd[0]) })
+   |                                                                                ^^^^^^^^^^^^^^^^^^^ the trait `From<i32>` is not implemented for `Stdio`
+   |
+   = help: `Stdio` implements trait `From<T>`:
+             From<ChildStderr>
+             From<ChildStdin>
+             From<ChildStdout>
+             From<File>
+             From<OwnedFd>
+             From<PipeReader>
+             From<PipeWriter>
+             From<Stderr>
+             From<Stdout>
+
+error[E0277]: the trait bound `Stdio: From<i32>` is not satisfied
+  --> src/bhshell.rs:73:85
+   |
+73 |         .stdout(if redirect_fd.is_empty() { std::process::Stdio::inherit() } else { std::process::Stdio::from(redirect_fd[1]) })
+   |                                                                                     ^^^^^^^^^^^^^^^^^^^ the trait `From<i32>` is not implemented for `Stdio`
+   |
+   = help: `Stdio` implements trait `From<T>`:
+             From<ChildStderr>
+             From<ChildStdin>
+             From<ChildStdout>
+             From<File>
+             From<OwnedFd>
+             From<PipeReader>
+             From<PipeWriter>
+             From<Stderr>
+             From<Stdout>
+
+error[E0599]: no method named `args` found for struct `Child` in the current scope
+  --> src/bhshell.rs:78:68
+   |
+78 |         let mut child2 = std::process::Command::new(&pipe.unwrap().args()[0])
+   |                                                                    ^^^^ method not found in `Child`
+
+error[E0599]: no method named `args` found for struct `Child` in the current scope
+  --> src/bhshell.rs:79:34
+   |
+79 |             .args(&pipe.unwrap().args()[1..])
+   |                                  ^^^^ method not found in `Child`
+
+error[E0599]: no method named `take_stdin` found for struct `Child` in the current scope
+  --> src/bhshell.rs:80:60
+   |
+80 |             .stdin(std::process::Stdio::from(pipe.unwrap().take_stdin().unwrap()))
+   |                                                            ^^^^^^^^^^ method not found in `Child`
+
+error[E0599]: no method named `read` found for enum `Option<T>` in the current scope
+  --> src/bhshell.rs:90:51
+   |
+90 |         while let Some(bytes_read) = child.stdout.read(&mut buf).map_err(|_| ())? {
+   |                                                   ^^^^ method not found in `Option<ChildStdout>`
+
+error[E0599]: no method named `write_all` found for type `i32` in the current scope
+  --> src/bhshell.rs:94:28
+   |
+94 |             redirect_fd[0].write_all(&buf[..bytes_read]).map_err(|_| ())?;
+   |                            ^^^^^^^^^ method not found in `i32`
+
+error[E0609]: no field `status` on type `Child`
+   --> src/bhshell.rs:101:14
+    |
+101 |     Ok(child.status.code().unwrap_or(-1))
+    |              ^^^^^^ unknown field
+    |
+    = note: available fields are: `stdin`, `stdout`, `stderr`
+
+error[E0308]: mismatched types
+   --> src/bhshell.rs:112:5
+    |
+106 |   fn bhshell_cd(args: &[String]) -> i32 {
+    |                                     --- expected `i32` because of return type
+...
+112 | /     std::env::set_current_dir(&args[1]).map_err(|_| {
+113 | |         eprintln!("bhshell: could not change directory to {:?}", args[1]);
+114 | |         1
+115 | |     }).ok()
+    | |___________^ expected `i32`, found `Option<()>`
+    |
+    = note: expected type `i32`
+               found enum `Option<()>`
+
+error[E0609]: no field `stdout` on type `&mut input::Command`
+   --> src/bhshell.rs:146:38
+    |
+146 |     while let Some(bytes_read) = cmd.stdout.read(&mut buf).map_err(|_| ()).unwrap_or(0) {
+    |                                      ^^^^^^ unknown field
+    |
+    = note: available fields are: `args`, `pipe_args`, `redirect_file_name`
+
+error[E0599]: no method named `write_all` found for type `i32` in the current scope
+   --> src/bhshell.rs:150:24
+    |
+150 |         redirect_fd[0].write_all(&buf[..bytes_read]).map_err(|_| ()).unwrap();
+    |                        ^^^^^^^^^ method not found in `i32`
+
+error[E0609]: no field `stdout` on type `&mut input::Command`
+   --> src/bhshell.rs:152:9
+    |
+152 |     cmd.stdout.shutdown(std::net::Shutdown::Both).unwrap();
+    |         ^^^^^^ unknown field
+    |
+    = note: available fields are: `args`, `pipe_args`, `redirect_file_name`
+
+error[E0596]: cannot borrow `data` as mutable, as it is not declared as mutable
+ --> src/xalloc.rs:4:5
+  |
+4 |     data.resize(new_size, 0);
+  |     ^^^^ cannot borrow as mutable
+  |
+help: consider changing this to be mutable
+  |
+3 | pub fn xrealloc(mut data: Vec<u8>, new_size: usize) -> Vec<u8> {
+  |                 +++
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0531, E0596, E0599, E0609.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `bhshell` (lib) due to 32 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib test) due to 32 previous errors

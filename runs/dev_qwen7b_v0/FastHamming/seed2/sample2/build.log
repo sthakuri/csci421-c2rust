@@ -1,0 +1,52 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/FastHamming_s2_c2)
+error[E0425]: cannot find function `__builtin_parity` in this scope
+  --> src/fast_hamming.rs:47:15
+   |
+47 |         p2 ^= __builtin_parity(byte);
+   |               ^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `__builtin_parity` in this scope
+  --> src/fast_hamming.rs:50:11
+   |
+50 |     p2 ^= __builtin_parity(p1);
+   |           ^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `__builtin_parity` in this scope
+   --> src/fast_hamming.rs:112:15
+    |
+112 |         p2 ^= __builtin_parity(byte);
+    |               ^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `__builtin_parity` in this scope
+   --> src/fast_hamming.rs:118:15
+    |
+118 |         p2 ^= __builtin_parity(check);
+    |               ^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0384]: cannot assign to immutable argument `input`
+  --> src/fast_hamming.rs:17:9
+   |
+17 |         input = &input[15..];
+   |         ^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+ 4 | pub fn hecc_encode(mut input: &[u8]) -> Vec<u8> {
+   |                    +++
+
+error[E0384]: cannot assign to immutable argument `input`
+  --> src/fast_hamming.rs:72:9
+   |
+72 |         input = &input[16..];
+   |         ^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+57 | pub fn hecc_decode(mut input: &[u8]) -> Option<Vec<u8>> {
+   |                    +++
+
+Some errors have detailed explanations: E0384, E0425.
+For more information about an error, try `rustc --explain E0384`.
+error: could not compile `FastHamming` (lib test) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib) due to 6 previous errors

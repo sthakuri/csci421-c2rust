@@ -1,0 +1,400 @@
+   Compiling Graph_recogniser v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Graph_recogniser_s0_c2)
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:32:57
+   |
+32 |         table.logger.insert_log(LogType::CuckooHash, 5, format!("Creating a new table with max size = {}", initial_size));
+   |                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:41:23
+   |
+41 |         let h1 = hash(key) % self.max_size;
+   |                  ---- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/hash.rs:14:8
+   |
+14 | pub fn hash(key: Key) -> Hash {
+   |        ^^^^ --------
+help: try using a conversion method
+   |
+41 |         let h1 = hash(key.to_string()) % self.max_size;
+   |                          ++++++++++++
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:42:23
+   |
+42 |         let h2 = hash(data) % self.max_size;
+   |                  ---- ^^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/hash.rs:14:8
+   |
+14 | pub fn hash(key: Key) -> Hash {
+   |        ^^^^ --------
+help: try using a conversion method
+   |
+42 |         let h2 = hash(data.to_string()) % self.max_size;
+   |                           ++++++++++++
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:61:56
+   |
+61 |         if let Some(entry) = self.first_arr.get(&(hash(key) % self.max_size)) {
+   |                                                   ---- ^^^ expected `String`, found `&str`
+   |                                                   |
+   |                                                   arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/hash.rs:14:8
+   |
+14 | pub fn hash(key: Key) -> Hash {
+   |        ^^^^ --------
+help: try using a conversion method
+   |
+61 |         if let Some(entry) = self.first_arr.get(&(hash(key.to_string()) % self.max_size)) {
+   |                                                           ++++++++++++
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:66:57
+   |
+66 |         if let Some(entry) = self.second_arr.get(&(hash(key) % self.max_size)) {
+   |                                                    ---- ^^^ expected `String`, found `&str`
+   |                                                    |
+   |                                                    arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/hash.rs:14:8
+   |
+14 | pub fn hash(key: Key) -> Hash {
+   |        ^^^^ --------
+help: try using a conversion method
+   |
+66 |         if let Some(entry) = self.second_arr.get(&(hash(key.to_string()) % self.max_size)) {
+   |                                                            ++++++++++++
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:84:43
+   |
+84 |                 new_first_arr.insert(hash(&key) % self.max_size, entry.clone());
+   |                                      ---- ^^^^ expected `String`, found `&String`
+   |                                      |
+   |                                      arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/hash.rs:14:8
+   |
+14 | pub fn hash(key: Key) -> Hash {
+   |        ^^^^ --------
+help: consider removing the borrow
+   |
+84 -                 new_first_arr.insert(hash(&key) % self.max_size, entry.clone());
+84 +                 new_first_arr.insert(hash(key) % self.max_size, entry.clone());
+   |
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:90:44
+   |
+90 |                 new_second_arr.insert(hash(&key) % self.max_size, entry.clone());
+   |                                       ---- ^^^^ expected `String`, found `&String`
+   |                                       |
+   |                                       arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/hash.rs:14:8
+   |
+14 | pub fn hash(key: Key) -> Hash {
+   |        ^^^^ --------
+help: consider removing the borrow
+   |
+90 -                 new_second_arr.insert(hash(&key) % self.max_size, entry.clone());
+90 +                 new_second_arr.insert(hash(key) % self.max_size, entry.clone());
+   |
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:94:26
+   |
+84 |                 new_first_arr.insert(hash(&key) % self.max_size, entry.clone());
+   |                 -------------                                    ------------- this argument has type `&CuckooEntry`...
+   |                 |
+   |                 ... which causes `new_first_arr` to have type `HashMap<u32, &CuckooEntry>`
+...
+94 |         self.first_arr = new_first_arr;
+   |         --------------   ^^^^^^^^^^^^^ expected `HashMap<u32, CuckooEntry>`, found `HashMap<u32, &CuckooEntry>`
+   |         |
+   |         expected due to the type of this binding
+   |
+   = note: expected struct `HashMap<_, CuckooEntry>`
+              found struct `HashMap<_, &CuckooEntry>`
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:95:27
+   |
+90 |                 new_second_arr.insert(hash(&key) % self.max_size, entry.clone());
+   |                 --------------                                    ------------- this argument has type `&CuckooEntry`...
+   |                 |
+   |                 ... which causes `new_second_arr` to have type `HashMap<u32, &CuckooEntry>`
+...
+95 |         self.second_arr = new_second_arr;
+   |         ---------------   ^^^^^^^^^^^^^^ expected `HashMap<u32, CuckooEntry>`, found `HashMap<u32, &CuckooEntry>`
+   |         |
+   |         expected due to the type of this binding
+   |
+   = note: expected struct `HashMap<_, CuckooEntry>`
+              found struct `HashMap<_, &CuckooEntry>`
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:102:32
+    |
+102 |         &self.first_arr[&(hash(key) % self.max_size)]
+    |                           ---- ^^^ expected `String`, found `&str`
+    |                           |
+    |                           arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/hash.rs:14:8
+    |
+ 14 | pub fn hash(key: Key) -> Hash {
+    |        ^^^^ --------
+help: try using a conversion method
+    |
+102 |         &self.first_arr[&(hash(key.to_string()) % self.max_size)]
+    |                                   ++++++++++++
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:105:33
+    |
+105 |         &self.second_arr[&(hash(key) % self.max_size)]
+    |                            ---- ^^^ expected `String`, found `&str`
+    |                            |
+    |                            arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/hash.rs:14:8
+    |
+ 14 | pub fn hash(key: Key) -> Hash {
+    |        ^^^^ --------
+help: try using a conversion method
+    |
+105 |         &self.second_arr[&(hash(key.to_string()) % self.max_size)]
+    |                                    ++++++++++++
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:121:16
+    |
+121 |         *key = swap_key;
+    |         ----   ^^^^^^^^ expected `&str`, found `String`
+    |         |
+    |         expected due to the type of this binding
+    |
+help: consider borrowing here
+    |
+121 |         *key = &swap_key;
+    |                +
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:122:17
+    |
+122 |         *data = swap_data;
+    |         -----   ^^^^^^^^^ expected `&str`, found `String`
+    |         |
+    |         expected due to the type of this binding
+    |
+help: consider borrowing here
+    |
+122 |         *data = &swap_data;
+    |                 +
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:24:23
+     |
+  24 |             arr: vec![OpenEntry { key: None, data: None }; initial_size],
+     |                  -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                  |    |
+     |                  |    the trait `Clone` is not implemented for `OpenEntry`
+     |                  required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct OpenEntry {
+     |
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:27:55
+   |
+27 |         table.logger.insert_log(LogType::OpenHash, 5, format!("Creating a new table with max size = {}", initial_size));
+   |                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:31:22
+   |
+31 |         let h = hash(key) % self.max_size;
+   |                 ---- ^^^ expected `String`, found `&str`
+   |                 |
+   |                 arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/hash.rs:14:8
+   |
+14 | pub fn hash(key: Key) -> Hash {
+   |        ^^^^ --------
+help: try using a conversion method
+   |
+31 |         let h = hash(key.to_string()) % self.max_size;
+   |                         ++++++++++++
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:31:29
+   |
+31 |         let h = hash(key) % self.max_size;
+   |                             ^^^^^^^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `usize`
+  --> src/openhash.rs:31:27
+   |
+31 |         let h = hash(key) % self.max_size;
+   |                           ^ no implementation for `u32 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u32`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u32` implements `Rem<u32>`
+             `&u32` implements `Rem`
+             `u32` implements `Rem<&u32>`
+             `u32` implements `Rem<NonZero<u32>>`
+             `u32` implements `Rem`
+
+error[E0277]: the type `[OpenEntry]` cannot be indexed by `u32`
+   --> src/openhash.rs:32:21
+    |
+ 32 |         if self.arr[h].key.is_none() {
+    |                     ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[OpenEntry]>` is not implemented for `u32`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `Vec<OpenEntry>` to implement `Index<u32>`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:33:13
+   |
+30 |     fn query(&self, key: &str) -> usize {
+   |                                   ----- expected `usize` because of return type
+...
+33 |             h
+   |             ^ expected `usize`, found `u32`
+   |
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+   |
+33 |             h.try_into().unwrap()
+   |              ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:37:31
+   |
+37 |                 i = (i + 1) % self.max_size;
+   |                               ^^^^^^^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `usize`
+  --> src/openhash.rs:37:29
+   |
+37 |                 i = (i + 1) % self.max_size;
+   |                             ^ no implementation for `u32 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u32`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u32` implements `Rem<u32>`
+             `&u32` implements `Rem`
+             `u32` implements `Rem<&u32>`
+             `u32` implements `Rem<NonZero<u32>>`
+             `u32` implements `Rem`
+
+error[E0277]: the type `[OpenEntry]` cannot be indexed by `u32`
+   --> src/openhash.rs:38:29
+    |
+ 38 |                 if self.arr[i].key.is_none() {
+    |                             ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[OpenEntry]>` is not implemented for `u32`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `Vec<OpenEntry>` to implement `Index<u32>`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:42:13
+   |
+30 |     fn query(&self, key: &str) -> usize {
+   |                                   ----- expected `usize` because of return type
+...
+42 |             i
+   |             ^ expected `usize`, found `u32`
+   |
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+   |
+42 |             i.try_into().unwrap()
+   |              ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:56:16
+   |
+56 |         if let Some(entry) = &self.arr[self.query(key)] {
+   |                ^^^^^^^^^^^   -------------------------- this expression has type `&OpenEntry`
+   |                |
+   |                expected `OpenEntry`, found `Option<_>`
+   |
+   = note: expected struct `OpenEntry`
+                found enum `Option<_>`
+
+error[E0599]: the method `resize` exists for struct `Vec<OpenEntry>`, but its trait bounds were not satisfied
+  --> src/openhash.rs:69:18
+   |
+ 9 | pub struct OpenEntry {
+   | -------------------- doesn't satisfy `OpenEntry: Clone`
+...
+69 |         self.arr.resize(self.max_size, OpenEntry { key: None, data: None });
+   |                  ^^^^^^
+   |
+   = note: the following trait bounds were not satisfied:
+           `OpenEntry: Clone`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+   |
+ 9 + #[derive(Clone)]
+10 | pub struct OpenEntry {
+   |
+
+error[E0308]: mismatched types
+  --> src/log.rs:25:44
+   |
+25 |         logger.insert_log(LogType::Log, 0, format!("Logger initialized"));
+   |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+Some errors have detailed explanations: E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Graph_recogniser` (lib test) due to 27 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib) due to 27 previous errors

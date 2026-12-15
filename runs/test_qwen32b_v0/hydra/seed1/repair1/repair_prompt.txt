@@ -1,0 +1,151 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: argument never used
+   --> src/hydra.rs:219:17
+    |
+210 |                 "{}{}{} {}➔{}  {}{}{}",
+    |                 ---------------------- formatting specifier missing
+...
+219 |                 COLOR_OFF
+    |                 ^^^^^^^^^ argument never used
+
+
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:146:9
+    |
+146 |     use termion::raw::IntoRawMode;
+    |         ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+
+error[E0432]: unresolved import `termion`
+   --> src/hydra.rs:162:9
+    |
+162 |     use termion::terminal_size;
+    |         ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:150:26
+    |
+150 |     write!(stdout, "{}", termion::cursor::Hide).unwrap();
+    |                          ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:156:26
+    |
+156 |     write!(stdout, "{}", termion::cursor::Show).unwrap();
+    |                          ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+
+error[E0425]: cannot find value `EXIT_FAILURE` in this scope
+  --> src/hydra.rs:43:28
+   |
+43 |         std::process::exit(EXIT_FAILURE);
+   |                            ^^^^^^^^^^^^ not found in this scope
+
+
+error[E0277]: the trait bound `hydra::Command: Clone` is not satisfied
+    --> src/hydra.rs:89:57
+     |
+  89 |             let mut child = find_command_mut(tree, key).cloned().unwrap_or_else(|| {
+     |                                                         ^^^^^^ unsatisfied trait bound
+     |
+help: the trait `Clone` is not implemented for `hydra::Command`
+    --> src/hydra.rs:12:1
+     |
+  12 | pub struct Command {
+     | ^^^^^^^^^^^^^^^^^^
+note: required by a bound in `Option::<&mut T>::cloned`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2212:12
+     |
+2170 | impl<T> Option<&mut T> {
+...
+2210 |     pub fn cloned(self) -> Option<T>
+2211 |     where
+2212 |         T: Clone,
+     |            ^^^^^ required by this bound in `Option::<&mut T>::cloned`
+
+
+error[E0599]: no method named `clone` found for struct `hydra::Command` in the current scope
+  --> src/hydra.rs:91:49
+   |
+12 | pub struct Command {
+   | ------------------ method `clone` not found for this struct
+...
+91 |                 command_add_child(tree, new_cmd.clone());
+   |                                                 ^^^^^ method not found in `hydra::Command`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following trait defines an item `clone`, perhaps you need to implement it:
+           candidate #1: `Clone`
+
+
+error[E0599]: `&mut Box<hydra::Command>` is not an iterator
+   --> src/hydra.rs:126:37
+    |
+ 12 |   pub struct Command {
+    |   ------------------ doesn't satisfy `hydra::Command: Iterator`
+...
+126 |           new_child.next = last_child.take();
+    |                                       ^^^^
+    |                                       |
+    |                                       this is an associated function, not a method
+    |                                       `&mut Box<hydra::Command>` is not an iterator
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<hydra::Command>: Iterator`
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+    = note: the following trait bounds were not satisfied:
+            `Box<hydra::Command>: Iterator`
+            which is required by `&mut Box<hydra::Command>: Iterator`
+            `&mut Box<hydra::Command>: Iterator`
+            which is required by `&mut &mut Box<hydra::Command>: Iterator`
+            `hydra::Command: Iterator`
+            which is required by `Box<hydra::Command>: Iterator`
+            `hydra::Command: Iterator`
+            which is required by `&mut hydra::Command: Iterator`
+note: the trait `Iterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `take`, perhaps you need to implement one of them:
+            candidate #1: `std::io::Read`
+    = note: the trait `Iterator` defines an item `take`, but is explicitly unimplemented
+help: use associated function syntax instead
+    |
+126 -         new_child.next = last_child.take();
+126 +         new_child.next = Box::<hydra::Command>::take(last_child);
+    |
+
+
+error[E0599]: no method named `into_raw_mode` found for struct `Stdout` in the current scope
+   --> src/hydra.rs:149:35
+    |
+149 |     let mut stdout = io::stdout().into_raw_mode().unwrap();
+    |                                   ^^^^^^^^^^^^^ method not found in `Stdout`
+
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hy
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

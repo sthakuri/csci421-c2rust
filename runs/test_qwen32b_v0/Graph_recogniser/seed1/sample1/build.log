@@ -1,0 +1,434 @@
+kooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `Vec<CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+  9 + #[derive(Clone)]
+ 10 | pub struct CuckooEntry {
+    |
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:47:55
+   |
+47 |             logger.insert_log(LogType::CuckooHash, 4, "Table fillness is above the load factor and it needs to be resized.");
+   |                    ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                    |
+   |                    arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.rs:35:12
+   |
+35 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments) {
+   |            ^^^^^^^^^^                                         ----------------------
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:71:59
+   |
+71 |                 logger.insert_log(LogType::CuckooHash, 5, "A cycle has been detected and the table needs to be recreated.");
+   |                        ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                        |
+   |                        arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.rs:35:12
+   |
+35 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments) {
+   |            ^^^^^^^^^^                                         ----------------------
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:86:59
+   |
+86 |                 logger.insert_log(LogType::CuckooHash, 5, "A cycle has been detected and the table needs to be recreated.");
+   |                        ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                        |
+   |                        arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.rs:35:12
+   |
+35 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments) {
+   |            ^^^^^^^^^^                                         ----------------------
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:107:51
+    |
+107 |         logger.insert_log(LogType::CuckooHash, 2, "The key is not found in the first array.");
+    |                ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+    |                |
+    |                arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/log.rs:35:12
+    |
+ 35 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments) {
+    |            ^^^^^^^^^^                                         ----------------------
+
+error[E0599]: the method `clone` exists for struct `Vec<CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:129:40
+    |
+  9 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+129 |           let old_first = self.first_arr.clone();
+    |                                          ^^^^^ method cannot be called on `Vec<CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `Vec<CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+  9 + #[derive(Clone)]
+ 10 | pub struct CuckooEntry {
+    |
+
+error[E0599]: the method `clone` exists for struct `Vec<CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:130:42
+    |
+  9 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+130 |           let old_second = self.second_arr.clone();
+    |                                            ^^^^^ method cannot be called on `Vec<CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `Vec<CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+  9 + #[derive(Clone)]
+ 10 | pub struct CuckooEntry {
+    |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:133:31
+     |
+ 133 |         self.first_arr = vec![CuckooEntry { key: None, data: None, marker: 0 }; new_size as usize];
+     |                          -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |                          |    |
+     |                          |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                          required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:134:32
+     |
+ 134 |         self.second_arr = vec![CuckooEntry { key: None, data: None, marker: 0 }; new_size as usize];
+     |                           -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |                           |    |
+     |                           |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                           required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:178:55
+    |
+178 |             logger.insert_log(LogType::CuckooHash, 0, "...success.");
+    |                    ----------                         ^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+    |                    |
+    |                    arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/log.rs:35:12
+    |
+ 35 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments) {
+    |            ^^^^^^^^^^                                         ----------------------
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:184:55
+    |
+184 |             logger.insert_log(LogType::CuckooHash, 0, "...failure.");
+    |                    ----------                         ^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+    |                    |
+    |                    arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/log.rs:35:12
+    |
+ 35 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments) {
+    |            ^^^^^^^^^^                                         ----------------------
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:27:24
+     |
+  27 |         let arr = vec![OpenEntry { key: None, data: None }; initial_size];
+     |                   -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                   |    |
+     |                   |    the trait `Clone` is not implemented for `OpenEntry`
+     |                   required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct OpenEntry {
+     |
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:41:107
+   |
+41 |             logger.insert_log(LogType::OpenHash, 0, format_args!("Trying a cell with hash = {}({}).", h % self.max_size, h));
+   |                                                                                                           ^^^^^^^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `usize`
+  --> src/openhash.rs:41:105
+   |
+41 |             logger.insert_log(LogType::OpenHash, 0, format_args!("Trying a cell with hash = {}({}).", h % self.max_size, h));
+   |                                                                                                         ^ no implementation for `u32 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u32`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u32` implements `Rem<u32>`
+             `&u32` implements `Rem`
+             `u32` implements `Rem<&u32>`
+             `u32` implements `Rem<NonZero<u32>>`
+             `u32` implements `Rem`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:42:39
+   |
+42 |             let entry = &self.arr[h % self.max_size];
+   |                                       ^^^^^^^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `usize`
+  --> src/openhash.rs:42:37
+   |
+42 |             let entry = &self.arr[h % self.max_size];
+   |                                     ^ no implementation for `u32 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u32`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u32` implements `Rem<u32>`
+             `&u32` implements `Rem`
+             `u32` implements `Rem<&u32>`
+             `u32` implements `Rem<NonZero<u32>>`
+             `u32` implements `Rem`
+
+error[E0277]: the type `[OpenEntry]` cannot be indexed by `u32`
+   --> src/openhash.rs:42:35
+    |
+ 42 |             let entry = &self.arr[h % self.max_size];
+    |                                   ^^^^^^^^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[OpenEntry]>` is not implemented for `u32`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `Vec<OpenEntry>` to implement `Index<u32>`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:46:65
+   |
+46 |                         logger.insert_log(LogType::OpenHash, 0, "The cell is empty!");
+   |                                ----------                       ^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                                |
+   |                                arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.rs:35:12
+   |
+35 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments) {
+   |            ^^^^^^^^^^                                         ----------------------
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:47:36
+   |
+47 |                         return h % self.max_size;
+   |                                    ^^^^^^^^^^^^^ expected `u32`, found `usize`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:47:32
+   |
+35 |     fn query(&self, logger: Arc<Logger>, key: &str) -> usize {
+   |                                                        ----- expected `usize` because of return type
+...
+47 |                         return h % self.max_size;
+   |                                ^^^^^^^^^^^^^^^^^ expected `usize`, found `u32`
+   |
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+   |
+47 |                         return (h % self.max_size).try_into().unwrap();
+   |                                +                 +++++++++++++++++++++
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `usize`
+  --> src/openhash.rs:47:34
+   |
+47 |                         return h % self.max_size;
+   |                                  ^ no implementation for `u32 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u32`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u32` implements `Rem<u32>`
+             `&u32` implements `Rem`
+             `u32` implements `Rem<&u32>`
+             `u32` implements `Rem<NonZero<u32>>`
+             `u32` implements `Rem`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:53:61
+   |
+53 |                     logger.insert_log(LogType::OpenHash, 0, "The cell is empty!");
+   |                            ----------                       ^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                            |
+   |                            arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.rs:35:12
+   |
+35 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments) {
+   |            ^^^^^^^^^^                                         ----------------------
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:54:32
+   |
+54 |                     return h % self.max_size;
+   |                                ^^^^^^^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `usize`
+  --> src/openhash.rs:54:30
+   |
+54 |                     return h % self.max_size;
+   |                              ^ no implementation for `u32 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u32`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u32` implements `Rem<u32>`
+             `&u32` implements `Rem`
+             `u32` implements `Rem<&u32>`
+             `u32` implements `Rem<NonZero<u32>>`
+             `u32` implements `Rem`
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:73:65
+     |
+  73 |             let old_arr = std::mem::replace(&mut self.arr, vec![OpenEntry { key: None, data: None }; self.max_size]);
+     |                                                            -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^----------------
+     |                                                            |    |
+     |                                                            |    the trait `Clone` is not implemented for `OpenEntry`
+     |                                                            required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct OpenEntry {
+     |
+
+error[E0599]: no method named `clone` found for struct `OpenEntry` in the current scope
+  --> src/openhash.rs:78:48
+   |
+10 | pub struct OpenEntry {
+   | -------------------- method `clone` not found for this struct
+...
+78 |                     self.arr[pos] = old_arr[h].clone();
+   |                                                ^^^^^ method not found in `OpenEntry`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following trait defines an item `clone`, perhaps you need to implement it:
+           candidate #1: `Clone`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:153:17
+    |
+152 |     fn get_first_entry(&self, logger: Arc<Logger>, key: &str) -> &mut CuckooEntry {
+    |                                                    ---  - let's call the lifetime of this reference `'1`
+    |                                                    |
+    |                                                    `key` is only valid in the method body
+153 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0596]: cannot borrow `self.first_arr` as mutable, as it is behind a `&` reference
+   --> src/cuckoohash.rs:157:24
+    |
+157 |         let ret = &mut self.first_arr[hh as usize];
+    |                        ^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+152 |     fn get_first_entry(&mut self, logger: Arc<Logger>, key: &str) -> &mut CuckooEntry {
+    |                         +++
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:164:17
+    |
+163 |     fn get_second_entry(&self, logger: Arc<Logger>, key: &str) -> &mut CuckooEntry {
+    |                                                     ---  - let's call the lifetime of this reference `'1`
+    |                                                     |
+    |                                                     `key` is only valid in the method body
+164 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0596]: cannot borrow `self.second_arr` as mutable, as it is behind a `&` reference
+   --> src/cuckoohash.rs:168:24
+    |
+168 |         let ret = &mut self.second_arr[hh as usize];
+    |                        ^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+163 |     fn get_second_entry(&mut self, logger: Arc<Logger>, key: &str) -> &mut CuckooEntry {
+    |                          +++
+
+Some errors have detailed explanations: E0277, E0308, E0521, E0596, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Graph_recogniser` (lib test) due to 44 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib) due to 44 previous errors

@@ -1,0 +1,25 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen32b_v0/proj/amp_s0_c1/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/amp_s0_c1)
+error[E0061]: this function takes 4 arguments but 3 arguments were supplied
+   --> src/amp.rs:100:9
+    |
+100 |         Amp::write_u32_be(&mut buf, pos, arg_len);
+    |         ^^^^^^^^^^^^^^^^^ -------- argument #1 of type `&Amp` is missing
+    |
+note: method defined here
+   --> src/amp.rs:62:8
+    |
+ 62 |     fn write_u32_be(&self, buf: &mut [u8], pos: usize, n: u32) {
+    |        ^^^^^^^^^^^^ -----
+help: provide the argument
+    |
+100 |         Amp::write_u32_be(/* &Amp */, &mut buf, pos, arg_len);
+    |                           +++++++++++
+
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `amp` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (lib) due to 1 previous error

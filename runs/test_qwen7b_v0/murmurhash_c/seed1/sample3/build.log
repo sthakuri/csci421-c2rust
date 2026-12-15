@@ -1,0 +1,41 @@
+   Compiling murmurhash-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/murmurhash_c_s1_c3)
+error[E0599]: no method named `wrapping_xor` found for type `u32` in the current scope
+  --> src/murmurhash.rs:54:11
+   |
+54 |     h = h.wrapping_xor(h.rotate_right(16));
+   |           ^^^^^^^^^^^^
+   |
+help: there is a method `wrapping_pow` with a similar name
+   |
+54 -     h = h.wrapping_xor(h.rotate_right(16));
+54 +     h = h.wrapping_pow(h.rotate_right(16));
+   |
+
+error[E0599]: no method named `wrapping_xor` found for type `u32` in the current scope
+  --> src/murmurhash.rs:56:11
+   |
+56 |     h = h.wrapping_xor(h.rotate_right(13));
+   |           ^^^^^^^^^^^^
+   |
+help: there is a method `wrapping_pow` with a similar name
+   |
+56 -     h = h.wrapping_xor(h.rotate_right(13));
+56 +     h = h.wrapping_pow(h.rotate_right(13));
+   |
+
+error[E0599]: no method named `wrapping_xor` found for type `u32` in the current scope
+  --> src/murmurhash.rs:58:11
+   |
+58 |     h = h.wrapping_xor(h.rotate_right(16));
+   |           ^^^^^^^^^^^^
+   |
+help: there is a method `wrapping_pow` with a similar name
+   |
+58 -     h = h.wrapping_xor(h.rotate_right(16));
+58 +     h = h.wrapping_pow(h.rotate_right(16));
+   |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `murmurhash-c` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `murmurhash-c` (lib test) due to 3 previous errors

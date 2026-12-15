@@ -1,0 +1,46 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hydra_s0_r3)
+error: prefix `let` is unknown
+ --> src/hydra.rs:2:6
+  |
+2 | Now, let's fix the issues in the `src/hydra.rs` file:
+  |      ^^^ unknown prefix
+  |
+  = note: prefixed identifiers and literals are reserved since Rust 2021
+help: consider inserting whitespace here
+  |
+2 | Now, let 's fix the issues in the `src/hydra.rs` file:
+  |         +
+
+error: unknown start of token: `
+ --> src/hydra.rs:2:34
+  |
+2 | Now, let's fix the issues in the `src/hydra.rs` file:
+  |                                  ^
+  |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+  |
+2 - Now, let's fix the issues in the `src/hydra.rs` file:
+2 + Now, let's fix the issues in the 'src/hydra.rs` file:
+  |
+
+error: unknown start of token: `
+ --> src/hydra.rs:2:47
+  |
+2 | Now, let's fix the issues in the `src/hydra.rs` file:
+  |                                               ^
+  |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+  |
+2 - Now, let's fix the issues in the `src/hydra.rs` file:
+2 + Now, let's fix the issues in the `src/hydra.rs' file:
+  |
+
+error: expected one of `!` or `[`, found `#`
+ --> src/hydra.rs:1:2
+  |
+1 | ### FILE: src/hydra.rs
+  |  ^ expected one of `!` or `[`
+
+error: could not compile `hydra` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 4 previous errors

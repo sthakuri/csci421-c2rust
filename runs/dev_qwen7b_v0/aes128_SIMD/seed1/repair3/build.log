@@ -1,0 +1,239 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/aes128_SIMD_s1_r3)
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:27:24
+   |
+27 |             temp[0] ^= RCON[i / NK];
+   |                        ^^^^ not found in this scope
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:28:24
+   |
+28 |             temp[1] ^= RCON[i / NK];
+   |                        ^^^^ not found in this scope
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:29:24
+   |
+29 |             temp[2] ^= RCON[i / NK];
+   |                        ^^^^ not found in this scope
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:30:24
+   |
+30 |             temp[3] ^= RCON[i / NK];
+   |                        ^^^^ not found in this scope
+
+error[E0425]: cannot find value `BASE64_TABLE` in this scope
+  --> src/cipher_utils.rs:20:21
+   |
+20 |             *byte = BASE64_TABLE[*byte as usize];
+   |                     ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this static
+   |
+ 1 + use crate::base64::BASE64_TABLE;
+   |
+
+error[E0425]: cannot find value `BASE64_TABLE` in this scope
+  --> src/cipher_utils.rs:28:21
+   |
+28 |             *byte = BASE64_TABLE.iter().position(|&v| v == *byte).unwrap() as u8;
+   |                     ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this static
+   |
+ 1 + use crate::base64::BASE64_TABLE;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+ --> src/cipher.rs:8:5
+  |
+8 |     add(&mut state, &w[0..NB * NB]);
+  |     ^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::keys::add;
+  |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:11:9
+   |
+11 |         inv_sub(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:12:9
+   |
+12 |         shift(&mut state);
+   |         ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `columns` in this scope
+  --> src/cipher.rs:13:9
+   |
+13 |         columns(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::matrix::columns;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:14:9
+   |
+14 |         add(&mut state, &w[round * NB * NB..(round + 1) * NB * NB]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:17:5
+   |
+17 |     inv_sub(&mut state);
+   |     ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:18:5
+   |
+18 |     shift(&mut state);
+   |     ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:19:5
+   |
+19 |     add(&mut state, &w[NR * NB * NB..]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:28:5
+   |
+28 |     add(&mut state, &w[NR * NB * NB..]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:31:9
+   |
+31 |         inv_shift(&mut state);
+   |         ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:32:9
+   |
+32 |         inv_sub(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:33:9
+   |
+33 |         add(&mut state, &w[round * NB * NB..(round + 1) * NB * NB]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_columns` in this scope
+  --> src/cipher.rs:34:9
+   |
+34 |         inv_columns(&mut state);
+   |         ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::matrix::inv_columns;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:37:5
+   |
+37 |     inv_shift(&mut state);
+   |     ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:38:5
+   |
+38 |     inv_sub(&mut state);
+   |     ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:39:5
+   |
+39 |     add(&mut state, &w[0..NB * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0384]: cannot assign to immutable argument `second`
+  --> src/cipher_utils.rs:12:9
+   |
+12 |         second >>= 1;
+   |         ^^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+ 4 | pub fn g_mult(first: u8, mut second: u8) -> u8 {
+   |                          +++
+
+Some errors have detailed explanations: E0384, E0425.
+For more information about an error, try `rustc --explain E0384`.
+error: could not compile `aes128_SIMD` (lib) due to 23 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 23 previous errors

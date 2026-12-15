@@ -1,0 +1,72 @@
+   Compiling btree_map v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/btree_map_s1_r3)
+error[E0507]: cannot move out of an `Arc`
+   --> src/btree.rs:145:97
+    |
+145 | ...else(|| Arc::new(RwLock::new(Node::new_node(Vec::new(), 0, Vec::new(), 0).into_inner().unwrap())));
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ------------ value moved due to this method call
+    |                                 |
+    |                                 move occurs because value has type `std::sync::RwLock<Node>`, which does not implement the `Copy` trait
+    |
+note: `std::sync::RwLock::<T>::into_inner` takes ownership of the receiver `self`, which moves value
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sync/poison/rwlock.rs:645:23
+    |
+645 |     pub fn into_inner(self) -> LockResult<T>
+    |                       ^^^^
+
+error[E0507]: cannot move out of an `Arc`
+   --> src/btree.rs:147:96
+    |
+147 | ...else(|| Arc::new(RwLock::new(Node::new_node(Vec::new(), 0, Vec::new(), 0).into_inner().unwrap())));
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ------------ value moved due to this method call
+    |                                 |
+    |                                 move occurs because value has type `std::sync::RwLock<Node>`, which does not implement the `Copy` trait
+    |
+note: `std::sync::RwLock::<T>::into_inner` takes ownership of the receiver `self`, which moves value
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sync/poison/rwlock.rs:645:23
+    |
+645 |     pub fn into_inner(self) -> LockResult<T>
+    |                       ^^^^
+
+error[E0506]: cannot assign to `temp` because it is borrowed
+    --> src/btree.rs:154:25
+     |
+ 153 |                     while let Some(left_child) = temp.read().unwrap().child_left.as_ref() {
+     |                                                  --------------------
+     |                                                  |
+     |                                                  `temp` is borrowed here
+     |                                                  a temporary with access to the borrow is created here ...
+ 154 |                         temp = left_child.clone();
+     |                         ^^^^ `temp` is assigned to here but it was already borrowed
+ 155 |                     }
+     |                     - ... and the borrow might be used here, when that temporary is dropped and runs the `Drop` code for type `std::sync::RwLockReadGuard`
+     |
+     = note: borrow occurs due to deref coercion to `std::sync::RwLock<Node>`
+note: deref defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:2566:5
+     |
+2566 |     type Target = T;
+     |     ^^^^^^^^^^^
+help: consider adding semicolon after the expression so its temporaries are dropped sooner, before the local variables declared by the block are dropped
+     |
+ 155 |                     };
+     |                      +
+
+error[E0505]: cannot move out of `root` because it is borrowed
+   --> src/btree.rs:168:9
+    |
+131 |     pub fn delete_node(root: Arc<RwLock<Node>>, key_hash: u32, key: Vec<u8>, key_len: usize) -> Arc<RwLock<Node>> {
+    |                        ---- binding `root` declared here
+132 |         let key_len = min_size(BTREE_KEY_SIZE, key_len);
+133 |         let mut root_write = root.write().unwrap();
+    |                              ---- borrow of `root` occurs here
+...
+168 |         root
+    |         ^^^^ move out of `root` occurs here
+169 |     }
+    |     - borrow might be used here, when `root_write` is dropped and runs the `Drop` code for type `std::sync::RwLockWriteGuard`
+
+Some errors have detailed explanations: E0505, E0506, E0507.
+For more information about an error, try `rustc --explain E0505`.
+error: could not compile `btree_map` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `btree_map` (lib test) due to 4 previous errors

@@ -1,0 +1,309 @@
+   Compiling Graph_recogniser v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Graph_recogniser_s0_c1)
+error[E0106]: missing lifetime specifier
+ --> src/hash.rs:2:16
+  |
+2 | pub type Key = &str;
+  |                ^ expected named lifetime parameter
+  |
+help: consider introducing a named lifetime parameter
+  |
+2 | pub type Key<'a> = &'a str;
+  |             ++++    ++
+
+error[E0106]: missing lifetime specifier
+ --> src/hash.rs:4:17
+  |
+4 | pub type Data = &str;
+  |                 ^ expected named lifetime parameter
+  |
+help: consider introducing a named lifetime parameter
+  |
+4 | pub type Data<'a> = &'a str;
+  |              ++++    ++
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:27:29
+     |
+  27 |             first_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; initial_size],
+     |                        -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                        required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:28:30
+     |
+  28 |             second_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; initial_size],
+     |                         -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                         |    |
+     |                         |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                         required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:47:13
+   |
+46 |         match self.get_first_entry(key) {
+   |               ------------------------- this expression has type `&mut CuckooEntry`
+47 |             Some(entry) if entry.key.is_some() && entry.key.as_ref().unwrap() == key => Some(entry.data.as_ref().unwrap()),
+   |             ^^^^^^^^^^^ expected `CuckooEntry`, found `Option<_>`
+   |
+   = note: expected struct `CuckooEntry`
+                found enum `Option<_>`
+
+error[E0599]: `&mut CuckooEntry` is not an iterator
+  --> src/cuckoohash.rs:48:45
+   |
+ 9 | pub struct CuckooEntry {
+   | ---------------------- doesn't satisfy `CuckooEntry: Iterator`
+...
+48 |             _ => self.get_second_entry(key).filter(|entry| entry.key.is_some() && entry.key.as_ref().unwrap() == key).map(|entry| en...
+   |                                             ^^^^^^ `&mut CuckooEntry` is not an iterator
+   |
+   = note: the following trait bounds were not satisfied:
+           `CuckooEntry: Iterator`
+           which is required by `&mut CuckooEntry: Iterator`
+           `&mut CuckooEntry: Iterator`
+           which is required by `&mut &mut CuckooEntry: Iterator`
+note: the trait `Iterator` must be implemented
+  --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+   |
+42 | pub const trait Iterator {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Iterator` defines an item `filter`, but is explicitly unimplemented
+
+error[E0599]: the method `resize` exists for struct `Vec<CuckooEntry>`, but its trait bounds were not satisfied
+  --> src/cuckoohash.rs:63:24
+   |
+ 9 | pub struct CuckooEntry {
+   | ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+63 |         self.first_arr.resize(new_size as usize, CuckooEntry { key: None, data: None, marker: 0 });
+   |                        ^^^^^^
+   |
+   = note: the following trait bounds were not satisfied:
+           `CuckooEntry: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+   |
+ 9 + #[derive(Clone)]
+10 | pub struct CuckooEntry {
+   |
+
+error[E0599]: the method `resize` exists for struct `Vec<CuckooEntry>`, but its trait bounds were not satisfied
+  --> src/cuckoohash.rs:64:25
+   |
+ 9 | pub struct CuckooEntry {
+   | ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+64 |         self.second_arr.resize(new_size as usize, CuckooEntry { key: None, data: None, marker: 0 });
+   |                         ^^^^^^
+   |
+   = note: the following trait bounds were not satisfied:
+           `CuckooEntry: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+   |
+ 9 + #[derive(Clone)]
+10 | pub struct CuckooEntry {
+   |
+
+error[E0599]: `&mut String` is not an iterator
+   --> src/cuckoohash.rs:98:30
+    |
+ 98 |         entry.key = Some(key.take());
+    |                              ^^^^ `&mut String` is not an iterator
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:353:1
+    |
+353 | pub struct String {
+    | ----------------- doesn't satisfy `String: Iterator`
+    |
+    = note: the following trait bounds were not satisfied:
+            `String: Iterator`
+            which is required by `&mut String: Iterator`
+            `&mut String: Iterator`
+            which is required by `&mut &mut String: Iterator`
+            `str: Iterator`
+            which is required by `&mut str: Iterator`
+
+error[E0599]: `&mut String` is not an iterator
+   --> src/cuckoohash.rs:99:32
+    |
+ 99 |         entry.data = Some(data.take());
+    |                                ^^^^ `&mut String` is not an iterator
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:353:1
+    |
+353 | pub struct String {
+    | ----------------- doesn't satisfy `String: Iterator`
+    |
+    = note: the following trait bounds were not satisfied:
+            `String: Iterator`
+            which is required by `&mut String: Iterator`
+            `&mut String: Iterator`
+            which is required by `&mut &mut String: Iterator`
+            `str: Iterator`
+            which is required by `&mut str: Iterator`
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:23:23
+     |
+  23 |             arr: vec![OpenEntry { key: None, data: None }; initial_size],
+     |                  -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                  |    |
+     |                  |    the trait `Clone` is not implemented for `OpenEntry`
+     |                  required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct OpenEntry {
+     |
+
+error[E0277]: can't compare `&String` with `str`
+  --> src/openhash.rs:48:61
+   |
+48 |         self.arr[self.query(key)].key.as_ref().filter(|k| k == key).and_then(|_| self.arr[self.query(key)].data.as_ref())
+   |                                                             ^^ no implementation for `&String == str`
+   |
+   = help: the trait `PartialEq<str>` is not implemented for `&String`
+   = note: required for `&&String` to implement `PartialEq<&str>`
+help: consider dereferencing here
+   |
+48 |         self.arr[self.query(key)].key.as_ref().filter(|k| *k == key).and_then(|_| self.arr[self.query(key)].data.as_ref())
+   |                                                           +
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:55:65
+     |
+  55 |         let mut old_arr = std::mem::replace(&mut self.arr, vec![OpenEntry { key: None, data: None }; new_size]);
+     |                                                            -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-----------
+     |                                                            |    |
+     |                                                            |    the trait `Clone` is not implemented for `OpenEntry`
+     |                                                            required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct OpenEntry {
+     |
+
+error[E0308]: mismatched types
+   --> src/log.rs:22:18
+    |
+ 22 |           Arc::new(RwLock::new(Logger {
+    |  _________--------_^
+    | |         |
+    | |         arguments to this function are incorrect
+ 23 | |             log_info_table: RwLock::new(HashMap::from([
+ 24 | |                 (LogType::Log, LogInfo { priority: 0, prefix: "log log:\t", suffix: "\n"}),
+ 25 | |                 (LogType::UnitTest, LogInfo { priority: 0, prefix: "unit testing:\t", suffix: "\n"}),
+...   |
+ 28 | |             ])),
+ 29 | |         }))
+    | |__________^ expected `Logger`, found `RwLock<Logger>`
+    |
+    = note: expected struct `Logger`
+               found struct `std::sync::RwLock<Logger>`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:444:12
+    |
+444 |     pub fn new(data: T) -> Arc<T> {
+    |            ^^^
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+  --> src/cuckoohash.rs:39:13
+   |
+39 |         if !self.try_to_store(&key_clone, &data_clone, &mut self.get_first_entry(&key_clone)) {
+   |             ^^^^^------------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |             |    |                                          |
+   |             |    |                                          immutable borrow occurs here
+   |             |    immutable borrow later used by call
+   |             mutable borrow occurs here
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+  --> src/cuckoohash.rs:40:13
+   |
+40 |             self.try_to_store(&key_clone, &data_clone, &mut self.get_second_entry(&key_clone));
+   |             ^^^^^------------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |             |    |                                          |
+   |             |    |                                          immutable borrow occurs here
+   |             |    immutable borrow later used by call
+   |             mutable borrow occurs here
+
+error[E0502]: cannot borrow `*self` as immutable because it is also borrowed as mutable
+  --> src/openhash.rs:39:22
+   |
+39 |             self.arr[self.query(&key)] = OpenEntry { key: Some(key_clone), data: Some(data_clone) };
+   |             ---------^^^^-------------
+   |             |       ||
+   |             |       |immutable borrow occurs here
+   |             |       mutable borrow later used here
+   |             mutable borrow occurs here
+   |
+help: try adding a local storing this...
+  --> src/openhash.rs:39:22
+   |
+39 |             self.arr[self.query(&key)] = OpenEntry { key: Some(key_clone), data: Some(data_clone) };
+   |                      ^^^^^^^^^^^^^^^^
+help: ...and then using that local here
+  --> src/openhash.rs:39:21
+   |
+39 |             self.arr[self.query(&key)] = OpenEntry { key: Some(key_clone), data: Some(data_clone) };
+   |                     ^^^^^^^^^^^^^^^^^^
+
+error[E0507]: cannot move out of index of `HashMap<LogType, LogInfo>`
+  --> src/log.rs:34:28
+   |
+34 |             let log_info = log_info_table[&log_type];
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^ move occurs because value has type `LogInfo`, which does not implement the `Copy` trait
+   |
+note: if `LogInfo` implemented `Clone`, you could clone the value
+  --> src/log.rs:12:1
+   |
+12 | pub struct LogInfo {
+   | ^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+34 |             let log_info = log_info_table[&log_type];
+   |                            ------------------------- you could clone this value
+help: consider borrowing here
+   |
+34 |             let log_info = &log_info_table[&log_type];
+   |                            +
+
+Some errors have detailed explanations: E0106, E0277, E0308, E0502, E0507, E0599.
+For more information about an error, try `rustc --explain E0106`.
+error: could not compile `Graph_recogniser` (lib) due to 18 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib test) due to 18 previous errors

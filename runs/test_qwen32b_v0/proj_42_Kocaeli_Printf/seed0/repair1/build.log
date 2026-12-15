@@ -1,0 +1,104 @@
+   Compiling proj_42_Kocaeli_Printf v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/proj_42_Kocaeli_Printf_s0_r1)
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:19:18
+   |
+19 |         arr[i] = DECIMAL.chars().nth((n % 10) as usize).unwrap();
+   |         ------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected integer, found `char`
+   |         |
+   |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:24:22
+   |
+24 |         if writechar(c, len) == -1 {
+   |            --------- ^ expected `char`, found integer
+   |            |
+   |            arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/ft_printf.rs:80:8
+   |
+80 | pub fn writechar(c: char, len: &mut i32) -> i32 {
+   |        ^^^^^^^^^ -------
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:82:12
+   |
+82 |     if let Err(_) = print!("{}", c) {
+   |            ^^^^^^   --------------- this expression has type `()`
+   |            |
+   |            expected `()`, found `Result<_, _>`
+   |
+   = note: expected unit type `()`
+                   found enum `Result<_, _>`
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:103:18
+    |
+103 |         arr[i] = HEXALOW.chars().nth((nb % 16) as usize).unwrap();
+    |         ------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected integer, found `char`
+    |         |
+    |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:108:22
+    |
+108 |         if writechar(c, len) == -1 {
+    |            --------- ^ expected `char`, found integer
+    |            |
+    |            arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/ft_printf.rs:80:8
+    |
+ 80 | pub fn writechar(c: char, len: &mut i32) -> i32 {
+    |        ^^^^^^^^^ -------
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:132:18
+    |
+132 |         arr[i] = DECIMAL.chars().nth((n % 10) as usize).unwrap();
+    |         ------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected integer, found `char`
+    |         |
+    |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:137:22
+    |
+137 |         if writechar(c, len) == -1 {
+    |            --------- ^ expected `char`, found integer
+    |            |
+    |            arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/ft_printf.rs:80:8
+    |
+ 80 | pub fn writechar(c: char, len: &mut i32) -> i32 {
+    |        ^^^^^^^^^ -------
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:162:18
+    |
+162 |         arr[i] = hex.chars().nth((n % 16) as usize).unwrap();
+    |         ------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected integer, found `char`
+    |         |
+    |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:167:22
+    |
+167 |         if writechar(c, len) == -1 {
+    |            --------- ^ expected `char`, found integer
+    |            |
+    |            arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/ft_printf.rs:80:8
+    |
+ 80 | pub fn writechar(c: char, len: &mut i32) -> i32 {
+    |        ^^^^^^^^^ -------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `proj_42_Kocaeli_Printf` (lib) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `proj_42_Kocaeli_Printf` (lib test) due to 9 previous errors

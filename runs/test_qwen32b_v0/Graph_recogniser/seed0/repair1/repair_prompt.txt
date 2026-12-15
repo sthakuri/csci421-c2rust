@@ -1,0 +1,190 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: cannot find macro `check` in this scope
+  --> src/cuckoohash.rs:92:9
+   |
+92 |         check!(entry.key.is_some() && entry.key.unwrap() == key);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/cuckoohash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:149:13
+    |
+149 |             check!(entry.key.unwrap() != key);
+    |             ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:3:5
+    |
+  3 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:37:9
+   |
+37 |         check!(key != crate::hash::EMPTY_KEY.unwrap());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:61:9
+   |
+61 |         check!((self.cur_size as f32 / self.max_size as f32) < LOAD_FACTOR + EPS);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:77:9
+   |
+77 |         check!(entry.key.is_none());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:87:9
+   |
+87 |         check!(entry.key.is_some());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error[E0573]: cannot find type `Hash` in this scope
+  --> src/openhash.rs:40:129
+   |
+40 | ...a cell with hash = {}({}).", h % self.max_size as Hash, h).into());
+   |                                                      ^^^^ not found in this scope
+   |
+   = note: a derive macro named `Hash` exists in another namespace
+help: consider importing one of these items instead
+   |
+ 1 + use crate::hash::Hash;
+   |
+ 1 + use std::hash::Hash;
+   |
+
+
+error[E0573]: cannot find type `Hash` in this scope
+  --> src/openhash.rs:41:46
+   |
+41 |             let index = h % self.max_size as Hash;
+   |                                              ^^^^ not found in this scope
+   |
+   = note: a derive macro named `Hash` exists in another namespace
+help: consider importing one of these items instead
+   |
+ 1 + use crate::hash::Hash;
+   |
+ 1 + use std::hash::Hash;
+   |
+
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:33:29
+     |
+  33 |             first_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; max_size as usize],
+     |                        -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                        required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct CuckooEntry {
+     |
+
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:34:30
+     |
+  34 |             second_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; max_size as usize],
+     |                         -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |                         |    |
+     |                         |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                         required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+  10 + #[derive(Clone)]
+  11 | pub struct CuckooEntry {
+     |
+
+
+error[E0599]: the method `clone` exists for struct `Vec<CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:107:40
+    |
+ 10 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+107 |           let old_first = self.first_arr.clone();
+    |                                          ^^^^^ method cannot be called on `Vec<CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `Vec<CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+ 10 + #[derive(Clone)]
+ 11 | pub struct CuckooEntry {
+    |
+
+
+error[E0599]: the method `clone` exists for struct `Vec<CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:108:42
+    |
+ 10 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clon
+... (more errors truncated)
+```
+These files were missing from your answer: check.rs, defs.rs
+
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

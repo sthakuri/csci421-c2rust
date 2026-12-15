@@ -1,0 +1,52 @@
+{
+ "project": "rect_pack_h",
+ "seed": 1,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 3210,
+  "completion_tokens": 1831,
+  "llm_s": 31.2,
+  "build_s": 0.1
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 23101,
+  "completion_tokens": 7352,
+  "llm_s": 117.0,
+  "build_s": 0.4,
+  "rounds_used": 3,
+  "errors_per_round": [
+   7,
+   6,
+   10,
+   10
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 12840,
+  "completion_tokens": 6577,
+  "llm_s": 113.9,
+  "build_s": 0.4,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

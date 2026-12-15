@@ -1,0 +1,17 @@
+   Compiling c_string v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/c_string_s1_r2)
+error[E0599]: no method named `trim_matches` found for struct `Vec<u8>` in the current scope
+   --> src/string_t.rs:109:34
+    |
+109 |         let trimmed = self.bytes.trim_matches(|c| STRING_T_SPACE_CHARS_ARR.contains(*c as char));
+    |                                  ^^^^^^^^^^^^
+    |
+help: there is a method `trim_ascii` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/ascii.rs:320:5
+    |
+320 |     pub const fn trim_ascii(&self) -> &[u8] {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `c_string` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `c_string` (lib test) due to 1 previous error

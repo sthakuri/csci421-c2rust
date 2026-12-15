@@ -1,0 +1,18 @@
+   Compiling murmurhash-c v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/murmurhash_c_s0_c0)
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+  --> src/murmurhash.rs:26:9
+   |
+26 |     let tail = key[len - (len % 4)..];
+   |         ^^^^ doesn't have a size known at compile-time
+   |
+   = help: the trait `Sized` is not implemented for `[u8]`
+   = note: all local variables must have a statically known size
+help: consider borrowing here
+   |
+26 |     let tail = &key[len - (len % 4)..];
+   |                +
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `murmurhash-c` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `murmurhash-c` (lib test) due to 1 previous error

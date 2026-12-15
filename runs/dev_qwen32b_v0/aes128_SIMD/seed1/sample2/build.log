@@ -1,0 +1,120 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/aes128_SIMD_s1_c2)
+error[E0432]: unresolved imports `crate::aes::sbox`, `crate::aes::rsbox`
+ --> src/cipher_utils.rs:2:18
+  |
+2 | use crate::aes::{sbox, rsbox};
+  |                  ^^^^  ^^^^^ no `rsbox` in `aes`
+  |                  |
+  |                  no `sbox` in `aes`
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:11:26
+   |
+11 |     add(&mut state, &[[w[i]; NB]; 4]);
+   |                          ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+11 -     add(&mut state, &[[w[i]; NB]; 4]);
+11 +     add(&mut state, &[[w[w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:16:47
+   |
+16 |         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+   |                                               ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+16 -         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+16 +         add(&mut state, &[[w[round * 4 * NB + w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:20:40
+   |
+20 |     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+   |                                        ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+20 -     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+20 +     add(&mut state, &[[w[NR * 4 * NB + w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:31:40
+   |
+31 |     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+   |                                        ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+31 -     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+31 +     add(&mut state, &[[w[NR * 4 * NB + w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:35:47
+   |
+35 |         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+   |                                               ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+35 -         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+35 +         add(&mut state, &[[w[round * 4 * NB + w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:40:26
+   |
+40 |     add(&mut state, &[[w[i]; NB]; 4]);
+   |                          ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+40 -     add(&mut state, &[[w[i]; NB]; 4]);
+40 +     add(&mut state, &[[w[w]; NB]; 4]);
+   |
+
+error[E0603]: unresolved item import `sbox` is private
+  --> src/keys.rs:30:48
+   |
+30 |                 temp[j] = crate::cipher_utils::sbox[temp[j] as usize];
+   |                                                ^^^^ private unresolved item import
+   |
+note: the unresolved item import `sbox` is defined here
+  --> src/cipher_utils.rs:2:18
+   |
+ 2 | use crate::aes::{sbox, rsbox};
+   |                  ^^^^
+help: import `sbox` directly
+   |
+30 -                 temp[j] = crate::cipher_utils::sbox[temp[j] as usize];
+30 +                 temp[j] = crate::aes::sbox[temp[j] as usize];
+   |
+
+error[E0603]: unresolved item import `sbox` is private
+  --> src/keys.rs:35:48
+   |
+35 |                 temp[j] = crate::cipher_utils::sbox[temp[j] as usize];
+   |                                                ^^^^ private unresolved item import
+   |
+note: the unresolved item import `sbox` is defined here
+  --> src/cipher_utils.rs:2:18
+   |
+ 2 | use crate::aes::{sbox, rsbox};
+   |                  ^^^^
+help: import `sbox` directly
+   |
+35 -                 temp[j] = crate::cipher_utils::sbox[temp[j] as usize];
+35 +                 temp[j] = crate::aes::sbox[temp[j] as usize];
+   |
+
+Some errors have detailed explanations: E0425, E0432, E0603.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `aes128_SIMD` (lib) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 9 previous errors

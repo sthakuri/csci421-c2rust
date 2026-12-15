@@ -1,0 +1,111 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/totp_s1_c2)
+error: `<<` is interpreted as a start of generic arguments for `u32`, not a shift
+  --> src/totp.rs:13:30
+   |
+13 |     trunc |= hash[18] as u32 << 16;
+   |                              ^^ -- interpreted as generic arguments
+   |                              |
+   |                              not interpreted as shift
+   |
+help: try shifting the cast value
+   |
+13 |     trunc |= (hash[18] as u32) << 16;
+   |              +               +
+
+error: `<<` is interpreted as a start of generic arguments for `u32`, not a shift
+  --> src/totp.rs:14:30
+   |
+14 |     trunc |= hash[17] as u32 << 8;
+   |                              ^^ - interpreted as generic arguments
+   |                              |
+   |                              not interpreted as shift
+   |
+help: try shifting the cast value
+   |
+14 |     trunc |= (hash[17] as u32) << 8;
+   |              +               +
+
+error: expected identifier, found `-`
+  --> src/totp.rs:26:77
+   |
+26 |     std::io::Write::write_all(&mut buf[new_len - 8..], &len.to_le_bytes()[::-1]).unwrap();
+   |                                                                             ^ expected identifier
+
+error[E0433]: cannot find `io` in `std`
+ --> src/totp.rs:8:10
+  |
+8 |     std::io::Write::write_all(&mut data.as_mut_slice(), &counter.to_be_bytes()).unwrap();
+  |          ^^ could not find `io` in `std`
+  |
+help: consider importing one of these traits
+  |
+2 + use core::fmt::Write;
+  |
+2 + use ::std::fmt::Write;
+  |
+2 + use ::std::io::Write;
+  |
+help: if you import `Write`, refer to it directly
+  |
+8 -     std::io::Write::write_all(&mut data.as_mut_slice(), &counter.to_be_bytes()).unwrap();
+8 +     Write::write_all(&mut data.as_mut_slice(), &counter.to_be_bytes()).unwrap();
+  |
+
+error[E0425]: cannot find value `SIZE_MAX` in this scope
+  --> src/totp.rs:20:14
+   |
+20 |     if len > SIZE_MAX - 9 - 63 || cap < (len + 9 + 63) / 64 * 64 {
+   |              ^^^^^^^^ not found in this scope
+   |
+help: consider importing this constant
+   |
+ 2 + use crate::std::SIZE_MAX;
+   |
+
+error[E0425]: cannot find value `k` in this scope
+   --> src/totp.rs:51:83
+    |
+ 51 |             let t = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(k[t / 20]).wrapping_add(w[t]);
+    |                                                                                   ^ not found in this scope
+    |
+note: similarly named tuple variant `Ok` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:562:5
+    |
+562 |     Ok(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^
+help: a tuple variant with a similar name exists
+    |
+ 51 |             let t = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(Ok[t / 20]).wrapping_add(w[t]);
+    |                                                                                   +
+
+error[E0308]: mismatched types
+    --> src/totp.rs:33:39
+     |
+  33 |             w[t] = u32::from_be_bytes(&buf[i * 64 + t * 4..i * 64 + t * 4 + 4]);
+     |                    ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `[u8; 4]`, found `&[u8]`
+     |                    |
+     |                    arguments to this function are incorrect
+     |
+note: associated function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:4109:22
+     |
+4109 |           pub const fn from_be_bytes(bytes: [u8; size_of::<Self>()]) -> Self {
+     |                        ^^^^^^^^^^^^^
+     |
+    ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:1295:5
+     |
+1295 | /     uint_impl! {
+1296 | |         Self = u32,
+1297 | |         ActualT = u32,
+1298 | |         SignedT = i32,
+...    |
+1318 | |         bound_condition = "",
+1319 | |     }
+     | |_____- in this macro invocation
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0308, E0425, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `totp` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib) due to 7 previous errors

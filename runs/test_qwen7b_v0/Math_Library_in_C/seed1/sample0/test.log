@@ -1,0 +1,56 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 16 tests
+test castom_test_abs ... ok
+test castom_test_asin ... ok
+test castom_test_acos ... ok
+test castom_test_ceil ... ok
+test castom_test_atan ... ok
+test castom_test_floor ... ok
+test castom_test_fabs ... ok
+test castom_test_fmod ... ok
+test castom_test_sin ... ok
+test castom_test_sqrt ... ok
+test castom_test_trunc ... ok
+test scastom_test_pow ... FAILED
+test castom_test_log ... ok
+test castom_test_cos ... ok
+test castom_test_exp ... FAILED
+test castom_test_tan ... ok
+
+failures:
+
+---- scastom_test_pow stdout ----
+
+thread 'scastom_test_pow' (2775643) panicked at src/bin/tests.rs:4:5:
+Expected 0.757858283255199 to be approximately equal to 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- castom_test_exp stdout ----
+
+thread 'castom_test_exp' (2775634) panicked at src/bin/tests.rs:4:5:
+Expected 0.000000002061153622438558 to be approximately equal to 1
+
+
+failures:
+    castom_test_exp
+    scastom_test_pow
+
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/Math_Library_in_C_s1_c0/debug/build/Math_Library_in_C/7ec28c00f707bb6d/out/Math_Library_in_C-7ec28c00f707bb6d)
+     Running unittests src/bin/tests.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/Math_Library_in_C_s1_c0/debug/build/Math_Library_in_C/645c1b24d7ab7bc1/out/tests-645c1b24d7ab7bc1)
+error: test failed, to rerun pass `--bin tests`
+   Doc-tests Math_Library_in_C
+error: 1 target failed:
+    `--bin tests`

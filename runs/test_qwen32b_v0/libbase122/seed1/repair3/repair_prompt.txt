@@ -1,0 +1,39 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0382]: borrow of moved value: `output`
+  --> src/base122.rs:87:25
+   |
+82 |     pub fn new(output: Option<&'a mut [u8]>, len: usize) -> Self {
+   |                ------ move occurs because `output` has type `Option<&mut [u8]>`, which does not implement the `Copy` trait
+83 |         BitWriter {
+84 |             output,
+   |             ------ value moved here
+...
+87 |             count_only: output.is_none(),
+   |                         ^^^^^^ value borrowed here after move
+
+
+error[E0502]: cannot borrow `*output` as immutable because it is also borrowed as mutable
+   --> src/base122.rs:164:51
+    |
+164 |     let mut writer = BitWriter::new(Some(output), output.len());
+    |                      --------------      ------   ^^^^^^ immutable borrow occurs here
+    |                      |                   |
+    |                      |                   mutable borrow occurs here
+    |                      mutable borrow later used by call
+
+
+error[E0502]: cannot borrow `output` as immutable because it is also borrowed as mutable
+   --> src/base122.rs:230:80
+    |
+230 |     let result = decode_internal(input, &mut BitWriter::new(Some(&mut output), output.len()), &mut out_written);
+    |                                              --------------      -----------   ^^^^^^ immutable borrow occurs here
+    |                                              |                   |
+    |                                              |                   mutable borrow occurs here
+    |                                              mutable borrow later used by call
+
+Some errors have detailed explanations: E0382, E0502.
+For more information about an error, try `rustc --explain E0382`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

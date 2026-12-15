@@ -1,0 +1,31 @@
+   Compiling libqueue v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libqueue_s0_c1)
+error[E0599]: the method `clone` exists for struct `Box<QueueNode<T>>`, but its trait bounds were not satisfied
+   --> src/queue.rs:28:47
+    |
+  1 |   struct QueueNode<T> {
+    |   ------------------- doesn't satisfy `QueueNode<T>: Clone`
+...
+ 28 |               None => self.head = Some(new_node.clone()),
+    |                                                 ^^^^^ method cannot be called on `Box<QueueNode<T>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QueueNode<T>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `QueueNode<T>: Clone`
+            which is required by `Box<QueueNode<T>>: Clone`
+help: consider annotating `QueueNode<T>` with `#[derive(Clone)]`
+    |
+  1 + #[derive(Clone)]
+  2 | struct QueueNode<T> {
+    |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `libqueue` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libqueue` (lib test) due to 1 previous error

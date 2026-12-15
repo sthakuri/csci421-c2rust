@@ -1,0 +1,95 @@
+   Compiling CircularBuffer v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/CircularBuffer_s1_c2)
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+   --> src/circular_buffer.rs:87:13
+    |
+ 87 | ...   swap(&mut self.buffer[self.tail_offset + 1..self.tail_offset + writable_len + 1], &mut src[src_start..src_start + writable_le...
+    |       ^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[u8]`
+note: required by an implicit `Sized` bound in `std::mem::swap`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:832:19
+    |
+832 | pub const fn swap<T>(x: &mut T, y: &mut T) {
+    |                   ^ required by the implicit `Sized` requirement on this type parameter in `swap`
+
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+   --> src/circular_buffer.rs:90:13
+    |
+ 90 | ...   swap(&mut self.buffer[self.tail_offset + 1..self.tail_offset + remain_size + 1], &mut src[src_start..src_start + remain_size]);
+    |       ^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[u8]`
+note: required by an implicit `Sized` bound in `std::mem::swap`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:832:19
+    |
+832 | pub const fn swap<T>(x: &mut T, y: &mut T) {
+    |                   ^ required by the implicit `Sized` requirement on this type parameter in `swap`
+
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+   --> src/circular_buffer.rs:92:13
+    |
+ 92 |             swap(&mut self.buffer[..cover_size], &mut src[src_start + remain_size..src_start + writable_len]);
+    |             ^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[u8]`
+note: required by an implicit `Sized` bound in `std::mem::swap`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:832:19
+    |
+832 | pub const fn swap<T>(x: &mut T, y: &mut T) {
+    |                   ^ required by the implicit `Sized` requirement on this type parameter in `swap`
+
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+   --> src/circular_buffer.rs:109:13
+    |
+109 |             swap(&mut data_out[..actual_length], &mut self.buffer[head_offset..head_offset + actual_length]);
+    |             ^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[u8]`
+note: required by an implicit `Sized` bound in `std::mem::swap`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:832:19
+    |
+832 | pub const fn swap<T>(x: &mut T, y: &mut T) {
+    |                   ^ required by the implicit `Sized` requirement on this type parameter in `swap`
+
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+   --> src/circular_buffer.rs:112:13
+    |
+112 |             swap(&mut data_out[..frag1_len], &mut self.buffer[head_offset..head_offset + frag1_len]);
+    |             ^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[u8]`
+note: required by an implicit `Sized` bound in `std::mem::swap`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:832:19
+    |
+832 | pub const fn swap<T>(x: &mut T, y: &mut T) {
+    |                   ^ required by the implicit `Sized` requirement on this type parameter in `swap`
+
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+   --> src/circular_buffer.rs:115:13
+    |
+115 |             swap(&mut data_out[frag1_len..actual_length], &mut self.buffer[..frag2_len]);
+    |             ^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[u8]`
+note: required by an implicit `Sized` bound in `std::mem::swap`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:832:19
+    |
+832 | pub const fn swap<T>(x: &mut T, y: &mut T) {
+    |                   ^ required by the implicit `Sized` requirement on this type parameter in `swap`
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+  --> src/circular_buffer.rs:29:9
+   |
+29 |         self.inter_read(length, data_out, false)
+   |         ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+28 |     pub fn read(&mut self, length: usize, data_out: &mut [u8]) -> usize {
+   |                  +++
+
+Some errors have detailed explanations: E0277, E0596.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `CircularBuffer` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `CircularBuffer` (lib) due to 7 previous errors

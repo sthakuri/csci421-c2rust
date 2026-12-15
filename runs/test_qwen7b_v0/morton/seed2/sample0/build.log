@@ -1,0 +1,4 @@
+   Compiling morton v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/morton_s2_c0)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/morton_s2_c0/debug/build/morton/969f726759f3eceb/out/morton-969f726759f3eceb)
+  Executable unittests src/bin/test.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/morton_s2_c0/debug/build/morton/6c953fee459a3f09/out/test-6c953fee459a3f09)

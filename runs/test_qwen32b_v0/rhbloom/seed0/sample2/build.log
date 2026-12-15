@@ -1,0 +1,25 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/rhbloom_s0_c2)
+error[E0432]: unresolved import `std::f64::consts::LOG2`
+ --> src/rhbloom.rs:2:5
+  |
+2 | use std::f64::consts::LOG2;
+  |     ^^^^^^^^^^^^^^^^^^----
+  |                       |
+  |                       no `LOG2` in `f64::consts`
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+   --> src/rhbloom.rs:176:20
+    |
+176 |             return self.testadd(key, false);
+    |                    ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+173 |     pub fn test(&mut self, key: u64) -> bool {
+    |                  +++
+
+Some errors have detailed explanations: E0432, E0596.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `rhbloom` (lib test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib) due to 2 previous errors

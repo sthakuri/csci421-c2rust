@@ -1,0 +1,132 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hydra_s2_c1)
+error: 4 positional arguments in format string, but there are 3 arguments
+   --> src/hydra.rs:105:27
+    |
+105 |         writeln!(stdout, "{}{}:{}{}", color::Fg(color::Blue), self.name, color::Fg(color::Reset)).unwrap();
+    |                           ^^^^ ^^^^   ----------------------  ---------  -----------------------
+
+error: argument never used
+   --> src/hydra.rs:122:159
+    |
+122 | ...t, "{}{} {}➔{}{}  ", color::Fg(color::Yellow), child.key, color::Fg(color::Reset), color::Fg(color::Purple), color::Fg(color::Reset), child.name).u...
+    |       ---------------- formatting specifier missing                                                                                      ^^^^^^^^^^ argument never used
+
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:138:13
+    |
+138 |         use termion::input::TermRead;
+    |             ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `termion`
+   --> src/hydra.rs:101:13
+    |
+101 |         use termion::{color, style};
+    |             ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `termion`
+   --> src/hydra.rs:139:13
+    |
+139 |         use termion::async_stdin;
+    |             ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0728]: `await` is only allowed inside `async` functions and blocks
+   --> src/hydra.rs:143:29
+    |
+143 |         match reader.next().await {
+    |                             ^^^^^ only allowed inside `async` functions and blocks
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:51:16
+   |
+51 |         if let Some(command) = self.command.clone() {
+   |                ^^^^^^^^^^^^^   -------------------- this expression has type `String`
+   |                |
+   |                expected `String`, found `Option<_>`
+   |
+   = note: expected struct `String`
+                found enum `Option<_>`
+
+error[E0599]: no method named `columns` found for struct `StdoutLock<'a>` in the current scope
+   --> src/hydra.rs:117:43
+    |
+117 |         let items_per_row = stdout.lock().columns().unwrap() / (max_width + 5);
+    |                                           ^^^^^^^ method not found in `StdoutLock<'static>`
+
+error[E0599]: no method named `drain` found for mutable reference `&mut &[u8]` in the current scope
+   --> src/hydra.rs:176:15
+    |
+176 |         input.drain(..index + 1);
+    |               ^^^^^ method not found in `&mut &[u8]`
+
+error[E0599]: no method named `drain` found for mutable reference `&mut &[u8]` in the current scope
+   --> src/hydra.rs:186:19
+    |
+186 |             input.drain(..index + 1);
+    |                   ^^^^^ method not found in `&mut &[u8]`
+
+error[E0599]: no method named `drain` found for mutable reference `&mut &[u8]` in the current scope
+   --> src/hydra.rs:188:19
+    |
+188 |             input.drain(..index);
+    |                   ^^^^^ method not found in `&mut &[u8]`
+
+error[E0594]: cannot assign to `child.name`, which is behind a `&` reference
+  --> src/hydra.rs:79:17
+   |
+78 |             if let Some(child) = self.find(keys.chars().next().unwrap()) {
+   |                         ----- consider changing this binding's type to be: `&mut hydra::Command`
+79 |                 child.name = name.to_string();
+   |                 ^^^^^^^^^^ `child` is a `&` reference, so it cannot be written to
+
+error[E0594]: cannot assign to `child.command`, which is behind a `&` reference
+  --> src/hydra.rs:80:17
+   |
+78 |             if let Some(child) = self.find(keys.chars().next().unwrap()) {
+   |                         ----- consider changing this binding's type to be: `&mut hydra::Command`
+79 |                 child.name = name.to_string();
+80 |                 child.command = command.to_string();
+   |                 ^^^^^^^^^^^^^ `child` is a `&` reference, so it cannot be written to
+
+error[E0596]: cannot borrow `*child` as mutable, as it is behind a `&` reference
+  --> src/hydra.rs:90:13
+   |
+89 |         if let Some(child) = self.find(keys.chars().next().unwrap()) {
+   |                     ----- consider changing this binding's type to be: `&mut hydra::Command`
+90 |             child.tree_add_command(&keys[1..], name, command);
+   |             ^^^^^ `child` is a `&` reference, so it cannot be borrowed as mutable
+
+error[E0382]: borrow of moved value: `new_child`
+  --> src/hydra.rs:96:9
+   |
+94 |         let mut new_child = Command::new(keys.chars().next().unwrap(), DEFAULT_NAME.to_string(), "".to_string());
+   |             ------------- move occurs because `new_child` has type `hydra::Command`, which does not implement the `Copy` trait
+95 |         self.add_child(new_child);
+   |                        --------- value moved here
+96 |         new_child.tree_add_command(&keys[1..], name, command);
+   |         ^^^^^^^^^ value borrowed here after move
+   |
+note: consider changing this parameter type in method `add_child` to borrow instead if owning the value isn't necessary
+  --> src/hydra.rs:31:44
+   |
+31 |     pub fn add_child(&mut self, mut child: Command) {
+   |            --------- in this method        ^^^^^^^ this parameter takes ownership of the value
+note: if `hydra::Command` implemented `Clone`, you could clone the value
+  --> src/hydra.rs:12:1
+   |
+12 | pub struct Command {
+   | ^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+95 |         self.add_child(new_child);
+   |                        --------- you could clone this value
+
+Some errors have detailed explanations: E0308, E0382, E0432, E0433, E0594, E0596, E0599, E0728.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `hydra` (lib) due to 15 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 15 previous errors

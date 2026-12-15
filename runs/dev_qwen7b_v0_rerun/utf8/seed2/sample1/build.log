@@ -1,0 +1,87 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s2_c1)
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/utf8.rs:41:13
+   |
+41 |             libc::free(self.str.as_ptr() as *mut c_char);
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `slice` found for struct `CString` in the current scope
+   --> src/utf8.rs:267:26
+    |
+267 |     let slice = iter.str.slice(iter.offset - byte_len..iter.offset);
+    |                          ^^^^^ method not found in `CString`
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:270:9
+    |
+270 |         byte_len,
+    |         ^^^^^^^^ expected `u8`, found `usize`
+    |
+help: you can convert a `usize` to a `u8` and panic if the converted value doesn't fit
+    |
+270 |         byte_len: byte_len.try_into().unwrap(),
+    |         +++++++++         ++++++++++++++++++++
+
+error[E0133]: call to unsafe function `CString::from_vec_unchecked` is unsafe and requires unsafe function or block
+  --> src/utf8.rs:86:17
+   |
+86 |     let slice = CString::from_vec_unchecked(ustr.str.as_bytes()[byte_index..end_index].to_vec());
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0716]: temporary value dropped while borrowed
+  --> src/utf8.rs:94:17
+   |
+94 |     let bytes = utf8_char_to_cstr(&uchar).as_bytes();
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^           - temporary value is freed at the end of this statement
+   |                 |
+   |                 creates a temporary value which is freed while still in use
+95 |     match bytes.len() {
+   |           ----- borrow later used here
+   |
+help: consider using a `let` binding to create a longer lived value
+   |
+94 ~     let binding = utf8_char_to_cstr(&uchar);
+95 ~     let bytes = binding.as_bytes();
+   |
+
+error[E0133]: call to unsafe function `CString::from_vec_unchecked` is unsafe and requires unsafe function or block
+   --> src/utf8.rs:216:14
+    |
+216 |         str: CString::from_vec_unchecked(bytes[..offset].to_vec()),
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `CString::from_vec_unchecked` is unsafe and requires unsafe function or block
+   --> src/utf8.rs:288:14
+    |
+288 |         str: CString::from_vec_unchecked(buffer),
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0382]: borrow of moved value: `buffer`
+   --> src/utf8.rs:289:19
+    |
+275 |     let mut buffer = Vec::with_capacity(bytes.len() * 3 + 1);
+    |         ---------- move occurs because `buffer` has type `Vec<u8>`, which does not implement the `Copy` trait
+...
+288 |         str: CString::from_vec_unchecked(buffer),
+    |                                          ------ value moved here
+289 |         byte_len: buffer.len() - 1,
+    |                   ^^^^^^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+288 |         str: CString::from_vec_unchecked(buffer.clone()),
+    |                                                ++++++++
+
+Some errors have detailed explanations: E0133, E0308, E0382, E0433, E0599, E0716.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `utf8` (lib test) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib) due to 8 previous errors

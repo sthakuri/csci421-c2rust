@@ -1,0 +1,87 @@
+   Compiling CircularBuffer v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/CircularBuffer_s0_c2)
+error: expected one of `,`, `:`, or `}`, found `.`
+  --> src/circular_buffer.rs:42:22
+   |
+41 |                 if i as isize > self.tail_offset && i as isize < self.head_offset {
+   |                                                                       ----------- while parsing this struct
+42 |                     s.push('_');
+   |                     -^ expected one of `,`, `:`, or `}`
+   |                     |
+   |                     while parsing this struct field
+   |
+help: try naming a field
+   |
+42 |                     s: s.push('_');
+   |                     ++
+
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:41:64
+   |
+41 |                 if i as isize > self.tail_offset && i as isize < self.head_offset {
+   |                                                                ^ ----- interpreted as generic arguments
+   |                                                                |
+   |                                                                not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+41 |                 if i as isize > self.tail_offset && (i as isize) < self.head_offset {
+   |                                                     +          +
+
+error: expected one of `,`, `:`, or `}`, found `.`
+  --> src/circular_buffer.rs:52:22
+   |
+51 |                 if i as isize > self.tail_offset || i as isize < self.head_offset {
+   |                                                                       ----------- while parsing this struct
+52 |                     s.push('_');
+   |                     -^ expected one of `,`, `:`, or `}`
+   |                     |
+   |                     while parsing this struct field
+   |
+help: try naming a field
+   |
+52 |                     s: s.push('_');
+   |                     ++
+
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:51:64
+   |
+51 |                 if i as isize > self.tail_offset || i as isize < self.head_offset {
+   |                                                                ^ ----- interpreted as generic arguments
+   |                                                                |
+   |                                                                not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+51 |                 if i as isize > self.tail_offset || (i as isize) < self.head_offset {
+   |                                                     +          +
+
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:96:53
+   |
+96 |         if self.tail_offset + writable_len as isize < self.size as isize {
+   |                                                     ^ ----- interpreted as generic arguments
+   |                                                     |
+   |                                                     not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+96 |         if self.tail_offset + (writable_len as isize) < self.size as isize {
+   |                               +                     +
+
+error[E0599]: no method named `clone` found for struct `CircularBuffer` in the current scope
+  --> src/circular_buffer.rs:27:32
+   |
+ 3 | pub struct CircularBuffer {
+   | ------------------------- method `clone` not found for this struct
+...
+27 |         let mut this = (*self).clone();
+   |                                ^^^^^ method not found in `CircularBuffer`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following trait defines an item `clone`, perhaps you need to implement it:
+           candidate #1: `Clone`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `CircularBuffer` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `CircularBuffer` (lib test) due to 6 previous errors

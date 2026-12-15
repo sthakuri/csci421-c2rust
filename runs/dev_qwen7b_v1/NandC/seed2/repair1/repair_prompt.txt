@@ -1,0 +1,17 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/nand.rs:38:9
+   |
+38 |     let (result, b1) = half_sub(half_sub(a, b, carry_result), carry, carry_result);
+   |         ^^^^^^^^^^^^   ----------------------------------------------------------- this expression has type `bool`
+   |         |
+   |         expected `bool`, found `(_, _)`
+   |
+   = note: expected type `bool`
+             found tuple `(_, _)`
+
+For more information about this error, try `rustc --explain E0308`.
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

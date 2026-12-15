@@ -1,0 +1,16 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: unexpected closing delimiter: `}`
+   --> src/libwecan.rs:147:1
+    |
+144 | ) -> u64 {
+    |          - the nearest open delimiter
+145 |     let can_value = extract(frame, startbit, len, UNSIGNED, endianness);
+146 |     (can_value as f64 * factor) + offset) as u64
+    |                                         - missing open `(` for this delimiter
+147 | }
+    | ^ unexpected closing delimiter
+
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

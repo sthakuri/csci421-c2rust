@@ -1,0 +1,48 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test tests::test_dynamicarr ... FAILED
+test tests::test_parse ... FAILED
+
+failures:
+
+---- tests::test_dynamicarr stdout ----
+
+thread 'tests::test_dynamicarr' (2781596) panicked at src/dynamicarr.rs:25:1:
+not implemented
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::test_parse stdout ----
+
+thread 'tests::test_parse' (2781597) panicked at src/input.rs:18:1:
+not implemented
+
+
+failures:
+    tests::test_dynamicarr
+    tests::test_parse
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/bhshell_s1_c2/debug/build/bhshell/07cafbba0def1262/out/bhshell-07cafbba0def1262)
+     Running unittests src/main.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/bhshell_s1_c2/debug/build/bhshell/89d5f63ae1371041/out/bhshell-89d5f63ae1371041)
+     Running unittests src/bin/test.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/bhshell_s1_c2/debug/build/bhshell/43cfca5582a468c7/out/test-43cfca5582a468c7)
+error: test failed, to rerun pass `--bin test`
+   Doc-tests bhshell
+error: 1 target failed:
+    `--bin test`

@@ -1,0 +1,13 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: argument never used
+  --> src/avalanche.rs:89:44
+   |
+89 |                 write!(fout, "{}", format, self.matrix_get(r, c)).unwrap();
+   |                              ----          ^^^^^^^^^^^^^^^^^^^^^ argument never used
+   |                              |
+   |                              formatting specifier missing
+
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

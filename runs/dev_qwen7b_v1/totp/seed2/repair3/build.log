@@ -1,0 +1,48 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s2_r3)
+error[E0432]: unresolved import `crate::utils`
+ --> src/totp.rs:2:18
+  |
+2 | use crate::{std, utils};
+  |                  ^^^^^ no `utils` in the root
+
+error[E0425]: cannot find function `unpack64` in module `std`
+  --> src/totp.rs:24:10
+   |
+24 |     std::unpack64(len as u64 * 8, &mut message[len + 9..]);
+   |          ^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `pack32` in module `std`
+  --> src/totp.rs:31:25
+   |
+31 |             w[i] = std::pack32(&chunk[i * 4..]);
+   |                         ^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:34:25
+   |
+34 |             w[i] = std::rotl(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
+   |                         ^^^^ not found in `std`
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:45:26
+   |
+45 |             let T = std::rotl(a, 5) + f + e + K[i / 20] + w[i];
+   |                          ^^^^ not found in `std`
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:48:22
+   |
+48 |             c = std::rotl(b, 30);
+   |                      ^^^^ not found in `std`
+
+error[E0425]: cannot find function `unpack32` in module `std`
+  --> src/totp.rs:57:14
+   |
+57 |         std::unpack32(h[i], &mut hash[i * 4]);
+   |              ^^^^^^^^ not found in `std`
+
+Some errors have detailed explanations: E0425, E0432.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `totp` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 7 previous errors

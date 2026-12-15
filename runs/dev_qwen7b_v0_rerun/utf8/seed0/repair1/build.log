@@ -1,0 +1,28 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s0_r1)
+error: unexpected closing delimiter: `}`
+  --> src/utf8.rs:81:9
+   |
+47 | ...       if bytes.len() >= 2 && (bytes[1] & 0b11000000) == 0b10000000 {
+   |                                                                        - the nearest open delimiter
+...
+52 | ...           ))
+   |                - missing open `(` for this delimiter
+...
+58 | ...       if bytes.len() >= 3 && (bytes[1] & 0b11000000) == 0b10000000 && (bytes[2] & 0b11000000) == 0b10000000 {
+   |                                                                                                                 - the nearest open delimiter
+...
+64 | ...           ))
+   |                - missing open `(` for this delimiter
+...
+70 | ...       if bytes.len() >= 4 && (bytes[1] & 0b11000000) == 0b10000000 && (bytes[2] & 0b11000000) == 0b10000000 && (bytes[3] & 0b11000000) == 0b10000000 {
+   |                                                                                                                                                          - the nearest open delimiter
+...
+77 | ...           ))
+   |                - missing open `(` for this delimiter
+...
+81 | ...   }
+   |       ^ unexpected closing delimiter
+
+error: could not compile `utf8` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib) due to 1 previous error

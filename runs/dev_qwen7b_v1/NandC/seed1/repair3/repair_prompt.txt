@@ -1,0 +1,153 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:68:94
+   |
+68 |     result |= (add_bit((a >> 0) & 0b1 == true, (b >> 0) & 0b1 == true, carry, &mut carry) as u4) << 0;
+   |                                                                                              ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+68 -     result |= (add_bit((a >> 0) & 0b1 == true, (b >> 0) & 0b1 == true, carry, &mut carry) as u4) << 0;
+68 +     result |= (add_bit((a >> 0) & 0b1 == true, (b >> 0) & 0b1 == true, carry, &mut carry) as U4) << 0;
+   |
+
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:69:94
+   |
+69 |     result |= (add_bit((a >> 1) & 0b1 == true, (b >> 1) & 0b1 == true, carry, &mut carry) as u4) << 1;
+   |                                                                                              ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+69 -     result |= (add_bit((a >> 1) & 0b1 == true, (b >> 1) & 0b1 == true, carry, &mut carry) as u4) << 1;
+69 +     result |= (add_bit((a >> 1) & 0b1 == true, (b >> 1) & 0b1 == true, carry, &mut carry) as U4) << 1;
+   |
+
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:70:94
+   |
+70 |     result |= (add_bit((a >> 2) & 0b1 == true, (b >> 2) & 0b1 == true, carry, &mut carry) as u4) << 2;
+   |                                                                                              ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+70 -     result |= (add_bit((a >> 2) & 0b1 == true, (b >> 2) & 0b1 == true, carry, &mut carry) as u4) << 2;
+70 +     result |= (add_bit((a >> 2) & 0b1 == true, (b >> 2) & 0b1 == true, carry, &mut carry) as U4) << 2;
+   |
+
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:71:94
+   |
+71 |     result |= (add_bit((a >> 3) & 0b1 == true, (b >> 3) & 0b1 == true, carry, &mut carry) as u4) << 3;
+   |                                                                                              ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+71 -     result |= (add_bit((a >> 3) & 0b1 == true, (b >> 3) & 0b1 == true, carry, &mut carry) as u4) << 3;
+71 +     result |= (add_bit((a >> 3) & 0b1 == true, (b >> 3) & 0b1 == true, carry, &mut carry) as U4) << 3;
+   |
+
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:78:94
+   |
+78 |     result |= (sub_bit((a >> 0) & 0b1 == true, (b >> 0) & 0b1 == true, carry, &mut carry) as u4) << 0;
+   |                                                                                              ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+78 -     result |= (sub_bit((a >> 0) & 0b1 == true, (b >> 0) & 0b1 == true, carry, &mut carry) as u4) << 0;
+78 +     result |= (sub_bit((a >> 0) & 0b1 == true, (b >> 0) & 0b1 == true, carry, &mut carry) as U4) << 0;
+   |
+
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:79:94
+   |
+79 |     result |= (sub_bit((a >> 1) & 0b1 == true, (b >> 1) & 0b1 == true, carry, &mut carry) as u4) << 1;
+   |                                                                                              ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+79 -     result |= (sub_bit((a >> 1) & 0b1 == true, (b >> 1) & 0b1 == true, carry, &mut carry) as u4) << 1;
+79 +     result |= (sub_bit((a >> 1) & 0b1 == true, (b >> 1) & 0b1 == true, carry, &mut carry) as U4) << 1;
+   |
+
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:80:94
+   |
+80 |     result |= (sub_bit((a >> 2) & 0b1 == true, (b >> 2) & 0b1 == true, carry, &mut carry) as u4) << 2;
+   |                                                                                              ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+80 -     result |= (sub_bit((a >> 2) & 0b1 == true, (b >> 2) & 0b1 == true, carry, &mut carry) as u4) << 2;
+80 +     result |= (sub_bit((a >> 2) & 0b1 == true, (b >> 2) & 0b1 == true, carry, &mut carry) as U4) << 2;
+   |
+
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:81:94
+   |
+81 |     result |= (sub_bit((a >> 3) & 0b1 == true, (b >> 3) & 0b1 == true, carry, &mut carry) as u4) << 3;
+   |                                                                                              ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+81 -     result |= (sub_bit((a >> 3) & 0b1 == true, (b >> 3) & 0b1 == true, carry, &mut carry) as u4) << 3;
+81 +     result |= (sub_bit((a >> 3) & 0b1 == true, (b >> 3) & 0b1 == true, carry, &mut carry) as U4) << 3;
+   |
+
+
+error[E0308]: mismatched types
+  --> src/nand.rs:68:42
+ 
+... (more errors truncated)
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,53 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test test_program_execution_count ... FAILED
+test test_parser_gamut ... FAILED
+test test_parser_hello_world ... FAILED
+
+failures:
+
+---- test_program_execution_count stdout ----
+TESTING PROGRAM EXECUTION (3/3)
+Returned: 0
+
+thread 'test_program_execution_count' (2821900) panicked at src/bin/tests.rs:48:1:
+assertion `left == right` failed
+  left: 0
+ right: 11
+
+---- test_parser_gamut stdout ----
+
+thread 'test_parser_gamut' (2821898) panicked at src/parser.rs:39:21:
+end byte index 6 is out of bounds for string of length 4
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_parser_hello_world stdout ----
+
+thread 'test_parser_hello_world' (2821899) panicked at src/parser.rs:39:21:
+end byte index 6 is out of bounds for string of length 3
+
+
+failures:
+    test_parser_gamut
+    test_parser_hello_world
+    test_program_execution_count
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/SlothLang_s1_r3/debug/build/SlothLang/a082d181a7af1fe0/out/SlothLang-a082d181a7af1fe0)
+     Running unittests src/bin/tests.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/SlothLang_s1_r3/debug/build/SlothLang/a555881726d7a595/out/tests-a555881726d7a595)
+error: test failed, to rerun pass `--bin tests`
+   Doc-tests SlothLang
+error: 1 target failed:
+    `--bin tests`

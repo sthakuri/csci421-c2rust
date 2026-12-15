@@ -1,0 +1,297 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s1_c2)
+error[E0433]: cannot find `io` in `std`
+ --> src/totp.rs:8:10
+  |
+8 |     std::io::Write::write_all(&mut data.as_mut_slice(), &counter.to_be_bytes()).unwrap();
+  |          ^^ could not find `io` in `std`
+  |
+help: consider importing one of these traits
+  |
+2 + use core::fmt::Write;
+  |
+2 + use ::std::fmt::Write;
+  |
+2 + use ::std::io::Write;
+  |
+help: if you import `Write`, refer to it directly
+  |
+8 -     std::io::Write::write_all(&mut data.as_mut_slice(), &counter.to_be_bytes()).unwrap();
+8 +     Write::write_all(&mut data.as_mut_slice(), &counter.to_be_bytes()).unwrap();
+  |
+
+error[E0433]: cannot find `usize` in `std`
+  --> src/totp.rs:15:19
+   |
+15 |     if len > std::usize::MAX - 9 - 63 || len > cap {
+   |                   ^^^^^ could not find `usize` in `std`
+   |
+help: consider importing one of these modules
+   |
+ 2 + use core::usize;
+   |
+ 2 + use ::std::usize;
+   |
+help: if you import `usize`, refer to it directly
+   |
+15 -     if len > std::usize::MAX - 9 - 63 || len > cap {
+15 +     if len > usize::MAX - 9 - 63 || len > cap {
+   |
+
+error[E0425]: cannot find value `k` in this scope
+   --> src/totp.rs:45:87
+    |
+ 45 |             let t_val = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(k[t / 20]).wrapping_add(w[t]);
+    |                                                                                       ^ not found in this scope
+    |
+note: similarly named tuple variant `Ok` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:562:5
+    |
+562 |     Ok(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^
+help: a tuple variant with a similar name exists
+    |
+ 45 |             let t_val = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(Ok[t / 20]).wrapping_add(w[t]);
+    |                                                                                       +
+
+error[E0425]: cannot find value `TOTP_OK` in this scope
+  --> src/totp.rs:64:5
+   |
+64 |     TOTP_OK
+   |     ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `TOTP_OK` in this scope
+   --> src/totp.rs:139:5
+    |
+139 |     TOTP_OK
+    |     ^^^^^^^ not found in this scope
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:45:27
+   |
+33 |         let (mut a, mut b, mut c, mut d, mut e) = (h[0], h[1], h[2], h[3], h[4]);
+   |              ----- you must specify a type for this binding, like `i32`
+...
+45 |             let t_val = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(k[t / 20]).wrapping_add(w[t]);
+   |                           ^^^^^^^^^^^
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:48:19
+   |
+33 |         let (mut a, mut b, mut c, mut d, mut e) = (h[0], h[1], h[2], h[3], h[4]);
+   |                     ----- you must specify a type for this binding, like `i32`
+...
+48 |             c = b.rotate_left(30);
+   |                   ^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:53:21
+   |
+53 |         h[0] = h[0].wrapping_add(a);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:54:21
+   |
+54 |         h[1] = h[1].wrapping_add(b);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:55:21
+   |
+55 |         h[2] = h[2].wrapping_add(c);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:56:21
+   |
+56 |         h[3] = h[3].wrapping_add(d);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:57:21
+   |
+57 |         h[4] = h[4].wrapping_add(e);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `to_be_bytes` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:61:56
+   |
+61 |         hash[i * 4..(i + 1) * 4].copy_from_slice(&h[i].to_be_bytes());
+   |                                                        ^^^^^^^^^^^
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:75:18
+    |
+ 75 |             if s[i * 8 + j] == '=' {
+    |                  ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:78:29
+    |
+ 78 |             let c = match s[i * 8 + j] {
+    |                             ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:79:32
+    |
+ 79 |                 'A'..='Z' => s[i * 8 + j] as u8 - b'A',
+    |                                ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:80:32
+    |
+ 80 |                 'a'..='z' => s[i * 8 + j] as u8 - b'a',
+    |                                ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:81:32
+    |
+ 81 |                 '2'..='7' => s[i * 8 + j] as u8 - b'2' + 26,
+    |                                ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:94:14
+    |
+ 94 |         if s[i * 8 + 2] == '=' {
+    |              ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:97:14
+    |
+ 97 |         if s[i * 8 + 4] == '=' {
+    |              ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:100:14
+    |
+100 |         if s[i * 8 + 5] == '=' {
+    |              ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:103:14
+    |
+103 |         if s[i * 8 + 7] == '=' {
+    |              ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+Some errors have detailed explanations: E0277, E0425, E0433, E0689.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `totp` (lib test) due to 22 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib) due to 22 previous errors

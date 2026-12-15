@@ -1,0 +1,30 @@
+   Compiling leftpad v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/leftpad_s2_c2)
+error[E0506]: cannot assign to `dest[_]` because it is borrowed
+  --> src/leftpad.rs:27:9
+   |
+26 |     for &byte in str_bytes.iter().take_while(|_| dest_len < dest.len() - 1) {
+   |                  ----------------------------------------------------------
+   |                  |                           |              |
+   |                  |                           |              borrow occurs due to use in closure
+   |                  |                           `dest[_]` is borrowed here
+   |                  borrow later used here
+27 |         dest[dest_len] = byte;
+   |         ^^^^^^^^^^^^^^^^^^^^^ `dest[_]` is assigned to here but it was already borrowed
+
+error[E0506]: cannot assign to `dest_len` because it is borrowed
+  --> src/leftpad.rs:28:9
+   |
+26 |     for &byte in str_bytes.iter().take_while(|_| dest_len < dest.len() - 1) {
+   |                  ----------------------------------------------------------
+   |                  |                           |   |
+   |                  |                           |   borrow occurs due to use in closure
+   |                  |                           `dest_len` is borrowed here
+   |                  borrow later used here
+27 |         dest[dest_len] = byte;
+28 |         dest_len += 1;
+   |         ^^^^^^^^^^^^^ `dest_len` is assigned to here but it was already borrowed
+
+For more information about this error, try `rustc --explain E0506`.
+error: could not compile `leftpad` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `leftpad` (lib test) due to 2 previous errors

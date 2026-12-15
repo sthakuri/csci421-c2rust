@@ -1,0 +1,46 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `libc`
+ --> src/ljmm.rs:1:5
+  |
+1 | use libc::{self, off_t};
+  |     ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0599]: no associated function or constant named `from_bytes_with_nul_unchecked` found for struct `OsStr` in the current scope
+   --> src/ljmm.rs:107:31
+    |
+107 |         let map_file = OsStr::from_bytes_with_nul_unchecked(LJMM.map_file);
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ associated function or constant not found in `OsStr`
+
+
+error[E0505]: cannot move out of `iter` because it is borrowed
+   --> src/ljmm.rs:145:55
+    |
+131 |     let mut iter = addr_str.chars().peekable();
+    |         -------- binding `iter` declared here
+...
+145 |         return addr_str.len() - iter.peek().map_or(0, |_| iter.count()) - 1;
+    |                                 ----        ------    ^^^ ---- move occurs due to use in closure
+    |                                 |           |         |
+    |                                 |           |         move out of `iter` occurs here
+    |                                 |           borrow later used by call
+    |                                 borrow of `iter` occurs here
+
+
+error: lifetime may not live long enough
+   --> src/ljmm.rs:309:9
+    |
+305 | pub fn ljmm_test_set_test_param(map_file: &str, sbrk0: usize, page_size: i32) {
+    |                                           - let's call the lifetime of this reference `'1`
+...
+309 |         LJMM.map_file = map_file.as_bytes();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment requires that `'1` must outlive `'static`
+
+Some errors have detailed explanations: E0432, E0505, E0599.
+For more information about an error, try `rustc --explain E0432`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

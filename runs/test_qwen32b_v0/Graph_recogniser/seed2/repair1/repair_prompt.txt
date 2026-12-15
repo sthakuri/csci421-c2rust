@@ -1,0 +1,193 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0433]: cannot find module or crate `lazy_static` in this scope
+  --> src/log.rs:49:1
+   |
+49 | lazy_static::lazy_static! {
+   | ^^^^^^^^^^^ use of unresolved module or unlinked crate `lazy_static`
+
+
+error: cannot find macro `check` in this scope
+  --> src/cuckoohash.rs:26:9
+   |
+26 |         check!(initial_size >= 2);
+   |         ^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+
+error: cannot find macro `check` in this scope
+  --> src/cuckoohash.rs:96:9
+   |
+96 |         check!(entry.key.is_some() && crate::hash::compare_keys(entry.key.unwrap(), key) == std::cmp::Ordering::Equal);
+   |         ^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:112:9
+    |
+112 |         check!(new_size > 0);
+    |         ^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:113:9
+    |
+113 |         check!((new_size as f32 * LOAD_FACTOR + EPS) > self.cur_size as f32);
+    |         ^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:159:13
+    |
+159 |             check!(crate::hash::compare_keys(entry.key.unwrap(), key) != std::cmp::Ordering::Equal);
+    |             ^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:23:9
+   |
+23 |         check!(initial_size != 0);
+   |         ^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:33:9
+   |
+33 |         check!(key != crate::hash::EMPTY_KEY.unwrap());
+   |         ^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:50:9
+   |
+50 |         check!(((self.cur_size as f32) / (self.max_size as f32)) < LOAD_FACTOR + EPS);
+   |         ^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:72:9
+   |
+72 |         check!(cell.key.is_none());
+   |         ^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:84:9
+   |
+84 |         check!(cell.key.is_some());
+   |         ^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+
+error[E0573]: cannot find type `Hash` in this scope
+  --> src/openhash.rs:36:112
+   |
+36 |             insert_log(LogType::OpenHash, 0, format!("Trying a cell with hash = {}({}).", h % self.max_size as Hash, h));
+   |                                                                                                                ^^^^ not found in this scope
+   |
+   = note: a derive macro named `Hash` exists in another namespace
+help: consider importing one of these items instead
+   |
+ 1 + use crate::hash::Hash;
+   |
+ 1 + use std::hash::Hash;
+   |
+
+
+error[E0425]: cannot find value `LOGGER` in this scope
+  --> src/log.rs:54:5
+   |
+54 |     LOGGER.insert_log(log_type, priority, format_args!("{}", message));
+   |     ^^^^^^ not found in this scope
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:94:44
+   |
+94 |         insert_log(LogType::CuckooHash, 2, "The key is not found in the first array.");
+   |         ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `String`, found `&str`
+   |         |
+   |         arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/log.rs:53:8
+   |
+53 | pub fn insert_log(log_type: LogType, priority: u8, message: String) {
+   |        ^^^^^^^^^^                                  ---------------
+help: try using a conversion method
+   |
+94 |         insert_log(LogType::CuckooHash, 2, "The key is not found in the first array.".to_string());
+   |                                                                                      ++++++++++++
+
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:153:48
+    |
+153 |             insert_log(LogType::CuckooHash, 0, "...success.");
+    |             ----------                         ^^^^^^^^^^^^^ expected `String`, found `&str`
+    |             |
+    |             arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/log.rs:53:8
+    |
+ 53 | pub fn insert_log(log_type: LogType, priority: u8, message: String) {
+    |        ^^^^^^^^^^                                  ---------------
+help: try using a conversion method
+    |
+153 |             insert_log(LogType::CuckooHash, 0, "...success.".to_string());
+    |                                                             ++++++++++++
+
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:158:48
+    |
+158 |             insert_log(LogType::CuckooHash, 0, "...failure.");
+    |             ----------                         ^^^^^^^^^^^^^ expected `String`, found `&str`
+    |             |
+    |             arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/log.rs:53:8
+    |
+ 53 | pub fn insert_log(log_type: LogType, priority: u8, message: String) {
+    |        ^^^^^^^^^^                                  ---------------
+help: try using a conversion method
+    |
+158 |             insert_log(LogType::CuckooHash, 0, "...failure.".to_string());
+    |                                                             ++++++++++++
+
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:37:39
+   |
+37 |             let entry = &self.arr[h % self.max_size];
+   |                                       ^^^^^^^^^^^^^ expected `u32`, found `usize`
+
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `usize`
+  --> src/openhash.rs:37:37
+   |
+37 |             let entry = 
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,85 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:70:11
+   |
+70 |     p2 ^= (p1.count_ones() % 2) as u8;
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `u8`
+
+
+error[E0277]: no implementation for `u32 ^= u8`
+   --> src/fast_hamming.rs:70:8
+    |
+ 70 |     p2 ^= (p1.count_ones() % 2) as u8;
+    |        ^^ no implementation for `u32 ^= u8`
+    |
+    = help: the trait `BitXorAssign<u8>` is not implemented for `u32`
+help: `u32` implements trait `BitXorAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:896:9
+    |
+896 |         const impl BitXorAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitXorAssign`
+...
+907 | bitxor_assign_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | -------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitXorAssign<&u32>`
+    = note: this error originates in the macro `bitxor_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:73:29
+   |
+73 |     output[out_index + 1] = p2 << 7;
+   |     ---------------------   ^^^^^^^ expected `u8`, found `u32`
+   |     |
+   |     expected due to the type of this binding
+
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:157:15
+    |
+157 |         p2 ^= (pm.count_ones() % 2) as u8;
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `u8`
+
+
+error[E0277]: no implementation for `u32 ^= u8`
+   --> src/fast_hamming.rs:157:12
+    |
+157 |         p2 ^= (pm.count_ones() % 2) as u8;
+    |            ^^ no implementation for `u32 ^= u8`
+    |
+    = help: the trait `BitXorAssign<u8>` is not implemented for `u32`
+help: `u32` implements trait `BitXorAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:896:9
+    |
+896 |         const impl BitXorAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitXorAssign`
+...
+907 | bitxor_assign_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | -------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitXorAssign<&u32>`
+    = note: this error originates in the macro `bitxor_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:168:18
+    |
+125 |     let mut p2 = 0;
+    |                  - expected due to this value
+...
+168 |             p2 = p1 - log2uint8(p1) - 2;
+    |                  ^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `u8`
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

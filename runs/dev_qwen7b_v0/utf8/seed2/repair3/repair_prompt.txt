@@ -1,0 +1,70 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: `match` arms have incompatible types
+  --> src/utf8.rs:91:17
+   |
+88 |   ...   match get_byte_length(*byte) {
+   |         ---------------------------- `match` arms have incompatible types
+89 |   ...       1 => Utf8CharValidity::new(true, offset + 1),
+   |                  --------------------------------------- this is found to be of type `Utf8CharValidity`
+90 |   ...       2 => {
+91 | / ...           if let Some(second_byte) = bytes.get(offset + 1) {
+92 | | ...               if is_valid_second_byte(*second_byte) && !is_overlong_encoding(*byte, Some(*second_byte), None, None) && !is_uni...
+93 | | ...                   return Utf8CharValidity::new(true, offset + 2);
+94 | | ...               }
+95 | | ...           }
+   | |_______________^ expected `Utf8CharValidity`, found `()`
+
+
+error[E0599]: no associated function or constant named `new` found for struct `Utf8Validity` in the current scope
+   --> src/utf8.rs:131:34
+    |
+  7 | pub struct Utf8Validity {
+    | ----------------------- associated function or constant `new` not found for this struct
+...
+131 |             return Utf8Validity::new(false, offset);
+    |                                  ^^^ associated function or constant not found in `Utf8Validity`
+
+
+error[E0599]: no associated function or constant named `new` found for struct `Utf8Validity` in the current scope
+   --> src/utf8.rs:135:19
+    |
+  7 | pub struct Utf8Validity {
+    | ----------------------- associated function or constant `new` not found for this struct
+...
+135 |     Utf8Validity::new(true, offset)
+    |                   ^^^ associated function or constant not found in `Utf8Validity`
+
+
+error[E0599]: no associated function or constant named `default` found for struct `Utf8String` in the current scope
+   --> src/utf8.rs:309:88
+    |
+ 31 | pub struct Utf8String {
+    | --------------------- associated function or constant `default` not found for this struct
+...
+309 |     slice_utf8_string_impl(&ustr, byte_index, byte_len).unwrap_or_else(|_| Utf8String::default())
+    |                                                                                        ^^^^^^^ associated function or constant not found in `Utf8String`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `default`, perhaps you need to implement it:
+            candidate #1: `Default`
+
+
+error[E0599]: no associated function or constant named `default` found for struct `Utf8String` in the current scope
+   --> src/utf8.rs:333:65
+    |
+ 31 | pub struct Utf8String {
+    | --------------------- associated function or constant `default` not found for this struct
+...
+333 |     make_utf8_string_impl(bytes).unwrap_or_else(|_| Utf8String::default())
+    |                                                                 ^^^^^^^ associated function or constant not found in `Utf8String`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `default`, perhaps you need to implement it:
+            candidate #1: `Default`
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

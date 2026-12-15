@@ -1,0 +1,205 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: expected expression, found `as`
+  --> src/base64.rs:38:46
+   |
+38 |     unsafe { _mm_cvtsi128_si32(result_vec) } as u8
+   |                                              ^^ expected expression
+   |
+help: parentheses are required to parse this as an expression
+   |
+38 |     (unsafe { _mm_cvtsi128_si32(result_vec) }) as u8
+   |     +                                        +
+
+
+error: expected expression, found `as`
+ --> src/cipher_utils.rs:8:46
+  |
+8 |     unsafe { _mm_cvtsi128_si32(result_vec) } as u8
+  |                                              ^^ expected expression
+  |
+help: parentheses are required to parse this as an expression
+  |
+8 |     (unsafe { _mm_cvtsi128_si32(result_vec) }) as u8
+  |     +                                        +
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/keys.rs:31:26
+   |
+31 |             let sboxed = g_mult_sse(shuffled, _mm_set1_epi8(rcon[i / NK]));
+   |                          ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/keys.rs:36:26
+   |
+36 |             let sboxed = g_mult_sse(temp_vec, temp_vec);
+   |                          ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+ --> src/cipher_utils.rs:7:22
+  |
+7 |     let result_vec = g_mult_sse(first_vec, second_vec);
+  |                      ^^^^^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::base64::g_mult_sse;
+  |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/cipher_utils.rs:19:55
+   |
+19 | ...   _mm_storeu_si128(row_ptr as *mut __m128i, g_mult_sse(_mm_loadu_si128(row_ptr as *const __m128i), _mm_set1_epi8(sbox[*row_ptr a...
+   |                                                 ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/cipher_utils.rs:32:55
+   |
+32 | ...   _mm_storeu_si128(row_ptr as *mut __m128i, g_mult_sse(_mm_loadu_si128(row_ptr as *const __m128i), _mm_set1_epi8(rsbox[*row_ptr ...
+   |                                                 ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/matrix.rs:27:52
+   |
+27 |         state[0][col] = unsafe { _mm_cvtsi128_si32(g_mult_sse(temp0, _mm_set1_epi8(0x02))) } as u8;
+   |                                                    ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/matrix.rs:28:52
+   |
+28 |         state[1][col] = unsafe { _mm_cvtsi128_si32(g_mult_sse(temp1, _mm_set1_epi8(0x02))) } as u8;
+   |                                                    ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/matrix.rs:29:52
+   |
+29 |         state[2][col] = unsafe { _mm_cvtsi128_si32(g_mult_sse(temp2, _mm_set1_epi8(0x02))) } as u8;
+   |                                                    ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/matrix.rs:30:52
+   |
+30 |         state[3][col] = unsafe { _mm_cvtsi128_si32(g_mult_sse(temp3, _mm_set1_epi8(0x02))) } as u8;
+   |                                                    ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/matrix.rs:57:52
+   |
+57 |         state[0][col] = unsafe { _mm_cvtsi128_si32(g_mult_sse(temp0, _mm_set1_epi8(0x0e))) } as u8;
+   |                                                    ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/matrix.rs:58:52
+   |
+58 |         state[1][col] = unsafe { _mm_cvtsi128_si32(g_mult_sse(temp1, _mm_set1_epi8(0x0e))) } as u8;
+   |                                                    ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/matrix.rs:59:52
+   |
+59 |         state[2][col] = unsafe { _mm_cvtsi128_si32(g_mult_sse(temp2, _mm_set1_epi8(0x0e))) } as u8;
+   |                                                    ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/matrix.rs:60:52
+   |
+60 |         state[3][col] = unsafe { _mm_cvtsi128_si32(g_mult_sse(temp3, _mm_set1_epi8(0x0e))) } as u8;
+   |                                                    ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+ --> src/cipher.rs:8:5
+  |
+8 |     add(&mut state, &w[0..4 * NB]);
+  |     ^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::keys::add;
+  |
+
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:10:9
+   |
+10 |         sub(&mut state);
+   |         ^^^ not found in this scope
+   |
+help: co
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

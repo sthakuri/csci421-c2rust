@@ -1,0 +1,435 @@
+up/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+     |
+ 606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+     |     ^^^^
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+     |
+   3 +     #[derive(Clone)]
+   4 |     pub struct QuadtreePoint {
+     |
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:63:13
+   |
+62 |           pub fn get_quadrant_(&mut self, point: Option<Box<QuadtreePoint>>) -> Option<&mut Option<Box<QuadtreeNode<T>>>> {
+   |                                                                                 ----------------------------------------- expected `Option<&mut Option<Box<QuadtreeNode<T>>>>` because of return type
+63 | /             point.as_ref().and_then(|p| {
+64 | |                 self.nw.as_mut().filter(|_| self.node_contains_(Some(p.clone())))
+65 | |                     .or_else(|| self.ne.as_mut().filter(|_| self.node_contains_(Some(p.clone()))))
+66 | |                     .or_else(|| self.sw.as_mut().filter(|_| self.node_contains_(Some(p.clone()))))
+67 | |                     .or_else(|| self.se.as_mut().filter(|_| self.node_contains_(Some(p.clone()))))
+68 | |             })
+   | |______________^ expected `Option<&mut Option<Box<_>>>`, found `Option<&mut Box<QuadtreeNode<T>>>`
+   |
+   = note: expected enum `Option<&mut Option<Box<_>>>`
+              found enum `Option<&mut Box<_>>`
+
+error[E0599]: no method named `find_` found for mutable reference `&mut Option<Box<QuadtreeNode<T>>>` in the current scope
+  --> src/quadtree.rs:72:103
+   |
+72 |                 .or_else(|| self.get_quadrant_(Some(Box::new(QuadtreePoint { x, y }))).and_then(|q| q.find_(x, y)))
+   |                                                                                                       ^^^^^ method not found in `&mut Option<Box<QuadtreeNode<T>>>`
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:71:13
+   |
+70 |           pub fn find_(&mut self, x: f64, y: f64) -> Option<&mut Option<Box<QuadtreePoint>>> {
+   |                                                      --------------------------------------- expected `Option<&mut Option<Box<QuadtreePoint>>>` because of return type
+71 | /             self.point.as_mut().filter(|p| p.x == x && p.y == y)
+72 | |                 .or_else(|| self.get_quadrant_(Some(Box::new(QuadtreePoint { x, y }))).and_then(|q| q.find_(x, y)))
+   | |___________________________________________________________________________________________________________________^ expected `Option<&mut Option<Box<QuadtreePoint>>>`, found `Option<&mut Box<QuadtreePoint>>`
+   |
+   = note: expected enum `Option<&mut Option<Box<_>>>`
+              found enum `Option<&mut Box<_>>`
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+  --> src/quadtree.rs:75:13
+   |
+75 |             QuadtreeNode::default()
+   |             ^^^^^^^^^^^^ the trait `Default` is not implemented for `T`
+   |
+note: required for `QuadtreeNode<T>` to implement `Default`
+  --> src/quadtree.rs:42:16
+   |
+41 |     #[derive(Default)]
+   |              ------- in this derive macro expansion
+42 |     pub struct QuadtreeNode<T> {
+   |                ^^^^^^^^^^^^ - type parameter would need to implement `Default`
+   = help: consider manually implementing `Default` to avoid undesired bounds caused by "imperfect derives"
+   = note: to learn more, visit <https://github.com/rust-lang/rust/issues/26925>
+help: consider restricting type parameter `T` with trait `Default`
+   |
+51 |     impl <T: std::default::Default> QuadtreeNode<T> {
+   |            +++++++++++++++++++++++
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+   --> src/quadtree.rs:110:19
+    |
+110 |                 ..Default::default()
+    |                   ^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `T`
+    |
+note: required for `QuadtreeNode<T>` to implement `Default`
+   --> src/quadtree.rs:42:16
+    |
+ 41 |     #[derive(Default)]
+    |              ------- in this derive macro expansion
+ 42 |     pub struct QuadtreeNode<T> {
+    |                ^^^^^^^^^^^^ - type parameter would need to implement `Default`
+    = help: consider manually implementing `Default` to avoid undesired bounds caused by "imperfect derives"
+    = note: to learn more, visit <https://github.com/rust-lang/rust/issues/26925>
+help: consider restricting type parameter `T` with trait `Default`
+    |
+ 51 |     impl <T: std::default::Default> QuadtreeNode<T> {
+    |            +++++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:156:39
+    |
+120 |     impl <T> Quadtree<T> {
+    |           - expected this type parameter
+...
+156 |                     old_key_free(Some(old_key));
+    |                                  ---- ^^^^^^^ expected type parameter `T`, found `Option<T>`
+    |                                  |
+    |                                  arguments to this enum variant are incorrect
+    |
+    = note: expected type parameter `T`
+                         found enum `Option<T>`
+help: the type constructed contains `Option<T>` due to the type of the argument passed
+   --> src/quadtree.rs:156:34
+    |
+156 |                     old_key_free(Some(old_key));
+    |                                  ^^^^^-------^
+    |                                       |
+    |                                       this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider using `Option::expect` to unwrap the `Option<T>` value, panicking if the value is an `Option::None`
+    |
+156 |                     old_key_free(Some(old_key.expect("REASON")));
+    |                                              +++++++++++++++++
+
+error[E0600]: cannot apply unary operator `!` to type `()`
+   --> src/quadtree.rs:162:20
+    |
+162 |                 if !self.split_node_(Some(tree)) {
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot apply unary operator `!`
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+   --> src/quadtree.rs:169:28
+    |
+169 |             let mut tree = Quadtree::default();
+    |                            ^^^^^^^^ the trait `Default` is not implemented for `T`
+    |
+note: required for `Quadtree<T>` to implement `Default`
+   --> src/quadtree.rs:115:16
+    |
+114 |     #[derive(Default)]
+    |              ------- in this derive macro expansion
+115 |     pub struct Quadtree<T> {
+    |                ^^^^^^^^ - type parameter would need to implement `Default`
+    = help: consider manually implementing `Default` to avoid undesired bounds caused by "imperfect derives"
+    = note: to learn more, visit <https://github.com/rust-lang/rust/issues/26925>
+help: consider restricting type parameter `T` with trait `Default`
+    |
+120 |     impl <T: std::default::Default> Quadtree<T> {
+    |            +++++++++++++++++++++++
+
+error[E0599]: no method named `node_contains_` found for mutable reference `&mut Quadtree<T>` in the current scope
+   --> src/quadtree.rs:191:22
+    |
+191 |             if !self.node_contains_(Some(point.clone())) {
+    |                      ^^^^^^^^^^^^^^ method not found in `&mut Quadtree<T>`
+
+error[E0599]: the method `clone` exists for enum `Option<Box<QuadtreePoint>>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:191:48
+    |
+191 |               if !self.node_contains_(Some(point.clone())) {
+    |                                                  ^^^^^ method cannot be called on `Option<Box<QuadtreePoint>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<QuadtreePoint>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreePoint>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<QuadtreePoint>: Clone`
+            which is required by `Option<Box<QuadtreePoint>>: Clone`
+
+error[E0599]: the method `clone` exists for enum `Option<Box<QuadtreeNode<T>>>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:194:36
+    |
+194 |               self.insert_(self.root.clone(), point, key) > 0
+    |                                      ^^^^^ method cannot be called on `Option<Box<QuadtreeNode<T>>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<QuadtreeNode<T>>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreeNode<T>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<QuadtreeNode<T>>: Clone`
+            which is required by `Option<Box<QuadtreeNode<T>>>: Clone`
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:198:25
+    |
+198 |                 descent(root);
+    |                 ------- ^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:199:34
+    |
+199 |                 self.walk_helper(root, descent, ascent);
+    |                      ----------- ^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                      |
+    |                      arguments to this method are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+note: method defined here
+   --> src/quadtree.rs:204:12
+    |
+204 | ...   fn walk_helper(&self, node: &mut Option<Box<QuadtreeNode<T>>>, descent: fn(&mut Option<Box<QuadtreeNode<T>>>), ascent: fn(&mu...
+    |          ^^^^^^^^^^^        ---------------------------------------
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:200:24
+    |
+200 |                 ascent(root);
+    |                 ------ ^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:206:25
+    |
+206 |                 descent(child);
+    |                 ------- ^^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:207:34
+    |
+207 |                 self.walk_helper(child, descent, ascent);
+    |                      ----------- ^^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                      |
+    |                      arguments to this method are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+note: method defined here
+   --> src/quadtree.rs:204:12
+    |
+204 | ...   fn walk_helper(&self, node: &mut Option<Box<QuadtreeNode<T>>>, descent: fn(&mut Option<Box<QuadtreeNode<T>>>), ascent: fn(&mu...
+    |          ^^^^^^^^^^^        ---------------------------------------
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:208:24
+    |
+208 |                 ascent(child);
+    |                 ------ ^^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:211:25
+    |
+211 |                 descent(child);
+    |                 ------- ^^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:212:34
+    |
+212 |                 self.walk_helper(child, descent, ascent);
+    |                      ----------- ^^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                      |
+    |                      arguments to this method are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+note: method defined here
+   --> src/quadtree.rs:204:12
+    |
+204 | ...   fn walk_helper(&self, node: &mut Option<Box<QuadtreeNode<T>>>, descent: fn(&mut Option<Box<QuadtreeNode<T>>>), ascent: fn(&mu...
+    |          ^^^^^^^^^^^        ---------------------------------------
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:213:24
+    |
+213 |                 ascent(child);
+    |                 ------ ^^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:216:25
+    |
+216 |                 descent(child);
+    |                 ------- ^^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:217:34
+    |
+217 |                 self.walk_helper(child, descent, ascent);
+    |                      ----------- ^^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                      |
+    |                      arguments to this method are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+note: method defined here
+   --> src/quadtree.rs:204:12
+    |
+204 | ...   fn walk_helper(&self, node: &mut Option<Box<QuadtreeNode<T>>>, descent: fn(&mut Option<Box<QuadtreeNode<T>>>), ascent: fn(&mu...
+    |          ^^^^^^^^^^^        ---------------------------------------
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:218:24
+    |
+218 |                 ascent(child);
+    |                 ------ ^^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:221:25
+    |
+221 |                 descent(child);
+    |                 ------- ^^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:222:34
+    |
+222 |                 self.walk_helper(child, descent, ascent);
+    |                      ----------- ^^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                      |
+    |                      arguments to this method are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+note: method defined here
+   --> src/quadtree.rs:204:12
+    |
+204 | ...   fn walk_helper(&self, node: &mut Option<Box<QuadtreeNode<T>>>, descent: fn(&mut Option<Box<QuadtreeNode<T>>>), ascent: fn(&mu...
+    |          ^^^^^^^^^^^        ---------------------------------------
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:223:24
+    |
+223 |                 ascent(child);
+    |                 ------ ^^^^^ expected `&mut Option<Box<QuadtreeNode<T>>>`, found `&mut Box<QuadtreeNode<T>>`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+               found mutable reference `&mut Box<_>`
+
+error[E0596]: cannot borrow `self.nw` as mutable, as `self` is not declared as mutable
+  --> src/quadtree.rs:36:37
+   |
+36 |         pub fn quadtree_bounds_free(self) {
+   |                                     ^^^^ not mutable
+37 |             self.nw.take();
+   |             ------- cannot borrow as mutable
+38 |             self.se.take();
+   |             ------- cannot borrow as mutable
+   |
+help: consider changing this to be mutable
+   |
+36 |         pub fn quadtree_bounds_free(mut self) {
+   |                                     +++
+
+error[E0515]: cannot return value referencing temporary value
+   --> src/quadtree.rs:179:13
+    |
+179 | /             if let Some(root) = self.root.as_mut() {
+180 | |                 root.find_(x, y).unwrap_or(&mut None)
+    | |                                                 ---- temporary value created here
+181 | |             } else {
+182 | |                 &mut None
+183 | |             }
+    | |_____________^ returns a value referencing data owned by the current function
+
+error[E0515]: cannot return value referencing temporary value
+   --> src/quadtree.rs:179:13
+    |
+179 | /             if let Some(root) = self.root.as_mut() {
+180 | |                 root.find_(x, y).unwrap_or(&mut None)
+181 | |             } else {
+182 | |                 &mut None
+    | |                      ---- temporary value created here
+183 | |             }
+    | |_____________^ returns a value referencing data owned by the current function
+
+error[E0596]: cannot borrow `self.root` as mutable, as it is behind a `&` reference
+   --> src/quadtree.rs:179:33
+    |
+179 |             if let Some(root) = self.root.as_mut() {
+    |                                 ^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+178 |         pub fn quadtree_search(&mut self, x: f64, y: f64) -> &mut Option<Box<QuadtreePoint>> {
+    |                                 +++
+
+Some errors have detailed explanations: E0277, E0308, E0515, E0596, E0599, E0600.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `quadtree` (lib) due to 34 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `quadtree` (lib test) due to 34 previous errors

@@ -1,0 +1,334 @@
+   Compiling libbase122 v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libbase122_s2_c1)
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:283:41
+    |
+283 |             let illegal_index = (byte & 0x1Cu) >> 2;
+    |                                         ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:289:64
+    |
+289 |                 let last_byte_val = (byte << 6) | (next_byte & 0x3Fu);
+    |                                                                ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:300:66
+    |
+300 |                 let second_byte_val = (byte << 6) | (next_byte & 0x3Fu);
+    |                                                                  ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error[E0308]: mismatched types
+  --> src/base122.rs:97:31
+   |
+97 |             if self.cur_bit + nbits > self.len * 8 {
+   |                               ^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot add `u8` to `usize`
+   --> src/base122.rs:97:29
+    |
+ 97 |             if self.cur_bit + nbits > self.len * 8 {
+    |                             ^ no implementation for `usize + u8`
+    |
+    = help: the trait `Add<u8>` is not implemented for `usize`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/base122.rs:106:63
+    |
+106 |             current_byte |= value as u16 >> (8 - bit_offset - nbits) as u16;
+    |                                                               ^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot subtract `u8` from `usize`
+   --> src/base122.rs:106:61
+    |
+106 |             current_byte |= value as u16 >> (8 - bit_offset - nbits) as u16;
+    |                                                             ^ no implementation for `usize - u8`
+    |
+    = help: the trait `Sub<u8>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/base122.rs:106:29
+    |
+106 |             current_byte |= value as u16 >> (8 - bit_offset - nbits) as u16;
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u16`
+
+error[E0277]: no implementation for `u8 |= u16`
+   --> src/base122.rs:106:26
+    |
+106 |             current_byte |= value as u16 >> (8 - bit_offset - nbits) as u16;
+    |                          ^^ no implementation for `u8 |= u16`
+    |
+    = help: the trait `BitOrAssign<u16>` is not implemented for `u8`
+help: `u8` implements trait `BitOrAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitOrAssign<&u8>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:821:9
+    |
+821 |         const impl BitOrAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitOrAssign`
+...
+832 | bitor_assign_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `bitor_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/base122.rs:108:29
+    |
+108 |             if bit_offset + nbits > 8 {
+    |                             ^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot add `u8` to `usize`
+   --> src/base122.rs:108:27
+    |
+108 |             if bit_offset + nbits > 8 {
+    |                           ^ no implementation for `usize + u8`
+    |
+    = help: the trait `Add<u8>` is not implemented for `usize`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/base122.rs:111:82
+    |
+111 |                     output[next_byte_index] = value as u8 & ((1 << (bit_offset + nbits - 8)) - 1);
+    |                                                                                  ^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot add `u8` to `usize`
+   --> src/base122.rs:111:80
+    |
+111 |                     output[next_byte_index] = value as u8 & ((1 << (bit_offset + nbits - 8)) - 1);
+    |                                                                                ^ no implementation for `usize + u8`
+    |
+    = help: the trait `Add<u8>` is not implemented for `usize`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/base122.rs:118:29
+    |
+118 |             self.cur_bit += nbits;
+    |                             ^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot add-assign `u8` to `usize`
+   --> src/base122.rs:118:26
+    |
+118 |             self.cur_bit += nbits;
+    |                          ^^ no implementation for `usize += u8`
+    |
+    = help: the trait `AddAssign<u8>` is not implemented for `usize`
+help: `usize` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&usize>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/base122.rs:182:20
+    |
+182 |             if let Some((_, next_bits)) = reader.read(7) {
+    |                    ^^^^^^^^^^^^^^^^^^^^   -------------- this expression has type `(u8, u8)`
+    |                    |
+    |                    expected `(u8, u8)`, found `Option<_>`
+    |
+    = note: expected tuple `(u8, u8)`
+                found enum `Option<_>`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:269:24
+    |
+269 |                 writer.error.message = err.message.clone();
+    |                        ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:270:35
+    |
+270 |                 return Err(writer.error.clone());
+    |                                   ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:291:28
+    |
+291 |                     writer.error.message = err.message.clone();
+    |                            ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:292:39
+    |
+292 |                     return Err(writer.error.clone());
+    |                                       ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:296:28
+    |
+296 |                     writer.error.message = err.message.clone();
+    |                            ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:297:39
+    |
+297 |                     return Err(writer.error.clone());
+    |                                       ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:302:28
+    |
+302 |                     writer.error.message = err.message.clone();
+    |                            ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:303:39
+    |
+303 |                     return Err(writer.error.clone());
+    |                                       ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0507]: cannot move out of `writer.output`, a captured variable in an `FnMut` closure
+    --> src/base122.rs:257:40
+     |
+ 255 |     let mut writer = BitWriter::new(None, input.len() * 8);
+     |         ----------   ------------------------------------- move occurs because `writer.output` has type `Option<&mut [u8]>`, which does not implement the `Copy` trait
+     |         |
+     |         captured outer variable
+ 256 |     decode_internal(input, &mut writer, &mut 0)?;
+ 257 |     Ok((0..writer.cur_bit / 8).map(|i| writer.output.unwrap()[i]).collect())
+     |                                    --- ^^^^^^^^^^^^^ -------- `writer.output` moved due to this method call
+     |                                    |   |
+     |                                    |   `writer.output` is moved here
+     |                                    captured by this `FnMut` closure
+     |
+help: `Fn` and `FnMut` closures require captured values to be able to be consumed multiple times, but `FnOnce` closures may consume them only once
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:834:12
+     |
+ 834 |         F: FnMut(Self::Item) -> B,
+     |            ^^^^^^^^^^^^^^^^^^^^^^
+note: `std::option::Option::<T>::unwrap` takes ownership of the receiver `self`, which moves `writer.output`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1013:25
+     |
+1013 |     pub const fn unwrap(self) -> T {
+     |                         ^^^^
+help: consider calling `.as_ref()` to borrow the value's contents
+     |
+ 257 |     Ok((0..writer.cur_bit / 8).map(|i| writer.output.as_ref().unwrap()[i]).collect())
+     |                                                     +++++++++
+help: consider calling `.as_mut()` to mutably borrow the value's contents
+     |
+ 257 |     Ok((0..writer.cur_bit / 8).map(|i| writer.output.as_mut().unwrap()[i]).collect())
+     |                                                     +++++++++
+help: you could `clone` the value and consume it, if the `&mut [u8]: Clone` trait bound could be satisfied
+     |
+ 257 |     Ok((0..writer.cur_bit / 8).map(|i| <Option<&mut [u8]> as Clone>::clone(&writer.output).unwrap()[i]).collect())
+     |                                        +++++++++++++++++++++++++++++++++++++             +
+
+Some errors have detailed explanations: E0277, E0308, E0507, E0609.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libbase122` (lib test) due to 25 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libbase122` (lib) due to 25 previous errors

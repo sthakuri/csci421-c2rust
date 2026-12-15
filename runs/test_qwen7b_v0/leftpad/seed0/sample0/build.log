@@ -1,0 +1,22 @@
+   Compiling leftpad v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/leftpad_s0_c0)
+error[E0425]: cannot find value `dest_dest_len` in this scope
+  --> src/leftpad.rs:16:13
+   |
+16 |             dest_dest_len = padding_bytes[padding_index];
+   |             ^^^^^^^^^^^^^
+   |
+help: you might have meant to introduce a new binding
+   |
+16 |             let dest_dest_len = padding_bytes[padding_index];
+   |             +++
+
+error[E0425]: cannot find value `dest_dest_len` in this scope
+  --> src/leftpad.rs:21:43
+   |
+21 |         for byte in str_bytes.iter().take(dest_dest_len) {
+   |                                           ^^^^^^^^^^^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `leftpad` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `leftpad` (lib test) due to 2 previous errors

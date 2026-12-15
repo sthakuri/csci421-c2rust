@@ -1,0 +1,165 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0061]: this function takes 2 arguments but 3 arguments were supplied
+   --> src/vcd.rs:67:21
+    |
+ 67 |                     replace(&mut chars, 0, '\0');
+    |                     ^^^^^^^                ---- unexpected argument #3 of type `char`
+    |
+note: expected `Vec<char>`, found integer
+   --> src/vcd.rs:67:41
+    |
+ 67 |                     replace(&mut chars, 0, '\0');
+    |                                         ^
+    = note: expected struct `Vec<char>`
+                 found type `{integer}`
+help: the return type of this call is `{integer}` due to the type of the argument passed
+   --> src/vcd.rs:67:21
+    |
+ 67 |                     replace(&mut chars, 0, '\0');
+    |                     ^^^^^^^^^^^^^^^^^^^^-^^^^^^^
+    |                                         |
+    |                                         this argument influences the return type of `replace`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:963:14
+    |
+963 | pub const fn replace<T>(dest: &mut T, src: T) -> T {
+    |              ^^^^^^^
+help: remove the extra argument
+    |
+ 67 -                     replace(&mut chars, 0, '\0');
+ 67 +                     replace(&mut chars, /* Vec<char> */);
+    |
+
+
+error[E0599]: no method named `as_str` found for array `[u8; 32]` in the current scope
+  --> src/vcd.rs:80:50
+   |
+80 |         self.signals.iter().find(|&sig| sig.name.as_str().trim_end_matches('\0') == signal_name)
+   |                                                  ^^^^^^
+   |
+help: there is a method `as_ptr` with a similar name
+   |
+80 -         self.signals.iter().find(|&sig| sig.name.as_str().trim_end_matches('\0') == signal_name)
+80 +         self.signals.iter().find(|&sig| sig.name.as_ptr().trim_end_matches('\0') == signal_name)
+   |
+
+
+error[E0277]: the trait bound `Signal: Clone` is not satisfied
+    --> src/vcd.rs:87:27
+     |
+  87 |             signals: vec![Signal::default(); VCD_SIGNAL_COUNT],
+     |                      -----^^^^^^^^^^^^^^^^^-------------------
+     |                      |    |
+     |                      |    the trait `Clone` is not implemented for `Signal`
+     |                      required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `Signal` with `#[derive(Clone)]`
+     |
+  29 + #[derive(Clone)]
+  30 | pub struct Signal {
+     |
+
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:100:9
+    |
+ 99 |       pub fn get_value_at_timestamp(&self, timestamp: Timestamp) -> Option<&[u8; VCD_SIGNAL_SIZE]> {
+    |                                                                     ------------------------------ expected `Option<&[u8; 64]>` because of return type
+100 | /         self.value_changes
+101 | |             .iter()
+102 | |             .filter(|&&ValueChange { timestamp: tc, .. }| tc <= timestamp)
+103 | |             .last()
+104 | |             .map(|&ValueChange { value, .. }| value)
+    | |____________________________________________________^ expected `Option<&[u8; 64]>`, found `Option<[u8; 64]>`
+    |
+    = note: expected enum `Option<&_>`
+               found enum `Option<_>`
+help: try using `.as_ref()` to convert `Option<[u8; 64]>` to `Option<&[u8; 64]>`
+    |
+104 |             .map(|&ValueChange { value, .. }| value).as_ref()
+    |                                                     +++++++++
+
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:139:9
+    |
+138 |     match instruction {
+    |           ----------- this expression has type `&&str`
+139 |         "end" | "dumpvars" | "dumpall" => Ok(()),
+    |         ^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+138 |     match *instruction {
+    |           +
+
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:139:17
+    |
+138 |     match instruction {
+    |           ----------- this expression has type `&&str`
+139 |         "end" | "dumpvars" | "dumpall" => Ok(()),
+    |                 ^^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+138 |     match *instruction {
+    |           +
+
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:139:30
+    |
+138 |     match instruction {
+    |           ----------- this expression has type `&&str`
+139 |         "end" | "dumpvars" | "dumpall" => Ok(()),
+    |                              ^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+138 |     match *instruction {
+    |           +
+
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:140:9
+    |
+138 |     match instruction {
+    |           ----------- this expression has type `&&str`
+139 |         "end" | "dumpvars" | "dumpall" => Ok(()),
+140 |         "scope" => {
+    |         ^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+138 |     match *instruction {
+    |           +
+
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:152:9
+    |
+138 |     match instruction {
+    |           ----------- this expression has type `&&str`
+...
+152 |         "upscope" | "enddefinitions" | "comment" => Ok(()),
+    |         ^^^^^^^^^ expected `&&str`, found `
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

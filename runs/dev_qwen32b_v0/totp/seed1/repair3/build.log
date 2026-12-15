@@ -1,0 +1,25 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/totp_s1_r3)
+error[E0502]: cannot borrow `buf` as immutable because it is also borrowed as mutable
+   --> src/totp.rs:122:34
+    |
+121 |     let inner_buf = &mut buf[..64 + len];
+    |                          --- mutable borrow occurs here
+122 |     if sha1(inner_buf, 64 + len, buf.len(), hash) != TOTP_OK {
+    |        ----                      ^^^ immutable borrow occurs here
+    |        |
+    |        mutable borrow later used by call
+
+error[E0502]: cannot borrow `buf` as immutable because it is also borrowed as mutable
+   --> src/totp.rs:132:33
+    |
+131 |     let outer_buf = &mut buf[..64 + 20];
+    |                          --- mutable borrow occurs here
+132 |     if sha1(outer_buf, 64 + 20, buf.len(), hash) != TOTP_OK {
+    |        ----                     ^^^ immutable borrow occurs here
+    |        |
+    |        mutable borrow later used by call
+
+For more information about this error, try `rustc --explain E0502`.
+error: could not compile `totp` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 2 previous errors

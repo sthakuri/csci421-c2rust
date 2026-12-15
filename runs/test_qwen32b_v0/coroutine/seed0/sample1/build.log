@@ -1,0 +1,60 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s0_c1)
+error[E0599]: no method named `as_mut_any` found for struct `Box<(dyn Any + 'static)>` in the current scope
+   --> src/coroutine.rs:136:40
+    |
+136 |                     let data = co.data.as_mut_any();
+    |                                        ^^^^^^^^^^
+    |
+help: there is a method `as_mut` with a similar name
+    |
+136 -                     let data = co.data.as_mut_any();
+136 +                     let data = co.data.as_mut();
+    |
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:167:17
+    |
+165 |             ptr::copy_nonoverlapping(
+    |             ------------------------ arguments to this function are incorrect
+166 |                 self.stack.as_ptr().offset(STACK_SIZE as isize - co.size),
+167 |                 co.context.borrow().stack.as_ptr(),
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut u8`
+               found raw pointer `*const u8`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:553:21
+    |
+553 | pub const unsafe fn copy_nonoverlapping<T>(src: *const T, dst: *mut T, count: usize) {
+    |                     ^^^^^^^^^^^^^^^^^^^
+
+error[E0507]: cannot move out of dereference of `Ref<'_, coroutine::Coroutine>`
+   --> src/coroutine.rs:105:13
+    |
+105 |             co.borrow().delete();
+    |             ^^^^^^^^^^^ -------- value moved due to this method call
+    |             |
+    |             move occurs because value has type `coroutine::Coroutine`, which does not implement the `Copy` trait
+    |
+note: `coroutine::Coroutine::delete` takes ownership of the receiver `self`, which moves value
+   --> src/coroutine.rs:66:15
+    |
+ 66 |     fn delete(self) {
+    |               ^^^^
+note: if `coroutine::Coroutine` implemented `Clone`, you could clone the value
+   --> src/coroutine.rs:43:1
+    |
+ 43 | pub struct Coroutine {
+    | ^^^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+105 |             co.borrow().delete();
+    |             ----------- you could clone this value
+
+Some errors have detailed explanations: E0308, E0507, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `coroutine` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...

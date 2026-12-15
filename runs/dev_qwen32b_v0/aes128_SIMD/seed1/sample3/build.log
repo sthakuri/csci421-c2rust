@@ -1,0 +1,185 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/aes128_SIMD_s1_c3)
+error[E0432]: unresolved imports `crate::aes::sbox`, `crate::aes::rsbox`
+ --> src/cipher_utils.rs:2:18
+  |
+2 | use crate::aes::{sbox, rsbox};
+  |                  ^^^^  ^^^^^ no `rsbox` in `aes`
+  |                  |
+  |                  no `sbox` in `aes`
+
+error[E0425]: cannot find value `sbox` in this scope
+  --> src/keys.rs:27:27
+   |
+27 |                 temp[j] = sbox[temp[j] as usize];
+   |                           ^^^^ not found in this scope
+
+error[E0425]: cannot find value `rcon` in this scope
+  --> src/keys.rs:29:24
+   |
+29 |             temp[0] ^= rcon[rcon_index];
+   |                        ^^^^ not found in this scope
+
+error[E0425]: cannot find value `sbox` in this scope
+  --> src/keys.rs:33:27
+   |
+33 |                 temp[j] = sbox[temp[j] as usize];
+   |                           ^^^^ not found in this scope
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:38:26
+   |
+38 | pub fn g_mult_sse(first: __m128i, second: __m128i) -> __m128i {
+   |                          ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:38:43
+   |
+38 | pub fn g_mult_sse(first: __m128i, second: __m128i) -> __m128i {
+   |                                           ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:38:55
+   |
+38 | pub fn g_mult_sse(first: __m128i, second: __m128i) -> __m128i {
+   |                                                       ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0277]: the trait bound `[[u8; 4]; 4]: TryFrom<&[u8]>` is not satisfied
+  --> src/cipher.rs:11:30
+   |
+11 |     add(&mut state, &w[..NB].try_into().unwrap());
+   |                              ^^^^^^^^ the trait `From<&[u8]>` is not implemented for `[[u8; 4]; 4]`
+   |
+   = help: the following other types implement trait `From<T>`:
+             `[T; 1]` implements `From<(T,)>`
+             `[T; 2]` implements `From<(T, T)>`
+             `[T; 3]` implements `From<(T, T, T)>`
+             `[T; 4]` implements `From<(T, T, T, T)>`
+             `[T; 5]` implements `From<(T, T, T, T, T)>`
+             `[T; 6]` implements `From<(T, T, T, T, T, T)>`
+             `[T; 7]` implements `From<(T, T, T, T, T, T, T)>`
+             `[T; 8]` implements `From<(T, T, T, T, T, T, T, T)>`
+           and 7 others
+   = note: required for `&[u8]` to implement `Into<[[u8; 4]; 4]>`
+   = note: required for `[[u8; 4]; 4]` to implement `TryFrom<&[u8]>`
+   = note: required for `&[u8]` to implement `TryInto<[[u8; 4]; 4]>`
+
+error[E0277]: the trait bound `[[u8; 4]; 4]: TryFrom<&[u8]>` is not satisfied
+  --> src/cipher.rs:16:58
+   |
+16 |         add(&mut state, &w[round * NB..(round + 1) * NB].try_into().unwrap());
+   |                                                          ^^^^^^^^ the trait `From<&[u8]>` is not implemented for `[[u8; 4]; 4]`
+   |
+   = help: the following other types implement trait `From<T>`:
+             `[T; 1]` implements `From<(T,)>`
+             `[T; 2]` implements `From<(T, T)>`
+             `[T; 3]` implements `From<(T, T, T)>`
+             `[T; 4]` implements `From<(T, T, T, T)>`
+             `[T; 5]` implements `From<(T, T, T, T, T)>`
+             `[T; 6]` implements `From<(T, T, T, T, T, T)>`
+             `[T; 7]` implements `From<(T, T, T, T, T, T, T)>`
+             `[T; 8]` implements `From<(T, T, T, T, T, T, T, T)>`
+           and 7 others
+   = note: required for `&[u8]` to implement `Into<[[u8; 4]; 4]>`
+   = note: required for `[[u8; 4]; 4]` to implement `TryFrom<&[u8]>`
+   = note: required for `&[u8]` to implement `TryInto<[[u8; 4]; 4]>`
+
+error[E0277]: the trait bound `[[u8; 4]; 4]: TryFrom<&[u8]>` is not satisfied
+  --> src/cipher.rs:20:48
+   |
+20 |     add(&mut state, &w[NR * NB..(NR + 1) * NB].try_into().unwrap());
+   |                                                ^^^^^^^^ the trait `From<&[u8]>` is not implemented for `[[u8; 4]; 4]`
+   |
+   = help: the following other types implement trait `From<T>`:
+             `[T; 1]` implements `From<(T,)>`
+             `[T; 2]` implements `From<(T, T)>`
+             `[T; 3]` implements `From<(T, T, T)>`
+             `[T; 4]` implements `From<(T, T, T, T)>`
+             `[T; 5]` implements `From<(T, T, T, T, T)>`
+             `[T; 6]` implements `From<(T, T, T, T, T, T)>`
+             `[T; 7]` implements `From<(T, T, T, T, T, T, T)>`
+             `[T; 8]` implements `From<(T, T, T, T, T, T, T, T)>`
+           and 7 others
+   = note: required for `&[u8]` to implement `Into<[[u8; 4]; 4]>`
+   = note: required for `[[u8; 4]; 4]` to implement `TryFrom<&[u8]>`
+   = note: required for `&[u8]` to implement `TryInto<[[u8; 4]; 4]>`
+
+error[E0277]: the trait bound `[[u8; 4]; 4]: TryFrom<&[u8]>` is not satisfied
+  --> src/cipher.rs:31:48
+   |
+31 |     add(&mut state, &w[NR * NB..(NR + 1) * NB].try_into().unwrap());
+   |                                                ^^^^^^^^ the trait `From<&[u8]>` is not implemented for `[[u8; 4]; 4]`
+   |
+   = help: the following other types implement trait `From<T>`:
+             `[T; 1]` implements `From<(T,)>`
+             `[T; 2]` implements `From<(T, T)>`
+             `[T; 3]` implements `From<(T, T, T)>`
+             `[T; 4]` implements `From<(T, T, T, T)>`
+             `[T; 5]` implements `From<(T, T, T, T, T)>`
+             `[T; 6]` implements `From<(T, T, T, T, T, T)>`
+             `[T; 7]` implements `From<(T, T, T, T, T, T, T)>`
+             `[T; 8]` implements `From<(T, T, T, T, T, T, T, T)>`
+           and 7 others
+   = note: required for `&[u8]` to implement `Into<[[u8; 4]; 4]>`
+   = note: required for `[[u8; 4]; 4]` to implement `TryFrom<&[u8]>`
+   = note: required for `&[u8]` to implement `TryInto<[[u8; 4]; 4]>`
+
+error[E0277]: the trait bound `[[u8; 4]; 4]: TryFrom<&[u8]>` is not satisfied
+  --> src/cipher.rs:35:58
+   |
+35 |         add(&mut state, &w[round * NB..(round + 1) * NB].try_into().unwrap());
+   |                                                          ^^^^^^^^ the trait `From<&[u8]>` is not implemented for `[[u8; 4]; 4]`
+   |
+   = help: the following other types implement trait `From<T>`:
+             `[T; 1]` implements `From<(T,)>`
+             `[T; 2]` implements `From<(T, T)>`
+             `[T; 3]` implements `From<(T, T, T)>`
+             `[T; 4]` implements `From<(T, T, T, T)>`
+             `[T; 5]` implements `From<(T, T, T, T, T)>`
+             `[T; 6]` implements `From<(T, T, T, T, T, T)>`
+             `[T; 7]` implements `From<(T, T, T, T, T, T, T)>`
+             `[T; 8]` implements `From<(T, T, T, T, T, T, T, T)>`
+           and 7 others
+   = note: required for `&[u8]` to implement `Into<[[u8; 4]; 4]>`
+   = note: required for `[[u8; 4]; 4]` to implement `TryFrom<&[u8]>`
+   = note: required for `&[u8]` to implement `TryInto<[[u8; 4]; 4]>`
+
+error[E0277]: the trait bound `[[u8; 4]; 4]: TryFrom<&[u8]>` is not satisfied
+  --> src/cipher.rs:40:30
+   |
+40 |     add(&mut state, &w[..NB].try_into().unwrap());
+   |                              ^^^^^^^^ the trait `From<&[u8]>` is not implemented for `[[u8; 4]; 4]`
+   |
+   = help: the following other types implement trait `From<T>`:
+             `[T; 1]` implements `From<(T,)>`
+             `[T; 2]` implements `From<(T, T)>`
+             `[T; 3]` implements `From<(T, T, T)>`
+             `[T; 4]` implements `From<(T, T, T, T)>`
+             `[T; 5]` implements `From<(T, T, T, T, T)>`
+             `[T; 6]` implements `From<(T, T, T, T, T, T)>`
+             `[T; 7]` implements `From<(T, T, T, T, T, T, T)>`
+             `[T; 8]` implements `From<(T, T, T, T, T, T, T, T)>`
+           and 7 others
+   = note: required for `&[u8]` to implement `Into<[[u8; 4]; 4]>`
+   = note: required for `[[u8; 4]; 4]` to implement `TryFrom<&[u8]>`
+   = note: required for `&[u8]` to implement `TryInto<[[u8; 4]; 4]>`
+
+Some errors have detailed explanations: E0277, E0425, E0432.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `aes128_SIMD` (lib) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 13 previous errors

@@ -1,0 +1,129 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/bhshell_s2_c3)
+error[E0252]: the name `Command` is defined multiple times
+ --> src/bhshell.rs:3:5
+  |
+2 | use std::process::{Command, Stdio};
+  |                    ------- previous import of the type `Command` here
+3 | use crate::input::Command;
+  |     ^^^^^^^^^^^^^^^^^^^^^ `Command` reimported here
+  |
+  = note: `Command` must be defined only once in the type namespace of this module
+help: you can use `as` to change the binding name of the import
+  |
+3 | use crate::input::Command as OtherCommand;
+  |                           +++++++++++++++
+
+error[E0432]: unresolved import `crate::BH_SHELL_BUILTIN_STR`
+ --> src/input.rs:3:5
+  |
+3 | use crate::BH_SHELL_BUILTIN_STR;
+  |     ^^^^^^^--------------------
+  |            |
+  |            no `BH_SHELL_BUILTIN_STR` in the root
+
+error[E0425]: cannot find function `get_string` in this scope
+  --> src/input.rs:59:25
+   |
+59 |         redirect = Some(get_string(&args.items));
+   |                         ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::dynamicarr::get_string;
+   |
+
+error[E0425]: cannot find function `get_args` in this scope
+  --> src/input.rs:63:15
+   |
+63 |         args: get_args(&args),
+   |               ^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::dynamicarr::get_args;
+   |
+
+error[E0425]: cannot find function `get_args` in this scope
+  --> src/input.rs:64:20
+   |
+64 |         pipe_args: get_args(&pipe_args),
+   |                    ^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::dynamicarr::get_args;
+   |
+
+error[E0425]: cannot find value `bhshell_builtin_str` in this scope
+  --> src/bhshell.rs:22:26
+   |
+22 |     for (i, &builtin) in bhshell_builtin_str.iter().enumerate() {
+   |                          ^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:68:9
+   |
+68 |         io::stdout().flush().unwrap();
+   |         ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+68 -         io::stdout().flush().unwrap();
+68 +         i8::stdout().flush().unwrap();
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:71:9
+   |
+71 |         io::stdin().read_line(&mut buffer).unwrap();
+   |         ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+71 -         io::stdin().read_line(&mut buffer).unwrap();
+71 +         i8::stdin().read_line(&mut buffer).unwrap();
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0425]: cannot find function `bhshell_parse` in this scope
+  --> src/bhshell.rs:77:23
+   |
+77 |         let mut cmd = bhshell_parse(buffer.as_str());
+   |                       ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_parse;
+   |
+
+error[E0425]: cannot find function `destroy_command` in this scope
+  --> src/bhshell.rs:90:9
+   |
+90 |         destroy_command(cmd);
+   |         ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::destroy_command;
+   |
+
+error[E0425]: cannot find value `bhshell_builtin_str` in this scope
+   --> src/bhshell.rs:118:5
+    |
+118 |     bhshell_builtin_str.len() as i32
+    |     ^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+Some errors have detailed explanations: E0252, E0425, E0432, E0433.
+For more information about an error, try `rustc --explain E0252`.
+error: could not compile `bhshell` (lib) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib test) due to 11 previous errors

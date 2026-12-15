@@ -1,0 +1,4 @@
+   Compiling libqueue v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/libqueue_s1_c0)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/libqueue_s1_c0/debug/build/libqueue/4e97071b0c72625c/out/libqueue-4e97071b0c72625c)
+  Executable unittests src/bin/test.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/libqueue_s1_c0/debug/build/libqueue/fa4a0932c6369960/out/test-fa4a0932c6369960)

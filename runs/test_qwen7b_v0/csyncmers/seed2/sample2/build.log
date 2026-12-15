@@ -1,0 +1,161 @@
+   Compiling libc v0.2.171
+   Compiling zerocopy v0.8.23
+   Compiling cfg-if v1.0.0
+   Compiling getrandom v0.2.15
+   Compiling rand_core v0.6.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.5
+   Compiling csyncmers v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/csyncmers_s2_c2)
+error[E0425]: cannot find function `base_to_bits` in this scope
+  --> src/closed_syncmers_naive.rs:22:28
+   |
+22 |                 let base = base_to_bits(sequence.chars().nth(s_mer_pos + k).unwrap());
+   |                            ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 2 + use crate::closed_syncmers::base_to_bits;
+   |
+
+error[E0425]: cannot find function `base_to_bits` in this scope
+  --> src/closed_syncmers_naive.rs:29:28
+   |
+29 |                 let base = base_to_bits(sequence.chars().nth(pos).unwrap());
+   |                            ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 2 + use crate::closed_syncmers::base_to_bits;
+   |
+
+error[E0425]: cannot find function `complement_base` in this scope
+  --> src/closed_syncmers_naive.rs:30:33
+   |
+30 |                 let comp_base = complement_base(base);
+   |                                 ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 2 + use crate::closed_syncmers::complement_base;
+   |
+
+error[E0425]: cannot find value `smer_position` in this scope
+  --> src/closed_syncmers.rs:49:17
+   |
+49 |                 smer_position,
+   |                 ^^^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers_naive.rs:51:16
+   |
+51 |     *results = results;
+   |     --------   ^^^^^^^ expected `[MinimizerResult]`, found `Vec<MinimizerResult>`
+   |     |
+   |     expected due to the type of this binding
+   |
+   = note: expected slice `[MinimizerResult]`
+             found struct `Vec<MinimizerResult>`
+
+error[E0277]: the size for values of type `[MinimizerResult]` cannot be known at compilation time
+  --> src/closed_syncmers_naive.rs:51:5
+   |
+51 |     *results = results;
+   |     ^^^^^^^^ doesn't have a size known at compile-time
+   |
+   = help: the trait `Sized` is not implemented for `[MinimizerResult]`
+   = note: the left-hand-side of an assignment must have a statically known size
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers.rs:31:84
+   |
+31 |         let mut hash_fwd = (results.last().map_or(0, |r| r.minimizer_hash) << 2) | base;
+   |                                                                                    ^^^^ expected `u128`, found `u8`
+
+error[E0277]: no implementation for `u128 | u8`
+  --> src/closed_syncmers.rs:31:82
+   |
+31 |         let mut hash_fwd = (results.last().map_or(0, |r| r.minimizer_hash) << 2) | base;
+   |                                                                                  ^ no implementation for `u128 | u8`
+   |
+   = help: the trait `BitOr<u8>` is not implemented for `u128`
+   = help: the following other types implement trait `BitOr<Rhs>`:
+             `&u128` implements `BitOr<u128>`
+             `&u128` implements `BitOr`
+             `u128` implements `BitOr<&u128>`
+             `u128` implements `BitOr<zerocopy::U128<O>>`
+             `u128` implements `BitOr`
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers.rs:55:66
+   |
+55 |     *results = results.into_iter().filter(|r| r.smer_position == s_mer_hashes.keys().next().unwrap()).collect();
+   |                                               ---------------    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `&usize`
+   |                                               |
+   |                                               expected because this is `usize`
+   |
+help: consider dereferencing the borrow
+   |
+55 |     *results = results.into_iter().filter(|r| r.smer_position == *s_mer_hashes.keys().next().unwrap()).collect();
+   |                                                                  +
+
+error[E0277]: a slice of type `[MinimizerResult]` cannot be built since `[MinimizerResult]` has no definite size
+    --> src/closed_syncmers.rs:55:103
+     |
+  55 |     *results = results.into_iter().filter(|r| r.smer_position == s_mer_hashes.keys().next().unwrap()).collect();
+     |                                                                                                       ^^^^^^^ try explicitly collecting into a `Vec<MinimizerResult>`
+     |
+     = help: the trait `FromIterator<MinimizerResult>` is not implemented for `[MinimizerResult]`
+note: the method call chain might not have had the expected associated types
+    --> src/closed_syncmers.rs:55:24
+     |
+  24 |     let mut results: Vec<MinimizerResult> = Vec::new();
+     |                                             ---------- this expression has type `Vec<MinimizerResult>`
+...
+  55 |     *results = results.into_iter().filter(|r| r.smer_position == s_mer_hashes.keys().next().unwrap()).collect();
+     |                        ^^^^^^^^^^^ ------------------------------------------------------------------ `Iterator::Item` remains `MinimizerResult` here
+     |                        |
+     |                        `Iterator::Item` is `MinimizerResult` here
+note: required by a bound in `collect`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:2073:19
+     |
+  42 | pub const trait Iterator {
+...
+2073 |     fn collect<B: FromIterator<Self::Item>>(self) -> B
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::collect`
+
+error[E0277]: the size for values of type `[MinimizerResult]` cannot be known at compilation time
+    --> src/closed_syncmers.rs:55:103
+     |
+  55 |     *results = results.into_iter().filter(|r| r.smer_position == s_mer_hashes.keys().next().unwrap()).collect();
+     |                                                                                                       ^^^^^^^ doesn't have a size known at compile-time
+     |
+     = help: the trait `Sized` is not implemented for `[MinimizerResult]`
+note: required by an implicit `Sized` bound in `collect`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:2073:16
+     |
+  42 | pub const trait Iterator {
+...
+2073 |     fn collect<B: FromIterator<Self::Item>>(self) -> B
+     |                ^ required by the implicit `Sized` requirement on this type parameter in `Iterator::collect`
+
+error[E0277]: the size for values of type `[MinimizerResult]` cannot be known at compilation time
+  --> src/closed_syncmers.rs:55:5
+   |
+55 |     *results = results.into_iter().filter(|r| r.smer_position == s_mer_hashes.keys().next().unwrap()).collect();
+   |     ^^^^^^^^ doesn't have a size known at compile-time
+   |
+   = help: the trait `Sized` is not implemented for `[MinimizerResult]`
+   = note: the left-hand-side of an assignment must have a statically known size
+
+error[E0614]: type `{integer}` cannot be dereferenced
+  --> src/closed_syncmers.rs:56:5
+   |
+56 |     *num_results = results.len() as i32;
+   |     ^^^^^^^^^^^^ can't be dereferenced
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0614.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `csyncmers` (lib) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `csyncmers` (lib test) due to 13 previous errors

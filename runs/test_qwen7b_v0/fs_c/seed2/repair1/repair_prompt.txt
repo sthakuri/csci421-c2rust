@@ -1,0 +1,151 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `std::os::fd::AsFilelikeExt`
+ --> src/fs.rs:4:19
+  |
+4 | use std::os::fd::{AsFilelikeExt, BorrowedFd, OwnedFd};
+  |                   ^^^^^^^^^^^^^ no `AsFilelikeExt` in `os::fd`
+
+
+error[E0425]: cannot find function `create_dir_with_mode` in module `std::fs`
+   --> src/fs.rs:175:14
+    |
+175 |     std::fs::create_dir_with_mode(path, mode)?;
+    |              ^^^^^^^^^^^^^^^^^^^^ not found in `std::fs`
+
+
+error[E0107]: struct takes 0 generic arguments but 1 generic argument was supplied
+  --> src/fs.rs:47:22
+   |
+47 | pub fn fs_fstat(fd: &BorrowedFd<RawFd>) -> Result<fs::Metadata> {
+   |                      ^^^^^^^^^^ ----- help: remove the unnecessary generic argument
+   |                      |
+   |                      expected 0 generic arguments
+   |
+note: struct defined here, with 0 generic parameters
+  --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/owned.rs:52:12
+   |
+52 | pub struct BorrowedFd<'fd> {
+   |            ^^^^^^^^^^
+
+
+error[E0107]: struct takes 0 generic arguments but 1 generic argument was supplied
+  --> src/fs.rs:58:26
+   |
+58 | pub fn fs_ftruncate(fd: &BorrowedFd<RawFd>, length: u64) -> Result<()> {
+   |                          ^^^^^^^^^^ ----- help: remove the unnecessary generic argument
+   |                          |
+   |                          expected 0 generic arguments
+   |
+note: struct defined here, with 0 generic parameters
+  --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/owned.rs:52:12
+   |
+52 | pub struct BorrowedFd<'fd> {
+   |            ^^^^^^^^^^
+
+
+error[E0107]: struct takes 0 generic arguments but 1 generic argument was supplied
+  --> src/fs.rs:84:23
+   |
+84 | pub fn fs_fchown(fd: &BorrowedFd<RawFd>, uid: u32, gid: u32) -> Result<()> {
+   |                       ^^^^^^^^^^ ----- help: remove the unnecessary generic argument
+   |                       |
+   |                       expected 0 generic arguments
+   |
+note: struct defined here, with 0 generic parameters
+  --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/owned.rs:52:12
+   |
+52 | pub struct BorrowedFd<'fd> {
+   |            ^^^^^^^^^^
+
+
+error[E0107]: struct takes 0 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:114:22
+    |
+114 | pub fn fs_fsize(fd: &BorrowedFd<RawFd>) -> Result<u64> {
+    |                      ^^^^^^^^^^ ----- help: remove the unnecessary generic argument
+    |                      |
+    |                      expected 0 generic arguments
+    |
+note: struct defined here, with 0 generic parameters
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/owned.rs:52:12
+    |
+ 52 | pub struct BorrowedFd<'fd> {
+    |            ^^^^^^^^^^
+
+
+error[E0107]: struct takes 0 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:132:22
+    |
+132 | pub fn fs_fread(fd: &BorrowedFd<RawFd>) -> Result<Vec<u8>> {
+    |                      ^^^^^^^^^^ ----- help: remove the unnecessary generic argument
+    |                      |
+    |                      expected 0 generic arguments
+    |
+note: struct defined here, with 0 generic parameters
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/owned.rs:52:12
+    |
+ 52 | pub struct BorrowedFd<'fd> {
+    |            ^^^^^^^^^^
+
+
+error[E0107]: struct takes 0 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:142:23
+    |
+142 | pub fn fs_fnread(fd: &BorrowedFd<RawFd>, len: u64) -> Result<Vec<u8>> {
+    |                       ^^^^^^^^^^ ----- help: remove the unnecessary generic argument
+    |                       |
+    |                       expected 0 generic arguments
+    |
+note: struct defined here, with 0 generic parameters
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/owned.rs:52:12
+    |
+ 52 | pub struct BorrowedFd<'fd> {
+    |            ^^^^^^^^^^
+
+
+error[E0107]: struct takes 0 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:160:23
+    |
+160 | pub fn fs_fwrite(fd: &BorrowedFd<RawFd>, data: &[u8]) -> Result<u64> {
+    |                       ^^^^^^^^^^ ----- help: remove the unnecessary generic argument
+    |                       |
+    |                       expected 0 generic arguments
+    |
+note: struct defined here, with 0 generic parameters
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/owned.rs:52:12
+    |
+ 52 | pub struct BorrowedFd<'fd> {
+    |            ^^^^^^^^^^
+
+
+error[E0107]: struct takes 0 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:167:24
+    |
+167 | pub fn fs_fnwrite(fd: &BorrowedFd<RawFd>, data: &[u8], len: u64) -> Result<u64> {
+    |                        ^^^^^^^^^^ ----- help: remove the unnecessary generic argument
+    |                        |
+    |                        expected 0 generic arguments
+    |
+note: struct defined here, with 0 generic parameters
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/owned.rs:52:12
+    |
+ 52 | pub struct BorrowedFd<'fd> {
+    |            ^^^^^^^^^^
+
+
+error[E0599]: no associated function or constant named `from_raw_fd` found for struct `File` in the current scope
+   --> src/fs.rs:48:40
+    |
+ 48 |     let file = unsafe { std::fs::File::from_raw_fd(fd.as_raw_fd()) };
+    |                                        ^^^^^^^^^^^ associated function or constant not found in `File`
+    |
+note: if you're trying to build a new `File` consider using one of the following associated functions:
+      File::open
+      File::create
+      File::create_new
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-li
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,17 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s0_c2)
+error[E0599]: no method named `slice` found for struct `String` in the current scope
+   --> src/utf8.rs:246:23
+    |
+246 |         str: ustr.str.slice(byte_index..end).to_string(),
+    |                       ^^^^^
+    |
+help: there is a method `split_once` with a similar name
+    |
+246 -         str: ustr.str.slice(byte_index..end).to_string(),
+246 +         str: ustr.str.split_once(byte_index..end).to_string(),
+    |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `utf8` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib) due to 1 previous error

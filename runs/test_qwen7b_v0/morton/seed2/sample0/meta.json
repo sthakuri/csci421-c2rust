@@ -1,0 +1,21 @@
+{
+ "finish_reason": "stop",
+ "prompt_tokens": 1540,
+ "completion_tokens": 651,
+ "latency_s": 10.28,
+ "missing_files": [
+  "morton.rs"
+ ],
+ "build_ok": false,
+ "compiles": true,
+ "n_errors": 0,
+ "build_s": 0.1,
+ "build_timeout": false,
+ "unsafe": 0,
+ "leftover_unimplemented": 0,
+ "tests_passed": 0,
+ "tests_failed": 1,
+ "test_pass": false,
+ "test_s": 0.0,
+ "test_timeout": false
+}

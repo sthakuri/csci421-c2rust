@@ -1,0 +1,384 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/aes128_SIMD_s1_r3)
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:70:26
+   |
+70 | pub fn g_mult_sse(first: __m128i, second: __m128i) -> __m128i {
+   |                          ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:70:43
+   |
+70 | pub fn g_mult_sse(first: __m128i, second: __m128i) -> __m128i {
+   |                                           ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:70:55
+   |
+70 | pub fn g_mult_sse(first: __m128i, second: __m128i) -> __m128i {
+   |                                                       ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0425]: cannot find function `_mm_setzero_si128` in this scope
+  --> src/base64.rs:71:17
+   |
+71 |     let mut p = _mm_setzero_si128();
+   |                 ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_setzero_si128;
+   |
+
+error[E0425]: cannot find function `_mm_cmpeq_epi8` in this scope
+  --> src/base64.rs:74:20
+   |
+74 |         let mask = _mm_cmpeq_epi8(second, _mm_set1_epi8((1 << i) as i8));
+   |                    ^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_cmpeq_epi8;
+   |
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/base64.rs:74:43
+   |
+74 |         let mask = _mm_cmpeq_epi8(second, _mm_set1_epi8((1 << i) as i8));
+   |                                           ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+error[E0425]: cannot find function `_mm_and_si128` in this scope
+  --> src/base64.rs:75:20
+   |
+75 |         let term = _mm_and_si128(mask, first);
+   |                    ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_and_si128;
+   |
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/base64.rs:76:13
+   |
+76 |         p = _mm_xor_si128(p, term);
+   |             ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+error[E0425]: cannot find function `_mm_set1_epi16` in this scope
+  --> src/base64.rs:79:42
+   |
+79 |         let hi_bit_set = _mm_testc_epi16(_mm_set1_epi16(first), _mm_set1_epi16(0x8000));
+   |                                          ^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi16;
+   |
+
+error[E0425]: cannot find function `_mm_set1_epi16` in this scope
+  --> src/base64.rs:79:65
+   |
+79 |         let hi_bit_set = _mm_testc_epi16(_mm_set1_epi16(first), _mm_set1_epi16(0x8000));
+   |                                                                 ^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi16;
+   |
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/base64.rs:81:21
+   |
+81 |             first = _mm_xor_si128(first, _mm_set1_epi16(0x1b00));
+   |                     ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+error[E0425]: cannot find function `_mm_set1_epi16` in this scope
+  --> src/base64.rs:81:42
+   |
+81 |             first = _mm_xor_si128(first, _mm_set1_epi16(0x1b00));
+   |                                          ^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi16;
+   |
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/cipher.rs:17:9
+   |
+17 |         g_mult_sse(state.as_mut_ptr(), state.as_ptr());
+   |         ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/cipher.rs:21:5
+   |
+21 |     g_mult_sse(state.as_mut_ptr(), state.as_ptr());
+   |     ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/cipher.rs:39:5
+   |
+39 |     g_mult_sse(state.as_mut_ptr(), state.as_ptr());
+   |     ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/cipher.rs:44:9
+   |
+44 |         g_mult_sse(state.as_mut_ptr(), state.as_ptr());
+   |         ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+error[E0308]: mismatched types
+  --> src/keys.rs:4:25
+   |
+ 4 |   const SBOX: [u8; 256] = [
+   |  _____________---------___^
+   | |             |
+   | |             expected because of the type of the constant
+ 5 | |     0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5, 0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76,
+ 6 | |     // ... rest of the SBOX values ...
+ 7 | |     0x68, 0x2c, 0x2f, 0x25, 0x86, 0x34, 0x0e, 0x0b, 0x27, 0xb2, 0x75, 0x09, 0x83, 0x2c, 0x1a, 0x1b,
+...  |
+19 | |     0xe6, 0x42, 0x68, 0x41, 0x99, 0x2d, 0x0f, 0xb0, 0x54, 0xbb, 0x16
+20 | | ];
+   | |_^ expected an array with a size of 256, found one with a size of 219
+   |
+help: consider specifying the actual array length
+   |
+ 4 - const SBOX: [u8; 256] = [
+ 4 + const SBOX: [u8; 219] = [
+   |
+
+error[E0282]: type annotations needed
+  --> src/keys.rs:40:17
+   |
+40 |             let mut t = temp[0..4].try_into().unwrap();
+   |                 ^^^^^
+41 |             t.rotate_left(1);
+   |             - type must be known at this point
+   |
+help: consider giving `t` an explicit type
+   |
+40 |             let mut t: /* Type */ = temp[0..4].try_into().unwrap();
+   |                      ++++++++++++
+
+error[E0308]: mismatched types
+  --> src/base64.rs:17:9
+   |
+17 |         BASE64_TABLE[(triple >> 18) as usize],
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `char`, found `&str`
+
+error[E0308]: mismatched types
+  --> src/base64.rs:60:12
+   |
+60 |         if hi_bit_set {
+   |            ^^^^^^^^^^ expected `bool`, found `u8`
+
+error[E0425]: cannot find function `_mm_slli_epi8` in this scope
+  --> src/base64.rs:78:17
+   |
+78 |         first = _mm_slli_epi8(first, 1);
+   |                 ^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `_mm_testc_epi16` in this scope
+  --> src/base64.rs:79:26
+   |
+79 |         let hi_bit_set = _mm_testc_epi16(_mm_set1_epi16(first), _mm_set1_epi16(0x8000));
+   |                          ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:4:25
+   |
+ 4 |   const SBOX: [u8; 256] = [
+   |  _____________---------___^
+   | |             |
+   | |             expected because of the type of the constant
+ 5 | |     0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5, 0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76,
+ 6 | |     // ... rest of the SBOX values ...
+ 7 | |     0x68, 0x2c, 0x2f, 0x25, 0x86, 0x34, 0x0e, 0x0b, 0x27, 0xb2, 0x75, 0x09, 0x83, 0x2c, 0x1a, 0x1b,
+...  |
+19 | |     0xe6, 0x42, 0x68, 0x41, 0x99, 0x2d, 0x0f, 0xb0, 0x54, 0xbb, 0x16
+20 | | ];
+   | |_^ expected an array with a size of 256, found one with a size of 219
+   |
+help: consider specifying the actual array length
+   |
+ 4 - const SBOX: [u8; 256] = [
+ 4 + const SBOX: [u8; 219] = [
+   |
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:22:26
+   |
+22 |   const RSBOX: [u8; 256] = [
+   |  ______________---------___^
+   | |              |
+   | |              expected because of the type of the constant
+23 | |     0x52, 0x09, 0x6a, 0xd5, 0x30, 0x36, 0xa5, 0x38, 0xbf, 0x40, 0xa3, 0x9e, 0x81, 0xf3, 0xd7, 0xfb,
+24 | |     // ... rest of the RSBOX values ...
+25 | |     0x26, 0x2e, 0x1c, 0xa6, 0xb4, 0xc6, 0xe8, 0xdd, 0x74, 0x1f, 0x4b, 0xbd, 0x8b, 0x8a, 0x70, 0x3e,
+...  |
+28 | |     0x89, 0x0d, 0xbf, 0xe6, 0x42, 0x68, 0x41, 0x99, 0x2d, 0x0f, 0xb0, 0x54, 0xbb, 0x16
+29 | | ];
+   | |_^ expected an array with a size of 256, found one with a size of 78
+   |
+help: consider specifying the actual array length
+   |
+22 - const RSBOX: [u8; 256] = [
+22 + const RSBOX: [u8; 78] = [
+   |
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:45:12
+   |
+45 |         if hi_bit_set {
+   |            ^^^^^^^^^^ expected `bool`, found `u8`
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:14:21
+   |
+14 |     add(&mut state, &w[..NB * NB]);
+   |     ---             ^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:24:8
+   |
+24 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:18:25
+   |
+18 |         add(&mut state, &w[round * NB * NB..(round + 1) * NB * NB]);
+   |         ---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:24:8
+   |
+24 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:22:21
+   |
+22 |     add(&mut state, &w[NR * NB * NB..]);
+   |     ---             ^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:24:8
+   |
+24 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:40:21
+   |
+40 |     add(&mut state, &w[NR * NB * NB..]);
+   |     ---             ^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:24:8
+   |
+24 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:43:25
+   |
+43 |         add(&mut state, &w[round * NB * NB..(round + 1) * NB * NB]);
+   |         ---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:24:8
+   |
+24 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:47:21
+   |
+47 |     add(&mut state, &w[..NB * NB]);
+   |     ---             ^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:24:8
+   |
+24 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+Some errors have detailed explanations: E0282, E0308, E0425.
+For more information about an error, try `rustc --explain E0282`.
+error: could not compile `aes128_SIMD` (lib) due to 31 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 31 previous errors

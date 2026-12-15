@@ -1,0 +1,32 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rect_pack_h_s0_c2)
+error[E0502]: cannot borrow `root` as mutable because it is also borrowed as immutable
+  --> src/rect_pack.rs:77:17
+   |
+72 |             let node = root.as_ref().and_then(|root| root.find(rect.w, rect.h));
+   |                        ---- immutable borrow occurs here
+...
+77 |                 root.as_mut().unwrap().split(node.x, node.y, node.w, node.h);
+   |                 ^^^^^^^^^^^^^                ------ immutable borrow later used here
+   |                 |
+   |                 mutable borrow occurs here
+
+error[E0507]: cannot move out of `*new_node` which is behind a shared reference
+   --> src/rect_pack.rs:86:37
+    |
+ 86 |                         root = Some(*new_node);
+    |                                     ^^^^^^^^^ move occurs because `*new_node` has type `BinNode`, which does not implement the `Copy` trait
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:100:1
+    |
+ 86 |                         root = Some(*new_node);
+    |                                     --------- you could clone this value
+...
+100 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+
+Some errors have detailed explanations: E0502, E0507.
+For more information about an error, try `rustc --explain E0502`.
+error: could not compile `rect_pack_h` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib test) due to 2 previous errors

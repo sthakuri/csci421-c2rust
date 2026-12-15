@@ -1,0 +1,23 @@
+   Compiling proj_42_Kocaeli_Printf v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/proj_42_Kocaeli_Printf_s0_c2)
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:127:29
+    |
+127 |                 writestring(val, len)
+    |                 ----------- ^^^ expected `&str`, found `String`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/ft_printf.rs:28:8
+    |
+ 28 | pub fn writestring(s: &str, len: &mut i32) -> i32 {
+    |        ^^^^^^^^^^^ -------
+help: consider borrowing here
+    |
+127 |                 writestring(&val, len)
+    |                             +
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `proj_42_Kocaeli_Printf` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `proj_42_Kocaeli_Printf` (lib) due to 1 previous error

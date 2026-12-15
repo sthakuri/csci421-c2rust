@@ -1,0 +1,25 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen32b_v0/proj/amp_s0_r2/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/amp_s0_r2)
+error: cannot construct `amp::amp::Amp` with struct literal syntax due to private fields
+  --> src/bin/test.rs:9:19
+   |
+ 9 |     let mut msg = Amp {
+   |                   ^^^
+   |
+   = note: ...and other private field `cursor` that was not provided
+help: you might have meant to use the `new` associated function
+   |
+ 9 -     let mut msg = Amp {
+10 -         version: 0,
+11 -         argc: 0,
+12 -         buf: String::new(),
+13 -     };
+ 9 +     let mut msg = Amp::new();
+   |
+
+error: could not compile `amp` (test "test") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (bin "test" test) due to 1 previous error

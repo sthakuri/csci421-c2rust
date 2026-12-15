@@ -1,0 +1,17 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/queue.rs:30:42
+   |
+30 |         let raw_ptr: *mut QueueNode<T> = &*new_tail;
+   |                      -----------------   ^^^^^^^^^^ types differ in mutability
+   |                      |
+   |                      expected due to this
+   |
+   = note: expected raw pointer `*mut QueueNode<T>`
+                found reference `&QueueNode<T>`
+
+For more information about this error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

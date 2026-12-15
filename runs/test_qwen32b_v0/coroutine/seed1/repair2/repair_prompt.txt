@@ -1,0 +1,45 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `libc`
+ --> src/coroutine.rs:4:5
+  |
+4 | use libc::{getcontext, makecontext, swapcontext, ucontext_t, mprotect, PROT_READ, PROT_WRITE, MAP_PRIVATE, MAP_ANONYMOUS};
+  |     ^^^^
+  |
+help: a similar path exists
+  |
+4 | use nix::libc::{getcontext, makecontext, swapcontext, ucontext_t, mprotect, PROT_READ, PROT_WRITE, MAP_PRIVATE, MAP_ANONYMOUS};
+  |     +++++
+
+
+error[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::offset_from` is unsafe and requires unsafe function or block
+   --> src/coroutine.rs:142:16
+    |
+142 |     let size = top.offset_from(&dummy) as isize;
+    |                ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/coroutine.rs:35:24
+   |
+35 | fn mainfunc(data: *mut libc::c_void) {
+   |                        ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:121:55
+    |
+121 |             let data_ptr = schedule as *mut _ as *mut libc::c_void;
+    |                                                       ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0133, E0432, E0433.
+For more information about an error, try `rustc --explain E0133`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

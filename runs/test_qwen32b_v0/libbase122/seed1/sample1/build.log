@@ -1,0 +1,42 @@
+   Compiling libbase122 v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/libbase122_s1_c1)
+error[E0382]: borrow of moved value: `output`
+  --> src/base122.rs:68:58
+   |
+67 |     pub fn new(output: Option<&'a mut [u8]>, len: usize) -> Self {
+   |                ------ move occurs because `output` has type `Option<&mut [u8]>`, which does not implement the `Copy` trait
+68 |         BitWriter { output, len, cur_bit: 0, count_only: output.is_none() }
+   |                     ------ value moved here              ^^^^^^ value borrowed here after move
+
+error[E0382]: use of moved value: `output`
+   --> src/base122.rs:147:45
+    |
+145 | fn encode_internal(input: &[u8], mut output: Option<&mut [u8]>, out_written: &mut usize) -> Result<(), Base122Error> {
+    |                                  ---------- move occurs because `output` has type `Option<&mut [u8]>`, which does not implement the `Copy` trait
+146 |     let mut reader = BitReader::new(input);
+147 |     let mut writer = BitWriter::new(output, output.map_or(0, |o| o.len()));
+    |                                     ------  ^^^^^^ value used here after move
+    |                                     |
+    |                                     value moved here
+    |
+note: consider changing this parameter type in method `new` to borrow instead if owning the value isn't necessary
+   --> src/base122.rs:67:24
+    |
+ 67 |     pub fn new(output: Option<&'a mut [u8]>, len: usize) -> Self {
+    |            ---         ^^^^^^^^^^^^^^^^^^^^ this parameter takes ownership of the value
+    |            |
+    |            in this method
+
+error[E0502]: cannot borrow `output` as immutable because it is also borrowed as mutable
+   --> src/base122.rs:203:67
+    |
+203 |     decode_internal(input, &mut BitWriter::new(Some(&mut output), output.len()), &mut out_written)?;
+    |                                 --------------      -----------   ^^^^^^ immutable borrow occurs here
+    |                                 |                   |
+    |                                 |                   mutable borrow occurs here
+    |                                 mutable borrow later used by call
+
+Some errors have detailed explanations: E0382, E0502.
+For more information about an error, try `rustc --explain E0382`.
+error: could not compile `libbase122` (lib test) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libbase122` (lib) due to 3 previous errors

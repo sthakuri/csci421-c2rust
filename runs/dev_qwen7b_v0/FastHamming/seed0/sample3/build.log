@@ -1,0 +1,142 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/FastHamming_s0_c3)
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+  --> src/fast_hamming.rs:54:24
+   |
+54 |             p2 ^= data.parity();
+   |                        ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+  --> src/fast_hamming.rs:65:14
+   |
+65 |     p2 ^= p1.parity();
+   |              ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+   --> src/fast_hamming.rs:137:24
+    |
+137 |             p2 ^= data.parity();
+    |                        ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+   --> src/fast_hamming.rs:152:18
+    |
+152 |         p2 ^= pm.parity();
+    |                  ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `log2uint8` found for type `{integer}` in the current scope
+   --> src/fast_hamming.rs:159:30
+    |
+159 |             let p2 = p1 - p2.log2uint8() - 2;
+    |                              ^^^^^^^^^ method not found in `{integer}`
+
+error[E0277]: the type `[u8]` cannot be indexed by `u8`
+   --> src/fast_hamming.rs:163:20
+    |
+163 |             output[pm] ^= 1 << p2;
+    |                    ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `[u8]` to implement `Index<u8>`
+
+error[E0384]: cannot assign twice to immutable variable `reqsize`
+ --> src/fast_hamming.rs:9:5
+  |
+8 |     let reqsize = input.len() + 14; // Round up to next full block
+  |         ------- first assignment to `reqsize`
+9 |     reqsize /= 15;                   // Number of ECC data
+  |     ^^^^^^^^^^^^^ cannot assign twice to immutable variable
+  |
+help: consider making this binding mutable
+  |
+8 |     let mut reqsize = input.len() + 14; // Round up to next full block
+  |         +++
+
+error[E0384]: cannot assign twice to immutable variable `reqsize`
+  --> src/fast_hamming.rs:10:5
+   |
+ 8 |     let reqsize = input.len() + 14; // Round up to next full block
+   |         ------- first assignment to `reqsize`
+ 9 |     reqsize /= 15;                   // Number of ECC data
+10 |     reqsize += input.len();           // Number of total bytes
+   |     ^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+ 8 |     let mut reqsize = input.len() + 14; // Round up to next full block
+   |         +++
+
+error[E0384]: cannot assign to immutable argument `input`
+  --> src/fast_hamming.rs:20:9
+   |
+20 |         input = &input[input.len()..];
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+ 4 | pub fn hecc_encode(mut input: &[u8]) -> Vec<u8> {
+   |                    +++
+
+error[E0384]: cannot assign twice to immutable variable `reqsize`
+  --> src/fast_hamming.rs:77:5
+   |
+76 |     let reqsize = input.len() / 16; // Number of full blocks
+   |         ------- first assignment to `reqsize`
+77 |     reqsize += if input.len() % 16 != 0 { 1 } else { 0 }; // Partial block
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+76 |     let mut reqsize = input.len() / 16; // Number of full blocks
+   |         +++
+
+error[E0384]: cannot assign twice to immutable variable `reqsize`
+  --> src/fast_hamming.rs:78:5
+   |
+76 |     let reqsize = input.len() / 16; // Number of full blocks
+   |         ------- first assignment to `reqsize`
+77 |     reqsize += if input.len() % 16 != 0 { 1 } else { 0 }; // Partial block
+78 |     reqsize = input.len() - reqsize; // Remove ECC info from input size
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+76 |     let mut reqsize = input.len() / 16; // Number of full blocks
+   |         +++
+
+error[E0384]: cannot assign to immutable argument `input`
+  --> src/fast_hamming.rs:92:9
+   |
+92 |         input = &input[16..];
+   |         ^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+71 | pub fn hecc_decode(mut input: &[u8]) -> Option<Vec<u8>> {
+   |                    +++
+
+error[E0384]: cannot assign to immutable argument `x`
+   --> src/fast_hamming.rs:183:13
+    |
+183 |             x >>= bit;
+    |             ^^^^^^^^^ cannot assign to immutable argument
+    |
+help: consider making this binding mutable
+    |
+170 | pub fn log2uint8(mut x: u8) -> u8 {
+    |                  +++
+
+Some errors have detailed explanations: E0277, E0384, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `FastHamming` (lib test) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib) due to 13 previous errors

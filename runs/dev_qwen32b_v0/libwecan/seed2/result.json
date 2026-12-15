@@ -1,0 +1,50 @@
+{
+ "project": "libwecan",
+ "seed": 2,
+ "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 4401,
+  "completion_tokens": 2203,
+  "llm_s": 83.0,
+  "build_s": 0.0
+ },
+ "B": {
+  "build_ok": true,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 2,
+  "calls": 2,
+  "prompt_tokens": 11608,
+  "completion_tokens": 4462,
+  "llm_s": 163.8,
+  "build_s": 0.1,
+  "rounds_used": 1,
+  "errors_per_round": [
+   2,
+   0
+  ]
+ },
+ "C": {
+  "build_ok": true,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 2,
+  "calls": 4,
+  "prompt_tokens": 17604,
+  "completion_tokens": 8701,
+  "llm_s": 328.6,
+  "build_s": 0.2,
+  "selected_sample": 1
+ },
+ "pass_at_4": false,
+ "build_at_4": 1
+}

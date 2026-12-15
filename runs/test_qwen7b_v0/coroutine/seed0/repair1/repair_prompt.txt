@@ -1,0 +1,154 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/coroutine.rs:84:56
+   |
+84 |         if coro.stack.as_ref().unwrap().len() as isize < top.offset_from(&dummy) {
+   |                                                        ^ ---- interpreted as generic arguments
+   |                                                        |
+   |                                                        not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+84 |         if (coro.stack.as_ref().unwrap().len() as isize) < top.offset_from(&dummy) {
+   |            +                                           +
+
+
+error[E0432]: unresolved imports `nix::unistd::getcontext`, `nix::unistd::makecontext`, `nix::unistd::swapcontext`, `nix::unistd::ucontext_t`
+ --> src/coroutine.rs:4:19
+  |
+4 | use nix::unistd::{getcontext, makecontext, swapcontext, ucontext_t};
+  |                   ^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^ no `ucontext_t` in `unistd`
+  |                   |           |            |
+  |                   |           |            no `swapcontext` in `unistd`
+  |                   |           no `makecontext` in `unistd`
+  |                   no `getcontext` in `unistd`
+
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:49:27
+     |
+  49 |         let mut co = vec![None; DEFAULT_COROUTINE];
+     |                      -----^^^^--------------------
+     |                      |    |
+     |                      |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |                      required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  49 |         let mut co = vec![&None; DEFAULT_COROUTINE];
+     |                           +
+
+
+error[E0599]: the method `resize` exists for struct `Vec<Option<Box<coroutine::Coroutine>>>`, but its trait bounds were not satisfied
+   --> src/coroutine.rs:61:17
+    |
+ 17 | pub struct Coroutine {
+    | -------------------- doesn't satisfy `coroutine::Coroutine: Clone`
+...
+ 61 |         self.co.resize(self.cap * 2, None);
+    |                 ^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 | pub enum Option<T> {
+    | ------------------ doesn't satisfy `Option<Box<coroutine::Coroutine>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `coroutine::Coroutine: Clone`
+            which is required by `Option<Box<coroutine::Coroutine>>: Clone`
+help: consider annotating `coroutine::Coroutine` with `#[derive(Clone)]`
+    |
+ 17 + #[derive(Clone)]
+ 18 | pub struct Coroutine {
+    |
+
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:89:26
+    |
+ 89 |             libc::memcpy(coro.stack.as_mut().unwrap().as_mut_ptr(), &dummy as *const _ as *const _, coro.size as usize);
+    |             ------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut c_void`, found `*mut u8`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut c_void`
+               found raw pointer `*mut u8`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.171/src/unix/mod.rs:686:12
+    |
+686 |     pub fn memcpy(dest: *mut c_void, src: *const c_void, n: size_t) -> *mut c_void;
+    |            ^^^^^^
+
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:128:34
+    |
+128 |             getcontext(&mut coro.ctx);
+    |                                  ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:129:18
+    |
+129 |             coro.ctx.uc_stack = unsafe { libc::stack_t {
+    |                  ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:130:24
+    |
+130 |                 ss_sp: schedule.stack.as_mut_ptr(),
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut c_void`, found `*mut u8`
+    |
+    = note: expected raw pointer `*mut c_void`
+               found raw pointer `*mut u8`
+
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:134:18
+    |
+134 |             coro.ctx.uc_link = &mut schedule.main;
+    |                  ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:134:46
+    |
+134 |             coro.ctx.uc_link = &mut schedule.main;
+    |                                              ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:141:31
+    |
+141 |                     &mut coro.ctx,
+    |                               ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:149:39
+    |
+149 |             swapcontext(&mut schedule.main, &mut coro.ctx)
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

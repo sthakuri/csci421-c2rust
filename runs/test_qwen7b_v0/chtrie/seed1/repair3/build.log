@@ -1,0 +1,74 @@
+   Compiling chtrie v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/chtrie_s1_r3)
+error[E0599]: no method named `iter_mut` found for reference `&Box<ChtrieEdge>` in the current scope
+  --> src/chtrie.rs:51:29
+   |
+51 |             for p in bucket.iter_mut() {
+   |                             ^^^^^^^^ method not found in `&Box<ChtrieEdge>`
+   |
+help: one of the expressions' fields has a method of the same name
+   |
+51 |             for p in bucket.next.iter_mut() {
+   |                             +++++
+
+error[E0599]: no method named `push` found for mutable reference `&mut Box<ChtrieEdge>` in the current scope
+  --> src/chtrie.rs:82:20
+   |
+82 |             bucket.push(Some(p));
+   |                    ^^^^ method not found in `&mut Box<ChtrieEdge>`
+
+error[E0599]: no method named `iter_mut` found for mutable reference `&mut Box<ChtrieEdge>` in the current scope
+  --> src/chtrie.rs:90:34
+   |
+90 |             for (i, p) in bucket.iter_mut().enumerate() {
+   |                                  ^^^^^^^^ method not found in `&mut Box<ChtrieEdge>`
+   |
+help: one of the expressions' fields has a method of the same name
+   |
+90 |             for (i, p) in bucket.next.iter_mut().enumerate() {
+   |                                  +++++
+
+error[E0608]: cannot index into a value of type `&mut Box<ChtrieEdge>`
+  --> src/chtrie.rs:97:35
+   |
+97 | ...                   bucket[i - 1].as_mut().unwrap().next = p.take();
+   |                             ^^^^^^^
+
+error[E0599]: no method named `first_mut` found for mutable reference `&mut Box<ChtrieEdge>` in the current scope
+  --> src/chtrie.rs:99:37
+   |
+99 | ...                   *bucket.first_mut().unwrap() = p.take();
+   |                               ^^^^^^^^^
+   |
+help: there is a method `as_mut` with a similar name
+   |
+99 -                             *bucket.first_mut().unwrap() = p.take();
+99 +                             *bucket.as_mut().unwrap() = p.take();
+   |
+
+error[E0384]: cannot assign to immutable argument `n`
+  --> src/chtrie.rs:28:20
+   |
+28 |         if n < 1 { n = 1; }
+   |                    ^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+27 |     pub fn new(mut n: usize, m: usize) -> Option<Self> {
+   |                +++
+
+error[E0384]: cannot assign to immutable argument `m`
+  --> src/chtrie.rs:29:20
+   |
+29 |         if m < 1 { m = 1; }
+   |                    ^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+27 |     pub fn new(n: usize, mut m: usize) -> Option<Self> {
+   |                          +++
+
+Some errors have detailed explanations: E0384, E0599, E0608.
+For more information about an error, try `rustc --explain E0384`.
+error: could not compile `chtrie` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `chtrie` (lib) due to 7 previous errors

@@ -1,0 +1,295 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/coroutine_s0_c3)
+error[E0432]: unresolved imports `nix::unistd::getrlimit`, `nix::unistd::Resource`
+ --> src/coroutine.rs:5:19
+  |
+5 | use nix::unistd::{getrlimit, Resource};
+  |                   ^^^^^^^^^  ^^^^^^^^ no `Resource` in `unistd`
+  |                   |
+  |                   no `getrlimit` in `unistd`
+
+error[E0425]: cannot find function `from_raw_parts_copy` in module `slice`
+   --> src/coroutine.rs:46:20
+    |
+ 46 |             slice::from_raw_parts_copy(&dummy as *const _, self.size as usize)
+    |                    ^^^^^^^^^^^^^^^^^^^ not found in `slice`
+    |
+note: similarly named function `from_raw_parts_mut` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/raw.rs:179:1
+    |
+179 | pub const unsafe fn from_raw_parts_mut<'a, T>(data: *mut T, len: usize) -> &'a mut [T] {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 46 -             slice::from_raw_parts_copy(&dummy as *const _, self.size as usize)
+ 46 +             slice::from_raw_parts_mut(&dummy as *const _, self.size as usize)
+    |
+
+error[E0425]: cannot find type `c_void` in this scope
+   --> src/coroutine.rs:188:68
+    |
+188 |         coroutine.ctx.uc_stack.ss_sp = self.stack.as_ptr() as *mut c_void;
+    |                                                                    ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+  1 + use std::ffi::c_void;
+    |
+  1 + use std::os::raw::c_void;
+    |
+  1 + use core::ffi::c_void;
+    |
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/coroutine.rs:65:27
+   |
+65 |         if stack_limit == libc::RLIM_INFINITY {
+   |                           ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `_delete` found for struct `std::sync::MutexGuard<'_, coroutine::Coroutine>` in the current scope
+  --> src/coroutine.rs:80:39
+   |
+80 |             coroutine.lock().unwrap()._delete();
+   |                                       ^^^^^^^ method not found in `std::sync::MutexGuard<'_, coroutine::Coroutine>`
+
+error[E0599]: the method `clone` exists for struct `Box<(dyn Any + 'static)>`, but its trait bounds were not satisfied
+   --> src/coroutine.rs:98:82
+    |
+ 98 |                   self.co[id] = Some(Arc::new(Mutex::new(Coroutine::new(func, data.clone(), None))));
+    |                                                                                    ^^^^^ method cannot be called on `Box<(dyn Any + 'static)>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/any.rs:116:1
+    |
+116 |   pub trait Any: 'static {
+    |   ---------------------- doesn't satisfy `dyn Any: Clone` or `dyn Any: Sized`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<dyn Any>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `dyn Any: Sized`
+            which is required by `Box<dyn Any>: Clone`
+            `dyn Any: Clone`
+            which is required by `Box<dyn Any>: Clone`
+
+error[E0599]: no method named `func` found for struct `std::sync::MutexGuard<'_, coroutine::Coroutine>` in the current scope
+   --> src/coroutine.rs:117:31
+    |
+117 |                     coroutine.func(self, &mut *coroutine.data.lock().unwrap());
+    |                               ^^^^ field, not a method
+    |
+help: to call the function pointer stored in `func`, surround the field access with parentheses
+    |
+117 |                     (coroutine.func)(self, &mut *coroutine.data.lock().unwrap());
+    |                     +              +
+
+error[E0599]: no method named `_delete` found for struct `std::sync::MutexGuard<'_, coroutine::Coroutine>` in the current scope
+   --> src/coroutine.rs:118:31
+    |
+118 |                     coroutine._delete();
+    |                               ^^^^^^^ method not found in `std::sync::MutexGuard<'_, coroutine::Coroutine>`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:127:41
+    |
+127 |                     mem::swap(&mut self.main, &mut coroutine.ctx);
+    |                                         ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `std::sync::MutexGuard<'_, coroutine::Coroutine>`
+   --> src/coroutine.rs:127:62
+    |
+127 |                     mem::swap(&mut self.main, &mut coroutine.ctx);
+    |                                                              ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:128:39
+    |
+128 |                     swapcontext(&self.main, &mut coroutine.ctx);
+    |                                       ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `std::sync::MutexGuard<'_, coroutine::Coroutine>`
+   --> src/coroutine.rs:128:60
+    |
+128 |                     swapcontext(&self.main, &mut coroutine.ctx);
+    |                                                            ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0425]: cannot find function `swapcontext` in this scope
+   --> src/coroutine.rs:128:21
+    |
+128 |                     swapcontext(&self.main, &mut coroutine.ctx);
+    |                     ^^^^^^^^^^^ not found in this scope
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:145:33
+    |
+145 |             mem::swap(&mut self.main, &mut coroutine.ctx);
+    |                                 ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `std::sync::MutexGuard<'_, coroutine::Coroutine>`
+   --> src/coroutine.rs:145:54
+    |
+145 |             mem::swap(&mut self.main, &mut coroutine.ctx);
+    |                                                      ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:146:31
+    |
+146 |             swapcontext(&self.main, &mut coroutine.ctx);
+    |                               ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `std::sync::MutexGuard<'_, coroutine::Coroutine>`
+   --> src/coroutine.rs:146:52
+    |
+146 |             swapcontext(&self.main, &mut coroutine.ctx);
+    |                                                    ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0425]: cannot find function `swapcontext` in this scope
+   --> src/coroutine.rs:146:13
+    |
+146 |             swapcontext(&self.main, &mut coroutine.ctx);
+    |             ^^^^^^^^^^^ not found in this scope
+
+error[E0599]: no method named `func` found for struct `std::sync::MutexGuard<'_, coroutine::Coroutine>` in the current scope
+   --> src/coroutine.rs:172:23
+    |
+172 |             coroutine.func(unsafe { &mut *schedule_ptr }, &mut *coroutine.data.lock().unwrap());
+    |                       ^^^^ field, not a method
+    |
+help: to call the function pointer stored in `func`, surround the field access with parentheses
+    |
+172 |             (coroutine.func)(unsafe { &mut *schedule_ptr }, &mut *coroutine.data.lock().unwrap());
+    |             +              +
+
+error[E0599]: no method named `_delete` found for struct `std::sync::MutexGuard<'_, coroutine::Coroutine>` in the current scope
+   --> src/coroutine.rs:173:23
+    |
+173 |             coroutine._delete();
+    |                       ^^^^^^^ method not found in `std::sync::MutexGuard<'_, coroutine::Coroutine>`
+
+error[E0599]: no method named `take` found for struct `Box<[u8]>` in the current scope
+   --> src/coroutine.rs:181:41
+    |
+181 |         if let Some(stack) = self.stack.take() {
+    |                                         ^^^^
+    |                                         |
+    |                                         this is an associated function, not a method
+    |                                         `Box<[u8]>` is not an iterator
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+help: use associated function syntax instead
+    |
+181 -         if let Some(stack) = self.stack.take() {
+181 +         if let Some(stack) = Box::<[u8]>::take(self.stack) {
+    |
+help: call `.iter_mut()` first
+    |
+181 |         if let Some(stack) = self.stack.iter_mut().take() {
+    |                                         +++++++++++
+
+error[E0609]: no field `ctx` on type `&mut coroutine::Coroutine`
+   --> src/coroutine.rs:187:19
+    |
+187 |         coroutine.ctx = ucontext_t::default();
+    |                   ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0433]: cannot find module or crate `ucontext_t` in this scope
+   --> src/coroutine.rs:187:25
+    |
+187 |         coroutine.ctx = ucontext_t::default();
+    |                         ^^^^^^^^^^ use of unresolved module or unlinked crate `ucontext_t`
+    |
+    = help: if you wanted to use a crate named `ucontext_t`, use `cargo add ucontext_t` to add it to your `Cargo.toml`
+
+error[E0609]: no field `ctx` on type `&mut coroutine::Coroutine`
+   --> src/coroutine.rs:188:19
+    |
+188 |         coroutine.ctx.uc_stack.ss_sp = self.stack.as_ptr() as *mut c_void;
+    |                   ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `ctx` on type `&mut coroutine::Coroutine`
+   --> src/coroutine.rs:189:19
+    |
+189 |         coroutine.ctx.uc_stack.ss_size = STACK_SIZE as usize;
+    |                   ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `ctx` on type `&mut coroutine::Coroutine`
+   --> src/coroutine.rs:190:19
+    |
+190 |         coroutine.ctx.uc_link = &self.main;
+    |                   ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:190:39
+    |
+190 |         coroutine.ctx.uc_link = &self.main;
+    |                                       ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `&mut coroutine::Coroutine`
+   --> src/coroutine.rs:194:36
+    |
+194 |         makecontext(&mut coroutine.ctx, Some(Self::mainfunc), 2, ptr as u32, (ptr >> 32) as u32);
+    |                                    ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0425]: cannot find function `makecontext` in this scope
+   --> src/coroutine.rs:194:9
+    |
+194 |         makecontext(&mut coroutine.ctx, Some(Self::mainfunc), 2, ptr as u32, (ptr >> 32) as u32);
+    |         ^^^^^^^^^^^ not found in this scope
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:198:14
+    |
+198 |         self.main = getcontext();
+    |              ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0425]: cannot find function `getcontext` in this scope
+   --> src/coroutine.rs:198:21
+    |
+198 |         self.main = getcontext();
+    |                     ^^^^^^^^^^ not found in this scope
+
+Some errors have detailed explanations: E0425, E0432, E0433, E0599, E0609.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `coroutine` (lib) due to 31 previous errors
+warning: build failed, waiting for other jobs to finish...

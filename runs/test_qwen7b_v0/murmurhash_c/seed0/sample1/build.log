@@ -1,0 +1,48 @@
+   Compiling murmurhash-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/murmurhash_c_s0_c1)
+error: `<<` is interpreted as a start of generic arguments for `u32`, not a shift
+  --> src/murmurhash.rs:50:53
+   |
+50 |             k |= (key[tail_start + len - 3]) as u32 << 16,
+   |                                                     ^^ -- interpreted as generic arguments
+   |                                                     |
+   |                                                     not interpreted as shift
+   |
+help: try shifting the cast value
+   |
+50 |             k |= ((key[tail_start + len - 3]) as u32) << 16,
+   |                  +                                  +
+
+error: expected one of `.`, `;`, `?`, `}`, or an operator, found `,`
+  --> src/murmurhash.rs:50:58
+   |
+50 |             k |= (key[tail_start + len - 3]) as u32 << 16,
+   |                                                          ^ expected one of `.`, `;`, `?`, `}`, or an operator
+
+error: `<<` is interpreted as a start of generic arguments for `u32`, not a shift
+  --> src/murmurhash.rs:53:53
+   |
+53 |             k |= (key[tail_start + len - 2]) as u32 << 8,
+   |                                                     ^^ - interpreted as generic arguments
+   |                                                     |
+   |                                                     not interpreted as shift
+   |
+help: try shifting the cast value
+   |
+53 |             k |= ((key[tail_start + len - 2]) as u32) << 8,
+   |                  +                                  +
+
+error: expected one of `.`, `;`, `?`, `}`, or an operator, found `,`
+  --> src/murmurhash.rs:53:57
+   |
+53 |             k |= (key[tail_start + len - 2]) as u32 << 8,
+   |                                                         ^ expected one of `.`, `;`, `?`, `}`, or an operator
+
+error: expected one of `!`, `(`, `.`, `::`, `;`, `<`, `?`, or `}`, found `,`
+  --> src/murmurhash.rs:56:50
+   |
+56 |             k |= key[tail_start + len - 1] as u32,
+   |                                                  ^ expected one of 8 possible tokens
+
+error: could not compile `murmurhash-c` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `murmurhash-c` (lib test) due to 5 previous errors

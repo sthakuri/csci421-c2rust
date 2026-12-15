@@ -1,0 +1,146 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/fs_c_s2_c2)
+error: expected `;`, found `Ok`
+   --> src/fs.rs:101:46
+    |
+101 |     fs::read_exact(&mut buffer, &mut buffer)?
+    |                                              ^ help: add `;` here
+102 |     Ok(buffer)
+    |     -- unexpected token
+
+error[E0277]: the trait bound `BorrowedFd<'_>: From<i32>` is not satisfied
+  --> src/fs.rs:36:43
+   |
+36 |         Ok(file) => Some(file.as_raw_fd().into()),
+   |                                           ^^^^ the trait `From<i32>` is not implemented for `BorrowedFd<'_>`
+   |
+   = note: required for `i32` to implement `Into<BorrowedFd<'_>>`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/fs.rs:42:14
+   |
+42 |     unsafe { libc::close(fd.as_raw_fd()) };
+   |              ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0277]: the trait bound `i32: AsRef<Path>` is not satisfied
+    --> src/fs.rs:55:52
+     |
+  55 |     fs::metadata(&Path::new("/proc/self/fd/").join(fd.as_raw_fd()))
+     |                                               ---- ^^^^^^^^^^^^^^ the trait `AsRef<Path>` is not implemented for `i32`
+     |                                               |
+     |                                               required by a bound introduced by this call
+     |
+note: required by a bound in `Path::join`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/path.rs:3079:20
+     |
+2378 | impl Path {
+...
+3079 |     pub fn join<P: AsRef<Path>>(&self, path: P) -> PathBuf {
+     |                    ^^^^^^^^^^^ required by this bound in `Path::join`
+
+error[E0277]: the trait bound `File: From<BorrowedFd<'_>>` is not satisfied
+   --> src/fs.rs:63:5
+    |
+ 63 |     fs::File::from(fd).set_len(length)
+    |     ^^^^^^^^ the trait `From<BorrowedFd<'_>>` is not implemented for `File`
+    |
+help: the trait `From<BorrowedFd<'_>>` is not implemented for `File`
+      but trait `From<OwnedFd>` is implemented for it
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/owned.rs:339:1
+    |
+339 | impl From<OwnedFd> for fs::File {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for that trait implementation, expected `OwnedFd`, found `BorrowedFd<'_>`
+
+error[E0277]: the trait bound `File: From<BorrowedFd<'_>>` is not satisfied
+   --> src/fs.rs:76:5
+    |
+ 76 |     fs::File::from(fd).set_permissions(fs::Permissions::from_mode(0o777))?;
+    |     ^^^^^^^^ the trait `From<BorrowedFd<'_>>` is not implemented for `File`
+    |
+help: the trait `From<BorrowedFd<'_>>` is not implemented for `File`
+      but trait `From<OwnedFd>` is implemented for it
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/owned.rs:339:1
+    |
+339 | impl From<OwnedFd> for fs::File {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for that trait implementation, expected `OwnedFd`, found `BorrowedFd<'_>`
+
+error[E0277]: the trait bound `i32: AsRef<Path>` is not satisfied
+    --> src/fs.rs:91:67
+     |
+  91 |     let metadata = fs::metadata(&Path::new("/proc/self/fd/").join(fd.as_raw_fd()))?;
+     |                                                              ---- ^^^^^^^^^^^^^^ the trait `AsRef<Path>` is not implemented for `i32`
+     |                                                              |
+     |                                                              required by a bound introduced by this call
+     |
+note: required by a bound in `Path::join`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/path.rs:3079:20
+     |
+2378 | impl Path {
+...
+3079 |     pub fn join<P: AsRef<Path>>(&self, path: P) -> PathBuf {
+     |                    ^^^^^^^^^^^ required by this bound in `Path::join`
+
+error[E0277]: the trait bound `File: From<BorrowedFd<'_>>` is not satisfied
+   --> src/fs.rs:106:20
+    |
+106 |     let mut file = fs::File::from(fd);
+    |                    ^^^^^^^^ the trait `From<BorrowedFd<'_>>` is not implemented for `File`
+    |
+help: the trait `From<BorrowedFd<'_>>` is not implemented for `File`
+      but trait `From<OwnedFd>` is implemented for it
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/owned.rs:339:1
+    |
+339 | impl From<OwnedFd> for fs::File {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for that trait implementation, expected `OwnedFd`, found `BorrowedFd<'_>`
+
+error[E0277]: the trait bound `File: From<BorrowedFd<'_>>` is not satisfied
+   --> src/fs.rs:113:20
+    |
+113 |     let mut file = fs::File::from(fd);
+    |                    ^^^^^^^^ the trait `From<BorrowedFd<'_>>` is not implemented for `File`
+    |
+help: the trait `From<BorrowedFd<'_>>` is not implemented for `File`
+      but trait `From<OwnedFd>` is implemented for it
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/owned.rs:339:1
+    |
+339 | impl From<OwnedFd> for fs::File {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for that trait implementation, expected `OwnedFd`, found `BorrowedFd<'_>`
+
+error[E0277]: the trait bound `File: From<BorrowedFd<'_>>` is not satisfied
+   --> src/fs.rs:130:20
+    |
+130 |     let mut file = fs::File::from(fd);
+    |                    ^^^^^^^^ the trait `From<BorrowedFd<'_>>` is not implemented for `File`
+    |
+help: the trait `From<BorrowedFd<'_>>` is not implemented for `File`
+      but trait `From<OwnedFd>` is implemented for it
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/owned.rs:339:1
+    |
+339 | impl From<OwnedFd> for fs::File {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for that trait implementation, expected `OwnedFd`, found `BorrowedFd<'_>`
+
+error[E0277]: the trait bound `File: From<BorrowedFd<'_>>` is not satisfied
+   --> src/fs.rs:136:20
+    |
+136 |     let mut file = fs::File::from(fd);
+    |                    ^^^^^^^^ the trait `From<BorrowedFd<'_>>` is not implemented for `File`
+    |
+help: the trait `From<BorrowedFd<'_>>` is not implemented for `File`
+      but trait `From<OwnedFd>` is implemented for it
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/owned.rs:339:1
+    |
+339 | impl From<OwnedFd> for fs::File {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for that trait implementation, expected `OwnedFd`, found `BorrowedFd<'_>`
+
+Some errors have detailed explanations: E0277, E0433.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `fs-c` (lib test) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib) due to 11 previous errors

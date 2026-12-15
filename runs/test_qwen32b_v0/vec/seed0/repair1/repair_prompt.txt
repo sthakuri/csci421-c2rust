@@ -1,0 +1,55 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0277]: the trait bound `T: Clone` is not satisfied
+    --> src/vec.rs:25:69
+     |
+  25 |     data.splice(start..start + count, data[end - count..end].iter().cloned());
+     |                                                                     ^^^^^^ the trait `Clone` is not implemented for `T`
+     |
+note: required by a bound in `cloned`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:3567:12
+     |
+  42 | pub const trait Iterator {
+...
+3565 |     fn cloned<'a, T>(self) -> Cloned<Self>
+3566 |     where
+3567 |         T: Clone + 'a,
+     |            ^^^^^ required by this bound in `Iterator::cloned`
+help: consider restricting type parameter `T` with trait `Clone`
+     |
+  20 | pub fn vec_swapsplice<T: std::clone::Clone>(data: &mut Vec<T>, start: usize, count: usize) {
+     |                        +++++++++++++++++++
+
+
+error[E0277]: the trait bound `T: Clone` is not satisfied
+    --> src/vec.rs:25:39
+     |
+  25 |     data.splice(start..start + count, data[end - count..end].iter().cloned());
+     |          ------                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Clone` is not implemented for `T`
+     |          |
+     |          required by a bound introduced by this call
+     |
+     = note: required for `Cloned<std::slice::Iter<'_, T>>` to implement `Iterator`
+note: required by a bound in `Vec::<T, A>::splice`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:4165:25
+     |
+4051 | impl<T, A: Allocator> Vec<T, A> {
+...
+4161 |     pub fn splice<R, I>(&mut self, range: R, replace_with: I) -> Splice<'_, I::IntoIter, A>
+...
+4165 |         I: IntoIterator<Item = T>,
+     |                         ^^^^^^^^ required by this bound in `Vec::<T, A>::splice`
+help: consider restricting type parameter `T` with trait `Clone`
+     |
+  20 | pub fn vec_swapsplice<T: std::clone::Clone>(data: &mut Vec<T>, start: usize, count: usize) {
+     |                        +++++++++++++++++++
+help: consider removing this method call, as the receiver has type `std::slice::Iter<'_, T>` and `std::slice::Iter<'_, T>: Clone` trivially holds
+     |
+  25 -     data.splice(start..start + count, data[end - count..end].iter().cloned());
+  25 +     data.splice(start..start + count, data[end - count..end].iter());
+     |
+
+For more information about this error, try `rustc --explain E0277`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

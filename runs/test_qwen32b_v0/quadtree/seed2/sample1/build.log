@@ -1,0 +1,166 @@
+   Compiling quadtree v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/quadtree_s2_c1)
+error[E0277]: the trait bound `f64: Ord` is not satisfied
+    --> src/quadtree.rs:35:25
+     |
+  35 |             self.nw.x = min(x, self.nw.x);
+     |                         ^^^ -  --------- `f64` doesn't satisfy the trait bound
+     |                         |   |
+     |                         |   `f64` doesn't satisfy the trait bound
+     |                         the trait `Ord` is not implemented for `f64`
+     |
+     = help: the following other types implement trait `Ord`:
+               i128
+               i16
+               i32
+               i64
+               i8
+               isize
+               u128
+               u16
+             and 4 others
+note: required by a bound in `std::cmp::min`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1666:21
+     |
+1666 | pub const fn min<T: [const] Ord + [const] Destruct>(v1: T, v2: T) -> T {
+     |                     ^^^^^^^^^^^ required by this bound in `min`
+
+error[E0277]: the trait bound `f64: Ord` is not satisfied
+    --> src/quadtree.rs:36:25
+     |
+  36 |             self.nw.y = max(y, self.nw.y);
+     |                         ^^^ -  --------- `f64` doesn't satisfy the trait bound
+     |                         |   |
+     |                         |   `f64` doesn't satisfy the trait bound
+     |                         the trait `Ord` is not implemented for `f64`
+     |
+     = help: the following other types implement trait `Ord`:
+               i128
+               i16
+               i32
+               i64
+               i8
+               isize
+               u128
+               u16
+             and 4 others
+note: required by a bound in `std::cmp::max`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1773:21
+     |
+1773 | pub const fn max<T: [const] Ord + [const] Destruct>(v1: T, v2: T) -> T {
+     |                     ^^^^^^^^^^^ required by this bound in `max`
+
+error[E0277]: the trait bound `f64: Ord` is not satisfied
+    --> src/quadtree.rs:37:25
+     |
+  37 |             self.se.x = max(x, self.se.x);
+     |                         ^^^ -  --------- `f64` doesn't satisfy the trait bound
+     |                         |   |
+     |                         |   `f64` doesn't satisfy the trait bound
+     |                         the trait `Ord` is not implemented for `f64`
+     |
+     = help: the following other types implement trait `Ord`:
+               i128
+               i16
+               i32
+               i64
+               i8
+               isize
+               u128
+               u16
+             and 4 others
+note: required by a bound in `std::cmp::max`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1773:21
+     |
+1773 | pub const fn max<T: [const] Ord + [const] Destruct>(v1: T, v2: T) -> T {
+     |                     ^^^^^^^^^^^ required by this bound in `max`
+
+error[E0277]: the trait bound `f64: Ord` is not satisfied
+    --> src/quadtree.rs:38:25
+     |
+  38 |             self.se.y = min(y, self.se.y);
+     |                         ^^^ -  --------- `f64` doesn't satisfy the trait bound
+     |                         |   |
+     |                         |   `f64` doesn't satisfy the trait bound
+     |                         the trait `Ord` is not implemented for `f64`
+     |
+     = help: the following other types implement trait `Ord`:
+               i128
+               i16
+               i32
+               i64
+               i8
+               isize
+               u128
+               u16
+             and 4 others
+note: required by a bound in `std::cmp::min`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1666:21
+     |
+1666 | pub const fn min<T: [const] Ord + [const] Destruct>(v1: T, v2: T) -> T {
+     |                     ^^^^^^^^^^^ required by this bound in `min`
+
+error[E0596]: cannot borrow `value_free.0` as mutable, as `value_free` is not declared as mutable
+  --> src/quadtree.rs:97:25
+   |
+97 |             if let Some(ref mut value_free) = value_free {
+   |                         ^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+   |
+help: consider changing this to be mutable
+   |
+96 |         pub fn quadtree_node_free(&mut self, mut value_free: Option<fn(&mut Option<T>)>) {
+   |                                              +++
+
+error[E0596]: cannot borrow `value_free.0` as mutable, as `value_free` is not declared as mutable
+   --> src/quadtree.rs:117:25
+    |
+117 |             if let Some(ref mut value_free) = value_free {
+    |                         ^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+116 |         pub fn quadtree_node_reset(&mut self, mut value_free: Option<fn(&mut Option<T>)>) {
+    |                                               +++
+
+error[E0596]: cannot borrow `*quadrant` as mutable, as it is behind a `&` reference
+   --> src/quadtree.rs:175:41
+    |
+174 |                 if let Some(quadrant) = node.get_quadrant_(point.as_ref().unwrap()) {
+    |                             -------- consider changing this binding's type to be: `&mut Box<QuadtreeNode<T>>`
+175 |                     return self.insert_(quadrant.as_mut(), point, key);
+    |                                         ^^^^^^^^ `quadrant` is a `&` reference, so it cannot be borrowed as mutable
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+   --> src/quadtree.rs:203:33
+    |
+203 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), point, Some(key));
+    |                                 ^^^^^-------^---------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                 |    |       |
+    |                                 |    |       first mutable borrow occurs here
+    |                                 |    first borrow later used by call
+    |                                 second mutable borrow occurs here
+
+error[E0499]: cannot borrow `self.root` as mutable more than once at a time
+   --> src/quadtree.rs:203:46
+    |
+203 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), point, Some(key));
+    |                                 ---- ------- ^^^^^^^^^ second mutable borrow occurs here
+    |                                 |    |
+    |                                 |    first borrow later used by call
+    |                                 first mutable borrow occurs here
+    |
+help: try adding a local storing this argument...
+   --> src/quadtree.rs:203:46
+    |
+203 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), point, Some(key));
+    |                                              ^^^^^^^^^^^^^^^^^^
+help: ...and then using that local as the argument to this call
+   --> src/quadtree.rs:203:33
+    |
+203 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), point, Some(key));
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0277, E0499, E0596.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `quadtree` (lib) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `quadtree` (lib test) due to 9 previous errors

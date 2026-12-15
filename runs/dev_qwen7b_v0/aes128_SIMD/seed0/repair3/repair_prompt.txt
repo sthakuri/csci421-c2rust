@@ -1,0 +1,243 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0255]: the name `g_mult` is defined multiple times
+ --> src/cipher_utils.rs:7:1
+  |
+2 | use crate::cipher_utils::g_mult;
+  |     --------------------------- previous import of the value `g_mult` here
+...
+7 | pub fn g_mult(first: u8, second: u8) -> u8 {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `g_mult` redefined here
+  |
+  = note: `g_mult` must be defined only once in the value namespace of this module
+help: you can use `as` to change the binding name of the import
+  |
+2 | use crate::cipher_utils::g_mult as other_g_mult;
+  |                                 +++++++++++++++
+
+
+error[E0435]: attempt to use a non-constant value in a constant
+  --> src/cipher_utils.rs:37:53
+   |
+36 |         for j in 0..4 {
+   |             - this would need to be a `const`
+37 |             state[i][j * 4] = _mm_extract_epi8(row, j * 4) as u8;
+   |                                                     ^
+
+
+error[E0435]: attempt to use a non-constant value in a constant
+  --> src/cipher_utils.rs:66:53
+   |
+65 |         for j in 0..4 {
+   |             - this would need to be a `const`
+66 |             state[i][j * 4] = _mm_extract_epi8(row, j * 4) as u8;
+   |                                                     ^
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:11:5
+   |
+11 |     add(&mut state, &w[..NB * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:14:9
+   |
+14 |         sub(&mut state);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:15:9
+   |
+15 |         shift(&mut state);
+   |         ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+
+error[E0425]: cannot find function `columns` in this scope
+  --> src/cipher.rs:16:9
+   |
+16 |         columns(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::matrix::columns;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:17:9
+   |
+17 |         add(&mut state, &w[round * NB * NB..(round + 1) * NB * NB]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:20:5
+   |
+20 |     sub(&mut state);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:21:5
+   |
+21 |     shift(&mut state);
+   |     ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:22:5
+   |
+22 |     add(&mut state, &w[NR * NB * NB..]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:39:5
+   |
+39 |     add(&mut state, &w[NR * NB * NB..]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:42:9
+   |
+42 |         inv_shift(&mut state);
+   |         ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:43:9
+   |
+43 |         inv_sub(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:44:9
+   |
+44 |         add(&mut state, &w[round * NB * NB..(round + 1) * NB * NB]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `inv_columns` in this scope
+  --> src/cipher.rs:45:9
+   |
+45 |         inv_columns(&mut state);
+   |         ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::matrix::inv_columns;
+   |
+
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:48:5
+   |
+48 |     inv_shift(&mut state);
+   |     ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:49:5
+   |
+49 |     inv_sub(&mut state);
+   |     ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:50:5
+   |
+50 |     add(&mut state, &w[..NB * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0599]: no associated function or constant named `from_ne_bytes` found for struct `__m128i` in the current scope
+  --> src/cipher_utils.rs:32:25
+   |
+32 |     let sbox = __m128i::from_ne_bytes([0x63, 0x7C, 0x77, 0x7B, 0xF2, 0x6B, 0x6F, 0xC5, 0x30, 0x01, 0x67, 0x2B, 0xFE, 0xD7, 0xAB, 0x7...
+   |                         ^^^^^^^^^^^^^ associated function or constant not found in `__m128i`
+
+
+error[E0599]: no associated function or constant named `from_ne_bytes` found for struct `__m128i` in the current scope
+  --> src/cipher_utils.rs:34:32
+   |
+34 | ...   let mut row = __m128i::from_ne_bytes([state[i][0], state[i][1], state[i][2], state[i][3], state[i][4], state[i][5], state[i
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

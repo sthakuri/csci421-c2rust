@@ -1,0 +1,103 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s2_c3)
+error: cannot find macro `asm` in this scope
+  --> src/coroutine.rs:58:9
+   |
+58 |         asm!(
+   |         ^^^
+   |
+help: consider importing this macro
+   |
+ 1 + use std::arch::asm;
+   |
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:46:13
+    |
+ 44 |         std::ptr::copy_nonoverlapping(
+    |         ----------------------------- arguments to this function are incorrect
+ 45 |             coroutine.stack.as_ref().unwrap().as_ptr(),
+ 46 |             top.offset(-coroutine.size),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut u8`
+               found raw pointer `*const u8`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:553:21
+    |
+553 | pub const unsafe fn copy_nonoverlapping<T>(src: *const T, dst: *mut T, count: usize) {
+    |                     ^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `func` found for struct `Ref<'_, coroutine::Coroutine>` in the current scope
+  --> src/coroutine.rs:71:24
+   |
+71 |     coroutine.borrow().func(schedule, data);
+   |                        ^^^^ field, not a method
+   |
+help: to call the function pointer stored in `func`, surround the field access with parentheses
+   |
+71 |     (coroutine.borrow().func)(schedule, data);
+   |     +                       +
+
+error[E0599]: no method named `clone` found for struct `Ref<'_, CoroutineContext>` in the current scope
+   --> src/coroutine.rs:164:55
+    |
+164 |     let old_ctx = coroutine.borrow().context.borrow().clone();
+    |                                                       ^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Ref<'b, T>`
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+help: use associated function syntax instead
+    |
+164 -     let old_ctx = coroutine.borrow().context.borrow().clone();
+164 +     let old_ctx = Ref::<'_, CoroutineContext>::clone(&coroutine.borrow().context.borrow());
+    |
+
+error[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::offset` is unsafe and requires unsafe function or block
+   --> src/coroutine.rs:129:53
+    |
+129 |                 coroutine.context.borrow_mut().sp = schedule.stack.as_ptr().offset(STACK_SIZE as isize);
+    |                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::offset` is unsafe and requires unsafe function or block
+   --> src/coroutine.rs:141:44
+    |
+141 |                 save_stack(&mut coroutine, schedule.stack.as_ptr().offset(STACK_SIZE as isize));
+    |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0596]: cannot borrow `old_ctx` as mutable, as it is not declared as mutable
+   --> src/coroutine.rs:138:30
+    |
+138 |                 swap_context(&mut old_ctx, &coroutine.context.borrow());
+    |                              ^^^^^^^^^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+134 |                 let mut old_ctx = CoroutineContext {
+    |                     +++
+
+error[E0596]: cannot borrow `old_ctx` as mutable, as it is not declared as mutable
+   --> src/coroutine.rs:149:30
+    |
+149 |                 swap_context(&mut old_ctx, &coroutine.context.borrow());
+    |                              ^^^^^^^^^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+145 |                 let mut old_ctx = CoroutineContext {
+    |                     +++
+
+Some errors have detailed explanations: E0133, E0308, E0596, E0599.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `coroutine` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...

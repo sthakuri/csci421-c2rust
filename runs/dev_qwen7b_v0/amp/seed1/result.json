@@ -1,0 +1,52 @@
+{
+ "project": "amp",
+ "seed": 1,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 1249,
+  "completion_tokens": 553,
+  "llm_s": 11.9,
+  "build_s": 0.0
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 7584,
+  "completion_tokens": 2818,
+  "llm_s": 61.6,
+  "build_s": 0.2,
+  "rounds_used": 3,
+  "errors_per_round": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 4996,
+  "completion_tokens": 2337,
+  "llm_s": 50.1,
+  "build_s": 0.2,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

@@ -1,0 +1,153 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0658]: guard patterns are experimental
+   --> src/hamta.rs:324:15
+    |
+324 |         (x if x.downcast_ref::<i32>().is_some(), y if y.downcast_ref::<i32>().is_some()) => {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #129967 <https://github.com/rust-lang/rust/issues/129967> for more information
+    = help: consider using match arm guards
+
+
+error[E0658]: guard patterns are experimental
+   --> src/hamta.rs:324:55
+    |
+324 |         (x if x.downcast_ref::<i32>().is_some(), y if y.downcast_ref::<i32>().is_some()) => {
+    |                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #129967 <https://github.com/rust-lang/rust/issues/129967> for more information
+    = help: consider using match arm guards
+
+
+error[E0658]: guard patterns are experimental
+   --> src/hamta.rs:334:15
+    |
+334 |         (x if x.downcast_ref::<&str>().is_some(), y if y.downcast_ref::<&str>().is_some()) => {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #129967 <https://github.com/rust-lang/rust/issues/129967> for more information
+    = help: consider using match arm guards
+
+
+error[E0658]: guard patterns are experimental
+   --> src/hamta.rs:334:56
+    |
+334 |         (x if x.downcast_ref::<&str>().is_some(), y if y.downcast_ref::<&str>().is_some()) => {
+    |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #129967 <https://github.com/rust-lang/rust/issues/129967> for more information
+    = help: consider using match arm guards
+
+
+error[E0308]: mismatched types
+  --> src/hamta.rs:49:17
+   |
+44 | /         match self {
+45 | |             HamtNode::Leaf(Some(kv)) if equals_fn(&kv.key, &key) => {
+46 | |                 conflict_kv = Some(KeyValue::new(kv.key.clone(), kv.value.clone()));
+47 | |                 kv.key = key;
+48 | |                 kv.value = value;
+49 | |                 (false, conflict_kv)
+   | |                 ^^^^^^^^^^^^^^^^^^^^ expected `()`, found `(bool, Option<KeyValue<T, U>>)`
+...  |
+63 | |         }
+   | |_________- expected this to be `()`
+   |
+   = note: expected unit type `()`
+                  found tuple `(bool, Option<KeyValue<T, U>>)`
+help: you might have meant to return this value
+   |
+49 |                 return (false, conflict_kv)
+   |                 ++++++
+
+
+error[E0609]: no field `size` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:66:18
+   |
+66 |             self.size += 1;
+   |                  ^^^^ unknown field
+
+
+error[E0609]: no field `size` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:84:22
+   |
+84 |                 self.size -= 1;
+   |                      ^^^^ unknown field
+
+
+error[E0599]: the method `is_empty` exists for mutable reference `&mut SubNode<T, U>`, but its trait bounds were not satisfied
+   --> src/hamta.rs:89:33
+    |
+ 89 |                     if sub_node.is_empty() {
+    |                                 ^^^^^^^^ method cannot be called on `&mut SubNode<T, U>` due to unsatisfied trait bounds
+...
+128 | pub struct SubNode<T, U> {
+    | ------------------------ doesn't satisfy `SubNode<T, U>: ExactSizeIterator`
+    |
+    = note: the following trait bounds were not satisfied:
+            `SubNode<T, U>: ExactSizeIterator`
+            which is required by `&mut SubNode<T, U>: ExactSizeIterator`
+note: the trait `ExactSizeIterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/exact_size.rs:86:1
+    |
+ 86 | pub trait ExactSizeIterator: Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `is_empty`, perhaps you need to implement one of them:
+            candidate #1: `ExactSizeIterator`
+            candidate #2: `RangeBounds`
+
+
+error[E0609]: no field `size` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:91:30
+   |
+91 |                         self.size -= 1;
+   |                              ^^^^ unknown field
+
+
+error[E0599]: the method `hamt_node_search` exists for enum `HamtNode<T, U>`, but its trait bounds were not satisfied
+   --> src/hamta.rs:149:34
+    |
+ 20 | pub enum HamtNode<T, U> {
+    | ----------------------- method `hamt_node_search` not found for this enum
+...
+149 |             self.children[index].hamt_node_search(hash, lvl + 1, key, equals_fn)
+    |                                  ^^^^^^^^^^^^^^^^ method cannot be called on `HamtNode<T, U>` due to unsatisfied trait bounds
+    |
+note: the following trait bounds were not satisfied:
+      `T: Clone`
+      `U: Clone`
+   --> src/hamta.rs:24:9
+    |
+ 24 | impl<T: Clone, U: Clone> HamtNode<T, U> {
+    |         ^^^^^     ^^^^^  --------------
+    |         |         |
+    |         |         unsatisfied trait bound introduced here
+    |         unsatisfied trait bound introduced here
+note: the method `hamt_node_search` exists on the type `SubNode<T, U>`
+   --> src/hamta.rs:141:5
+    |
+141 |     pub fn hamt_node_search(&self, hash: u32, lvl: i32, key: &T, equals_fn: &EqualsFn<T>) -> Option<&KeyValue<T, U>> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+error[E0599]: the method `hamt_node_insert` exists for mutable reference `&mut HamtNode<T, U>`, but its trait bounds were not satisfied
+   --> src/hamta.rs:173:23
+    |
+173 |                 child.hamt_node_insert(hash, lvl + 1, key, value, hash_fn, equals_fn);
+    |                       ^^^^^^^^^^^^^^^^ method cannot be called on `&mut HamtNode<T, U>` due to unsatisfied trait bounds
+    |
+note: the following trait bounds were not satisfied:
+      `T: Clone`
+      `U: Clone`
+   --> src/hamta.rs:24:9
+    |
+ 24 | impl<T: Clone, U: Clone> HamtNode<T, U> {
+    |         ^^^^^     ^^^^^  --------------
+    |         |         |
+    |       
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

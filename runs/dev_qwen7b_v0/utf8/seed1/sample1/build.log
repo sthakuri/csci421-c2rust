@@ -1,0 +1,63 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/utf8_s1_c1)
+error[E0308]: mismatched types
+   --> src/utf8.rs:84:20
+    |
+ 84 |     str::from_utf8(&ustr.str).unwrap().chars().count()
+    |     -------------- ^^^^^^^^^ expected `&[u8]`, found `&String`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&String`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/mod.rs:253:18
+    |
+253 |     pub const fn from_utf8(v: &[u8]) -> Result<&str, Utf8Error> {
+    |                  ^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:88:52
+    |
+ 88 |     let str_deque: VecDeque<char> = str::from_utf8(&ustr.str).unwrap().chars().collect();
+    |                                     -------------- ^^^^^^^^^ expected `&[u8]`, found `&String`
+    |                                     |
+    |                                     arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&String`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/mod.rs:253:18
+    |
+253 |     pub const fn from_utf8(v: &[u8]) -> Result<&str, Utf8Error> {
+    |                  ^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:222:34
+    |
+222 |         if !is_continuation_byte(*byte) {
+    |             -------------------- ^^^^^ expected `u8`, found `char`
+    |             |
+    |             arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/utf8.rs:43:4
+    |
+ 43 | fn is_continuation_byte(byte: u8) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^ --------
+
+error[E0606]: casting `&u8` as `usize` is invalid
+   --> src/utf8.rs:237:38
+    |
+237 |         if validate_utf8_char(bytes, byte as usize).valid {
+    |                                      ^^^^^^^^^^^^^
+    |
+help: dereference the expression
+    |
+237 |         if validate_utf8_char(bytes, *byte as usize).valid {
+    |                                      +
+
+Some errors have detailed explanations: E0308, E0606.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `utf8` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 4 previous errors

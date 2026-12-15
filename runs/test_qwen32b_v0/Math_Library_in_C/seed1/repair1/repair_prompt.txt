@@ -1,0 +1,29 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0689]: can't call method `abs` on ambiguous numeric type `{float}`
+  --> src/castom_math.rs:76:15
+   |
+76 |     while cur.abs() > EPS_10 {
+   |               ^^^
+   |
+help: you must specify a type for this binding, like `f32`
+   |
+74 |     let mut cur: f32 = 1.0;
+   |                +++++
+
+
+error[E0689]: can't call method `abs` on ambiguous numeric type `{float}`
+   --> src/castom_math.rs:205:16
+    |
+205 |     while last.abs() > EPS_10 {
+    |                ^^^
+    |
+help: you must specify a type for this binding, like `f32`
+    |
+203 |     let mut last: f32 = 1.0;
+    |                 +++++
+
+For more information about this error, try `rustc --explain E0689`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

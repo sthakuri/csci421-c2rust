@@ -1,0 +1,214 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: expected expression, found `as`
+  --> src/base64.rs:38:46
+   |
+38 |     unsafe { _mm_cvtsi128_si32(result_vec) } as u8
+   |                                              ^^ expected expression
+   |
+help: parentheses are required to parse this as an expression
+   |
+38 |     (unsafe { _mm_cvtsi128_si32(result_vec) }) as u8
+   |     +                                        +
+
+
+error: expected expression, found `as`
+ --> src/cipher_utils.rs:8:46
+  |
+8 |     unsafe { _mm_cvtsi128_si32(result_vec) } as u8
+  |                                              ^^ expected expression
+  |
+help: parentheses are required to parse this as an expression
+  |
+8 |     (unsafe { _mm_cvtsi128_si32(result_vec) }) as u8
+  |     +                                        +
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/keys.rs:31:26
+   |
+31 |             let sboxed = g_mult_sse(shuffled, _mm_set1_epi8(rcon[i / NK]));
+   |                          ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/keys.rs:36:26
+   |
+36 |             let sboxed = g_mult_sse(temp_vec, temp_vec);
+   |                          ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+ --> src/cipher_utils.rs:7:22
+  |
+7 |     let result_vec = g_mult_sse(first_vec, second_vec);
+  |                      ^^^^^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::base64::g_mult_sse;
+  |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/cipher_utils.rs:19:55
+   |
+19 | ...   _mm_storeu_si128(row_ptr as *mut __m128i, g_mult_sse(_mm_loadu_si128(row_ptr as *const __m128i), _mm_set1_epi8(sbox[*row_ptr a...
+   |                                                 ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/cipher_utils.rs:32:55
+   |
+32 | ...   _mm_storeu_si128(row_ptr as *mut __m128i, g_mult_sse(_mm_loadu_si128(row_ptr as *const __m128i), _mm_set1_epi8(rsbox[*row_ptr ...
+   |                                                 ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `_mm_setzero_si128` in this scope
+ --> src/matrix.rs:9:21
+  |
+9 |         let temp0 = _mm_setzero_si128();
+  |                     ^^^^^^^^^^^^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use std::arch::x86_64::_mm_setzero_si128;
+  |
+
+
+error[E0425]: cannot find function `_mm_setzero_si128` in this scope
+  --> src/matrix.rs:10:21
+   |
+10 |         let temp1 = _mm_setzero_si128();
+   |                     ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_setzero_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_setzero_si128` in this scope
+  --> src/matrix.rs:11:21
+   |
+11 |         let temp2 = _mm_setzero_si128();
+   |                     ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_setzero_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_setzero_si128` in this scope
+  --> src/matrix.rs:12:21
+   |
+12 |         let temp3 = _mm_setzero_si128();
+   |                     ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_setzero_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/matrix.rs:16:32
+   |
+16 |             let sboxed_value = _mm_set1_epi8(sbox[row_bytes as usize]);
+   |                                ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/matrix.rs:18:30
+   |
+18 |                 0 => temp0 = _mm_xor_si128(temp0, sboxed_value),
+   |                              ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/matrix.rs:19:30
+   |
+19 |                 1 => temp1 = _mm_xor_si128(temp1, sboxed_value),
+   |                              ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/matrix.rs:20:30
+   |
+20 |                 2 => temp2 = _mm_xor_si128(temp2, sboxed_value),
+   |                              ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/matrix.rs:21:30
+   |
+21 |                 3 => temp3 = _mm_xor_si128(temp3, sboxed_value),
+   |                              ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_cvtsi128_si32` in this scope
+  --> src/matrix.rs:26:34
+   |
+26 |         state[0][col] = unsafe { _mm_cvtsi128_si32(g_mult_sse(temp0, _mm_set1_epi8(0x02))) } as u8;
+   |                                  ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_cvtsi128_si32;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/matrix.rs:26:52
+   |
+26 |         state[0][co
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

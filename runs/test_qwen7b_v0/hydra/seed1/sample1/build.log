@@ -1,0 +1,225 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hydra_s1_c1)
+error[E0599]: no method named `read_exact` found for mutable reference `&mut &[u8]` in the current scope
+  --> src/hydra.rs:34:11
+   |
+34 |     input.read_exact(&mut buffer).unwrap();
+   |           ^^^^^^^^^^
+   |
+   = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+   |
+ 1 + use std::io::Read;
+   |
+help: there is a method `read_at` with a similar name
+   |
+34 -     input.read_exact(&mut buffer).unwrap();
+34 +     input.read_at(&mut buffer).unwrap();
+   |
+
+error[E0604]: only `u8` can be cast as `char`, not `{integer}`
+  --> src/hydra.rs:35:5
+   |
+35 |     buffer[0] as char
+   |     ^^^^^^^^^^^^^^^^^ invalid cast
+   |
+help: consider using `char::from_u32` instead (via a `u32`)
+  --> src/hydra.rs:35:5
+   |
+35 |     buffer[0] as char
+   |     ^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:42:17
+   |
+42 |         input = &input[1..];
+   |                 ^^^^^^^^^^^ types differ in mutability
+   |
+   = note: expected mutable reference `&mut &_`
+                      found reference `&_`
+help: consider dereferencing here to assign to the mutably borrowed value
+   |
+42 |         *input = &input[1..];
+   |         +
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:44:13
+   |
+44 |     input = &input[1..]; // Skip delimiter
+   |             ^^^^^^^^^^^ types differ in mutability
+   |
+   = note: expected mutable reference `&mut &_`
+                      found reference `&_`
+help: consider dereferencing here to assign to the mutably borrowed value
+   |
+44 |     *input = &input[1..]; // Skip delimiter
+   |     +
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:59:17
+   |
+59 |         input = &input[1..];
+   |                 ^^^^^^^^^^^ types differ in mutability
+   |
+   = note: expected mutable reference `&mut &_`
+                      found reference `&_`
+help: consider dereferencing here to assign to the mutably borrowed value
+   |
+59 |         *input = &input[1..];
+   |         +
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:61:13
+   |
+61 |     input = &input[1..]; // Skip newline
+   |             ^^^^^^^^^^^ types differ in mutability
+   |
+   = note: expected mutable reference `&mut &_`
+                      found reference `&_`
+help: consider dereferencing here to assign to the mutably borrowed value
+   |
+61 |     *input = &input[1..]; // Skip newline
+   |     +
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:74:59
+   |
+74 |             let (key, name, command) = parse_command_line(line.as_bytes());
+   |                                        ------------------ ^^^^^^^^^^^^^^^ types differ in mutability
+   |                                        |
+   |                                        arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut &_`
+                      found reference `&_`
+note: function defined here
+  --> src/hydra.rs:48:4
+   |
+48 | fn parse_command_line(input: &mut &[u8]) -> (String, String, String) {
+   |    ^^^^^^^^^^^^^^^^^^ -----------------
+help: consider mutably borrowing here
+   |
+74 |             let (key, name, command) = parse_command_line(&mut line.as_bytes());
+   |                                                           ++++
+
+error[E0425]: cannot find function `command_run` in this scope
+  --> src/hydra.rs:89:20
+   |
+89 |                 if command_run(new_cmd) > 0 {
+   |                    ^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:107:37
+    |
+107 |             command_add_child(tree, new_cmd);
+    |             -----------------       ^^^^^^^ expected `Command`, found `Box<Command>`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected struct `Command`
+               found struct `Box<Command>`
+note: function defined here
+   --> src/hydra.rs:123:4
+    |
+123 | fn command_add_child(parent: &mut Command, child: Command) {
+    |    ^^^^^^^^^^^^^^^^^                       --------------
+help: consider unboxing the value
+    |
+107 |             command_add_child(tree, *new_cmd);
+    |                                     +
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:114:30
+    |
+114 |             tree_add_command(c, remaining_keys, name, command);
+    |             ---------------- ^ types differ in mutability
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Command`
+                       found reference `&Command`
+note: function defined here
+   --> src/hydra.rs:99:4
+    |
+ 99 | fn tree_add_command(tree: &mut Command, keys: &str, name: &str, command: &str) {
+    |    ^^^^^^^^^^^^^^^^ ------------------
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:117:37
+    |
+117 |             command_add_child(tree, new_cmd);
+    |             -----------------       ^^^^^^^ expected `Command`, found `Box<Command>`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected struct `Command`
+               found struct `Box<Command>`
+note: function defined here
+   --> src/hydra.rs:123:4
+    |
+123 | fn command_add_child(parent: &mut Command, child: Command) {
+    |    ^^^^^^^^^^^^^^^^^                       --------------
+help: consider unboxing the value
+    |
+117 |             command_add_child(tree, *new_cmd);
+    |                                     +
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:138:32
+    |
+131 |                 let mut last = children;
+    |                                -------- expected due to this value
+...
+138 |                         last = *next;
+    |                                ^^^^^ expected `Box<Command>`, found `Command`
+    |
+    = note: expected struct `Box<Command>`
+               found struct `Command`
+    = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: store this in the heap by calling `Box::new`
+    |
+138 |                         last = Box::new(*next);
+    |                                +++++++++     +
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+138 |                         *last = *next;
+    |                         +
+
+error[E0599]: no method named `read_exact` found for struct `Stdin` in the current scope
+   --> src/hydra.rs:157:11
+    |
+157 |     stdin.read_exact(&mut bytes).unwrap();
+    |           ^^^^^^^^^^ method not found in `Stdin`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `Stdin` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0604]: only `u8` can be cast as `char`, not `{integer}`
+   --> src/hydra.rs:158:5
+    |
+158 |     bytes[0] as char
+    |     ^^^^^^^^^^^^^^^^ invalid cast
+    |
+help: consider using `char::from_u32` instead (via a `u32`)
+   --> src/hydra.rs:158:5
+    |
+158 |     bytes[0] as char
+    |     ^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `columns` found for struct `StderrLock<'a>` in the current scope
+   --> src/hydra.rs:181:46
+    |
+181 |     let items_per_row = (io::stderr().lock().columns().unwrap_or(80)) / (max_width + 5);
+    |                                              ^^^^^^^ method not found in `StderrLock<'static>`
+
+Some errors have detailed explanations: E0308, E0425, E0599, E0604.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `hydra` (lib) due to 15 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 15 previous errors

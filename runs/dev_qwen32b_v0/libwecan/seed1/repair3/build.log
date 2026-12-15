@@ -1,0 +1,19 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen32b_v0/proj/libwecan_s1_r3/src/bin/tests.rs` found to be present in multiple build targets:
+  * `bin` target `tests`
+  * `integration-test` target `test`
+warning: `libwecan` (manifest) generated 1 warning
+   Compiling libwecan v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/libwecan_s1_r3)
+error: unexpected closing delimiter: `}`
+   --> src/libwecan.rs:147:1
+    |
+144 | ) -> u64 {
+    |          - the nearest open delimiter
+145 |     let can_value = extract(frame, startbit, len, UNSIGNED, endianness);
+146 |     (can_value as f64 * factor) + offset) as u64
+    |                                         - missing open `(` for this delimiter
+147 | }
+    | ^ unexpected closing delimiter
+
+error: could not compile `libwecan` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libwecan` (lib) due to 1 previous error

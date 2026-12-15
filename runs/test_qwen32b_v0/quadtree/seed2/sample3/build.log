@@ -1,0 +1,113 @@
+   Compiling quadtree v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/quadtree_s2_c3)
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:66:25
+   |
+66 |                 if self.node_contains_(nw, point) {
+   |                         ^^^^^^^^^^^^^^ -- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:56:12
+   |
+56 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+66 -                 if self.node_contains_(nw, point) {
+66 +                 if self.node_contains_(point) {
+   |
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:71:25
+   |
+71 |                 if self.node_contains_(ne, point) {
+   |                         ^^^^^^^^^^^^^^ -- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:56:12
+   |
+56 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+71 -                 if self.node_contains_(ne, point) {
+71 +                 if self.node_contains_(point) {
+   |
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:76:25
+   |
+76 |                 if self.node_contains_(sw, point) {
+   |                         ^^^^^^^^^^^^^^ -- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:56:12
+   |
+56 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+76 -                 if self.node_contains_(sw, point) {
+76 +                 if self.node_contains_(point) {
+   |
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:81:25
+   |
+81 |                 if self.node_contains_(se, point) {
+   |                         ^^^^^^^^^^^^^^ -- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:56:12
+   |
+56 |         fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |            ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+81 -                 if self.node_contains_(se, point) {
+81 +                 if self.node_contains_(point) {
+   |
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+   --> src/quadtree.rs:100:13
+    |
+100 |             QuadtreeNode::default()
+    |             ^^^^^^^^^^^^ the trait `Default` is not implemented for `T`
+    |
+note: required for `QuadtreeNode<T>` to implement `Default`
+   --> src/quadtree.rs:46:16
+    |
+ 45 |     #[derive(Default)]
+    |              ------- in this derive macro expansion
+ 46 |     pub struct QuadtreeNode<T> {
+    |                ^^^^^^^^^^^^ - type parameter would need to implement `Default`
+    = help: consider manually implementing `Default` to avoid undesired bounds caused by "imperfect derives"
+    = note: to learn more, visit <https://github.com/rust-lang/rust/issues/26925>
+help: consider restricting type parameter `T` with trait `Default`
+    |
+ 55 |     impl <T: std::default::Default> QuadtreeNode<T> {
+    |            +++++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:210:24
+    |
+210 |                 if let Some(point) = QuadtreePoint::quadtree_point_new(x, y) {
+    |                        ^^^^^^^^^^^   --------------------------------------- this expression has type `QuadtreePoint`
+    |                        |
+    |                        expected `QuadtreePoint`, found `Option<_>`
+    |
+    = note: expected struct `QuadtreePoint`
+                 found enum `Option<_>`
+
+error[E0596]: cannot borrow `*quadrant` as mutable, as it is behind a `&` reference
+   --> src/quadtree.rs:181:34
+    |
+180 |                 if let Some(quadrant) = node.get_quadrant_(&point) {
+    |                             -------- consider changing this binding's type to be: `&mut Box<QuadtreeNode<T>>`
+181 |                     self.insert_(quadrant.as_mut(), point, key)
+    |                                  ^^^^^^^^ `quadrant` is a `&` reference, so it cannot be borrowed as mutable
+
+Some errors have detailed explanations: E0061, E0277, E0308, E0596.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `quadtree` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `quadtree` (lib) due to 7 previous errors

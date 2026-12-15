@@ -1,0 +1,39 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0502]: cannot borrow `*rects` as immutable because it is also borrowed as mutable
+  --> src/rect_pack.rs:83:19
+   |
+77 |           let mut ctx = PackContext {
+   |  _______________________-
+78 | |             max_w,
+79 | |             max_h,
+80 | |             rects,
+   | |             ----- mutable borrow occurs here
+...  |
+83 | |             last: rects.len() - 1,
+   | |                   ^^^^^ immutable borrow occurs here
+84 | |         };
+   | |_________- mutable borrow later used here
+   |
+help: try adding a local storing this...
+  --> src/rect_pack.rs:83:19
+   |
+83 |             last: rects.len() - 1,
+   |                   ^^^^^^^^^^^
+help: ...and then using that local here
+  --> src/rect_pack.rs:77:23
+   |
+77 |           let mut ctx = PackContext {
+   |  _______________________^
+78 | |             max_w,
+79 | |             max_h,
+80 | |             rects,
+...  |
+83 | |             last: rects.len() - 1,
+84 | |         };
+   | |_________^
+
+For more information about this error, try `rustc --explain E0502`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

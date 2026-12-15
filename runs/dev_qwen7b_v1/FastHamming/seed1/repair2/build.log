@@ -1,0 +1,53 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/FastHamming_s1_r2)
+error[E0277]: the `?` operator can only be used on `Option`s, not `Result`s, in a function that returns `Option`
+  --> src/fast_hamming.rs:73:53
+   |
+64 | pub fn hecc_decode(input: &[u8]) -> Option<Vec<u8>> {
+   | --------------------------------------------------- this function returns an `Option`
+...
+73 |     decode_chunks(&input, &mut outbuf, &mut outsize)?;
+   |                                                     ^ use `.ok()?` if you want to discard the `Result<!, ()>` error information
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+  --> src/fast_hamming.rs:85:13
+   |
+85 |         if !hecc_decode_impl(chunk, &mut decoded_chunk)? {
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `bool`
+   |
+   = help: the nightly-only, unstable trait `Try` is not implemented for `bool`
+
+error[E0277]: the type `[u8]` cannot be indexed by `u8`
+   --> src/fast_hamming.rs:135:28
+    |
+135 |                     output[pm] ^= 1 << p2;
+    |                            ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `[u8]` to implement `Index<u8>`
+
+error[E0384]: cannot assign to immutable argument `output`
+  --> src/fast_hamming.rs:56:13
+   |
+56 |             output = &mut output[2..];
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+35 | fn hecc_encode_impl(input: &[u8], mut output: &mut [u8]) {
+   |                                   +++
+
+Some errors have detailed explanations: E0277, E0384.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `FastHamming` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib test) due to 4 previous errors

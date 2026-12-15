@@ -1,0 +1,129 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:121:23
+    |
+121 |     let mut termios = termios::Termios::from_fd(0).unwrap();
+    |                       ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+
+error[E0277]: can't compare `[u8]` with `u8`
+   --> src/hydra.rs:34:38
+    |
+ 34 |     while !file.is_empty() && **file != b',' && **file != b'\n' && **file != 0 {
+    |                                      ^^ no implementation for `[u8] == u8`
+    |
+    = help: the trait `PartialEq<u8>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0277]: can't compare `[u8]` with `u8`
+   --> src/hydra.rs:34:56
+    |
+ 34 |     while !file.is_empty() && **file != b',' && **file != b'\n' && **file != 0 {
+    |                                                        ^^ no implementation for `[u8] == u8`
+    |
+    = help: the trait `PartialEq<u8>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0277]: can't compare `[u8]` with `{integer}`
+   --> src/hydra.rs:34:75
+    |
+ 34 |     while !file.is_empty() && **file != b',' && **file != b'\n' && **file != 0 {
+    |                                                                           ^^ no implementation for `[u8] == {integer}`
+    |
+    = help: the trait `PartialEq<{integer}>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0605]: non-primitive cast: `[u8]` as `char`
+  --> src/hydra.rs:35:21
+   |
+35 |         result.push(**file as char);
+   |                     ^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+
+error[E0605]: non-primitive cast: `[u8]` as `char`
+  --> src/hydra.rs:40:66
+   |
+40 |         panic!("Found incorrect end after {}, found: {}", field, **file as char);
+   |                                                   
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

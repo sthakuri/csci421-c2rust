@@ -1,0 +1,98 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s0_r2)
+error[E0502]: cannot borrow `*schedule` as mutable because it is also borrowed as immutable
+  --> src/coroutine.rs:40:9
+   |
+38 |     if let Some(ref coro) = schedule.co[id as usize] {
+   |                             ----------- immutable borrow occurs here
+39 |         let mut coroutine = coro.borrow_mut();
+40 |         (coroutine.func)(schedule, coroutine.data.borrow_mut().as_mut());
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+41 |         coroutine.status = COROUTINE_DEAD;
+   |         --------- immutable borrow later used here
+
+error[E0502]: cannot borrow `schedule.co` as mutable because it is also borrowed as immutable
+  --> src/coroutine.rs:42:9
+   |
+38 |     if let Some(ref coro) = schedule.co[id as usize] {
+   |                             ----------- immutable borrow occurs here
+...
+42 |         schedule.co[id as usize] = None;
+   |         ^^^^^^^^^^^ mutable borrow occurs here
+...
+45 |     }
+   |     - immutable borrow might be used here, when `coroutine` is dropped and runs the destructor for type `RefMut<'_, coroutine::Coroutine>`
+   |
+   = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices
+
+error[E0502]: cannot borrow `*schedule` as mutable because it is also borrowed as immutable
+   --> src/coroutine.rs:109:64
+    |
+102 |     if let Some(ref coro) = schedule.co[id as usize] {
+    |                             ----------- immutable borrow occurs here
+...
+109 |                 let context = CoroutineContext { schedule_ptr: schedule as *mut _, coroutine_id: id };
+    |                                                                ^^^^^^^^ mutable borrow occurs here
+...
+123 |     }
+    |     - immutable borrow might be used here, when `coroutine` is dropped and runs the destructor for type `RefMut<'_, coroutine::Coroutine>`
+
+error[E0596]: cannot borrow `context` as mutable, as it is not declared as mutable
+   --> src/coroutine.rs:111:26
+    |
+111 |                 mainfunc(&mut context);
+    |                          ^^^^^^^^^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+109 |                 let mut context = CoroutineContext { schedule_ptr: schedule as *mut _, coroutine_id: id };
+    |                     +++
+
+error[E0502]: cannot borrow `coroutine` as immutable because it is also borrowed as mutable
+   --> src/coroutine.rs:114:45
+    |
+114 |                 _save_stack(&mut coroutine, &coroutine as *const _ as *const u8, &schedule.stack);
+    |                 ----------- --------------  ^^^^^^^^^^ immutable borrow occurs here
+    |                 |           |
+    |                 |           mutable borrow occurs here
+    |                 mutable borrow later used by call
+
+error[E0502]: cannot borrow `*schedule` as mutable because it is also borrowed as immutable
+   --> src/coroutine.rs:118:64
+    |
+102 |     if let Some(ref coro) = schedule.co[id as usize] {
+    |                             ----------- immutable borrow occurs here
+...
+118 |                 let context = CoroutineContext { schedule_ptr: schedule as *mut _, coroutine_id: id };
+    |                                                                ^^^^^^^^ mutable borrow occurs here
+...
+123 |     }
+    |     - immutable borrow might be used here, when `coroutine` is dropped and runs the destructor for type `RefMut<'_, coroutine::Coroutine>`
+
+error[E0596]: cannot borrow `context` as mutable, as it is not declared as mutable
+   --> src/coroutine.rs:119:26
+    |
+119 |                 mainfunc(&mut context);
+    |                          ^^^^^^^^^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+118 |                 let mut context = CoroutineContext { schedule_ptr: schedule as *mut _, coroutine_id: id };
+    |                     +++
+
+error[E0502]: cannot borrow `coroutine` as immutable because it is also borrowed as mutable
+   --> src/coroutine.rs:131:37
+    |
+131 |         _save_stack(&mut coroutine, &coroutine as *const _ as *const u8, &schedule.stack);
+    |         ----------- --------------  ^^^^^^^^^^ immutable borrow occurs here
+    |         |           |
+    |         |           mutable borrow occurs here
+    |         mutable borrow later used by call
+
+Some errors have detailed explanations: E0502, E0596.
+For more information about an error, try `rustc --explain E0502`.
+error: could not compile `coroutine` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...

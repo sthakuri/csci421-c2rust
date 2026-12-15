@@ -1,0 +1,117 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: the method `clone` exists for struct `Box<ListNode>`, but its trait bounds were not satisfied
+   --> src/stack.rs:16:43
+    |
+  3 |   pub struct ListNode {
+    |   ------------------- doesn't satisfy `ListNode: Clone`
+...
+ 16 |           let bottom_ref = Some(bottom_node.clone());
+    |                                             ^^^^^ method cannot be called on `Box<ListNode>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<ListNode>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `ListNode: Clone`
+            which is required by `Box<ListNode>: Clone`
+help: consider annotating `ListNode` with `#[derive(Clone)]`
+    |
+  3 + #[derive(Clone)]
+  4 | pub struct ListNode {
+    |
+
+
+error[E0599]: the method `clone` exists for enum `Option<Box<ListNode>>`, but its trait bounds were not satisfied
+   --> src/stack.rs:24:68
+    |
+ 24 |           let new_node = Box::new(ListNode { data: x, next: self.top.clone() });
+    |                                                                      ^^^^^ method cannot be called on `Option<Box<ListNode>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<ListNode>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<ListNode>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<ListNode>: Clone`
+            which is required by `Option<Box<ListNode>>: Clone`
+
+
+error[E0369]: binary operation `==` cannot be applied to type `Option<&Box<ListNode>>`
+  --> src/stack.rs:29:27
+   |
+29 |         self.top.as_ref() == self.bottom.as_ref()
+   |         ----------------- ^^ -------------------- Option<&Box<ListNode>>
+   |         |
+   |         Option<&Box<ListNode>>
+   |
+note: an implementation of `PartialEq` might be missing for `ListNode`
+  --> src/stack.rs:3:1
+   |
+ 3 | pub struct ListNode {
+   | ^^^^^^^^^^^^^^^^^^^ must implement `PartialEq`
+help: consider annotating `ListNode` with `#[derive(PartialEq)]`
+   |
+ 3 + #[derive(PartialEq)]
+ 4 | pub struct ListNode {
+   |
+
+
+error[E0369]: binary operation `!=` cannot be applied to type `&&Box<ListNode>`
+  --> src/stack.rs:59:62
+   |
+59 |         while current.is_some() && current.as_ref().unwrap() != self.bottom.as_ref().unwrap() {
+   |                                    ------------------------- ^^ ----------------------------- &Box<ListNode>
+   |                                    |
+   |                                    &&Box<ListNode>
+
+
+error[E0599]: no method named `read_line` found for reference `&File` in the current scope
+  --> src/parser.rs:82:16
+   |
+82 |     match file.read_line(&mut line) {
+   |                ^^^^^^^^^
+   |
+help: there is a method `read_at` with a similar name, but with different arguments
+  --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:61:5
+   |
+61 |     fn read_at(&self, buf: &mut [u8], offset: u64) -> io::Result<usize>;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/parser.rs:94:17
+    |
+ 94 | pub fn prog_len(file: &File) -> usize {
+    |                 ^^^^ not mutable
+...
+ 99 |         match file.read(&mut buffer) {
+    |               ---- cannot borrow as mutable
+...
+112 |     file.seek(SeekFrom::Start(0)).expect("Failed to seek to start of file");
+    |     ---- cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+ 94 | pub fn prog_len(mut file: &File) -> usize {
+    |                 +++
+
+Some errors have detailed explanations: E0369, E0596, E0599.
+For more information about an error, try `rustc --explain E0369`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

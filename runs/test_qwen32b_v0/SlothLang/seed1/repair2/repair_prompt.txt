@@ -1,0 +1,151 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0433]: cannot find module or crate `stack` in this scope
+  --> src/slothvm.rs:45:21
+   |
+45 |     let mut stack = stack::Stack::new();
+   |                     ^^^^^ use of unresolved module or unlinked crate `stack`
+   |
+help: to make use of source file src/stack.rs, use `mod stack` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod stack;
+   |
+help: consider importing this struct
+   |
+ 1 + use crate::stack::Stack;
+   |
+help: if you import `Stack`, refer to it directly
+   |
+45 -     let mut stack = stack::Stack::new();
+45 +     let mut stack = Stack::new();
+   |
+
+
+error[E0599]: the method `clone` exists for struct `Box<ListNode>`, but its trait bounds were not satisfied
+   --> src/stack.rs:17:35
+    |
+  3 |   pub struct ListNode {
+    |   ------------------- doesn't satisfy `ListNode: Clone`
+...
+ 17 |               top: Some(bottom_node.clone()),
+    |                                     ^^^^^ method cannot be called on `Box<ListNode>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<ListNode>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `ListNode: Clone`
+            which is required by `Box<ListNode>: Clone`
+help: consider annotating `ListNode` with `#[derive(Clone)]`
+    |
+  3 + #[derive(Clone)]
+  4 | pub struct ListNode {
+    |
+
+
+error[E0599]: the method `clone` exists for enum `Option<Box<ListNode>>`, but its trait bounds were not satisfied
+   --> src/stack.rs:25:28
+    |
+ 25 |               next: self.top.clone(),
+    |                              ^^^^^ method cannot be called on `Option<Box<ListNode>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<ListNode>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<ListNode>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<ListNode>: Clone`
+            which is required by `Option<Box<ListNode>>: Clone`
+
+
+error[E0599]: no method named `read_line` found for struct `BufReader<R>` in the current scope
+   --> src/parser.rs:22:18
+    |
+ 22 |     while reader.read_line(&mut line).unwrap_or(0) > 0 {
+    |                  ^^^^^^^^^ method not found in `BufReader<File>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/buf_read.rs:342:8
+    |
+342 |     fn read_line(&mut self, buf: &mut String) -> Result<usize> {
+    |        --------- the method is available for `BufReader<File>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `BufRead` which provides `read_line` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::BufRead;
+    |
+
+
+error[E0599]: no method named `read_line` found for struct `BufReader<R>` in the current scope
+   --> src/parser.rs:85:18
+    |
+ 85 |     match reader.read_line(&mut line) {
+    |                  ^^^^^^^^^ method not found in `BufReader<&File>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/buf_read.rs:342:8
+    |
+342 |     fn read_line(&mut self, buf: &mut String) -> Result<usize> {
+    |        --------- the method is available for `BufReader<&File>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `BufRead` which provides `read_line` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::BufRead;
+    |
+
+
+error[E0599]: no method named `read_line` found for struct `BufReader<R>` in the current scope
+   --> src/parser.rs:100:18
+    |
+100 |     while reader.read_line(&mut line).unwrap_or(0) > 0 {
+    |                  ^^^^^^^^^ method not found in `BufReader<&File>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/buf_read.rs:342:8
+    |
+342 |     fn read_line(&mut self, buf: &mut String) -> Result<usize> {
+    |        --------- the method is available for `BufReader<&File>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `BufRead` which provides `read_line` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::BufRead;
+    |
+
+
+error[E0599]: no method named `rewind` found for reference `&File` in the current scope
+   --> src/parser.rs:106:10
+    |
+106 |     file.rewind().expect("Failed to seek to start of file");
+    |          ^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/seek.rs:77:8
+    |
+ 77 |     fn rewind(&mut self) -> Result<()> {
+    |        ------ the method is available for `&File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `read` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:167:5
+    |
+167 |     fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Seek` which provides `rewind` is implemented but no
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

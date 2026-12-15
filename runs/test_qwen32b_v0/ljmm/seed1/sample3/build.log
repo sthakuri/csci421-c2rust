@@ -1,0 +1,182 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s1_c3/src/bin/test_002.rs` found to be present in multiple build targets:
+  * `bin` target `test_002`
+  * `integration-test` target `test_002`
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s1_c3/src/bin/test_001.rs` found to be present in multiple build targets:
+  * `bin` target `test_001`
+  * `integration-test` target `test_001`
+warning: `ljmm` (manifest) generated 2 warnings
+   Compiling ljmm v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s1_c3)
+error[E0432]: unresolved import `memmap`
+ --> src/ljmm.rs:6:5
+  |
+6 | use memmap::MmapMut;
+  |     ^^^^^^ use of unresolved module or unlinked crate `memmap`
+  |
+  = help: if you wanted to use a crate named `memmap`, use `cargo add memmap` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:46:34
+   |
+46 |             self.addr_lowbound = libc::sbrk(0) as u64;
+   |                                  ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:192:40
+    |
+192 |         if addr.is_some() || !(flags & libc::MAP_32BIT != 0) || !self.init_succ.load(Ordering::SeqCst) {
+    |                                        ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:194:17
+    |
+194 |                 libc::mmap(
+    |                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:207:17
+    |
+207 |                 libc::mmap(
+    |                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:216:23
+    |
+216 |             if blk != libc::MAP_FAILED {
+    |                       ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:223:17
+    |
+223 |                 libc::mmap(
+    |                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:227:30
+    |
+227 |                     flags & !libc::MAP_32BIT,
+    |                              ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:235:13
+    |
+235 |             libc::mmap(
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0015]: cannot call non-const associated function `Ljmm::new` in statics
+   --> src/ljmm.rs:247:43
+    |
+247 | static mut LJMM: Mutex<Ljmm> = Mutex::new(Ljmm::new());
+    |                                           ^^^^^^^^^^^
+    |
+    = note: calls in statics are limited to constant functions, tuple structs and tuple variants
+    = note: consider wrapping this expression in `std::sync::LazyLock::new(|| ...)`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:291:14
+    |
+291 |     unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize }
+    |              ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:291:28
+    |
+291 |     unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize }
+    |                            ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/ljmm.rs:255:20
+    |
+255 |     let mut ljmm = LJMM.lock().unwrap();
+    |                    ^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/ljmm.rs:271:20
+    |
+271 |     let mut ljmm = LJMM.lock().unwrap();
+    |                    ^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/ljmm.rs:282:20
+    |
+282 |     let mut ljmm = LJMM.lock().unwrap();
+    |                    ^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:191:15
+    |
+191 |     ) -> *mut libc::c_void {
+    |               ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:185:27
+    |
+185 |         addr: Option<*mut libc::c_void>,
+    |                           ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:187:15
+    |
+187 |         prot: libc::c_int,
+    |               ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:188:16
+    |
+188 |         flags: libc::c_int,
+    |                ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:189:13
+    |
+189 |         fd: libc::c_int,
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:190:17
+    |
+190 |         offset: libc::off_t,
+    |                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0015, E0133, E0432, E0433.
+For more information about an error, try `rustc --explain E0015`.
+error: could not compile `ljmm` (lib test) due to 21 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ljmm` (lib) due to 21 previous errors

@@ -1,0 +1,91 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/bhshell_s1_c0)
+error[E0425]: cannot find value `EXIT_FAILURE` in this scope
+  --> src/bhshell.rs:14:32
+   |
+14 |             std::process::exit(EXIT_FAILURE);
+   |                                ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `bhshell_read_line` in this scope
+  --> src/bhshell.rs:20:20
+   |
+20 |         let line = bhshell_read_line();
+   |                    ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_read_line;
+   |
+
+error[E0425]: cannot find function `bhshell_parse` in this scope
+  --> src/bhshell.rs:21:23
+   |
+21 |         let mut cmd = bhshell_parse(&line);
+   |                       ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_parse;
+   |
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:63:12
+   |
+63 |     if let Some(ref pipe_args) = cmd.pipe_args {
+   |            ^^^^^^^^^^^^^^^^^^^   ------------- this expression has type `Vec<String>`
+   |            |
+   |            expected `Vec<String>`, found `Option<_>`
+   |
+   = note: expected struct `Vec<String>`
+                found enum `Option<_>`
+
+error[E0433]: cannot find module or crate `os` in this scope
+  --> src/bhshell.rs:67:40
+   |
+67 |         let (mut reader, mut writer) = os::pipe().expect("Failed to create pipe");
+   |                                        ^^ use of unresolved module or unlinked crate `os`
+   |
+   = help: if you wanted to use a crate named `os`, use `cargo add os` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+   --> src/bhshell.rs:81:37
+    |
+ 81 |             output_writer.write_all(process_handle.stdout.as_ref().unwrap()).expect("Failed to write to file");
+    |                           --------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&ChildStdout`
+    |                           |
+    |                           arguments to this method are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&ChildStdout`
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:214:8
+    |
+214 |     fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
+    |        ^^^^^^^^^
+
+error[E0599]: no method named `read_to_string` found for struct `BufReader<R>` in the current scope
+   --> src/bhshell.rs:97:23
+    |
+ 97 |         stdout_reader.read_to_string(&mut buffer).expect("Failed to read stdout");
+    |                       ^^^^^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:342:8
+    |
+342 |     fn read_to_string(&mut self, buf: &mut String) -> Result<usize> {
+    |        -------------- the method is available for `BufReader<ChildStdout>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_to_string` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+help: there is a method `read_to_end` with a similar name
+    |
+ 97 -         stdout_reader.read_to_string(&mut buffer).expect("Failed to read stdout");
+ 97 +         stdout_reader.read_to_end(&mut buffer).expect("Failed to read stdout");
+    |
+
+Some errors have detailed explanations: E0308, E0425, E0433, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `bhshell` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib) due to 7 previous errors

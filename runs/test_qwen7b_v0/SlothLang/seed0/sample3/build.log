@@ -1,0 +1,383 @@
+   Compiling SlothLang v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/SlothLang_s0_c3)
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:104:25
+    |
+104 |                         CompCodes::Eq as u8 => stack.push((a == b) as i32),
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+104 -                         CompCodes::Eq as u8 => stack.push((a == b) as i32),
+104 +                         val if val == CompCodes::Eq as u8 => stack.push((a == b) as i32),
+    |
+help: consider extracting the expression into a `const`
+    |
+103 +                     const VAL: /* Type */ = CompCodes::Eq as u8;
+104 |                     match program.read_byte().unwrap() {
+105 ~                         VAL => stack.push((a == b) as i32),
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:105:25
+    |
+105 |                         CompCodes::Neq as u8 => stack.push((a != b) as i32),
+    |                         ^^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+105 -                         CompCodes::Neq as u8 => stack.push((a != b) as i32),
+105 +                         val if val == CompCodes::Neq as u8 => stack.push((a != b) as i32),
+    |
+help: consider extracting the expression into a `const`
+    |
+103 +                     const VAL: /* Type */ = CompCodes::Neq as u8;
+104 |                     match program.read_byte().unwrap() {
+105 |                         CompCodes::Eq as u8 => stack.push((a == b) as i32),
+106 ~                         VAL => stack.push((a != b) as i32),
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:106:25
+    |
+106 |                         CompCodes::Lt as u8 => stack.push((a < b) as i32),
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+106 -                         CompCodes::Lt as u8 => stack.push((a < b) as i32),
+106 +                         val if val == CompCodes::Lt as u8 => stack.push((a < b) as i32),
+    |
+help: consider extracting the expression into a `const`
+    |
+103 +                     const VAL: /* Type */ = CompCodes::Lt as u8;
+104 |                     match program.read_byte().unwrap() {
+105 |                         CompCodes::Eq as u8 => stack.push((a == b) as i32),
+106 |                         CompCodes::Neq as u8 => stack.push((a != b) as i32),
+107 ~                         VAL => stack.push((a < b) as i32),
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:107:25
+    |
+107 |                         CompCodes::Le as u8 => stack.push((a <= b) as i32),
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+107 -                         CompCodes::Le as u8 => stack.push((a <= b) as i32),
+107 +                         val if val == CompCodes::Le as u8 => stack.push((a <= b) as i32),
+    |
+help: consider extracting the expression into a `const`
+    |
+103 +                     const VAL: /* Type */ = CompCodes::Le as u8;
+104 |                     match program.read_byte().unwrap() {
+105 |                         CompCodes::Eq as u8 => stack.push((a == b) as i32),
+106 |                         CompCodes::Neq as u8 => stack.push((a != b) as i32),
+107 |                         CompCodes::Lt as u8 => stack.push((a < b) as i32),
+108 ~                         VAL => stack.push((a <= b) as i32),
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:108:25
+    |
+108 |                         CompCodes::Gt as u8 => stack.push((a > b) as i32),
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+108 -                         CompCodes::Gt as u8 => stack.push((a > b) as i32),
+108 +                         val if val == CompCodes::Gt as u8 => stack.push((a > b) as i32),
+    |
+help: consider extracting the expression into a `const`
+    |
+103 +                     const VAL: /* Type */ = CompCodes::Gt as u8;
+104 |                     match program.read_byte().unwrap() {
+105 |                         CompCodes::Eq as u8 => stack.push((a == b) as i32),
+...
+108 |                         CompCodes::Le as u8 => stack.push((a <= b) as i32),
+109 ~                         VAL => stack.push((a > b) as i32),
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:109:25
+    |
+109 |                         CompCodes::Ge as u8 => stack.push((a >= b) as i32),
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+109 -                         CompCodes::Ge as u8 => stack.push((a >= b) as i32),
+109 +                         val if val == CompCodes::Ge as u8 => stack.push((a >= b) as i32),
+    |
+help: consider extracting the expression into a `const`
+    |
+103 +                     const VAL: /* Type */ = CompCodes::Ge as u8;
+104 |                     match program.read_byte().unwrap() {
+105 |                         CompCodes::Eq as u8 => stack.push((a == b) as i32),
+...
+109 |                         CompCodes::Gt as u8 => stack.push((a > b) as i32),
+110 ~                         VAL => stack.push((a >= b) as i32),
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:117:25
+    |
+117 |                         TypeCode::Int as u8 => {
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+117 -                         TypeCode::Int as u8 => {
+117 +                         val if val == TypeCode::Int as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+116 +                     const VAL: /* Type */ = TypeCode::Int as u8;
+117 |                     match program.read_byte().unwrap() {
+118 ~                         VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:124:25
+    |
+124 |                         TypeCode::Chr as u8 => {
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+124 -                         TypeCode::Chr as u8 => {
+124 +                         val if val == TypeCode::Chr as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+116 +                     const VAL: /* Type */ = TypeCode::Chr as u8;
+117 |                     match program.read_byte().unwrap() {
+118 |                         TypeCode::Int as u8 => {
+...
+124 |                         }
+125 ~                         VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:138:25
+    |
+138 |                         TypeCode::Int as u8 => {
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+138 -                         TypeCode::Int as u8 => {
+138 +                         val if val == TypeCode::Int as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+137 +                     const VAL: /* Type */ = TypeCode::Int as u8;
+138 |                     match program.read_byte().unwrap() {
+139 ~                         VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:142:25
+    |
+142 |                         TypeCode::Chr as u8 => {
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+142 -                         TypeCode::Chr as u8 => {
+142 +                         val if val == TypeCode::Chr as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+137 +                     const VAL: /* Type */ = TypeCode::Chr as u8;
+138 |                     match program.read_byte().unwrap() {
+139 |                         TypeCode::Int as u8 => {
+...
+142 |                         }
+143 ~                         VAL => {
+    |
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+ --> src/parser.rs:4:40
+  |
+4 | pub fn parse(filename: &str) -> Option<slothvm::SlothProgram> {
+  |                                        ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+  |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+ --> src/lib.rs:1:1
+  |
+1 + mod slothvm;
+  |
+help: consider importing this module
+  |
+1 + use crate::slothvm;
+  |
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+  --> src/parser.rs:27:10
+   |
+27 |     Some(slothvm::SlothProgram { codes, pc: 0 })
+   |          ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+   |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod slothvm;
+   |
+help: consider importing this module
+   |
+ 1 + use crate::slothvm;
+   |
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+  --> src/parser.rs:30:38
+   |
+30 | pub fn free_program(_program: Option<slothvm::SlothProgram>) {}
+   |                                      ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+   |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod slothvm;
+   |
+help: consider importing this module
+   |
+ 1 + use crate::slothvm;
+   |
+
+error[E0599]: the method `clone` exists for enum `Option<Box<ListNode>>`, but its trait bounds were not satisfied
+   --> src/stack.rs:23:36
+    |
+ 23 |               self.bottom = self.top.clone();
+    |                                      ^^^^^ method cannot be called on `Option<Box<ListNode>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<ListNode>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<ListNode>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<ListNode>: Clone`
+            which is required by `Option<Box<ListNode>>: Clone`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:65:22
+   |
+64 |             match program.read_byte() {
+   |                   ------------------- this expression has type `Option<u8>`
+65 |                 Some(Opcodes::Exit) => {
+   |                      ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:71:22
+   |
+64 |             match program.read_byte() {
+   |                   ------------------- this expression has type `Option<u8>`
+...
+71 |                 Some(Opcodes::Push) => {
+   |                      ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:76:22
+   |
+64 |             match program.read_byte() {
+   |                   ------------------- this expression has type `Option<u8>`
+...
+76 |                 Some(Opcodes::Add) => {
+   |                      ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:81:22
+   |
+64 |             match program.read_byte() {
+   |                   ------------------- this expression has type `Option<u8>`
+...
+81 |                 Some(Opcodes::Sub) => {
+   |                      ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:86:22
+   |
+64 |             match program.read_byte() {
+   |                   ------------------- this expression has type `Option<u8>`
+...
+86 |                 Some(Opcodes::Mult) => {
+   |                      ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:91:22
+   |
+64 |             match program.read_byte() {
+   |                   ------------------- this expression has type `Option<u8>`
+...
+91 |                 Some(Opcodes::Div) => {
+   |                      ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:99:22
+   |
+64 |             match program.read_byte() {
+   |                   ------------------- this expression has type `Option<u8>`
+...
+99 |                 Some(Opcodes::Comp) => {
+   |                      ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+   --> src/slothvm.rs:114:22
+    |
+ 64 |             match program.read_byte() {
+    |                   ------------------- this expression has type `Option<u8>`
+...
+114 |                 Some(Opcodes::Inp) => {
+    |                      ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+   --> src/slothvm.rs:135:22
+    |
+ 64 |             match program.read_byte() {
+    |                   ------------------- this expression has type `Option<u8>`
+...
+135 |                 Some(Opcodes::Out) => {
+    |                      ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+   --> src/slothvm.rs:150:22
+    |
+ 64 |             match program.read_byte() {
+    |                   ------------------- this expression has type `Option<u8>`
+...
+150 |                 Some(Opcodes::Goto) => {
+    |                      ^^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+error[E0308]: mismatched types
+   --> src/slothvm.rs:158:22
+    |
+ 64 |             match program.read_byte() {
+    |                   ------------------- this expression has type `Option<u8>`
+...
+158 |                 Some(Opcodes::Dup) => {
+    |                      ^^^^^^^^^^^^ expected `u8`, found `Opcodes`
+
+Some errors have detailed explanations: E0308, E0433, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `SlothLang` (lib test) due to 25 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `SlothLang` (lib) due to 25 previous errors

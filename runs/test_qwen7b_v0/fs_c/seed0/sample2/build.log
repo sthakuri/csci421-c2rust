@@ -1,0 +1,103 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/fs_c_s0_c2)
+error[E0433]: cannot find `windows` in `os`
+  --> src/fs.rs:4:14
+   |
+ 4 | use std::os::windows::fs::PermissionsExt as WinPermissionsExt;
+   |              ^^^^^^^ could not find `windows` in `os`
+   |
+note: found an item that was configured out
+  --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/mod.rs:63:17
+   |
+62 |     target_family = "windows" => {
+   |     ------------------------- the item is gated behind the `windows` feature
+63 |         pub mod windows;
+   |                 ^^^^^^^
+
+error[E0433]: cannot find `windows` in `os`
+  --> src/fs.rs:5:14
+   |
+ 5 | use std::os::windows::prelude::*;
+   |              ^^^^^^^ could not find `windows` in `os`
+   |
+note: found an item that was configured out
+  --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/mod.rs:63:17
+   |
+62 |     target_family = "windows" => {
+   |     ------------------------- the item is gated behind the `windows` feature
+63 |         pub mod windows;
+   |                 ^^^^^^^
+
+error[E0425]: cannot find function `create_dir_with_mode` in module `fs`
+   --> src/fs.rs:195:9
+    |
+195 |     fs::create_dir_with_mode(path, mode)?;
+    |         ^^^^^^^^^^^^^^^^^^^^ not found in `fs`
+
+error[E0308]: mismatched types
+    --> src/fs.rs:92:26
+     |
+  92 |     file.set_permissions(&permissions)?;
+     |          --------------- ^^^^^^^^^^^^ expected `Permissions`, found `&Permissions`
+     |          |
+     |          arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/fs.rs:1224:12
+     |
+1224 |     pub fn set_permissions(&self, perm: Permissions) -> io::Result<()> {
+     |            ^^^^^^^^^^^^^^^
+help: consider removing the borrow
+     |
+  92 -     file.set_permissions(&permissions)?;
+  92 +     file.set_permissions(permissions)?;
+     |
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:162:5
+    |
+162 |     file.read_exact(&mut contents)?;
+    |     ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+159 | pub fn fs_fread(mut file: &std::fs::File) -> io::Result<Vec<u8>> {
+    |                 +++
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:168:5
+    |
+168 |     file.read_exact(&mut contents)?;
+    |     ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+166 | pub fn fs_fnread(mut file: &std::fs::File, len: usize) -> io::Result<Vec<u8>> {
+    |                  +++
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:185:5
+    |
+185 |     file.write_all(data)?;
+    |     ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+184 | pub fn fs_fwrite(mut file: &std::fs::File, data: &[u8]) -> io::Result<usize> {
+    |                  +++
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:190:5
+    |
+190 |     file.write_all(&data[..len])?;
+    |     ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+189 | pub fn fs_fnwrite(mut file: &std::fs::File, data: &[u8], len: usize) -> io::Result<usize> {
+    |                   +++
+
+Some errors have detailed explanations: E0308, E0425, E0433, E0596.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `fs-c` (lib test) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib) due to 8 previous errors

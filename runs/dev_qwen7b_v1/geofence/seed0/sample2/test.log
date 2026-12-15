@@ -1,0 +1,37 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test test ... FAILED
+
+failures:
+
+---- test stdout ----
+====== Polygon Tests ======
+
+thread 'test' (2733913) panicked at src/bin/test.rs:11:5:
+assertion failed: is_position_in_geofence(&test_case.point, &test_case.vertices) ==
+    test_case.inside
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    test
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/geofence_s0_c2/debug/build/geofence/65cac241d3e0c15c/out/geofence-65cac241d3e0c15c)
+     Running unittests src/bin/test.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/geofence_s0_c2/debug/build/geofence/9059565038a7d6b8/out/test-9059565038a7d6b8)
+error: test failed, to rerun pass `--bin test`
+   Doc-tests geofence
+error: 1 target failed:
+    `--bin test`

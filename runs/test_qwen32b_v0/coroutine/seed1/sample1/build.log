@@ -1,0 +1,251 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s1_c1)
+error[E0432]: unresolved imports `nix::sched::setcontext`, `nix::sched::swapcontext`, `nix::sched::ucontext_t`, `nix::sched::getcontext`
+ --> src/coroutine.rs:5:18
+  |
+5 | use nix::sched::{setcontext, swapcontext, ucontext_t, getcontext};
+  |                  ^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^^^^^ no `getcontext` in `sched`
+  |                  |           |            |
+  |                  |           |            no `ucontext_t` in `sched`
+  |                  |           no `swapcontext` in `sched`
+  |                  no `setcontext` in `sched`
+
+error[E0277]: the trait bound `Option<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:89:22
+     |
+  89 |             co: vec![None; DEFAULT_COROUTINE],
+     |                 -----^^^^--------------------
+     |                 |    |
+     |                 |    the trait `Clone` is not implemented for `Option<coroutine::Coroutine>`
+     |                 required by a bound introduced by this call
+     |
+     = note: required for `Option<coroutine::Coroutine>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  89 |             co: vec![&None; DEFAULT_COROUTINE],
+     |                      +
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:104:54
+    |
+104 |         let co = Coroutine::new(Rc::new(RefCell::new(self)), func, data);
+    |                                         ------------ ^^^^ expected `Schedule`, found `&mut Schedule`
+    |                                         |
+    |                                         arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cell.rs:974:18
+    |
+974 |     pub const fn new(value: T) -> RefCell<T> {
+    |                  ^^^
+
+error[E0277]: the trait bound `Option<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:106:60
+     |
+ 106 |             self.co.extend(mem::replace(&mut self.co, vec![None; self.cap]).into_iter());
+     |                                                       -----^^^^-----------
+     |                                                       |    |
+     |                                                       |    the trait `Clone` is not implemented for `Option<coroutine::Coroutine>`
+     |                                                       required by a bound introduced by this call
+     |
+     = note: required for `Option<coroutine::Coroutine>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+ 106 |             self.co.extend(mem::replace(&mut self.co, vec![&None; self.cap]).into_iter());
+     |                                                            +
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:146:33
+    |
+146 |                 unsafe { memcpy(self.stack.as_ptr().wrapping_add(STACK_SIZE - inner.size as usize), top, inner.size as usize); }
+    |                          ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |                          |
+    |                          arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut u8`
+               found raw pointer `*const u8`
+note: function defined here
+   --> src/coroutine.rs:212:15
+    |
+212 | extern "C" fn memcpy(dest: *mut u8, src: *const u8, n: usize) {
+    |               ^^^^^^ -------------
+
+error[E0605]: non-primitive cast: `fn(usize) {mainfunc_wrapper}` as `extern "C" fn(usize)`
+   --> src/coroutine.rs:139:42
+    |
+139 |                     setcontext(&mut ctx, mainfunc_wrapper as extern "C" fn(usize), ptr).unwrap();
+    |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+
+error[E0599]: no method named `wrapping_offset_from` found for raw pointer `*const u8` in the current scope
+   --> src/coroutine.rs:191:17
+    |
+191 |     assert!(top.wrapping_offset_from(dummy as *const _) as usize <= STACK_SIZE);
+    |                 ^^^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `wrapping_offset` with a similar name
+    |
+191 -     assert!(top.wrapping_offset_from(dummy as *const _) as usize <= STACK_SIZE);
+191 +     assert!(top.wrapping_offset(dummy as *const _) as usize <= STACK_SIZE);
+    |
+
+error[E0599]: no method named `wrapping_offset_from` found for raw pointer `*const u8` in the current scope
+   --> src/coroutine.rs:192:28
+    |
+192 |     if coroutine.cap < top.wrapping_offset_from(dummy as *const _) as isize {
+    |                            ^^^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `wrapping_offset` with a similar name
+    |
+192 -     if coroutine.cap < top.wrapping_offset_from(dummy as *const _) as isize {
+192 +     if coroutine.cap < top.wrapping_offset(dummy as *const _) as isize {
+    |
+
+error[E0599]: no method named `wrapping_offset_from` found for raw pointer `*const u8` in the current scope
+   --> src/coroutine.rs:196:29
+    |
+196 |         coroutine.cap = top.wrapping_offset_from(dummy as *const _) as isize;
+    |                             ^^^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `wrapping_offset` with a similar name
+    |
+196 -         coroutine.cap = top.wrapping_offset_from(dummy as *const _) as isize;
+196 +         coroutine.cap = top.wrapping_offset(dummy as *const _) as isize;
+    |
+
+error[E0308]: mismatched types
+    --> src/coroutine.rs:198:27
+     |
+ 198 |               Box::from_raw(mmap(
+     |  _____________-------------_^
+     | |             |
+     | |             arguments to this function are incorrect
+ 199 | |                 std::ptr::null_mut(),
+ 200 | |                 coroutine.cap as usize,
+ 201 | |                 ProtFlags::PROT_READ | ProtFlags::PROT_WRITE,
+...    |
+ 204 | |                 0,
+ 205 | |             ).unwrap() as *mut u8)
+     | |_________________________________^ expected `*mut [u8]`, found `*mut u8`
+     |
+     = note: expected raw pointer `*mut [u8]`
+                found raw pointer `*mut u8`
+note: associated function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:1374:19
+     |
+1374 |     pub unsafe fn from_raw(raw: *mut T) -> Self {
+     |                   ^^^^^^^^
+
+error[E0599]: no method named `wrapping_offset_from` found for raw pointer `*const u8` in the current scope
+   --> src/coroutine.rs:208:26
+    |
+208 |     coroutine.size = top.wrapping_offset_from(dummy as *const _) as isize;
+    |                          ^^^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `wrapping_offset` with a similar name
+    |
+208 -     coroutine.size = top.wrapping_offset_from(dummy as *const _) as isize;
+208 +     coroutine.size = top.wrapping_offset(dummy as *const _) as isize;
+    |
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:209:21
+    |
+209 |     unsafe { memcpy(coroutine.stack.as_ref().unwrap().as_ptr(), &dummy as *const _, coroutine.size as usize); }
+    |              ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |              |
+    |              arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut u8`
+               found raw pointer `*const u8`
+note: function defined here
+   --> src/coroutine.rs:212:15
+    |
+212 | extern "C" fn memcpy(dest: *mut u8, src: *const u8, n: usize) {
+    |               ^^^^^^ -------------
+
+error[E0507]: cannot move out of dereference of `Ref<'_, CoroutineInner>`
+  --> src/coroutine.rs:97:17
+   |
+97 |                 co.inner.borrow().delete();
+   |                 ^^^^^^^^^^^^^^^^^ -------- value moved due to this method call
+   |                 |
+   |                 move occurs because value has type `CoroutineInner`, which does not implement the `Copy` trait
+   |
+note: `coroutine::CoroutineInner::delete` takes ownership of the receiver `self`, which moves value
+  --> src/coroutine.rs:42:15
+   |
+42 |     fn delete(self) {
+   |               ^^^^
+note: if `CoroutineInner` implemented `Clone`, you could clone the value
+  --> src/coroutine.rs:17:1
+   |
+17 | struct CoroutineInner {
+   | ^^^^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+97 |                 co.inner.borrow().delete();
+   |                 ----------------- you could clone this value
+
+error[E0502]: cannot borrow `*schedule` as mutable because it is also borrowed as immutable
+   --> src/coroutine.rs:182:5
+    |
+180 |     let co = schedule.co[id as usize].as_ref().unwrap();
+    |              ----------- immutable borrow occurs here
+181 |     let mut inner = co.inner.borrow_mut();
+182 |     (inner.func)(schedule, &mut inner.data);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+183 |     inner.delete();
+    |     ----- immutable borrow later used here
+
+error[E0507]: cannot move out of dereference of `RefMut<'_, CoroutineInner>`
+   --> src/coroutine.rs:183:5
+    |
+183 |     inner.delete();
+    |     ^^^^^ -------- value moved due to this method call
+    |     |
+    |     move occurs because value has type `CoroutineInner`, which does not implement the `Copy` trait
+    |
+note: `coroutine::CoroutineInner::delete` takes ownership of the receiver `self`, which moves value
+   --> src/coroutine.rs:42:15
+    |
+ 42 |     fn delete(self) {
+    |               ^^^^
+note: if `CoroutineInner` implemented `Clone`, you could clone the value
+   --> src/coroutine.rs:17:1
+    |
+ 17 | struct CoroutineInner {
+    | ^^^^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+183 |     inner.delete();
+    |     ----- you could clone this value
+
+error[E0502]: cannot borrow `schedule.co` as mutable because it is also borrowed as immutable
+   --> src/coroutine.rs:184:5
+    |
+180 |     let co = schedule.co[id as usize].as_ref().unwrap();
+    |              ----------- immutable borrow occurs here
+...
+184 |     schedule.co[id as usize] = None;
+    |     ^^^^^^^^^^^ mutable borrow occurs here
+...
+187 | }
+    | - immutable borrow might be used here, when `inner` is dropped and runs the destructor for type `RefMut<'_, CoroutineInner>`
+    |
+    = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices
+
+Some errors have detailed explanations: E0277, E0308, E0432, E0502, E0507, E0599, E0605.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `coroutine` (lib) due to 16 previous errors
+warning: build failed, waiting for other jobs to finish...

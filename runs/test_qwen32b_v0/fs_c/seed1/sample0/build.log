@@ -1,0 +1,66 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/fs_c_s1_c0)
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:115:17
+    |
+115 | pub fn fs_fsize(file: &fs::File) -> io::Result<u64> {
+    |                 ^^^^ not mutable
+116 |     let current_pos = file.stream_position()?;
+    |                       ---- cannot borrow as mutable
+117 |     let end_pos = file.seek(SeekFrom::End(0))?;
+    |                   ---- cannot borrow as mutable
+118 |     file.seek(SeekFrom::Start(current_pos))?;
+    |     ---- cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+115 | pub fn fs_fsize(mut file: &fs::File) -> io::Result<u64> {
+    |                 +++
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:136:5
+    |
+136 |     file.read_to_end(&mut buffer)?;
+    |     ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+134 | pub fn fs_fread(mut file: &fs::File) -> io::Result<Vec<u8>> {
+    |                 +++
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:142:22
+    |
+142 |     let bytes_read = file.read(&mut buffer)?;
+    |                      ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+140 | pub fn fs_fnread(mut file: &fs::File, len: usize) -> io::Result<Vec<u8>> {
+    |                  +++
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:158:25
+    |
+158 |     let bytes_written = file.write(data)?;
+    |                         ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+157 | pub fn fs_fwrite(mut file: &fs::File, data: &[u8]) -> io::Result<u64> {
+    |                  +++
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:163:25
+    |
+163 |     let bytes_written = file.write(&data[..len.min(data.len())])?;
+    |                         ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+162 | pub fn fs_fnwrite(mut file: &fs::File, data: &[u8], len: usize) -> io::Result<u64> {
+    |                   +++
+
+For more information about this error, try `rustc --explain E0596`.
+error: could not compile `fs-c` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib test) due to 5 previous errors

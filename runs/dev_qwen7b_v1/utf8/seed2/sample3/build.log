@@ -1,0 +1,148 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s2_c3)
+error[E0425]: cannot find type `c_char` in this scope
+  --> src/utf8.rs:39:21
+   |
+39 |     pub str: *const c_char,
+   |                     ^^^^^^ not found in this scope
+   |
+help: a builtin type with a similar name exists
+   |
+39 -     pub str: *const c_char,
+39 +     pub str: *const char,
+   |
+help: consider importing one of these type aliases
+   |
+ 2 + use std::ffi::c_char;
+   |
+ 2 + use std::os::raw::c_char;
+   |
+ 2 + use core::ffi::c_char;
+   |
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/utf8.rs:55:13
+   |
+55 |             libc::free(self.str.as_ptr() as *mut libc::c_void);
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+  --> src/utf8.rs:61:24
+   |
+61 |     let s = &uchar.str[0..uchar.byte_len as usize];
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `RangeFull`, found `Range<usize>`
+   |
+   = note: expected struct `RangeFull`
+              found struct `std::ops::Range<usize>`
+
+error[E0277]: the trait bound `Vec<u8>: From<&CStr>` is not satisfied
+    --> src/utf8.rs:62:18
+     |
+  62 |     CString::new(s).unwrap_or_else(|_| CString::new("\u{FFFD}").unwrap())
+     |     ------------ ^ the trait `From<&CStr>` is not implemented for `Vec<u8>`
+     |     |
+     |     required by a bound introduced by this call
+     |
+help: `Vec<u8>` implements trait `From<T>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:3380:1
+     |
+3380 | impl From<String> for Vec<u8> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `From<String>`
+     |
+    ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:226:1
+     |
+ 226 | impl From<ByteString> for Vec<u8> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `From<ByteString>`
+     |
+    ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/ffi/c_str.rs:741:1
+     |
+ 741 | impl From<CString> for Vec<u8> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `From<CString>`
+     |
+    ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:4525:1
+     |
+4525 | impl From<&str> for Vec<u8> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `From<&str>`
+     = note: required for `&CStr` to implement `Into<Vec<u8>>`
+note: required by a bound in `CString::new`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/ffi/c_str.rs:258:19
+     |
+ 229 | impl CString {
+...
+ 258 |     pub fn new<T: Into<Vec<u8>>>(t: T) -> Result<CString, NulError> {
+     |                   ^^^^^^^^^^^^^ required by this bound in `CString::new`
+
+error[E0599]: no method named `push_str` found for struct `CString` in the current scope
+  --> src/utf8.rs:87:17
+   |
+87 |             buf.push_str(std::str::from_utf8(&ustr.str.as_bytes()[offset..offset + char_len]).unwrap());
+   |                 ^^^^^^^^ method not found in `CString`
+
+error[E0599]: no method named `push` found for struct `CString` in the current scope
+  --> src/utf8.rs:91:17
+   |
+91 |             buf.push('\u{FFFD}');
+   |                 ^^^^ method not found in `CString`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/utf8.rs:121:9
+    |
+121 |         libc::free(owned_str.str.as_ptr() as *mut libc::c_void);
+    |         ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:338:41
+    |
+338 |         str: unsafe { CString::from_raw(buffer.as_mut_ptr()) },
+    |                       ----------------- ^^^^^^^^^^^^^^^^^^^ expected `*mut i8`, found `*mut u8`
+    |                       |
+    |                       arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut i8`
+               found raw pointer `*mut u8`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/ffi/c_str.rs:406:19
+    |
+406 |     pub unsafe fn from_raw(ptr: *mut c_char) -> CString {
+    |                   ^^^^^^^^
+
+error[E0382]: use of moved value: `self`
+  --> src/utf8.rs:48:15
+   |
+45 |     pub fn into_inner(self) -> (CString, usize) {
+   |                       ---- move occurs because `self` has type `OwnedUtf8String`, which does not implement the `Copy` trait
+46 |         let mut buf = self.str.clone();
+47 |         mem::forget(self);
+   |                     ---- value moved here
+48 |         (buf, self.byte_len)
+   |               ^^^^^^^^^^^^^ value used here after move
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+47 |         mem::forget(self.clone());
+   |                         ++++++++
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/utf8.rs:121:51
+    |
+121 |         libc::free(owned_str.str.as_ptr() as *mut libc::c_void);
+    |                                                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/utf8.rs:55:50
+   |
+55 |             libc::free(self.str.as_ptr() as *mut libc::c_void);
+   |                                                  ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0277, E0308, E0382, E0425, E0433, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `utf8` (lib) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 11 previous errors

@@ -1,0 +1,26 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: comparison operators cannot be chained
+  --> src/bitset.rs:42:41
+   |
+42 |         self.array[byte_idx] & bit_mask != 0 != self.flip
+   |                                         ^^   ^^
+
+
+error[E0599]: no method named `to_le_bytes` found for type `bool` in the current scope
+   --> src/bitset.rs:107:35
+    |
+107 |         file.write_all(&self.flip.to_le_bytes())?;
+    |                                   ^^^^^^^^^^^ method not found in `bool`
+
+
+error[E0599]: no associated function or constant named `from_le_bytes` found for type `bool` in the current scope
+   --> src/bitset.rs:124:26
+    |
+124 |         let flip = bool::from_le_bytes(flip_bytes);
+    |                          ^^^^^^^^^^^^^ associated function or constant not found in `bool`
+
+For more information about this error, try `rustc --explain E0599`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,439 @@
+----------- this method is not const
+     = help: const traits are not yet supported on stable Rust
+     = note: calls in statics are limited to constant functions, tuple structs and tuple variants
+     = note: consider wrapping this expression in `std::sync::LazyLock::new(|| ...)`
+
+error[E0015]: cannot call non-const function `std::vec::from_elem::<u8>` in statics
+    --> src/ljmm.rs:16:13
+     |
+  16 |     buffer: vec![0u8; BUFFER_SZ],
+     |             ^^^^^^^^^^^^^^^^^^^^
+     |
+note: function `from_elem` is not const
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:1
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = note: calls in statics are limited to constant functions, tuple structs and tuple variants
+     = note: consider wrapping this expression in `std::sync::LazyLock::new(|| ...)`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:63:39
+   |
+63 |         self.addr_lowbound = unsafe { libc::sbrk(0) };
+   |                                       ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:66:35
+   |
+66 |         self.page_size = unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize };
+   |                                   ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:66:49
+   |
+66 |         self.page_size = unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize };
+   |                                                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `unmap_dummy_block` found for reference `&ljmm_t` in the current scope
+  --> src/ljmm.rs:89:34
+   |
+89 |             if let Err(_) = self.unmap_dummy_block(dummy_blk) {
+   |                                  ^^^^^^^^^^^^^^^^^
+   |
+help: there is a method `unmmap_dummy_block` with a similar name
+   |
+89 |             if let Err(_) = self.unmmap_dummy_block(dummy_blk) {
+   |                                     +
+
+error[E0308]: mismatched types
+  --> src/ljmm.rs:94:16
+   |
+94 |         if let Some(ref buffer) = self.buffer {
+   |                ^^^^^^^^^^^^^^^^   ----------- this expression has type `Vec<u8>`
+   |                |
+   |                expected `Vec<u8>`, found `Option<_>`
+   |
+   = note: expected struct `Vec<u8>`
+                found enum `Option<_>`
+
+error[E0599]: no method named `unmap_buffer` found for reference `&ljmm_t` in the current scope
+  --> src/ljmm.rs:95:34
+   |
+95 |             if let Err(_) = self.unmap_buffer(buffer) {
+   |                                  ^^^^^^^^^^^^
+   |
+help: there is a method `unmmap_buffer` with a similar name
+   |
+95 |             if let Err(_) = self.unmmap_buffer(buffer) {
+   |                                     +
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:163:56
+    |
+163 |             let (advance, start_str) = self.parse_addr(&buffer[ofst..]);
+    |                                             ---------- ^^^^^^^^^^^^^^^ expected `&str`, found `&[u8]`
+    |                                             |
+    |                                             arguments to this method are incorrect
+    |
+    = note: expected reference `&str`
+               found reference `&[u8]`
+note: method defined here
+   --> src/ljmm.rs:115:8
+    |
+115 |     fn parse_addr(&self, addr_str: &str) -> Result<(usize, usize), String> {
+    |        ^^^^^^^^^^        --------------
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:163:17
+    |
+163 |             let (advance, start_str) = self.parse_addr(&buffer[ofst..]);
+    |                 ^^^^^^^^^^^^^^^^^^^^   -------------------------------- this expression has type `Result<(usize, usize), String>`
+    |                 |
+    |                 expected `Result<(usize, usize), String>`, found `(_, _)`
+    |
+    = note: expected enum `Result<(usize, usize), String>`
+              found tuple `(_, _)`
+help: try wrapping the pattern in `Ok`
+    |
+163 |             let Ok((advance, start_str)) = self.parse_addr(&buffer[ofst..]);
+    |                 +++                    +
+
+error[E0277]: can't compare `u8` with `str`
+    --> src/ljmm.rs:164:55
+     |
+ 164 |             if advance > 0 && &buffer[ofst + advance] == "-" {
+     |                                                       ^^ no implementation for `u8 == str`
+     |
+help: the trait `PartialEq<str>` is not implemented for `u8`
+      but trait `PartialEq<u8>` is implemented for it
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2174:13
+     |
+2174 |               const impl PartialEq for $t {
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+2184 | /     impl_partial_eq_for_primitive! {
+2185 | |         bool char usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128
+2186 | |     }
+     | |_____- in this macro invocation
+     = help: for that trait implementation, expected `u8`, found `str`
+     = note: required for `&u8` to implement `PartialEq<&str>`
+     = note: this error originates in the macro `impl_partial_eq_for_primitive` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:171:54
+    |
+171 |             let (advance, end_str) = self.parse_addr(&buffer[ofst..]);
+    |                                           ---------- ^^^^^^^^^^^^^^^ expected `&str`, found `&[u8]`
+    |                                           |
+    |                                           arguments to this method are incorrect
+    |
+    = note: expected reference `&str`
+               found reference `&[u8]`
+note: method defined here
+   --> src/ljmm.rs:115:8
+    |
+115 |     fn parse_addr(&self, addr_str: &str) -> Result<(usize, usize), String> {
+    |        ^^^^^^^^^^        --------------
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:171:17
+    |
+171 |             let (advance, end_str) = self.parse_addr(&buffer[ofst..]);
+    |                 ^^^^^^^^^^^^^^^^^^   -------------------------------- this expression has type `Result<(usize, usize), String>`
+    |                 |
+    |                 expected `Result<(usize, usize), String>`, found `(_, _)`
+    |
+    = note: expected enum `Result<(usize, usize), String>`
+              found tuple `(_, _)`
+help: try wrapping the pattern in `Ok`
+    |
+171 |             let Ok((advance, end_str)) = self.parse_addr(&buffer[ofst..]);
+    |                 +++                  +
+
+error[E0277]: can't compare `u8` with `str`
+    --> src/ljmm.rs:172:55
+     |
+ 172 |             if advance > 0 && &buffer[ofst + advance] == " " {
+     |                                                       ^^ no implementation for `u8 == str`
+     |
+help: the trait `PartialEq<str>` is not implemented for `u8`
+      but trait `PartialEq<u8>` is implemented for it
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2174:13
+     |
+2174 |               const impl PartialEq for $t {
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+2184 | /     impl_partial_eq_for_primitive! {
+2185 | |         bool char usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128
+2186 | |     }
+     | |_____- in this macro invocation
+     = help: for that trait implementation, expected `u8`, found `str`
+     = note: required for `&u8` to implement `PartialEq<&str>`
+     = note: this error originates in the macro `impl_partial_eq_for_primitive` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:182:24
+    |
+160 |             let (mut start_addr, mut end_addr) = (0, 0);
+    |                                  ------------ expected due to the type of this binding
+...
+182 |             end_addr = self.page_align_addr(end_addr as u64) as usize;
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:189:29
+    |
+189 |             if hole_size >= length && hole_start >= lowbound && (hole_start + length) <= upbound {
+    |                ---------    ^^^^^^ expected `u64`, found `usize`
+    |                |
+    |                expected because this is `u64`
+    |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+189 |             if hole_size >= length.try_into().unwrap() && hole_start >= lowbound && (hole_start + length) <= upbound {
+    |                                   ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:189:79
+    |
+189 |             if hole_size >= length && hole_start >= lowbound && (hole_start + length) <= upbound {
+    |                                                                               ^^^^^^ expected `u64`, found `usize`
+
+error[E0277]: cannot add `usize` to `u64`
+   --> src/ljmm.rs:189:77
+    |
+189 |             if hole_size >= length && hole_start >= lowbound && (hole_start + length) <= upbound {
+    |                                                                             ^ no implementation for `u64 + usize`
+    |
+    = help: the trait `Add<usize>` is not implemented for `u64`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Add<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Add<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:192:33
+    |
+192 |                 if hole_size == length {
+    |                    ---------    ^^^^^^ expected `u64`, found `usize`
+    |                    |
+    |                    expected because this is `u64`
+    |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+192 |                 if hole_size == length.try_into().unwrap() {
+    |                                       ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:211:9
+    |
+142 |     fn find_best_fit(&mut self, length: usize) -> Option<usize> {
+    |                                                   ------------- expected `Option<usize>` because of return type
+...
+190 |                 best_fit = Some(hole_start);
+    |                 -------- here the type of `best_fit` is inferred to be `Option<u64>`
+...
+211 |         best_fit
+    |         ^^^^^^^^ expected `Option<usize>`, found `Option<u64>`
+    |
+    = note: expected enum `Option<usize>`
+               found enum `Option<u64>`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:216:13
+    |
+216 |             libc::mmap64(
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:219:17
+    |
+219 |                 libc::PROT_READ | libc::PROT_WRITE,
+    |                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:219:35
+    |
+219 |                 libc::PROT_READ | libc::PROT_WRITE,
+    |                                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:220:17
+    |
+220 |                 libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+    |                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:220:37
+    |
+220 |                 libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+    |                                     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:226:19
+    |
+226 |         if ptr == libc::MAP_FAILED {
+    |                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:236:21
+    |
+236 |         if unsafe { libc::munmap(ptr, dummy_blk.len() as _) } == -1 {
+    |                     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:245:13
+    |
+245 |             libc::mmap64(
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:248:17
+    |
+248 |                 libc::PROT_READ | libc::PROT_WRITE,
+    |                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:248:35
+    |
+248 |                 libc::PROT_READ | libc::PROT_WRITE,
+    |                                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:249:17
+    |
+249 |                 libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+    |                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:249:37
+    |
+249 |                 libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+    |                                     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:255:19
+    |
+255 |         if ptr == libc::MAP_FAILED {
+    |                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:265:21
+    |
+265 |         if unsafe { libc::munmap(ptr, buffer.len() as _) } == -1 {
+    |                     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0502]: cannot borrow `self.buffer` as immutable because it is also borrowed as mutable
+   --> src/ljmm.rs:105:44
+    |
+105 |         file.read_exact(&mut self.buffer[..self.buffer.len() - 1]).map_err(|_| "Failed to read /proc/self/maps".to_string())?;
+    |                              --------------^^^^^^^^^^^-----------
+    |                              |          |  |
+    |                              |          |  immutable borrow occurs here
+    |                              |          mutable borrow later used here
+    |                              mutable borrow occurs here
+    |
+help: try adding a local storing this...
+   --> src/ljmm.rs:105:44
+    |
+105 |         file.read_exact(&mut self.buffer[..self.buffer.len() - 1]).map_err(|_| "Failed to read /proc/self/maps".to_string())?;
+    |                                            ^^^^^^^^^^^^^^^^^
+help: ...and then using that local here
+   --> src/ljmm.rs:105:41
+    |
+105 |         file.read_exact(&mut self.buffer[..self.buffer.len() - 1]).map_err(|_| "Failed to read /proc/self/maps".to_string())?;
+    |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0502]: cannot borrow `self.buffer` as immutable because it is also borrowed as mutable
+   --> src/ljmm.rs:106:21
+    |
+106 |         self.buffer[self.buffer.len() - 1] = b'\n';
+    |         ------------^^^^^^^^^^^-----------
+    |         |          ||
+    |         |          |immutable borrow occurs here
+    |         |          mutable borrow later used here
+    |         mutable borrow occurs here
+    |
+help: try adding a local storing this...
+   --> src/ljmm.rs:106:21
+    |
+106 |         self.buffer[self.buffer.len() - 1] = b'\n';
+    |                     ^^^^^^^^^^^^^^^^^
+help: ...and then using that local here
+   --> src/ljmm.rs:106:20
+    |
+106 |         self.buffer[self.buffer.len() - 1] = b'\n';
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:235:54
+    |
+235 |         let ptr = unsafe { dummy_blk.as_ptr().cast::<libc::c_void>() };
+    |                                                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:264:51
+    |
+264 |         let ptr = unsafe { buffer.as_ptr().cast::<libc::c_void>() };
+    |                                                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0015, E0277, E0308, E0425, E0433, E0502, E0599.
+For more information about an error, try `rustc --explain E0015`.
+error: could not compile `ljmm` (lib test) due to 42 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ljmm` (lib) due to 42 previous errors

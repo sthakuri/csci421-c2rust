@@ -1,0 +1,17 @@
+   Compiling libvcd v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libvcd_s2_c2)
+error[E0609]: no field `size` on type `&mut ()`
+   --> src/vcd.rs:144:24
+    |
+144 |                 signal.size = size_str;
+    |                        ^^^^ unknown field
+
+error[E0609]: no field `name` on type `&mut ()`
+   --> src/vcd.rs:148:24
+    |
+148 |                 signal.name.copy_from_slice(name.as_bytes());
+    |                        ^^^^ unknown field
+
+For more information about this error, try `rustc --explain E0609`.
+error: could not compile `libvcd` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libvcd` (lib test) due to 2 previous errors

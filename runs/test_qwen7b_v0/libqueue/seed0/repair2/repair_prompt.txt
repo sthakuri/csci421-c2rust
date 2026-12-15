@@ -1,0 +1,141 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: the method `clone` exists for struct `Box<QueueNode<T>>`, but its trait bounds were not satisfied
+   --> src/queue.rs:31:39
+    |
+  2 |   struct QueueNode<T> {
+    |   ------------------- doesn't satisfy `QueueNode<T>: Clone`
+...
+ 31 |               self.head = Some(new_node.clone());
+    |                                         ^^^^^ method cannot be called on `Box<QueueNode<T>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QueueNode<T>>: Clone`
+    |
+note: trait bound `T: Clone` was not satisfied
+   --> src/queue.rs:2:18
+    |
+  1 | #[derive(Clone)]
+    |          ----- in this derive macro expansion
+  2 | struct QueueNode<T> {
+    |                  ^ type parameter would need to implement `Clone`
+    = note: the following trait bounds were not satisfied:
+            `QueueNode<T>: Clone`
+            which is required by `Box<QueueNode<T>>: Clone`
+note: the trait `Clone` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/clone.rs:194:1
+    |
+194 | pub const trait Clone: Sized {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: consider manually implementing the trait to avoid undesired bounds
+help: consider restricting the type parameter to satisfy the trait bound
+    |
+  2 | struct QueueNode<T> where T: Clone {
+    |                     ++++++++++++++
+
+
+error[E0599]: the method `clone` exists for struct `Box<QueueNode<T>>`, but its trait bounds were not satisfied
+   --> src/queue.rs:32:53
+    |
+  2 |   struct QueueNode<T> {
+    |   ------------------- doesn't satisfy `QueueNode<T>: Clone`
+...
+ 32 |               self.tail = Some(Box::into_raw(new_node.clone()));
+    |                                                       ^^^^^ method cannot be called on `Box<QueueNode<T>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QueueNode<T>>: Clone`
+    |
+note: trait bound `T: Clone` was not satisfied
+   --> src/queue.rs:2:18
+    |
+  1 | #[derive(Clone)]
+    |          ----- in this derive macro expansion
+  2 | struct QueueNode<T> {
+    |                  ^ type parameter would need to implement `Clone`
+    = note: the following trait bounds were not satisfied:
+            `QueueNode<T>: Clone`
+            which is required by `Box<QueueNode<T>>: Clone`
+note: the trait `Clone` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/clone.rs:194:1
+    |
+194 | pub const trait Clone: Sized {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: consider manually implementing the trait to avoid undesired bounds
+help: consider restricting the type parameter to satisfy the trait bound
+    |
+  2 | struct QueueNode<T> where T: Clone {
+    |                     ++++++++++++++
+
+
+error[E0599]: the method `clone` exists for struct `Box<QueueNode<T>>`, but its trait bounds were not satisfied
+   --> src/queue.rs:35:60
+    |
+  2 |   struct QueueNode<T> {
+    |   ------------------- doesn't satisfy `QueueNode<T>: Clone`
+...
+ 35 |                   (*self.tail.unwrap()).next = Some(new_node.clone());
+    |                                                              ^^^^^ method cannot be called on `Box<QueueNode<T>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QueueNode<T>>: Clone`
+    |
+note: trait bound `T: Clone` was not satisfied
+   --> src/queue.rs:2:18
+    |
+  1 | #[derive(Clone)]
+    |          ----- in this derive macro expansion
+  2 | struct QueueNode<T> {
+    |                  ^ type parameter would need to implement `Clone`
+    = note: the following trait bounds were not satisfied:
+            `QueueNode<T>: Clone`
+            which is required by `Box<QueueNode<T>>: Clone`
+note: the trait `Clone` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/clone.rs:194:1
+    |
+194 | pub const trait Clone: Sized {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: consider manually implementing the trait to avoid undesired bounds
+help: consider restricting the type parameter to satisfy the trait bound
+    |
+  2 | struct QueueNode<T> where T: Clone {
+    |                     ++++++++++++++
+
+
+error[E0599]: the method `clone` exists for struct `Box<QueueNode<T>>`, but its trait bounds were not satisfied
+   --> src/queue.rs:36:57
+    |
+  2 |   struct QueueNode<T> {
+    |   ------------------- doesn't satisfy `QueueNode<T>: Clone`
+...
+ 36 |                   self.tail = Some(Box::into_raw(new_node.clone()));
+    |                                                           ^^^^^ method cannot be called on `Box<QueueNode<T>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QueueNode<T>>: Clone`
+    |
+note: trait bound `T: C
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

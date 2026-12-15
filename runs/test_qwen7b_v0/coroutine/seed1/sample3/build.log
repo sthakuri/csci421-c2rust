@@ -1,0 +1,401 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/coroutine_s1_c3)
+error[E0432]: unresolved import `nix::unistd::STDOUT_FILENO`
+ --> src/coroutine.rs:7:63
+  |
+7 | use nix::unistd::{close, fork, ForkResult, pipe, read, write, STDOUT_FILENO};
+  |                                                               ^^^^^^^^^^^^^ no `STDOUT_FILENO` in `unistd`
+
+error[E0432]: unresolved import `nix::sys::signal::SigNum`
+  --> src/coroutine.rs:13:75
+   |
+13 | use nix::sys::signal::{sigaction, SaFlags, SigAction, SigHandler, SigSet, SigNum};
+   |                                                                           ^^^^^^ no `SigNum` in `sys::signal`
+
+error[E0432]: unresolved import `nix::sys::time::itimerval`
+  --> src/coroutine.rs:14:22
+   |
+14 | use nix::sys::time::{itimerval, TimeVal};
+   |                      ^^^^^^^^^ no `itimerval` in `sys::time`
+   |
+help: a similar name exists in the module
+   |
+14 - use nix::sys::time::{itimerval, TimeVal};
+14 + use nix::sys::time::{timeval, TimeVal};
+   |
+
+error[E0425]: cannot find function `transmute` in this scope
+   --> src/coroutine.rs:138:25
+    |
+138 |                         transmute::<_, extern "C" fn()>(move || {
+    |                         ^^^^^^^^^ not found in this scope
+    |
+help: consider importing one of these functions
+    |
+  1 + use crate::coroutine::mem::transmute;
+    |
+  1 + use std::mem::transmute;
+    |
+
+error[E0599]: no method named `as_ptr` found for raw pointer `*mut c_void` in the current scope
+  --> src/coroutine.rs:54:71
+   |
+54 |     let stack = unsafe { slice::from_raw_parts_mut(stack_ptr.unwrap().as_ptr() as *mut u8, STACK_SIZE) };
+   |                                                                       ^^^^^^ method not found in `*mut c_void`
+
+error[E0425]: cannot find function `munmap` in this scope
+   --> src/coroutine.rs:62:18
+    |
+ 62 |         unsafe { munmap(stack.as_ptr() as *mut c_void, STACK_SIZE).unwrap() };
+    |                  ^^^^^^ not found in this scope
+    |
+note: similarly named function `mmap` defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nix-0.20.0/src/sys/mman.rs:319:1
+    |
+319 | pub unsafe fn mmap(addr: *mut c_void, length: size_t, prot: ProtFlags, flags: MapFlags, fd: RawFd, offset: off_t) -> Result<*mut c_void> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 62 -         unsafe { munmap(stack.as_ptr() as *mut c_void, STACK_SIZE).unwrap() };
+ 62 +         unsafe { mmap(stack.as_ptr() as *mut c_void, STACK_SIZE).unwrap() };
+    |
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:72:18
+     |
+  72 |         co: vec![None; DEFAULT_COROUTINE],
+     |             -----^^^^--------------------
+     |             |    |
+     |             |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |             required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  72 |         co: vec![&None; DEFAULT_COROUTINE],
+     |                  +
+
+error[E0593]: closure is expected to take 2 arguments, but it takes 1 argument
+  --> src/coroutine.rs:75:54
+   |
+75 |         schedule.co[i] = Some(_co_new(&mut schedule, |_| {}, Box::new(())));
+   |                                                      ^^^
+   |                                                      |
+   |                                                      expected closure that takes 2 arguments
+   |                                                      takes 1 argument
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:91:27
+     |
+  91 |         let new_co = vec![None; new_cap];
+     |                      -----^^^^----------
+     |                      |    |
+     |                      |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |                      required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  91 |         let new_co = vec![&None; new_cap];
+     |                           +
+
+error[E0599]: no method named `func` found for mutable reference `&mut &mut Box<coroutine::Coroutine>` in the current scope
+   --> src/coroutine.rs:115:15
+    |
+115 |     coroutine.func(schedule, &mut *coroutine.data);
+    |               ^^^^ field, not a method
+    |
+help: to call the function pointer stored in `func`, surround the field access with parentheses
+    |
+115 |     (coroutine.func)(schedule, &mut *coroutine.data);
+    |     +              +
+
+error[E0599]: `&mut &mut Box<coroutine::Coroutine>` is not an iterator
+   --> src/coroutine.rs:116:26
+    |
+ 25 |   pub struct Coroutine {
+    |   -------------------- doesn't satisfy `coroutine::Coroutine: Iterator`
+...
+116 |       _co_delete(coroutine.take().unwrap());
+    |                            ^^^^
+    |                            |
+    |                            this is an associated function, not a method
+    |                            `&mut &mut Box<coroutine::Coroutine>` is not an iterator
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<coroutine::Coroutine>: Iterator`
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+    = note: the following trait bounds were not satisfied:
+            `&mut Box<coroutine::Coroutine>: Iterator`
+            which is required by `&mut &mut Box<coroutine::Coroutine>: Iterator`
+            `&mut &mut Box<coroutine::Coroutine>: Iterator`
+            which is required by `&mut &mut &mut Box<coroutine::Coroutine>: Iterator`
+            `Box<coroutine::Coroutine>: Iterator`
+            which is required by `&mut Box<coroutine::Coroutine>: Iterator`
+            `coroutine::Coroutine: Iterator`
+            which is required by `Box<coroutine::Coroutine>: Iterator`
+            `coroutine::Coroutine: Iterator`
+            which is required by `&mut coroutine::Coroutine: Iterator`
+note: the trait `Iterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `take`, perhaps you need to implement one of them:
+            candidate #1: `std::io::Read`
+    = note: the trait `Iterator` defines an item `take`, but is explicitly unimplemented
+help: use associated function syntax instead
+    |
+116 -     _co_delete(coroutine.take().unwrap());
+116 +     _co_delete(Box::<coroutine::Coroutine>::take(coroutine).unwrap());
+    |
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:129:43
+    |
+129 |                 getcontext(&mut coroutine.ctx);
+    |                                           ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:130:27
+    |
+130 |                 coroutine.ctx.uc_stack.ss_sp = schedule.stack.as_mut_ptr() as *mut c_void;
+    |                           ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:131:27
+    |
+131 |                 coroutine.ctx.uc_stack.ss_size = STACK_SIZE;
+    |                           ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:132:27
+    |
+132 |                 coroutine.ctx.uc_link = &mut schedule.main;
+    |                           ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:132:55
+    |
+132 |                 coroutine.ctx.uc_link = &mut schedule.main;
+    |                                                       ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:137:40
+    |
+137 |                         &mut coroutine.ctx,
+    |                                        ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:144:43
+    |
+144 |                 swapcontext(&mut schedule.main, &mut coroutine.ctx);
+    |                                           ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:144:64
+    |
+144 |                 swapcontext(&mut schedule.main, &mut coroutine.ctx);
+    |                                                                ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0599]: no method named `as_ptr` found for enum `Option<T>` in the current scope
+   --> src/coroutine.rs:147:72
+    |
+147 |                 coroutine.size = STACK_SIZE as isize - coroutine.stack.as_ptr() as isize;
+    |                                                                        ^^^^^^ method not found in `Option<Box<[u8]>>`
+    |
+note: the method `as_ptr` exists on the type `Box<[u8]>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:730:5
+    |
+730 |     pub const fn as_ptr(&self) -> *const T {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Box<[u8]>` value, panicking if the value is an `Option::None`
+    |
+147 |                 coroutine.size = STACK_SIZE as isize - coroutine.stack.expect("REASON").as_ptr() as isize;
+    |                                                                       +++++++++++++++++
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:149:43
+    |
+149 |                 swapcontext(&mut schedule.main, &mut coroutine.ctx);
+    |                                           ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:149:64
+    |
+149 |                 swapcontext(&mut schedule.main, &mut coroutine.ctx);
+    |                                                                ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:159:24
+    |
+159 |     if coroutine.cap < top as usize - (&dummy as *const _ as usize) {
+    |        -------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `isize`, found `usize`
+    |        |
+    |        expected because this is `isize`
+    |
+help: you can convert a `usize` to an `isize` and panic if the converted value doesn't fit
+    |
+159 |     if coroutine.cap < (top as usize - (&dummy as *const _ as usize)).try_into().unwrap() {
+    |                        +                                            +++++++++++++++++++++
+
+error[E0425]: cannot find function `munmap` in this scope
+   --> src/coroutine.rs:161:22
+    |
+161 |             unsafe { munmap(stack.as_ptr() as *mut c_void, coroutine.cap).unwrap() };
+    |                      ^^^^^^ not found in this scope
+    |
+note: similarly named function `mmap` defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nix-0.20.0/src/sys/mman.rs:319:1
+    |
+319 | pub unsafe fn mmap(addr: *mut c_void, length: size_t, prot: ProtFlags, flags: MapFlags, fd: RawFd, offset: off_t) -> Result<*mut c_void> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+161 -             unsafe { munmap(stack.as_ptr() as *mut c_void, coroutine.cap).unwrap() };
+161 +             unsafe { mmap(stack.as_ptr() as *mut c_void, coroutine.cap).unwrap() };
+    |
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:163:25
+    |
+163 |         coroutine.cap = top as usize - (&dummy as *const _ as usize);
+    |         -------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `isize`, found `usize`
+    |         |
+    |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+    --> src/coroutine.rs:164:40
+     |
+ 164 |         coroutine.stack = Some(vec![0; coroutine.cap].into_boxed_slice());
+     |                                --------^^^^^^^^^^^^^-
+     |                                |       |
+     |                                |       expected `usize`, found `isize`
+     |                                arguments to this function are incorrect
+     |
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:8
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |        ^^^^^^^^^
+help: you can convert an `isize` to a `usize` and panic if the converted value doesn't fit
+     |
+ 164 |         coroutine.stack = Some(vec![0; coroutine.cap.try_into().unwrap()].into_boxed_slice());
+     |                                                     ++++++++++++++++++++
+
+error[E0599]: no method named `as_mut_ptr` found for enum `Option<T>` in the current scope
+   --> src/coroutine.rs:168:83
+    |
+168 |         ptr::copy_nonoverlapping(&dummy as *const _ as *const u8, coroutine.stack.as_mut_ptr(), coroutine.size as usize);
+    |                                                                                   ^^^^^^^^^^
+    |
+note: the method `as_mut_ptr` exists on the type `Box<[u8]>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:762:5
+    |
+762 |     pub const fn as_mut_ptr(&mut self) -> *mut T {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Box<[u8]>` value, panicking if the value is an `Option::None`
+    |
+168 |         ptr::copy_nonoverlapping(&dummy as *const _ as *const u8, coroutine.stack.expect("REASON").as_mut_ptr(), coroutine.size as usize);
+    |                                                                                  +++++++++++++++++
+help: there is a method `as_mut` with a similar name
+    |
+168 -         ptr::copy_nonoverlapping(&dummy as *const _ as *const u8, coroutine.stack.as_mut_ptr(), coroutine.size as usize);
+168 +         ptr::copy_nonoverlapping(&dummy as *const _ as *const u8, coroutine.stack.as_mut(), coroutine.size as usize);
+    |
+
+error[E0599]: no method named `as_ptr` found for enum `Option<T>` in the current scope
+   --> src/coroutine.rs:176:30
+    |
+176 |     assert!((coroutine.stack.as_ptr() as usize) < (schedule.stack.as_mut_ptr() as usize + STACK_SIZE));
+    |                              ^^^^^^ method not found in `Option<Box<[u8]>>`
+    |
+note: the method `as_ptr` exists on the type `Box<[u8]>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:730:5
+    |
+730 |     pub const fn as_ptr(&self) -> *const T {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Box<[u8]>` value, panicking if the value is an `Option::None`
+    |
+176 |     assert!((coroutine.stack.expect("REASON").as_ptr() as usize) < (schedule.stack.as_mut_ptr() as usize + STACK_SIZE));
+    |                             +++++++++++++++++
+
+error[E0369]: cannot add `usize` to `*const u8`
+   --> src/coroutine.rs:177:69
+    |
+177 |     _save_stack(coroutine, schedule.stack.as_mut_ptr() as *const u8 + STACK_SIZE);
+    |                            ---------------------------------------- ^ ---------- usize
+    |                            |
+    |                            *const u8
+    |
+help: consider using `wrapping_add` or `add` for pointer + {integer}
+    |
+177 -     _save_stack(coroutine, schedule.stack.as_mut_ptr() as *const u8 + STACK_SIZE);
+177 +     _save_stack(coroutine, schedule.stack.as_mut_ptr() as *const u8.wrapping_add(STACK_SIZE));
+    |
+
+error[E0609]: no field `ctx` on type `&mut &mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:180:32
+    |
+180 |     swapcontext(&mut coroutine.ctx, &mut schedule.main);
+    |                                ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:180:51
+    |
+180 |     swapcontext(&mut coroutine.ctx, &mut schedule.main);
+    |                                                   ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+Some errors have detailed explanations: E0277, E0308, E0369, E0425, E0432, E0593, E0599, E0609.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `coroutine` (lib) due to 31 previous errors
+warning: build failed, waiting for other jobs to finish...

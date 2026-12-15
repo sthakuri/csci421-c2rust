@@ -1,0 +1,449 @@
+^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_read_line;
+   |
+
+error[E0425]: cannot find function `bhshell_parse` in this scope
+  --> src/bhshell.rs:14:23
+   |
+14 |         let mut cmd = bhshell_parse(&line);
+   |                       ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_parse;
+   |
+
+error[E0425]: cannot find function `destroy_command` in this scope
+  --> src/bhshell.rs:22:9
+   |
+22 |         destroy_command(&mut cmd);
+   |         ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::destroy_command;
+   |
+
+error[E0425]: cannot find function `xmalloc` in this scope
+  --> src/bhshell.rs:53:28
+   |
+53 |         redirect_fd = Some(xmalloc(BUF_SIZE));
+   |                            ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::xalloc::xmalloc;
+   |
+
+error[E0425]: cannot find function `change_dir` in module `std::fs`
+   --> src/bhshell.rs:198:30
+    |
+198 |     if let Err(e) = std::fs::change_dir(&args[1]) {
+    |                              ^^^^^^^^^^ not found in `std::fs`
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:10:62
+   |
+10 |         let dir = std::env::current_dir().unwrap_or_else(|_| "/".to_string());
+   |                                                              ^^^^^^^^^^^^^^^ expected `PathBuf`, found `String`
+   |
+help: call `Into::into` on this expression to convert `String` into `PathBuf`
+   |
+10 |         let dir = std::env::current_dir().unwrap_or_else(|_| "/".to_string().into());
+   |                                                                             +++++++
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:35:34
+   |
+28 | pub fn bhshell_execute(cmd: &mut Command) -> i32 {
+   |                                              --- expected `i32` because of return type
+...
+35 |             Ok(status) => return status,
+   |                                  ^^^^^^ expected `i32`, found `()`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:54:18
+   |
+54 |         unsafe { libc::close((*redirect_fd.as_mut_ptr())[1]); }
+   |                  ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:58:35
+   |
+58 |             let result = unsafe { libc::read((*redirect_fd.as_mut_ptr())[0], buf.as_mut_ptr() as _, BUF_SIZE) };
+   |                                   ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:68:18
+   |
+68 |         unsafe { libc::close((*redirect_fd.as_mut_ptr())[0]); }
+   |                  ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:71:12
+   |
+71 |     if let Some(ref pipe_args) = cmd.pipe_args {
+   |            ^^^^^^^^^^^^^^^^^^^   ------------- this expression has type `Vec<String>`
+   |            |
+   |            expected `Vec<String>`, found `Option<_>`
+   |
+   = note: expected struct `Vec<String>`
+                found enum `Option<_>`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:74:16
+   |
+74 |             if libc::pipe(pipe_fd.as_mut_ptr() as *mut _) == -1 {
+   |                ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `as_mut_ptr` found for enum `Option<T>` in the current scope
+   --> src/bhshell.rs:74:35
+    |
+ 74 |             if libc::pipe(pipe_fd.as_mut_ptr() as *mut _) == -1 {
+    |                                   ^^^^^^^^^^
+    |
+note: the method `as_mut_ptr` exists on the type `[{integer}; 2]`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:762:5
+    |
+762 |     pub const fn as_mut_ptr(&mut self) -> *mut T {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `[{integer}; 2]` value, panicking if the value is an `Option::None`
+    |
+ 74 |             if libc::pipe(pipe_fd.expect("REASON").as_mut_ptr() as *mut _) == -1 {
+    |                                  +++++++++++++++++
+help: there is a method `as_mut` with a similar name
+    |
+ 74 -             if libc::pipe(pipe_fd.as_mut_ptr() as *mut _) == -1 {
+ 74 +             if libc::pipe(pipe_fd.as_mut() as *mut _) == -1 {
+    |
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:80:38
+   |
+80 |         let mut child_pid = unsafe { libc::fork() };
+   |                                      ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:85:22
+   |
+85 |             unsafe { libc::close(pipe_fd.unwrap()[0]); }
+   |                      ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:86:16
+   |
+86 |             if libc::dup2(pipe_fd.unwrap()[1], libc::STDOUT_FILENO) == -1 {
+   |                ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:86:48
+   |
+86 |             if libc::dup2(pipe_fd.unwrap()[1], libc::STDOUT_FILENO) == -1 {
+   |                                                ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:90:22
+   |
+90 |             unsafe { libc::close(pipe_fd.unwrap()[1]); }
+   |                      ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:93:26
+   |
+93 |                 unsafe { libc::close(*redirect_fd); }
+   |                          ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:103:22
+    |
+103 |             unsafe { libc::exit(libc::EXIT_FAILURE); }
+    |                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:103:33
+    |
+103 |             unsafe { libc::exit(libc::EXIT_FAILURE); }
+    |                                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:107:34
+    |
+107 |     let mut child_pid = unsafe { libc::fork() };
+    |                                  ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:113:22
+    |
+113 |             unsafe { libc::close(pipe_fd[0]); }
+    |                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:114:16
+    |
+114 |             if libc::dup2(pipe_fd[1], libc::STDIN_FILENO) == -1 {
+    |                ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:114:39
+    |
+114 |             if libc::dup2(pipe_fd[1], libc::STDIN_FILENO) == -1 {
+    |                                       ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:118:22
+    |
+118 |             unsafe { libc::close(pipe_fd[1]); }
+    |                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:121:26
+    |
+121 |                 unsafe { libc::close(*redirect_fd); }
+    |                          ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:136:18
+    |
+136 |         unsafe { libc::exit(libc::EXIT_FAILURE); }
+    |                  ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:136:29
+    |
+136 |         unsafe { libc::exit(libc::EXIT_FAILURE); }
+    |                             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:140:43
+    |
+140 |         let mut child_pipe_pid = unsafe { libc::fork() };
+    |                                           ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:146:26
+    |
+146 |                 unsafe { libc::close(*redirect_fd); }
+    |                          ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:149:22
+    |
+149 |             unsafe { libc::close(pipe_fd[1]); }
+    |                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:150:16
+    |
+150 |             if libc::dup2(pipe_fd[0], libc::STDIN_FILENO) == -1 {
+    |                ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:150:39
+    |
+150 |             if libc::dup2(pipe_fd[0], libc::STDIN_FILENO) == -1 {
+    |                                       ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:154:22
+    |
+154 |             unsafe { libc::close(pipe_fd[0]); }
+    |                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:163:22
+    |
+163 |             unsafe { libc::exit(libc::EXIT_FAILURE); }
+    |                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:163:33
+    |
+163 |             unsafe { libc::exit(libc::EXIT_FAILURE); }
+    |                                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:166:18
+    |
+166 |         unsafe { libc::close(pipe_fd[0]); }
+    |                  ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:167:18
+    |
+167 |         unsafe { libc::close(pipe_fd[1]); }
+    |                  ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:175:19
+    |
+175 |             while libc::waitpid(child_pipe_pid, &mut status, 0) == -1 && errno::errno() == libc::EINTR {}
+    |                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `errno` in this scope
+   --> src/bhshell.rs:175:74
+    |
+175 |             while libc::waitpid(child_pipe_pid, &mut status, 0) == -1 && errno::errno() == libc::EINTR {}
+    |                                                                          ^^^^^ use of unresolved module or unlinked crate `errno`
+    |
+    = help: if you wanted to use a crate named `errno`, use `cargo add errno` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:175:92
+    |
+175 |             while libc::waitpid(child_pipe_pid, &mut status, 0) == -1 && errno::errno() == libc::EINTR {}
+    |                                                                                            ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:176:19
+    |
+176 |             while libc::waitpid(child_pid, &mut status, 0) == -1 && errno::errno() == libc::EINTR {}
+    |                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `errno` in this scope
+   --> src/bhshell.rs:176:69
+    |
+176 |             while libc::waitpid(child_pid, &mut status, 0) == -1 && errno::errno() == libc::EINTR {}
+    |                                                                     ^^^^^ use of unresolved module or unlinked crate `errno`
+    |
+    = help: if you wanted to use a crate named `errno`, use `cargo add errno` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:176:87
+    |
+176 |             while libc::waitpid(child_pid, &mut status, 0) == -1 && errno::errno() == libc::EINTR {}
+    |                                                                                       ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:184:15
+    |
+184 |         while libc::waitpid(child_pid, &mut status, 0) == -1 && errno::errno() == libc::EINTR {}
+    |               ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `errno` in this scope
+   --> src/bhshell.rs:184:65
+    |
+184 |         while libc::waitpid(child_pid, &mut status, 0) == -1 && errno::errno() == libc::EINTR {}
+    |                                                                 ^^^^^ use of unresolved module or unlinked crate `errno`
+    |
+    = help: if you wanted to use a crate named `errno`, use `cargo add errno` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:184:83
+    |
+184 |         while libc::waitpid(child_pid, &mut status, 0) == -1 && errno::errno() == libc::EINTR {}
+    |                                                                                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0277]: the trait bound `i32: AsRef<Path>` is not satisfied
+   --> src/bhshell.rs:241:24
+    |
+241 |         std::fs::write(redirect_fd[1], s).expect("Failed to write to file");
+    |         -------------- ^^^^^^^^^^^^^^ the trait `AsRef<Path>` is not implemented for `i32`
+    |         |
+    |         required by a bound introduced by this call
+    |
+note: required by a bound in `std::fs::write`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/fs.rs:427:17
+    |
+427 | pub fn write<P: AsRef<Path>, C: AsRef<[u8]>>(path: P, contents: C) -> io::Result<()> {
+    |                 ^^^^^^^^^^^ required by this bound in `write`
+
+error[E0308]: mismatched types
+   --> src/bhshell.rs:247:5
+    |
+247 |     bhshell_cd,
+    |     ^^^^^^^^^^ expected fn pointer, found fn item
+    |
+    = note: expected fn pointer `for<'a> fn(&'a _) -> Result<(), Box<(dyn std::error::Error + 'static)>>`
+                  found fn item `for<'a> fn(&'a _) -> i32 {bhshell_cd}`
+
+error[E0596]: cannot borrow `data` as mutable, as it is not declared as mutable
+ --> src/xalloc.rs:7:9
+  |
+7 |         data.resize(new_size, 0);
+  |         ^^^^ cannot borrow as mutable
+  |
+help: consider changing this to be mutable
+  |
+5 | pub fn xrealloc(mut data: Vec<u8>, new_size: usize) -> Vec<u8> {
+  |                 +++
+
+Some errors have detailed explanations: E0106, E0277, E0308, E0425, E0433, E0596, E0599.
+For more information about an error, try `rustc --explain E0106`.
+error: could not compile `bhshell` (lib) due to 52 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib test) due to 52 previous errors

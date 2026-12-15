@@ -1,0 +1,148 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: no method named `cos` found for type `usize` in the current scope
+  --> src/fft.rs:55:28
+   |
+55 |         self.real = PI / n.cos();
+   |                            ^^^ method not found in `usize`
+
+
+error[E0599]: no method named `sin` found for type `usize` in the current scope
+    --> src/fft.rs:56:29
+     |
+  56 |         self.imag = -PI / n.sin();
+     |                             ^^^
+     |
+help: there is a method `min` with a similar name, but with different arguments
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1136:5
+     |
+1136 | /     fn min(self, other: Self) -> Self
+1137 | |     where
+1138 | |         Self: Sized + [const] Destruct,
+     | |_______________________________________^
+
+
+error[E0308]: mismatched types
+  --> src/fft.rs:72:29
+   |
+72 |     reversed_n >>= (shift + count_leading_ones);
+   |                             ^^^^^^^^^^^^^^^^^^ expected `usize`, found `u32`
+
+
+error[E0277]: cannot add `u32` to `usize`
+   --> src/fft.rs:72:27
+    |
+ 72 |     reversed_n >>= (shift + count_leading_ones);
+    |                           ^ no implementation for `usize + u32`
+    |
+    = help: the trait `Add<u32>` is not implemented for `usize`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+  --> src/fft.rs:79:31
+   |
+79 |     let shift = usize::BITS - logsize;
+   |                               ^^^^^^^ expected `u32`, found `usize`
+
+
+error[E0277]: cannot subtract `usize` from `u32`
+   --> src/fft.rs:79:29
+    |
+ 79 |     let shift = usize::BITS - logsize;
+    |                             ^ no implementation for `u32 - usize`
+    |
+    = help: the trait `Sub<usize>` is not implemented for `u32`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub<u32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub<&u32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+  --> src/fft.rs:81:45
+   |
+81 |         let reversed_n = next_reversed_n(n, shift);
+   |                          ---------------    ^^^^^ expected `usize`, found `u32`
+   |                          |
+   |                          arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/fft.rs:67:8
+   |
+67 | pub fn next_reversed_n(reversed_n: usize, shift: usize) -> usize {
+   |        ^^^^^^^^^^^^^^^                    ------------
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+   |
+81 |         let reversed_n = next_reversed_n(n, shift.try_into().unwrap());
+   |                                                  ++++++++++++++++++++
+
+
+error[E0308]: mismatched types
+  --> src/fft.rs:89:31
+   |
+89 |     let shift = usize::BITS - logsize;
+   |                               ^^^^^^^ expected `u32`, found `usize`
+
+
+error[E0277]: cannot subtract `usize` from `u32`
+   --> src/fft.rs:89:29
+    |
+ 89 |     let shift = usize::BITS - logsize;
+    |                             ^ no implementation for `u32 - usize`
+    |
+    = help: the trait `Sub<usize>` is not implemented for `u32`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub<u32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub<&u32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,456 @@
+ n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:28:30
+     |
+  28 |             second_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; initial_size],
+     |                         -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                         |    |
+     |                         |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                         required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:44:16
+   |
+44 |         if let Some(entry) = first_entry {
+   |                ^^^^^^^^^^^   ----------- this expression has type `&mut CuckooEntry`
+   |                |
+   |                expected `CuckooEntry`, found `Option<_>`
+   |
+   = note: expected struct `CuckooEntry`
+                found enum `Option<_>`
+
+error[E0599]: no method named `insert_inner` found for mutable reference `&mut CuckooHashTable` in the current scope
+  --> src/cuckoohash.rs:50:22
+   |
+50 |                 self.insert_inner(key, data, entry);
+   |                      ^^^^^^^^^^^^
+   |
+help: there is a method `insert` with a similar name, but with different arguments
+  --> src/cuckoohash.rs:36:5
+   |
+36 |     pub fn insert(&mut self, key: &'static str, data: &'static str) {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:56:16
+   |
+56 |         if let Some(entry) = second_entry {
+   |                ^^^^^^^^^^^   ------------ this expression has type `&mut CuckooEntry`
+   |                |
+   |                expected `CuckooEntry`, found `Option<_>`
+   |
+   = note: expected struct `CuckooEntry`
+                found enum `Option<_>`
+
+error[E0599]: no method named `insert_inner` found for mutable reference `&mut CuckooHashTable` in the current scope
+  --> src/cuckoohash.rs:62:22
+   |
+62 |                 self.insert_inner(key, data, entry);
+   |                      ^^^^^^^^^^^^
+   |
+help: there is a method `insert` with a similar name, but with different arguments
+  --> src/cuckoohash.rs:36:5
+   |
+36 |     pub fn insert(&mut self, key: &'static str, data: &'static str) {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `unwrap` found for mutable reference `&mut CuckooEntry` in the current scope
+  --> src/cuckoohash.rs:68:71
+   |
+68 |             self.swap_key_data_entry(&mut key, &mut data, first_entry.unwrap());
+   |                                                                       ^^^^^^ method not found in `&mut CuckooEntry`
+
+error[E0599]: no method named `unwrap` found for mutable reference `&mut CuckooEntry` in the current scope
+  --> src/cuckoohash.rs:69:25
+   |
+69 |             first_entry.unwrap().marker = self.cur_marker;
+   |                         ^^^^^^ method not found in `&mut CuckooEntry`
+   |
+help: some of the expressions' fields have a method of the same name
+   |
+69 |             first_entry.data.unwrap().marker = self.cur_marker;
+   |                         +++++
+69 |             first_entry.key.unwrap().marker = self.cur_marker;
+   |                         ++++
+
+error[E0599]: no method named `unwrap` found for mutable reference `&mut CuckooEntry` in the current scope
+  --> src/cuckoohash.rs:72:29
+   |
+72 |             if second_entry.unwrap().marker == self.cur_marker {
+   |                             ^^^^^^ method not found in `&mut CuckooEntry`
+   |
+help: some of the expressions' fields have a method of the same name
+   |
+72 |             if second_entry.data.unwrap().marker == self.cur_marker {
+   |                             +++++
+72 |             if second_entry.key.unwrap().marker == self.cur_marker {
+   |                             ++++
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:77:20
+   |
+77 |             if let Some(entry) = second_entry {
+   |                    ^^^^^^^^^^^   ------------ this expression has type `&mut CuckooEntry`
+   |                    |
+   |                    expected `CuckooEntry`, found `Option<_>`
+   |
+   = note: expected struct `CuckooEntry`
+                found enum `Option<_>`
+
+error[E0599]: no method named `insert_inner` found for mutable reference `&mut CuckooHashTable` in the current scope
+  --> src/cuckoohash.rs:83:26
+   |
+83 |                     self.insert_inner(key, data, entry);
+   |                          ^^^^^^^^^^^^
+   |
+help: there is a method `insert` with a similar name, but with different arguments
+  --> src/cuckoohash.rs:36:5
+   |
+36 |     pub fn insert(&mut self, key: &'static str, data: &'static str) {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `unwrap` found for mutable reference `&mut CuckooEntry` in the current scope
+  --> src/cuckoohash.rs:88:72
+   |
+88 |             self.swap_key_data_entry(&mut key, &mut data, second_entry.unwrap());
+   |                                                                        ^^^^^^ method not found in `&mut CuckooEntry`
+
+error[E0599]: no method named `unwrap` found for mutable reference `&mut CuckooEntry` in the current scope
+  --> src/cuckoohash.rs:89:26
+   |
+89 |             second_entry.unwrap().marker = self.cur_marker;
+   |                          ^^^^^^ method not found in `&mut CuckooEntry`
+   |
+help: some of the expressions' fields have a method of the same name
+   |
+89 |             second_entry.data.unwrap().marker = self.cur_marker;
+   |                          +++++
+89 |             second_entry.key.unwrap().marker = self.cur_marker;
+   |                          ++++
+
+error[E0599]: no method named `unwrap` found for mutable reference `&mut CuckooEntry` in the current scope
+  --> src/cuckoohash.rs:92:28
+   |
+92 |             if first_entry.unwrap().marker == self.cur_marker {
+   |                            ^^^^^^ method not found in `&mut CuckooEntry`
+   |
+help: some of the expressions' fields have a method of the same name
+   |
+92 |             if first_entry.data.unwrap().marker == self.cur_marker {
+   |                            +++++
+92 |             if first_entry.key.unwrap().marker == self.cur_marker {
+   |                            ++++
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:97:20
+   |
+97 |             if let Some(entry) = first_entry {
+   |                    ^^^^^^^^^^^   ----------- this expression has type `&mut CuckooEntry`
+   |                    |
+   |                    expected `CuckooEntry`, found `Option<_>`
+   |
+   = note: expected struct `CuckooEntry`
+                found enum `Option<_>`
+
+error[E0599]: no method named `insert_inner` found for mutable reference `&mut CuckooHashTable` in the current scope
+   --> src/cuckoohash.rs:103:26
+    |
+103 |                     self.insert_inner(key, data, entry);
+    |                          ^^^^^^^^^^^^
+    |
+help: there is a method `insert` with a similar name, but with different arguments
+   --> src/cuckoohash.rs:36:5
+    |
+ 36 |     pub fn insert(&mut self, key: &'static str, data: &'static str) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: the method `clone` exists for struct `Vec<CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:137:40
+    |
+  9 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+137 |           let old_first = self.first_arr.clone();
+    |                                          ^^^^^ method cannot be called on `Vec<CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `Vec<CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+  9 + #[derive(Clone)]
+ 10 | pub struct CuckooEntry {
+    |
+
+error[E0599]: the method `clone` exists for struct `Vec<CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:138:42
+    |
+  9 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+138 |           let old_second = self.second_arr.clone();
+    |                                            ^^^^^ method cannot be called on `Vec<CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `Vec<CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+  9 + #[derive(Clone)]
+ 10 | pub struct CuckooEntry {
+    |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:143:36
+     |
+ 143 |         self.first_arr.extend(vec![CuckooEntry { key: None, data: None, marker: 0 }; new_size as usize]);
+     |                               -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |                               |    |
+     |                               |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                               required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:145:37
+     |
+ 145 |         self.second_arr.extend(vec![CuckooEntry { key: None, data: None, marker: 0 }; new_size as usize]);
+     |                                -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |                                |    |
+     |                                |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                                required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:23:23
+     |
+  23 |             arr: vec![OpenEntry { key: None, data: None }; initial_size],
+     |                  -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                  |    |
+     |                  |    the trait `Clone` is not implemented for `OpenEntry`
+     |                  required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct OpenEntry {
+     |
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:30:22
+   |
+30 |         let hh = h % self.max_size;
+   |                      ^^^^^^^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `usize`
+  --> src/openhash.rs:30:20
+   |
+30 |         let hh = h % self.max_size;
+   |                    ^ no implementation for `u32 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u32`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u32` implements `Rem<u32>`
+             `&u32` implements `Rem`
+             `u32` implements `Rem<&u32>`
+             `u32` implements `Rem<NonZero<u32>>`
+             `u32` implements `Rem`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:31:9
+   |
+28 |     fn query(&self, key: &str) -> usize {
+   |                                   ----- expected `usize` because of return type
+...
+31 |         hh
+   |         ^^ expected `usize`, found `u32`
+   |
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+   |
+31 |         hh.try_into().unwrap()
+   |           ++++++++++++++++++++
+
+error[E0277]: can't compare `&str` with `str`
+  --> src/openhash.rs:52:55
+   |
+52 |             if entry.key.as_ref().map_or(false, |k| k == key) {
+   |                                                       ^^ no implementation for `&str == str`
+   |
+   = help: the trait `PartialEq<str>` is not implemented for `&str`
+   = note: required for `&&str` to implement `PartialEq<&str>`
+help: consider dereferencing here
+   |
+52 |             if entry.key.as_ref().map_or(false, |k| *k == key) {
+   |                                                     +
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:66:61
+     |
+  66 |         let old_arr = std::mem::replace(&mut self.arr, vec![OpenEntry { key: None, data: None }; self.max_size]);
+     |                                                        -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^----------------
+     |                                                        |    |
+     |                                                        |    the trait `Clone` is not implemented for `OpenEntry`
+     |                                                        required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct OpenEntry {
+     |
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:161:17
+    |
+160 |     fn get_first_entry(&self, key: &str) -> &mut CuckooEntry {
+    |                               ---  - let's call the lifetime of this reference `'1`
+    |                               |
+    |                               `key` is only valid in the method body
+161 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0596]: cannot borrow `self.first_arr` as mutable, as it is behind a `&` reference
+   --> src/cuckoohash.rs:163:14
+    |
+163 |         &mut self.first_arr[hh as usize]
+    |              ^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+160 |     fn get_first_entry(&mut self, key: &str) -> &mut CuckooEntry {
+    |                         +++
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:167:17
+    |
+166 |     fn get_second_entry(&self, key: &str) -> &mut CuckooEntry {
+    |                                ---  - let's call the lifetime of this reference `'1`
+    |                                |
+    |                                `key` is only valid in the method body
+167 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0596]: cannot borrow `self.second_arr` as mutable, as it is behind a `&` reference
+   --> src/cuckoohash.rs:169:14
+    |
+169 |         &mut self.second_arr[hh as usize]
+    |              ^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+166 |     fn get_second_entry(&mut self, key: &str) -> &mut CuckooEntry {
+    |                          +++
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:173:17
+    |
+172 |     fn get_first_entry_c(&self, key: &str) -> Option<&CuckooEntry> {
+    |                                 ---  - let's call the lifetime of this reference `'1`
+    |                                 |
+    |                                 `key` is only valid in the method body
+173 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:179:17
+    |
+178 |     fn get_second_entry_c(&self, key: &str) -> Option<&CuckooEntry> {
+    |                                  ---  - let's call the lifetime of this reference `'1`
+    |                                  |
+    |                                  `key` is only valid in the method body
+179 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0505]: cannot move out of `logger` because it is borrowed
+  --> src/log.rs:32:18
+   |
+22 |         let logger = Self {
+   |             ------ binding `logger` declared here
+...
+26 |         let mut map = logger.log_info_table.write().unwrap();
+   |                       --------------------- borrow of `logger.log_info_table` occurs here
+...
+32 |         Arc::new(logger)
+   |                  ^^^^^^ move out of `logger` occurs here
+33 |     }
+   |     - borrow might be used here, when `map` is dropped and runs the `Drop` code for type `std::sync::RwLockWriteGuard`
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0505, E0521, E0596, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Graph_recogniser` (lib) due to 39 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib test) due to 39 previous errors

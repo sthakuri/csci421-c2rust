@@ -1,0 +1,15 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v0/proj/amp_s0_c1/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/amp_s0_c1)
+error[E0599]: no method named `copy_from_nonoverlapping` found for type `u8` in the current scope
+  --> src/amp.rs:87:20
+   |
+87 |             (*ret).copy_from_nonoverlapping(&len.to_le_bytes()[0], 4);
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^ method not found in `u8`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `amp` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (lib) due to 1 previous error

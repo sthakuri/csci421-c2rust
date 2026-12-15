@@ -1,0 +1,51 @@
+{
+ "project": "morton",
+ "seed": 1,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 1540,
+  "completion_tokens": 622,
+  "llm_s": 12.3,
+  "build_s": 0.1
+ },
+ "B": {
+  "build_ok": true,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 1,
+  "calls": 3,
+  "prompt_tokens": 6286,
+  "completion_tokens": 1950,
+  "llm_s": 33.1,
+  "build_s": 0.3,
+  "rounds_used": 2,
+  "errors_per_round": [
+   1,
+   1,
+   0
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 6160,
+  "completion_tokens": 3021,
+  "llm_s": 57.6,
+  "build_s": 0.3,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

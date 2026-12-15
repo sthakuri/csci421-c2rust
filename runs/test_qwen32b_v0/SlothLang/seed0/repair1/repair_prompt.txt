@@ -1,0 +1,177 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:91:21
+   |
+91 |                     CompCodes::Eq as u8 => a == b,
+   |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:92:21
+   |
+92 |                     CompCodes::Neq as u8 => a != b,
+   |                     ^^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:93:21
+   |
+93 |                     CompCodes::Lt as u8 => a < b,
+   |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:94:21
+   |
+94 |                     CompCodes::Le as u8 => a <= b,
+   |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:95:21
+   |
+95 |                     CompCodes::Gt as u8 => a > b,
+   |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:96:21
+   |
+96 |                     CompCodes::Ge as u8 => a >= b,
+   |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:109:21
+    |
+109 |                     TypeCode::Int as u8 => {
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+109 -                     TypeCode::Int as u8 => {
+109 +                     val if val == TypeCode::Int as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+108 +                 const VAL: /* Type */ = TypeCode::Int as u8;
+109 |                 match input_type {
+110 ~                     VAL => {
+    |
+
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:116:21
+    |
+116 |                     TypeCode::Chr as u8 => {
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+116 -                     TypeCode::Chr as u8 => {
+116 +                     val if val == TypeCode::Chr as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+108 +                 const VAL: /* Type */ = TypeCode::Chr as u8;
+109 |                 match input_type {
+110 |                     TypeCode::Int as u8 => {
+...
+116 |                     }
+117 ~                     VAL => {
+    |
+
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:133:21
+    |
+133 |                     TypeCode::Int as u8 => {
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+133 -                     TypeCode::Int as u8 => {
+133 +                     val if val == TypeCode::Int as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+132 +                 const VAL: /* Type */ = TypeCode::Int as u8;
+133 |                 match output_type {
+134 ~                     VAL => {
+    |
+
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:137:21
+    |
+137 |                     TypeCode::Chr as u8 => {
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+137 -                     TypeCode::Chr as u8 => {
+137 +                     val if val == TypeCode::Chr as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+132 +                 const VAL: /* Type */ = TypeCode::Chr as u8;
+133 |                 match output_type {
+134 |                     TypeCode::Int as u8 => {
+...
+137 |                     }
+138 ~                     VAL => {
+    |
+
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:49:13
+   |
+49 |             Opcodes::Exit as u8 => {
+   |             ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+49 -             Opcodes::Exit as u8 => {
+49 +             val if val == Opcodes::Exit as u8 => {
+   |
+help: consider extracting the expression into a `const`
+   |
+48 +         const VAL: /* Type */ = Opcodes::Exit as u8;
+49 |         match opcode {
+50 ~             VAL => {
+   |
+
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:55:13
+   |
+55 |             Opcodes::Add as u8 => {
+   |             ^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+55 -             Opcodes::Add as u8 => {
+55 +             val if 
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

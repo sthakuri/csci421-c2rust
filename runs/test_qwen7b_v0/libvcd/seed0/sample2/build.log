@@ -1,0 +1,328 @@
+   Compiling libvcd v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libvcd_s0_c2)
+error: expected one of `,`, `.`, `;`, `?`, `]`, or an operator, found `into`
+   --> src/vcd.rs:310:15
+    |
+296 |         signal.value_changes.push(ValueChange {
+    |                                   ----------- while parsing this struct
+...
+310 |             } into()],
+    |               ^^^^ expected one of `,`, `.`, `;`, `?`, `]`, or an operator
+    |
+help: try naming a field
+    |
+310 |             } into: into()],
+    |               +++++
+
+error[E0308]: mismatched types
+    --> src/vcd.rs:100:67
+     |
+ 100 |         self.signals.iter().find(|signal| signal.name.starts_with(signal_name))
+     |                                                       ----------- ^^^^^^^^^^^ expected `&[u8]`, found `&str`
+     |                                                       |
+     |                                                       arguments to this method are incorrect
+     |
+     = note: expected reference `&[u8]`
+                found reference `&str`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:2632:12
+     |
+2632 |     pub fn starts_with(&self, needle: &[T]) -> bool
+     |            ^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:106:9
+    |
+105 |       pub fn get_value_at_timestamp(&self, timestamp: Timestamp) -> Option<&[u8; VCD_SIGNAL_SIZE]> {
+    |                                                                     ------------------------------ expected `Option<&[u8; 64]>` because of return type
+106 | /         self.value_changes.iter().rev().find_map(|change| {
+107 | |             if change.timestamp <= timestamp {
+108 | |                 Some(change.value)
+109 | |             } else {
+...   |
+112 | |         })
+    | |__________^ expected `Option<&[u8; 64]>`, found `Option<[u8; 64]>`
+    |
+    = note: expected enum `Option<&_>`
+               found enum `Option<_>`
+help: try using `.as_ref()` to convert `Option<[u8; 64]>` to `Option<&[u8; 64]>`
+    |
+112 |         }).as_ref()
+    |           +++++++++
+
+error[E0277]: can't compare `&char` with `char`
+   --> src/vcd.rs:135:54
+    |
+135 |     let instruction: String = iter.take_while(|&c| c != '\n').map(|&c| c).collect();
+    |                                                      ^^ no implementation for `&char == char`
+    |
+    = help: the trait `PartialEq<char>` is not implemented for `&char`
+help: consider dereferencing here
+    |
+135 |     let instruction: String = iter.take_while(|&c| *c != '\n').map(|&c| c).collect();
+    |                                                    +
+
+error[E0277]: can't compare `&char` with `char`
+   --> src/vcd.rs:163:26
+    |
+163 |                     if c == '\n' {
+    |                          ^^ no implementation for `&char == char`
+    |
+    = help: the trait `PartialEq<char>` is not implemented for `&char`
+help: consider dereferencing here
+    |
+163 |                     if *c == '\n' {
+    |                        +
+
+error[E0308]: mismatched types
+    --> src/vcd.rs:167:39
+     |
+ 167 |                         size_str.push(c);
+     |                                  ---- ^ expected `char`, found `&char`
+     |                                  |
+     |                                  arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:1455:12
+     |
+1455 |     pub fn push(&mut self, ch: char) {
+     |            ^^^^
+help: consider dereferencing the borrow
+     |
+ 167 |                         size_str.push(*c);
+     |                                       +
+
+error[E0277]: can't compare `&char` with `char`
+   --> src/vcd.rs:168:33
+    |
+168 |                     } else if c == ' ' {
+    |                                 ^^ no implementation for `&char == char`
+    |
+    = help: the trait `PartialEq<char>` is not implemented for `&char`
+help: consider dereferencing here
+    |
+168 |                     } else if *c == ' ' {
+    |                               +
+
+error[E0308]: mismatched types
+    --> src/vcd.rs:172:40
+     |
+ 172 |                         signal_id.push(c);
+     |                                   ---- ^ expected `char`, found `&char`
+     |                                   |
+     |                                   arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:1455:12
+     |
+1455 |     pub fn push(&mut self, ch: char) {
+     |            ^^^^
+help: consider dereferencing the borrow
+     |
+ 172 |                         signal_id.push(*c);
+     |                                        +
+
+error[E0277]: can't compare `&char` with `char`
+   --> src/vcd.rs:177:26
+    |
+177 |                     if c == '\n' {
+    |                          ^^ no implementation for `&char == char`
+    |
+    = help: the trait `PartialEq<char>` is not implemented for `&char`
+help: consider dereferencing here
+    |
+177 |                     if *c == '\n' {
+    |                        +
+
+error[E0308]: mismatched types
+    --> src/vcd.rs:181:42
+     |
+ 181 |                         signal_name.push(c);
+     |                                     ---- ^ expected `char`, found `&char`
+     |                                     |
+     |                                     arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:1455:12
+     |
+1455 |     pub fn push(&mut self, ch: char) {
+     |            ^^^^
+help: consider dereferencing the borrow
+     |
+ 181 |                         signal_name.push(*c);
+     |                                          +
+
+error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`
+   --> src/vcd.rs:186:57
+    |
+125 | / fn parse_instruction(
+126 | |     chars: &[char],
+127 | |     vcd: &mut VCD,
+128 | |     state: &mut State,
+129 | | ) -> Result<(), std::io::Error> {
+    | |_______________________________- this function returns a `Result`
+...
+186 |                   let index = get_signal_index(&signal_id)?;
+    |                                                           ^ use `.ok_or(...)?` to provide an error compatible with `Result<(), std::io::Error>`
+
+error[E0277]: can't compare `&char` with `char`
+   --> src/vcd.rs:204:22
+    |
+204 |                 if c == '\n' {
+    |                      ^^ no implementation for `&char == char`
+    |
+    = help: the trait `PartialEq<char>` is not implemented for `&char`
+help: consider dereferencing here
+    |
+204 |                 if *c == '\n' {
+    |                    +
+
+error[E0308]: mismatched types
+    --> src/vcd.rs:208:31
+     |
+ 208 |                     date.push(c);
+     |                          ---- ^ expected `char`, found `&char`
+     |                          |
+     |                          arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:1455:12
+     |
+1455 |     pub fn push(&mut self, ch: char) {
+     |            ^^^^
+help: consider dereferencing the borrow
+     |
+ 208 |                     date.push(*c);
+     |                               +
+
+error[E0277]: can't compare `&char` with `char`
+   --> src/vcd.rs:219:22
+    |
+219 |                 if c == '\n' {
+    |                      ^^ no implementation for `&char == char`
+    |
+    = help: the trait `PartialEq<char>` is not implemented for `&char`
+help: consider dereferencing here
+    |
+219 |                 if *c == '\n' {
+    |                    +
+
+error[E0308]: mismatched types
+    --> src/vcd.rs:223:34
+     |
+ 223 |                     version.push(c);
+     |                             ---- ^ expected `char`, found `&char`
+     |                             |
+     |                             arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:1455:12
+     |
+1455 |     pub fn push(&mut self, ch: char) {
+     |            ^^^^
+help: consider dereferencing the borrow
+     |
+ 223 |                     version.push(*c);
+     |                                  +
+
+error[E0277]: can't compare `&char` with `char`
+   --> src/vcd.rs:236:22
+    |
+236 |                 if c == '\n' {
+    |                      ^^ no implementation for `&char == char`
+    |
+    = help: the trait `PartialEq<char>` is not implemented for `&char`
+help: consider dereferencing here
+    |
+236 |                 if *c == '\n' {
+    |                    +
+
+error[E0308]: mismatched types
+    --> src/vcd.rs:240:35
+     |
+ 240 |                     unit_str.push(c);
+     |                              ---- ^ expected `char`, found `&char`
+     |                              |
+     |                              arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:1455:12
+     |
+1455 |     pub fn push(&mut self, ch: char) {
+     |            ^^^^
+help: consider dereferencing the borrow
+     |
+ 240 |                     unit_str.push(*c);
+     |                                   +
+
+error[E0308]: mismatched types
+    --> src/vcd.rs:242:36
+     |
+ 242 |                     scale_str.push(c);
+     |                               ---- ^ expected `char`, found `&char`
+     |                               |
+     |                               arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:1455:12
+     |
+1455 |     pub fn push(&mut self, ch: char) {
+     |            ^^^^
+help: consider dereferencing the borrow
+     |
+ 242 |                     scale_str.push(*c);
+     |                                    +
+
+error[E0277]: can't compare `&char` with `char`
+   --> src/vcd.rs:261:53
+    |
+261 |         let ts_str: String = iter.take_while(|&c| c != '\n').map(|&c| c).collect();
+    |                                                     ^^ no implementation for `&char == char`
+    |
+    = help: the trait `PartialEq<char>` is not implemented for `&char`
+help: consider dereferencing here
+    |
+261 |         let ts_str: String = iter.take_while(|&c| *c != '\n').map(|&c| c).collect();
+    |                                                   +
+
+error[E0599]: no method named `peek` found for struct `std::slice::Iter<'a, T>` in the current scope
+   --> src/vcd.rs:276:35
+    |
+276 |         while let Some(&c) = iter.peek() {
+    |                                   ^^^^
+    |
+help: there is a method `peekable` with a similar name
+    |
+276 |         while let Some(&c) = iter.peekable() {
+    |                                       ++++
+
+error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`
+   --> src/vcd.rs:289:49
+    |
+268 | / fn parse_assignment(
+269 | |     chars: &[char],
+270 | |     vcd: &mut VCD,
+271 | |     timestamp: &Timestamp,
+272 | | ) -> Result<(), std::io::Error> {
+    | |_______________________________- this function returns a `Result`
+...
+289 |           let index = get_signal_index(&signal_id)?;
+    |                                                   ^ use `.ok_or(...)?` to provide an error compatible with `Result<(), std::io::Error>`
+
+error[E0600]: cannot apply unary operator `-` to type `usize`
+   --> src/vcd.rs:291:21
+    |
+291 |         if index == -1 || index >= vcd.signals.len() {
+    |                     ^^ cannot apply unary operator `-`
+    |
+    = note: unsigned values cannot be negated
+help: you may have meant the maximum value of `usize`
+    |
+291 -         if index == -1 || index >= vcd.signals.len() {
+291 +         if index == usize::MAX || index >= vcd.signals.len() {
+    |
+
+Some errors have detailed explanations: E0277, E0308, E0599, E0600.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libvcd` (lib) due to 22 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libvcd` (lib test) due to 22 previous errors

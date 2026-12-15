@@ -1,0 +1,22 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/ulidgen_s1_r2)
+error[E0432]: unresolved import `rand`
+ --> src/ulid.rs:2:5
+  |
+2 | use rand::Rng;
+  |     ^^^^ use of unresolved module or unlinked crate `rand`
+  |
+  = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rand` in this scope
+  --> src/ulid.rs:18:19
+   |
+18 |     let mut rng = rand::thread_rng();
+   |                   ^^^^ use of unresolved module or unlinked crate `rand`
+   |
+   = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0432, E0433.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `ulidgen` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib test) due to 2 previous errors

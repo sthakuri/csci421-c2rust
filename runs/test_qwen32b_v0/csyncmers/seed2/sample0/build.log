@@ -1,0 +1,31 @@
+   Compiling libc v0.2.171
+   Compiling zerocopy v0.8.23
+   Compiling cfg-if v1.0.0
+   Compiling getrandom v0.2.15
+   Compiling rand_core v0.6.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.5
+   Compiling csyncmers v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/csyncmers_s2_c0)
+error[E0425]: cannot find value `minimizer_hash` in this scope
+  --> src/closed_syncmers_naive.rs:50:17
+   |
+50 |                 minimizer_hash,
+   |                 ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers.rs:55:58
+   |
+55 |         if i >= window_size && deque.front().unwrap() <= i - window_size {
+   |                                                          ^^^^^^^^^^^^^^^ expected `&usize`, found `usize`
+   |
+help: consider dereferencing the borrow
+   |
+55 |         if i >= window_size && *deque.front().unwrap() <= i - window_size {
+   |                                +
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `csyncmers` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `csyncmers` (lib test) due to 2 previous errors

@@ -1,0 +1,245 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/coroutine_s2_c3)
+error[E0432]: unresolved imports `nix::unistd::setrlimit`, `nix::unistd::RLimit`, `nix::unistd::Resource`
+ --> src/coroutine.rs:2:19
+  |
+2 | use nix::unistd::{setrlimit, RLimit, Resource};
+  |                   ^^^^^^^^^  ^^^^^^  ^^^^^^^^ no `Resource` in `unistd`
+  |                   |          |
+  |                   |          no `RLimit` in `unistd`
+  |                   no `setrlimit` in `unistd`
+
+error[E0425]: cannot find type `Mutex` in this scope
+  --> src/coroutine.rs:21:19
+   |
+21 |     pub data: Arc<Mutex<Option<Box<dyn Any>>>>,
+   |                   ^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::sync::Mutex;
+   |
+
+error[E0425]: cannot find type `Mutex` in this scope
+  --> src/coroutine.rs:31:28
+   |
+31 |     pub co: Vec<Option<Arc<Mutex<Coroutine>>>>,
+   |                            ^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::sync::Mutex;
+   |
+
+error[E0425]: cannot find value `CLONE_FLAGS` in this scope
+  --> src/coroutine.rs:77:14
+   |
+77 |         Some(CLONE_FLAGS),
+   |              ^^^^^^^^^^^ not found in this scope
+
+error[E0433]: cannot find type `Mutex` in this scope
+   --> src/coroutine.rs:126:24
+    |
+126 |         data: Arc::new(Mutex::new(Some(data))),
+    |                        ^^^^^ use of undeclared type `Mutex`
+    |
+help: consider importing this struct
+    |
+  1 + use std::sync::Mutex;
+    |
+
+error[E0433]: cannot find type `Mutex` in this scope
+   --> src/coroutine.rs:134:41
+    |
+134 |         schedule.co[id] = Some(Arc::new(Mutex::new(coroutine)));
+    |                                         ^^^^^ use of undeclared type `Mutex`
+    |
+help: consider importing this struct
+    |
+  1 + use std::sync::Mutex;
+    |
+
+error[E0433]: cannot find type `Mutex` in this scope
+   --> src/coroutine.rs:148:54
+    |
+148 |             schedule.co[id as usize] = Some(Arc::new(Mutex::new(coroutine)));
+    |                                                      ^^^^^ use of undeclared type `Mutex`
+    |
+help: consider importing this struct
+    |
+  1 + use std::sync::Mutex;
+    |
+
+error[E0599]: no method named `resize` found for struct `Box<[u8]>` in the current scope
+  --> src/coroutine.rs:38:25
+   |
+38 |         coroutine.stack.resize(top as usize - &dummy as usize, 0);
+   |                         ^^^^^^ method not found in `Box<[u8]>`
+
+error[E0606]: casting `&u8` as `usize` is invalid
+  --> src/coroutine.rs:36:28
+   |
+36 |     assert!(top as usize - &dummy as usize <= STACK_SIZE);
+   |                            ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+36 -     assert!(top as usize - &dummy as usize <= STACK_SIZE);
+36 +     assert!(top as usize - dummy as usize <= STACK_SIZE);
+   |
+
+error[E0606]: casting `&u8` as `usize` is invalid
+  --> src/coroutine.rs:37:47
+   |
+37 |     if coroutine.stack.len() < top as usize - &dummy as usize {
+   |                                               ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+37 -     if coroutine.stack.len() < top as usize - &dummy as usize {
+37 +     if coroutine.stack.len() < top as usize - dummy as usize {
+   |
+
+error[E0606]: casting `&u8` as `usize` is invalid
+  --> src/coroutine.rs:38:47
+   |
+38 |         coroutine.stack.resize(top as usize - &dummy as usize, 0);
+   |                                               ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+38 -         coroutine.stack.resize(top as usize - &dummy as usize, 0);
+38 +         coroutine.stack.resize(top as usize - dummy as usize, 0);
+   |
+
+error[E0606]: casting `&u8` as `usize` is invalid
+  --> src/coroutine.rs:40:82
+   |
+40 |     coroutine.stack.copy_from_slice(slice::from_raw_parts(&dummy, top as usize - &dummy as usize));
+   |                                                                                  ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+40 -     coroutine.stack.copy_from_slice(slice::from_raw_parts(&dummy, top as usize - &dummy as usize));
+40 +     coroutine.stack.copy_from_slice(slice::from_raw_parts(&dummy, top as usize - dummy as usize));
+   |
+
+error[E0061]: this function takes 4 arguments but 6 arguments were supplied
+   --> src/coroutine.rs:66:17
+    |
+ 66 | ...   clone(
+    |       ^^^^^
+ 67 | ...       mainfunc_ptr,
+ 68 | ...       CloneFlags::CLONE_VM | CloneFlags::CLONE_FS | CloneFlags::CLONE_FILES | CloneFlags::CLONE_SIGHAND | CloneFlags::CLONE_THREAD | CloneFlags::CLONE_NEWNS | CloneFlags::CLONE_SYSVSEM,
+    |           ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- argument #2 of type `&mut [u8]` is missing
+ 69 | ...       args,
+    |           ---- unexpected argument #3 of type `*mut (*mut Schedule, *mut i32)`
+ 70 | ...       stack_ptr.add(STACK_SIZE),
+    |           ------------------------- unexpected argument #4 of type `*mut c_void`
+ 71 | ...       Some(&attr),
+    |           ----------- unexpected argument #5
+    |
+note: expected `Box<dyn FnMut() -> isize>`, found `*mut c_void`
+   --> src/coroutine.rs:67:21
+    |
+ 67 |                     mainfunc_ptr,
+    |                     ^^^^^^^^^^^^
+    = note:   expected struct `Box<dyn FnMut() -> isize>`
+            found raw pointer `*mut c_void`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nix-0.20.0/src/sched.rs:179:12
+    |
+179 |     pub fn clone(
+    |            ^^^^^
+help: did you mean
+    |
+ 66 ~                 clone(
+ 67 +                     /* Box<dyn FnMut() -> isize> */,
+ 68 +                     /* &mut [u8] */,
+ 69 +                     CloneFlags::CLONE_VM | CloneFlags::CLONE_FS | CloneFlags::CLONE_FILES | CloneFlags::CLONE_SIGHAND | CloneFlags::CLONE_THREAD | CloneFlags::CLONE_NEWNS | CloneFlags::CLONE_SYSVSEM,
+ 70 +                     None,
+ 71 ~                 )?;
+    |
+
+error[E0061]: this function takes 4 arguments but 6 arguments were supplied
+   --> src/coroutine.rs:85:13
+    |
+ 85 | ...   clone(
+    |       ^^^^^
+ 86 | ...       mainfunc_ptr,
+ 87 | ...       CloneFlags::CLONE_VM | CloneFlags::CLONE_FS | CloneFlags::CLONE_FILES | CloneFlags::CLONE_SIGHAND | CloneFlags::CLONE_THREAD | CloneFlags::CLONE_NEWNS | CloneFlags::CLONE_SYSVSEM,
+    |           ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- argument #2 of type `&mut [u8]` is missing
+ 88 | ...       args,
+    |           ---- unexpected argument #3 of type `*mut (*mut Schedule, *mut i32)`
+ 89 | ...       stack_ptr.add(STACK_SIZE),
+    |           ------------------------- unexpected argument #4 of type `*mut c_void`
+ 90 | ...       Some(&attr),
+    |           ----------- unexpected argument #5
+    |
+note: expected `Box<dyn FnMut() -> isize>`, found `*mut c_void`
+   --> src/coroutine.rs:86:17
+    |
+ 86 |                 mainfunc_ptr,
+    |                 ^^^^^^^^^^^^
+    = note:   expected struct `Box<dyn FnMut() -> isize>`
+            found raw pointer `*mut c_void`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nix-0.20.0/src/sched.rs:179:12
+    |
+179 |     pub fn clone(
+    |            ^^^^^
+help: did you mean
+    |
+ 85 ~             clone(
+ 86 +                 /* Box<dyn FnMut() -> isize> */,
+ 87 +                 /* &mut [u8] */,
+ 88 +                 CloneFlags::CLONE_VM | CloneFlags::CLONE_FS | CloneFlags::CLONE_FILES | CloneFlags::CLONE_SIGHAND | CloneFlags::CLONE_THREAD | CloneFlags::CLONE_NEWNS | CloneFlags::CLONE_SYSVSEM,
+ 89 +                 None,
+ 90 ~             )?;
+    |
+
+error[E0605]: non-primitive cast: `(*mut Schedule, *mut i32)` as `*mut (*mut Schedule, *mut i32)`
+  --> src/coroutine.rs:64:28
+   |
+64 |                 let args = (schedule_ptr, id_ptr) as *mut (*mut Schedule, *mut i32);
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+   |
+help: consider borrowing the value
+   |
+64 |                 let args = &mut (schedule_ptr, id_ptr) as *mut (*mut Schedule, *mut i32);
+   |                            ++++
+
+error[E0605]: non-primitive cast: `(*mut Schedule, *mut i32)` as `*mut (*mut Schedule, *mut i32)`
+  --> src/coroutine.rs:83:24
+   |
+83 |             let args = (schedule_ptr, id_ptr) as *mut (*mut Schedule, *mut i32);
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+   |
+help: consider borrowing the value
+   |
+83 |             let args = &mut (schedule_ptr, id_ptr) as *mut (*mut Schedule, *mut i32);
+   |                        ++++
+
+error[E0433]: cannot find module or crate `sched` in this scope
+  --> src/coroutine.rs:65:32
+   |
+65 |                 let mut attr = sched::sched_param { val: 1 };
+   |                                ^^^^^ use of unresolved module or unlinked crate `sched`
+   |
+   = help: if you wanted to use a crate named `sched`, use `cargo add sched` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `sched` in this scope
+  --> src/coroutine.rs:84:28
+   |
+84 |             let mut attr = sched::sched_param { val: 1 };
+   |                            ^^^^^ use of unresolved module or unlinked crate `sched`
+   |
+   = help: if you wanted to use a crate named `sched`, use `cargo add sched` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0061, E0425, E0432, E0433, E0599, E0605, E0606.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `coroutine` (lib) due to 18 previous errors
+warning: build failed, waiting for other jobs to finish...

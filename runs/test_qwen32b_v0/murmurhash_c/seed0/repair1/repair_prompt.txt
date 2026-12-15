@@ -1,0 +1,19 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+  --> src/murmurhash.rs:26:9
+   |
+26 |     let tail = key[len - (len % 4)..];
+   |         ^^^^ doesn't have a size known at compile-time
+   |
+   = help: the trait `Sized` is not implemented for `[u8]`
+   = note: all local variables must have a statically known size
+help: consider borrowing here
+   |
+26 |     let tail = &key[len - (len % 4)..];
+   |                +
+
+For more information about this error, try `rustc --explain E0277`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

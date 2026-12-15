@@ -1,0 +1,96 @@
+   Compiling chtrie v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/chtrie_s2_c2)
+error[E0277]: the trait bound `Box<ChtrieEdge>: Clone` is not satisfied
+    --> src/chtrie.rs:34:30
+     |
+  34 |         let etab = vec![vec![None; ecap]; ecap];
+     |                         -----^^^^-------
+     |                         |    |
+     |                         |    the trait `Clone` is not implemented for `Box<ChtrieEdge>`
+     |                         required by a bound introduced by this call
+     |
+     = note: required for `Box<ChtrieEdge>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<ChtrieEdge>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  34 |         let etab = vec![vec![&None; ecap]; ecap];
+     |                              +
+
+error[E0277]: the trait bound `ChtrieEdge: Clone` is not satisfied
+    --> src/chtrie.rs:34:25
+     |
+  34 |         let etab = vec![vec![None; ecap]; ecap];
+     |                    -----^^^^^^^^^^^^^^^^-------
+     |                    |    |
+     |                    |    unsatisfied trait bound
+     |                    required by a bound introduced by this call
+     |
+help: the trait `Clone` is not implemented for `ChtrieEdge`
+    --> src/chtrie.rs:7:1
+     |
+   7 | pub struct ChtrieEdge {
+     | ^^^^^^^^^^^^^^^^^^^^^
+     = note: required for `Box<ChtrieEdge>` to implement `Clone`
+     = note: 2 redundant requirements hidden
+     = note: required for `Vec<Option<Box<ChtrieEdge>>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+
+error[E0308]: mismatched types
+  --> src/chtrie.rs:45:13
+   |
+45 |             ecap,
+   |             ^^^^ expected `i32`, found `usize`
+   |
+help: you can convert a `usize` to an `i32` and panic if the converted value doesn't fit
+   |
+45 |             ecap: ecap.try_into().unwrap(),
+   |             +++++     ++++++++++++++++++++
+
+error[E0614]: type `i32` cannot be dereferenced
+  --> src/chtrie.rs:74:17
+   |
+74 |                 *self.idxptr -= 1;
+   |                 ^^^^^^^^^^^^ can't be dereferenced
+
+error[E0614]: type `i32` cannot be dereferenced
+  --> src/chtrie.rs:75:17
+   |
+75 |                 *self.idxptr
+   |                 ^^^^^^^^^^^^ can't be dereferenced
+
+error[E0609]: no field `next` on type `Option<Box<ChtrieEdge>>`
+   --> src/chtrie.rs:105:45
+    |
+105 |                 while let Some(next) = edge.next.take() {
+    |                                             ^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+105 |                 while let Some(next) = edge.unwrap().next.take() {
+    |                                             +++++++++
+
+error[E0506]: cannot assign to `*p` because it is borrowed
+  --> src/chtrie.rs:94:21
+   |
+92 |             if let Some(edge) = p {
+   |                         ---- `*p` is borrowed here
+93 |                 if edge.from == from && edge.sym == sym {
+94 |                     *p = edge.next.take();
+   |                     ^^ `*p` is assigned to here but it was already borrowed
+95 |                     self.idxpool.push_back(edge.to);
+   |                                            ------- borrow later used here
+
+Some errors have detailed explanations: E0277, E0308, E0506, E0609, E0614.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `chtrie` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `chtrie` (lib) due to 7 previous errors

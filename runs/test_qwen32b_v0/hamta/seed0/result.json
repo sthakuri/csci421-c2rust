@@ -1,0 +1,52 @@
+{
+ "project": "hamta",
+ "seed": 0,
+ "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 2,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 4552,
+  "completion_tokens": 2941,
+  "llm_s": 111.6,
+  "build_s": 0.1
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 30331,
+  "completion_tokens": 12012,
+  "llm_s": 461.4,
+  "build_s": 0.4,
+  "rounds_used": 3,
+  "errors_per_round": [
+   1,
+   16,
+   10,
+   2
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 2,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 18208,
+  "completion_tokens": 10881,
+  "llm_s": 418.6,
+  "build_s": 0.4,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

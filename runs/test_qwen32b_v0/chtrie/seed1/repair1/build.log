@@ -1,0 +1,55 @@
+   Compiling chtrie v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/chtrie_s1_r1)
+error[E0277]: the trait bound `Box<ChtrieEdge>: Clone` is not satisfied
+    --> src/chtrie.rs:38:25
+     |
+  38 |         let etab = vec![None; ecap as usize];
+     |                    -----^^^^----------------
+     |                    |    |
+     |                    |    the trait `Clone` is not implemented for `Box<ChtrieEdge>`
+     |                    required by a bound introduced by this call
+     |
+     = note: required for `Box<ChtrieEdge>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<ChtrieEdge>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  38 |         let etab = vec![&None; ecap as usize];
+     |                         +
+
+error[E0499]: cannot borrow `trie.etab` as mutable more than once at a time
+   --> src/chtrie.rs:115:17
+    |
+108 |     let mut current = trie.etab[h].as_mut();
+    |                       --------- first mutable borrow occurs here
+...
+115 |                 trie.etab[h] = edge.next.take();
+    |                 ^^^^^^^^^ second mutable borrow occurs here
+116 |             }
+117 |             trie.idxpool.push_back(edge.to);
+    |                                    ------- first borrow later used here
+
+error[E0382]: use of partially moved value: `current`
+   --> src/chtrie.rs:120:16
+    |
+110 |     while let Some(edge) = current {
+    |                    ---- value partially moved here
+...
+120 |         prev = current;
+    |                ^^^^^^^ value used here after partial move
+    |
+    = note: partial move occurs because value has type `&mut Box<ChtrieEdge>`, which does not implement the `Copy` trait
+help: borrow this binding in the pattern to avoid moving the value
+    |
+110 |     while let Some(ref edge) = current {
+    |                    +++
+
+Some errors have detailed explanations: E0277, E0382, E0499.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `chtrie` (lib test) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `chtrie` (lib) due to 3 previous errors

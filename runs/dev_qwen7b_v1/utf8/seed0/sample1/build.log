@@ -1,0 +1,21 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s0_c1)
+error[E0382]: borrow of moved value: `result`
+   --> src/utf8.rs:232:19
+    |
+215 |     let mut result = String::with_capacity(bytes.len());
+    |         ---------- move occurs because `result` has type `String`, which does not implement the `Copy` trait
+...
+231 |         str: result,
+    |              ------ value moved here
+232 |         byte_len: result.len(),
+    |                   ^^^^^^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+231 |         str: result.clone(),
+    |                    ++++++++
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `utf8` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 1 previous error

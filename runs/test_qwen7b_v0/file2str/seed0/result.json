@@ -1,0 +1,52 @@
+{
+ "project": "file2str",
+ "seed": 0,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 793,
+  "completion_tokens": 436,
+  "llm_s": 9.1,
+  "build_s": 0.1
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 5765,
+  "completion_tokens": 1571,
+  "llm_s": 27.6,
+  "build_s": 0.4,
+  "rounds_used": 3,
+  "errors_per_round": [
+   2,
+   3,
+   1,
+   1
+  ]
+ },
+ "C": {
+  "build_ok": true,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 2,
+  "calls": 4,
+  "prompt_tokens": 3172,
+  "completion_tokens": 1571,
+  "llm_s": 33.3,
+  "build_s": 0.3,
+  "selected_sample": 1
+ },
+ "pass_at_4": false,
+ "build_at_4": 2
+}

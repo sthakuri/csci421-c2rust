@@ -1,0 +1,167 @@
+   Compiling libc v0.2.171
+   Compiling zerocopy v0.8.23
+   Compiling cfg-if v1.0.0
+   Compiling getrandom v0.2.15
+   Compiling rand_core v0.6.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.5
+   Compiling csyncmers v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/csyncmers_s2_r2)
+error[E0425]: cannot find function `base_to_bits` in this scope
+  --> src/closed_syncmers_naive.rs:23:28
+   |
+23 |                 let base = base_to_bits(sequence.chars().nth(s_mer_pos + k as usize).unwrap());
+   |                            ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 2 + use crate::closed_syncmers::base_to_bits;
+   |
+
+error[E0425]: cannot find function `base_to_bits` in this scope
+  --> src/closed_syncmers_naive.rs:31:28
+   |
+31 |                 let base = base_to_bits(sequence.chars().nth(pos).unwrap());
+   |                            ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 2 + use crate::closed_syncmers::base_to_bits;
+   |
+
+error[E0425]: cannot find function `complement_base` in this scope
+  --> src/closed_syncmers_naive.rs:32:33
+   |
+32 |                 let comp_base = complement_base(base);
+   |                                 ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 2 + use crate::closed_syncmers::complement_base;
+   |
+
+error[E0308]: mismatched types
+   --> src/closed_syncmers_naive.rs:16:36
+    |
+ 16 |         for j in 0..=k.checked_sub(s as usize).unwrap_or(0) {
+    |                        ----------- ^^^^^^^^^^ expected `i32`, found `usize`
+    |                        |
+    |                        arguments to this method are incorrect
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/int_macros.rs:734:22
+    |
+734 |           pub const fn checked_sub(self, rhs: Self) -> Option<Self> {
+    |                        ^^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:433:5
+    |
+433 | /     int_impl! {
+434 | |         Self = i32,
+435 | |         ActualT = i32,
+436 | |         UnsignedT = u32,
+...   |
+451 | |         bound_condition = "",
+452 | |     }
+    | |_____- in this macro invocation
+    = note: this error originates in the macro `int_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `usize` to an `i32` and panic if the converted value doesn't fit
+    |
+ 16 |         for j in 0..=k.checked_sub((s as usize).try_into().unwrap()).unwrap_or(0) {
+    |                                    +          +++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers_naive.rs:30:39
+   |
+30 |                 let pos = s_mer_pos + s - 1 - k as usize;
+   |                                       ^ expected `usize`, found `i32`
+
+error[E0277]: cannot add `i32` to `usize`
+  --> src/closed_syncmers_naive.rs:30:37
+   |
+30 |                 let pos = s_mer_pos + s - 1 - k as usize;
+   |                                     ^ no implementation for `usize + i32`
+   |
+   = help: the trait `Add<i32>` is not implemented for `usize`
+   = help: the following other types implement trait `Add<Rhs>`:
+             `&usize` implements `Add<usize>`
+             `&usize` implements `Add`
+             `usize` implements `Add<&usize>`
+             `usize` implements `Add<zerocopy::Usize<O>>`
+             `usize` implements `Add`
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers_naive.rs:33:84
+   |
+33 |                 hash_rev = (hash_rev << 2) | ((comp_base as u128) << (2 * (s - 1 - k as usize)));
+   |                                                                                    ^^^^^^^^^^ expected `i32`, found `usize`
+
+error[E0277]: cannot subtract `usize` from `i32`
+  --> src/closed_syncmers_naive.rs:33:82
+   |
+33 |                 hash_rev = (hash_rev << 2) | ((comp_base as u128) << (2 * (s - 1 - k as usize)));
+   |                                                                                  ^ no implementation for `i32 - usize`
+   |
+   = help: the trait `Sub<usize>` is not implemented for `i32`
+   = help: the following other types implement trait `Sub<Rhs>`:
+             `&i32` implements `Sub<i32>`
+             `&i32` implements `Sub`
+             `i32` implements `Sub<&i32>`
+             `i32` implements `Sub<zerocopy::I32<O>>`
+             `i32` implements `Sub`
+
+error[E0308]: mismatched types
+   --> src/closed_syncmers_naive.rs:46:69
+    |
+ 46 |         if min_pos_in_kmer == 0 || min_pos_in_kmer == k.checked_sub(s as usize).unwrap_or(0) as usize {
+    |                                                         ----------- ^^^^^^^^^^ expected `i32`, found `usize`
+    |                                                         |
+    |                                                         arguments to this method are incorrect
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/int_macros.rs:734:22
+    |
+734 |           pub const fn checked_sub(self, rhs: Self) -> Option<Self> {
+    |                        ^^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:433:5
+    |
+433 | /     int_impl! {
+434 | |         Self = i32,
+435 | |         ActualT = i32,
+436 | |         UnsignedT = u32,
+...   |
+451 | |         bound_condition = "",
+452 | |     }
+    | |_____- in this macro invocation
+    = note: this error originates in the macro `int_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `usize` to an `i32` and panic if the converted value doesn't fit
+    |
+ 46 |         if min_pos_in_kmer == 0 || min_pos_in_kmer == k.checked_sub((s as usize).try_into().unwrap()).unwrap_or(0) as usize {
+    |                                                                     +          +++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers.rs:34:39
+   |
+34 |         hash_fwd = ((hash_fwd << 2) | base) & mask;
+   |                                       ^^^^ expected `u128`, found `u8`
+
+error[E0277]: no implementation for `u128 | u8`
+  --> src/closed_syncmers.rs:34:37
+   |
+34 |         hash_fwd = ((hash_fwd << 2) | base) & mask;
+   |                                     ^ no implementation for `u128 | u8`
+   |
+   = help: the trait `BitOr<u8>` is not implemented for `u128`
+   = help: the following other types implement trait `BitOr<Rhs>`:
+             `&u128` implements `BitOr<u128>`
+             `&u128` implements `BitOr`
+             `u128` implements `BitOr<&u128>`
+             `u128` implements `BitOr<zerocopy::U128<O>>`
+             `u128` implements `BitOr`
+
+Some errors have detailed explanations: E0277, E0308, E0425.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `csyncmers` (lib) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `csyncmers` (lib test) due to 11 previous errors

@@ -1,0 +1,89 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/totp_s1_c0)
+error[E0308]: mismatched types
+  --> src/totp.rs:48:32
+   |
+48 |     unpack64((len * 8) as u64, &mut buf[new_len - 8..]);
+   |     --------                   ^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut [u8; 8]`, found `&mut [u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 8]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/totp.rs:9:8
+   |
+ 9 | pub fn unpack64(x: u64, a: &mut [u8; 8]) {
+   |        ^^^^^^^^         ---------------
+
+error[E0605]: non-primitive cast: `&[u8]` as `&[u8; 4]`
+  --> src/totp.rs:57:27
+   |
+57 |             w[t] = pack32(&chunk[t * 4..] as &[u8; 4]);
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+   |
+   = note: casting reference expression `&chunk[t * 4..]` because `&` binds tighter than `as`
+
+error[E0605]: non-primitive cast: `&mut [u8]` as `&mut [u8; 4]`
+  --> src/totp.rs:99:24
+   |
+99 |         unpack32(h[i], &mut hash[i * 4..] as &mut [u8; 4]);
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+   |
+   = note: casting reference expression `&mut hash[i * 4..]` because `&` binds tighter than `as`
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+   --> src/totp.rs:117:5
+    |
+117 |     sha1(&mut buf, 64 + len, buf.len(), hash)?;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `i32`
+    |
+    = help: the nightly-only, unstable trait `Try` is not implemented for `i32`
+
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> src/totp.rs:117:46
+    |
+105 | pub fn hmac_sha1(key: &[u8; 64], data: &[u8], len: usize, hash: &mut [u8; 20]) -> i32 {
+    | ------------------------------------------------------------------------------------- this function should return `Result` or `Option` to accept `?`
+...
+117 |     sha1(&mut buf, 64 + len, buf.len(), hash)?;
+    |                                              ^ cannot use the `?` operator in a function that returns `i32`
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+   --> src/totp.rs:124:5
+    |
+124 |     sha1(&mut buf, 64 + 20, buf.len(), hash)?;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `i32`
+    |
+    = help: the nightly-only, unstable trait `Try` is not implemented for `i32`
+
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> src/totp.rs:124:45
+    |
+105 | pub fn hmac_sha1(key: &[u8; 64], data: &[u8], len: usize, hash: &mut [u8; 20]) -> i32 {
+    | ------------------------------------------------------------------------------------- this function should return `Result` or `Option` to accept `?`
+...
+124 |     sha1(&mut buf, 64 + 20, buf.len(), hash)?;
+    |                                             ^ cannot use the `?` operator in a function that returns `i32`
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+   --> src/totp.rs:133:5
+    |
+133 |     hmac_sha1(key, &data, 8, &mut hash)?;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `i32`
+    |
+    = help: the nightly-only, unstable trait `Try` is not implemented for `i32`
+
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> src/totp.rs:133:40
+    |
+129 | pub fn hotp(key: &[u8; 64], counter: u64) -> i32 {
+    | ------------------------------------------------ this function should return `Result` or `Option` to accept `?`
+...
+133 |     hmac_sha1(key, &data, 8, &mut hash)?;
+    |                                        ^ cannot use the `?` operator in a function that returns `i32`
+
+Some errors have detailed explanations: E0277, E0308, E0605.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `totp` (lib) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 9 previous errors

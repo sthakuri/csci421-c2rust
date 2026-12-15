@@ -1,0 +1,172 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hydra_s0_r2)
+error[E0432]: unresolved import `termios`
+ --> src/hydra.rs:3:5
+  |
+3 | use termios::*;
+  |     ^^^^^^^ use of unresolved module or unlinked crate `termios`
+  |
+  = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `libc`
+ --> src/hydra.rs:4:5
+  |
+4 | use libc::ioctl;
+  |     ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `read_exact` found for struct `StdinLock<'a>` in the current scope
+   --> src/hydra.rs:71:20
+    |
+ 71 |             handle.read_exact(&mut buffer).expect("Failed to read key");
+    |                    ^^^^^^^^^^ method not found in `StdinLock<'_>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `StdinLock<'_>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0604]: only `u8` can be cast as `char`, not `{integer}`
+  --> src/hydra.rs:72:72
+   |
+72 |             if let Some(next_command) = find_command(&current_command, buffer[0] as char) {
+   |                                                                        ^^^^^^^^^^^^^^^^^ invalid cast
+   |
+help: consider using `char::from_u32` instead (via a `u32`)
+  --> src/hydra.rs:72:72
+   |
+72 |             if let Some(next_command) = find_command(&current_command, buffer[0] as char) {
+   |                                                                        ^^^^^^^^^^^^^^^^^
+
+error[E0599]: `&mut Box<hydra::Command>` is not an iterator
+   --> src/hydra.rs:134:34
+    |
+ 18 |   pub struct Command {
+    |   ------------------ doesn't satisfy `hydra::Command: Iterator`
+...
+134 |           new_child.next = current.take();
+    |                                    ^^^^
+    |                                    |
+    |                                    this is an associated function, not a method
+    |                                    `&mut Box<hydra::Command>` is not an iterator
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<hydra::Command>: Iterator`
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+    = note: the following trait bounds were not satisfied:
+            `Box<hydra::Command>: Iterator`
+            which is required by `&mut Box<hydra::Command>: Iterator`
+            `&mut Box<hydra::Command>: Iterator`
+            which is required by `&mut &mut Box<hydra::Command>: Iterator`
+            `hydra::Command: Iterator`
+            which is required by `Box<hydra::Command>: Iterator`
+            `hydra::Command: Iterator`
+            which is required by `&mut hydra::Command: Iterator`
+note: the trait `Iterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `take`, perhaps you need to implement one of them:
+            candidate #1: `std::io::Read`
+    = note: the trait `Iterator` defines an item `take`, but is explicitly unimplemented
+help: use associated function syntax instead
+    |
+134 -         new_child.next = current.take();
+134 +         new_child.next = Box::<hydra::Command>::take(current);
+    |
+
+error[E0599]: `&mut Box<hydra::Command>` is not an iterator
+   --> src/hydra.rs:142:35
+    |
+ 18 |   pub struct Command {
+    |   ------------------ doesn't satisfy `hydra::Command: Iterator`
+...
+142 |               new_child.next = next.take();
+    |                                     ^^^^
+    |                                     |
+    |                                     this is an associated function, not a method
+    |                                     `&mut Box<hydra::Command>` is not an iterator
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<hydra::Command>: Iterator`
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+    = note: the following trait bounds were not satisfied:
+            `Box<hydra::Command>: Iterator`
+            which is required by `&mut Box<hydra::Command>: Iterator`
+            `&mut Box<hydra::Command>: Iterator`
+            which is required by `&mut &mut Box<hydra::Command>: Iterator`
+            `hydra::Command: Iterator`
+            which is required by `Box<hydra::Command>: Iterator`
+            `hydra::Command: Iterator`
+            which is required by `&mut hydra::Command: Iterator`
+note: the trait `Iterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `take`, perhaps you need to implement one of them:
+            candidate #1: `std::io::Read`
+    = note: the trait `Iterator` defines an item `take`, but is explicitly unimplemented
+help: use associated function syntax instead
+    |
+142 -             new_child.next = next.take();
+142 +             new_child.next = Box::<hydra::Command>::take(next);
+    |
+
+error[E0599]: no method named `read_exact` found for struct `StdinLock<'a>` in the current scope
+   --> src/hydra.rs:156:12
+    |
+156 |     handle.read_exact(&mut buffer).expect("Failed to read key");
+    |            ^^^^^^^^^^ method not found in `StdinLock<'_>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `StdinLock<'_>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0604]: only `u8` can be cast as `char`, not `{integer}`
+   --> src/hydra.rs:157:5
+    |
+157 |     buffer[0] as char
+    |     ^^^^^^^^^^^^^^^^^ invalid cast
+    |
+help: consider using `char::from_u32` instead (via a `u32`)
+   --> src/hydra.rs:157:5
+    |
+157 |     buffer[0] as char
+    |     ^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0432, E0599, E0604.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `hydra` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 8 previous errors

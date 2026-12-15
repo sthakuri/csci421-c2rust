@@ -1,0 +1,202 @@
+   Compiling btree_map v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/btree_map_s2_r3)
+error[E0308]: mismatched types
+    --> src/btree.rs:222:29
+     |
+ 222 |     let ptr = Box::into_raw(vec![0; size]).into_boxed_slice();
+     |               ------------- ^^^^^^^^^^^^^ expected `Box<_>`, found `Vec<{integer}>`
+     |               |
+     |               arguments to this function are incorrect
+     |
+     = note: expected struct `Box<_>`
+                found struct `Vec<{integer}>`
+     = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+note: associated function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:1495:12
+     |
+1495 |     pub fn into_raw(b: Self) -> *mut T {
+     |            ^^^^^^^^
+help: store this in the heap by calling `Box::new`
+    -->  /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/macros.rs:48:9
+     |
+  48 |         Box::new($crate::vec::from_elem($elem, $n))
+     |         +++++++++                                 +
+
+error[E0308]: mismatched types
+   --> src/btree.rs:224:14
+    |
+221 | pub fn btree_malloc<T: Any>(size: usize) -> T {
+    |                     -                       - expected `T` because of return type
+    |                     |
+    |                     expected this type parameter
+...
+224 |     unsafe { Box::from_raw(ptr) }
+    |              ^^^^^^^^^^^^^^^^^^ expected type parameter `T`, found `Box<_>`
+    |
+    = note: expected type parameter `T`
+                       found struct `Box<_>`
+    = note: the caller chooses a type for `T` which can be different from `Box<_>`
+help: consider using an impl return type
+    |
+221 - pub fn btree_malloc<T: Any>(size: usize) -> T {
+221 + pub fn btree_malloc<T: Any>(size: usize) -> impl Any {
+    |
+help: consider unboxing the value
+    |
+224 |     unsafe { *Box::from_raw(ptr) }
+    |              +
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:44:13
+   |
+44 |             self.node.as_mut().unwrap().add_node(n_node);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow `node` as mutable, as it is not declared as mutable
+  --> src/btree.rs:60:43
+   |
+60 |             self.node = Node::delete_node(&mut node, calc_key_hash(key, key_len), key.clone(), key_len);
+   |                                           ^^^^^^^^^ cannot borrow as mutable
+   |
+help: try removing `&mut` here
+   |
+60 -             self.node = Node::delete_node(&mut node, calc_key_hash(key, key_len), key.clone(), key_len);
+60 +             self.node = Node::delete_node(node, calc_key_hash(key, key_len), key.clone(), key_len);
+   |
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:71:13
+   |
+71 |             node.free_node();
+   |             ^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:104:17
+    |
+104 |                 self.child_right.as_mut().unwrap().add_node(n_node);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:112:17
+    |
+112 |                 self.child_left.as_mut().unwrap().add_node(n_node);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:118:13
+    |
+118 |             child_left.free_node();
+    |             ^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:121:13
+    |
+121 |             child_right.free_node();
+    |             ^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:130:33
+    |
+130 |                     if let Some(ref mut child_right) = current.child_right {
+    |                                 ^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:137:33
+    |
+137 |                     if let Some(ref mut child_left) = current.child_left {
+    |                                 ^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:146:47
+    |
+146 | ...                   let right_child = current.child_right.take();
+    |                                         ^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:149:46
+    |
+149 | ...                   let left_child = current.child_left.take();
+    |                                        ^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0507]: cannot move out of an `Arc`
+    --> src/btree.rs:152:84
+     |
+ 152 | ...                   if let Some(mut successor) = Node::find_successor(&mut current.child_right.unwrap()).take() {
+     |                                                                              ^^^^^^^^^^^^^^^^^^^ -------- value moved due to this method call
+     |                                                                              |
+     |                                                                              move occurs because value has type `Option<Arc<Node>>`, which does not implement the `Copy` trait
+     |
+note: `std::option::Option::<T>::unwrap` takes ownership of the receiver `self`, which moves value
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1013:25
+     |
+1013 |     pub const fn unwrap(self) -> T {
+     |                         ^^^^
+help: consider calling `.as_ref()` to borrow the value's contents
+     |
+ 152 |                             if let Some(mut successor) = Node::find_successor(&mut current.child_right.as_ref().unwrap()).take() {
+     |                                                                                                       +++++++++
+help: consider calling `.as_mut()` to mutably borrow the value's contents
+     |
+ 152 |                             if let Some(mut successor) = Node::find_successor(&mut current.child_right.as_mut().unwrap()).take() {
+     |                                                                                                       +++++++++
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+     |
+ 152 |                             if let Some(mut successor) = Node::find_successor(&mut <Option<Arc<Node>> as Clone>::clone(&current.child_right).unwrap()).take() {
+     |                                                                                    +++++++++++++++++++++++++++++++++++++                   +
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:153:33
+    |
+153 | ...                   successor.child_left = current.child_left.take();
+    |                       ^^^^^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:153:56
+    |
+153 | ...                   successor.child_left = current.child_left.take();
+    |                                              ^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:154:33
+    |
+154 | ...                   successor.child_right = current.child_right.take();
+    |                       ^^^^^^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:154:57
+    |
+154 | ...                   successor.child_right = current.child_right.take();
+    |                                               ^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+Some errors have detailed explanations: E0308, E0507, E0594, E0596.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `btree_map` (lib) due to 18 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `btree_map` (lib test) due to 18 previous errors

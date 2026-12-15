@@ -1,0 +1,86 @@
+use std::sync::{Arc, RwLock};
+use crate::log::{LogType, Logger};
+use crate::check;
+use crate::hash::{hash, rehash, EMPTY_KEY};
+
+const LOAD_FACTOR: f32 = 0.6;
+#[cfg(debug_assertions)]
+const EPS: f32 = 1e-3;
+
+pub struct OpenEntry {
+    key: Option<&'static str>,
+    data: Option<&'static str>,
+}
+
+pub struct OpenHashTable {
+    cur_size: usize,
+    max_size: usize,
+    arr: Vec<OpenEntry>,
+    logger: Arc<Logger>,
+}
+
+impl OpenHashTable {
+    pub fn new(initial_size: usize, logger: Arc<Logger>) -> Arc<RwLock<Self>> {
+        check!(initial_size != 0);
+        let table = OpenHashTable {
+            cur_size: 0,
+            max_size: initial_size,
+            arr: vec![OpenEntry { key: EMPTY_KEY, data: None }; initial_size],
+            logger,
+        };
+        Arc::new(RwLock::new(table))
+    }
+
+    fn query(&self, key: &str) -> usize {
+        self.logger.insert_log(LogType::OpenHash, 1, format_args!("Query in an with key = {}.", key));
+        check!(key != EMPTY_KEY.unwrap_or(""));
+        let mut h = hash(key);
+        loop {
+            self.logger.insert_log(LogType::OpenHash, 0, format_args!("Trying a cell with hash = {}({}).", h % self.max_size, h));
+            let index = h % self.max_size;
+            let entry = &self.arr[index];
+            if entry.key.is_none() || compare_keys(entry.key.unwrap(), key) == std::cmp::Ordering::Equal {
+                self.logger.insert_log(LogType::OpenHash, 0, "The cell is empty!");
+                return index;
+            }
+            self.logger.insert_log(LogType::OpenHash, 0, format_args!("Collision! Cell: key = {}, data = {}.", entry.key.unwrap_or(""), entry.data.unwrap_or("")));
+            h = rehash(h);
+        }
+    }
+
+    pub fn insert(&mut self, key: &'static str, data: &'static str) {
+        self.logger.insert_log(LogType::OpenHash, 4, format_args!("Trying to insert a key = {}, data = {}.", key, data));
+        self.logger.insert_log(LogType::OpenHash, 4, format_args!("Current size = {}, maximum size = {}.", self.cur_size, self.max_size));
+        check!(((self.cur_size as f32) / self.max_size as f32) < LOAD_FACTOR + EPS);
+        self.cur_size += 1;
+        if ((self.cur_size as f32) / self.max_size as f32) > LOAD_FACTOR {
+            self.max_size *= 2;
+            self.logger.insert_log(LogType::OpenHash, 4, format_args!("Table's density in above the load factor. New max size is {}.", self.max_size));
+            let old_arr = std::mem::replace(&mut self.arr, vec![OpenEntry { key: EMPTY_KEY, data: None }; self.max_size]);
+            for h in 0..(self.max_size / 2) {
+                let cur_key = old_arr[h].key;
+                if cur_key.is_some() {
+                    let index = self.query(cur_key.unwrap());
+                    self.arr[index] = old_arr[h];
+                }
+            }
+        }
+        let cell = self.query(key);
+        check!(self.arr[cell].key.is_none());
+        self.logger.insert_log(LogType::OpenHash, 4, format_args!("Inserting key = {}, data = {}. Current size = {}, maximum size = {}.", key, data, self.cur_size, self.max_size));
+        self.arr[cell].key = Some(key);
+        self.arr[cell].data = Some(data);
+    }
+
+    pub fn find(&self, key: &str) -> Option<&'static str> {
+        self.logger.insert_log(LogType::OpenHash, 2, format_args!("Looking for a key = {}.", key));
+        let cell = self.query(key);
+        check!(self.arr[cell].key.is_some());
+        self.logger.insert_log(LogType::OpenHash, 2, format_args!("Returning data = {}.", self.arr[cell].data.unwrap()));
+        self.arr[cell].data
+    }
+
+    pub fn free_open_hash_table(&mut self) {
+        self.logger.insert_log(LogType::OpenHash, 3, format_args!("Deleting a table with current size = {}, maximum size = {}.", self.cur_size, self.max_size));
+    }
+}

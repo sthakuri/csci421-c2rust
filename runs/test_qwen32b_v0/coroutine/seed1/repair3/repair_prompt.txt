@@ -1,0 +1,17 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `libc`
+ --> src/coroutine.rs:4:5
+  |
+4 | use libc::{getcontext, makecontext, swapcontext, ucontext_t, c_void};
+  |     ^^^^
+  |
+help: a similar path exists
+  |
+4 | use nix::libc::{getcontext, makecontext, swapcontext, ucontext_t, c_void};
+  |     +++++
+
+For more information about this error, try `rustc --explain E0432`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

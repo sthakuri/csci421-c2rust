@@ -1,0 +1,39 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s2_c2)
+error[E0277]: the type `str` cannot be indexed by `std::ops::RangeInclusive<&u8>`
+   --> src/utf8.rs:64:27
+    |
+ 64 |     let slice = &ustr.str[start..=end];
+    |                           ^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `std::ops::RangeInclusive<&u8>`
+help: the trait `SliceIndex<str>` is implemented for `std::ops::RangeInclusive<usize>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/traits.rs:619:1
+    |
+619 | const unsafe impl SliceIndex<str> for ops::RangeInclusive<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = note: required for `String` to implement `Index<std::ops::RangeInclusive<&u8>>`
+
+error[E0599]: no method named `into_raw` found for struct `Box<[u8]>` in the current scope
+   --> src/utf8.rs:291:67
+    |
+291 |         str: unsafe { CString::from_raw(buffer.into_boxed_slice().into_raw()) },
+    |                                                                   ^^^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T>`
+help: use associated function syntax instead
+    |
+291 -         str: unsafe { CString::from_raw(buffer.into_boxed_slice().into_raw()) },
+291 +         str: unsafe { CString::from_raw(Box::<[u8]>::into_raw(buffer.into_boxed_slice())) },
+    |
+help: there is a method `into` with a similar name
+    |
+291 -         str: unsafe { CString::from_raw(buffer.into_boxed_slice().into_raw()) },
+291 +         str: unsafe { CString::from_raw(buffer.into_boxed_slice().into()) },
+    |
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `utf8` (lib test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib) due to 2 previous errors

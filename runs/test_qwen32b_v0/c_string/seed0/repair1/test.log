@@ -1,0 +1,63 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 15 tests
+test test_new_string ... ok
+test test_new_string_from_bytes ... ok
+test test_string_bytes ... ok
+test test_string_concat ... ok
+test test_string_copy ... ok
+test test_string_endswith ... ok
+test test_string_eq ... ok
+test test_string_find ... FAILED
+test test_string_len ... ok
+test test_string_join_arr ... ok
+test test_string_split ... FAILED
+test test_string_split_by ... FAILED
+test test_string_startswith ... ok
+test test_string_strip ... ok
+test test_string_substr ... ok
+
+failures:
+
+---- test_string_find stdout ----
+
+thread 'test_string_find' (2802817) panicked at src/string_t.rs:76:15:
+window size must be non-zero
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_string_split stdout ----
+
+thread 'test_string_split' (2802820) panicked at src/bin/test_string_t.rs:195:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+
+---- test_string_split_by stdout ----
+
+thread 'test_string_split_by' (2802821) panicked at src/string_t.rs:132:20:
+attempt to subtract with overflow
+
+
+failures:
+    test_string_find
+    test_string_split
+    test_string_split_by
+
+test result: FAILED. 12 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/c_string_s0_r1/debug/build/c_string/cc426cde886ddef8/out/c_string-cc426cde886ddef8)
+     Running unittests src/bin/test_string_t.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/c_string_s0_r1/debug/build/c_string/f8f7f2a499453b8c/out/test_string_t-f8f7f2a499453b8c)
+error: test failed, to rerun pass `--bin test_string_t`
+   Doc-tests c_string
+error: 1 target failed:
+    `--bin test_string_t`

@@ -1,0 +1,447 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/aes128_SIMD_s2_r1)
+error: expected one of `!`, `.`, `::`, `;`, `?`, `else`, `{`, or an operator, found `then`
+  --> src/base64.rs:12:35
+   |
+12 |         let octet_a = i + 1 < len then input[i] else 0;
+   |                                   ^^^^ expected one of 8 possible tokens
+   |
+help: there is a keyword `let` with a similar name
+   |
+12 -         let octet_a = i + 1 < len then input[i] else 0;
+12 +         let octet_a = i + 1 < let then input[i] else 0;
+   |
+
+error[E0425]: cannot find function `_mm_setzero_si128` in this scope
+ --> src/cipher_utils.rs:7:21
+  |
+7 |     let mut vec_p = _mm_setzero_si128();
+  |                     ^^^^^^^^^^^^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use std::arch::x86_64::_mm_setzero_si128;
+  |
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+ --> src/cipher_utils.rs:8:25
+  |
+8 |     let mut vec_first = _mm_set1_epi8(first);
+  |                         ^^^^^^^^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use std::arch::x86_64::_mm_set1_epi8;
+  |
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/cipher_utils.rs:11:30
+   |
+11 |             let vec_p_part = _mm_set1_epi8(p);
+   |                              ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/cipher_utils.rs:12:21
+   |
+12 |             vec_p = _mm_xor_si128(vec_p_part, vec_first);
+   |                     ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi8` in this scope
+  --> src/cipher_utils.rs:13:17
+   |
+13 |             p = _mm_extract_epi8(vec_p, 0);
+   |                 ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi8;
+   |
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/cipher_utils.rs:21:21
+   |
+21 |         vec_first = _mm_set1_epi8(first);
+   |                     ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/cipher_utils.rs:28:23
+   |
+28 |         let mut row = _mm_loadu_si128(state[i].as_ptr() as *const __m128i);
+   |                       ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/cipher_utils.rs:30:15
+   |
+30 |         row = _mm_xor_si128(row, sbox_row);
+   |               ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+error[E0425]: cannot find function `_mm_storeu_si128` in this scope
+  --> src/cipher_utils.rs:31:9
+   |
+31 |         _mm_storeu_si128(state[i].as_mut_ptr() as *mut __m128i, row);
+   |         ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_storeu_si128;
+   |
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/cipher_utils.rs:37:23
+   |
+37 |         let mut row = _mm_loadu_si128(state[i].as_ptr() as *const __m128i);
+   |                       ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/cipher_utils.rs:39:15
+   |
+39 |         row = _mm_xor_si128(row, rsbox_row);
+   |               ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+error[E0425]: cannot find function `_mm_storeu_si128` in this scope
+  --> src/cipher_utils.rs:40:9
+   |
+40 |         _mm_storeu_si128(state[i].as_mut_ptr() as *mut __m128i, row);
+   |         ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_storeu_si128;
+   |
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/cipher_utils.rs:53:5
+   |
+53 |     _mm_loadu_si128(row.as_ptr() as *const __m128i)
+   |     ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/cipher_utils.rs:65:5
+   |
+65 |     _mm_loadu_si128(row.as_ptr() as *const __m128i)
+   |     ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+ --> src/matrix.rs:8:32
+  |
+8 |             temp_state[r][c] = g_mult_sse_byte(state[r][c], 0x02) ^
+  |                                ^^^^^^^^^^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::base64::g_mult_sse_byte;
+  |
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+ --> src/matrix.rs:9:32
+  |
+9 | ...                   g_mult_sse_byte(state[(r + 1) % 4][c], 0x03) ^
+  |                       ^^^^^^^^^^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::base64::g_mult_sse_byte;
+  |
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+  --> src/matrix.rs:21:32
+   |
+21 |             temp_state[r][c] = g_mult_sse_byte(state[r][c], 0x0E) ^
+   |                                ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse_byte;
+   |
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+  --> src/matrix.rs:22:32
+   |
+22 | ...                   g_mult_sse_byte(state[(r + 1) % 4][c], 0x0B) ^
+   |                       ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse_byte;
+   |
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+  --> src/matrix.rs:23:32
+   |
+23 | ...                   g_mult_sse_byte(state[(r + 2) % 4][c], 0x0D) ^
+   |                       ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse_byte;
+   |
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+  --> src/matrix.rs:24:32
+   |
+24 | ...                   g_mult_sse_byte(state[(r + 3) % 4][c], 0x09);
+   |                       ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse_byte;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+ --> src/cipher.rs:9:5
+  |
+9 |     add(&mut state, &w[0..(4 * NB)]);
+  |     ^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::keys::add;
+  |
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:11:9
+   |
+11 |         sub(&mut state);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:12:9
+   |
+12 |         shift(&mut state);
+   |         ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `columns_sse` in this scope
+  --> src/cipher.rs:13:9
+   |
+13 |         columns_sse(&mut state);
+   |         ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::columns_sse;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:14:9
+   |
+14 |         add(&mut state, &w[round * (4 * NB)..((round + 1) * 4 * NB)]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:16:5
+   |
+16 |     sub(&mut state);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:17:5
+   |
+17 |     shift(&mut state);
+   |     ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:18:5
+   |
+18 |     add(&mut state, &w[NR * (4 * NB)..((NR + 1) * 4 * NB)]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:29:5
+   |
+29 |     add(&mut state, &w[NR * (4 * NB)..((NR + 1) * 4 * NB)]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:31:9
+   |
+31 |         inv_shift(&mut state);
+   |         ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:32:9
+   |
+32 |         inv_sub(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:33:9
+   |
+33 |         add(&mut state, &w[round * (4 * NB)..((round + 1) * 4 * NB)]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:36:5
+   |
+36 |     inv_shift(&mut state);
+   |     ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:37:5
+   |
+37 |     inv_sub(&mut state);
+   |     ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:38:5
+   |
+38 |     add(&mut state, &w[0..(4 * NB)]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0308]: mismatched types
+  --> src/keys.rs:27:36
+   |
+27 |             let sbox_prev_w = sbox(prev_w);
+   |                               ---- ^^^^^^ expected `&[u8; 16]`, found `&[u8]`
+   |                               |
+   |                               arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 16]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:52:4
+   |
+52 | fn sbox(data: &[u8; 16]) -> [u8; 16] {
+   |    ^^^^ ---------------
+
+error[E0308]: mismatched types
+  --> src/keys.rs:35:36
+   |
+35 |             let sbox_prev_w = sbox(&prev_w[4..8]);
+   |                               ---- ^^^^^^^^^^^^^ expected `&[u8; 16]`, found `&[u8]`
+   |                               |
+   |                               arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 16]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:52:4
+   |
+52 | fn sbox(data: &[u8; 16]) -> [u8; 16] {
+   |    ^^^^ ---------------
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:17:12
+   |
+17 |         if hi_bit_set {
+   |            ^^^^^^^^^^ expected `bool`, found `u8`
+
+error[E0425]: cannot find function `inv_columns_sse` in this scope
+  --> src/cipher.rs:34:9
+   |
+34 |         inv_columns_sse(&mut state);
+   |         ^^^^^^^^^^^^^^^ not found in this scope
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `aes128_SIMD` (lib test) due to 40 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib) due to 40 previous errors

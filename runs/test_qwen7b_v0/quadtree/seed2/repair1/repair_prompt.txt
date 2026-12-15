@@ -1,0 +1,110 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+    --> src/quadtree.rs:64:70
+     |
+  64 |                 self.nw.as_mut().filter(|_| self.node_contains_(Some(p.clone())))
+     |                                                                 ---- ^^^^^^^^^ expected `Box<QuadtreePoint>`, found `&Box<QuadtreePoint>`
+     |                                                                 |
+     |                                                                 arguments to this enum variant are incorrect
+     |
+     = note: expected struct `Box<_>`
+             found reference `&Box<_>`
+note: `Box<QuadtreePoint>` does not implement `Clone`, so `&Box<QuadtreePoint>` was cloned instead
+    --> src/quadtree.rs:64:70
+     |
+  64 |                 self.nw.as_mut().filter(|_| self.node_contains_(Some(p.clone())))
+     |                                                                      ^
+help: `Clone` is not implemented because a trait bound is not satisfied
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2144:9
+     |
+2144 | impl<T: Clone, A: Allocator + Clone> Clone for Box<T, A> {
+     |         ^^^^^
+help: the type constructed contains `&Box<QuadtreePoint>` due to the type of the argument passed
+    --> src/quadtree.rs:64:65
+     |
+  64 |                 self.nw.as_mut().filter(|_| self.node_contains_(Some(p.clone())))
+     |                                                                 ^^^^^---------^
+     |                                                                      |
+     |                                                                      this argument influences the type of `Some`
+note: tuple variant defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+     |
+ 606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+     |     ^^^^
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+     |
+   3 +     #[derive(Clone)]
+   4 |     pub struct QuadtreePoint {
+     |
+
+
+error[E0308]: mismatched types
+    --> src/quadtree.rs:65:86
+     |
+  65 |                     .or_else(|| self.ne.as_mut().filter(|_| self.node_contains_(Some(p.clone()))))
+     |                                                                                 ---- ^^^^^^^^^ expected `Box<QuadtreePoint>`, found `&Box<QuadtreePoint>`
+     |                                                                                 |
+     |                                                                                 arguments to this enum variant are incorrect
+     |
+     = note: expected struct `Box<_>`
+             found reference `&Box<_>`
+note: `Box<QuadtreePoint>` does not implement `Clone`, so `&Box<QuadtreePoint>` was cloned instead
+    --> src/quadtree.rs:65:86
+     |
+  65 |                     .or_else(|| self.ne.as_mut().filter(|_| self.node_contains_(Some(p.clone()))))
+     |                                                                                      ^
+help: `Clone` is not implemented because a trait bound is not satisfied
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2144:9
+     |
+2144 | impl<T: Clone, A: Allocator + Clone> Clone for Box<T, A> {
+     |         ^^^^^
+help: the type constructed contains `&Box<QuadtreePoint>` due to the type of the argument passed
+    --> src/quadtree.rs:65:81
+     |
+  65 |                     .or_else(|| self.ne.as_mut().filter(|_| self.node_contains_(Some(p.clone()))))
+     |                                                                                 ^^^^^---------^
+     |                                                                                      |
+     |                                                                                      this argument influences the type of `Some`
+note: tuple variant defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+     |
+ 606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+     |     ^^^^
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+     |
+   3 +     #[derive(Clone)]
+   4 |     pub struct QuadtreePoint {
+     |
+
+
+error[E0308]: mismatched types
+    --> src/quadtree.rs:66:86
+     |
+  66 |                     .or_else(|| self.sw.as_mut().filter(|_| self.node_contains_(Some(p.clone()))))
+     |                                                                                 ---- ^^^^^^^^^ expected `Box<QuadtreePoint>`, found `&Box<QuadtreePoint>`
+     |                                                                                 |
+     |                                                                                 arguments to this enum variant are incorrect
+     |
+     = note: expected struct `Box<_>`
+             found reference `&Box<_>`
+note: `Box<QuadtreePoint>` does not implement `Clone`, so `&Box<QuadtreePoint>` was cloned instead
+    --> src/quadtree.rs:66:86
+     |
+  66 |                     .or_else(|| self.sw.as_mut().filter(|_| self.node_contains_(Some(p.clone()))))
+     |                                                                                      ^
+help: `Clone` is not implemented because a trait bound is not satisfied
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2144:9
+     |
+2144 | impl<T: Clone, A: Allocator + Clone> Clone for Box<T, A> {
+     |         ^^^^^
+help: the type constructed contains `&Box<QuadtreePoint>` due to the type of the argument passed
+    --> src/quadtree.rs:66:81
+     |
+  66 |                     .or_else(|| self.sw.as_mut().filter(|_| self.node_contains_(Some(p.clone()))))
+     |                                                                                 ^^^^^---------^
+     |                                                      
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

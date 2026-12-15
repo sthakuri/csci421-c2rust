@@ -1,0 +1,86 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 16 tests
+test castom_test_abs ... ok
+test castom_test_acos ... FAILED
+test castom_test_asin ... FAILED
+test castom_test_ceil ... ok
+test castom_test_floor ... ok
+test castom_test_fabs ... ok
+test castom_test_fmod ... ok
+test castom_test_log ... FAILED
+test castom_test_exp ... FAILED
+test castom_test_tan ... FAILED
+test castom_test_trunc ... ok
+test scastom_test_pow ... FAILED
+test castom_test_sqrt ... ok
+test castom_test_atan ... FAILED
+test castom_test_cos ... ok
+test castom_test_sin ... ok
+
+failures:
+
+---- castom_test_acos stdout ----
+
+thread 'castom_test_acos' (2799965) panicked at src/bin/tests.rs:4:5:
+Expected 3.000053180265366 to be approximately equal to 3.127147420498254
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- castom_test_asin stdout ----
+
+thread 'castom_test_asin' (2799966) panicked at src/bin/tests.rs:4:5:
+Expected -1.4292568534704693 to be approximately equal to -1.5563510937033576
+
+---- castom_test_log stdout ----
+
+thread 'castom_test_log' (2799974) panicked at src/bin/tests.rs:4:5:
+Expected -2.3025850929940455 to be approximately equal to -3
+
+---- castom_test_exp stdout ----
+
+thread 'castom_test_exp' (2799970) panicked at src/bin/tests.rs:4:5:
+Expected 2174359553.5764885 to be approximately equal to 2174359553.5764866
+
+---- castom_test_tan stdout ----
+
+thread 'castom_test_tan' (2799977) panicked at src/bin/tests.rs:4:5:
+Expected -0.6483608274590866 to be approximately equal to 0
+
+---- scastom_test_pow stdout ----
+
+thread 'scastom_test_pow' (2799979) panicked at src/bin/tests.rs:4:5:
+Expected 0.757858283255199 to be approximately equal to 0.670320046036656
+
+---- castom_test_atan stdout ----
+
+thread 'castom_test_atan' (2799967) panicked at src/bin/tests.rs:4:5:
+Expected -1.5607966601082315 to be approximately equal to -1.788438817878825
+
+
+failures:
+    castom_test_acos
+    castom_test_asin
+    castom_test_atan
+    castom_test_exp
+    castom_test_log
+    castom_test_tan
+    scastom_test_pow
+
+test result: FAILED. 9 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/Math_Library_in_C_s0_r1/debug/build/Math_Library_in_C/7ec28c00f707bb6d/out/Math_Library_in_C-7ec28c00f707bb6d)
+     Running unittests src/bin/tests.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/Math_Library_in_C_s0_r1/debug/build/Math_Library_in_C/645c1b24d7ab7bc1/out/tests-645c1b24d7ab7bc1)
+error: test failed, to rerun pass `--bin tests`
+   Doc-tests Math_Library_in_C
+error: 1 target failed:
+    `--bin tests`

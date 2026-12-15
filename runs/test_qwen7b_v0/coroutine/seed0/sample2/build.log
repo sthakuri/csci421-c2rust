@@ -1,0 +1,82 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/coroutine_s0_c2)
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:40:22
+     |
+  40 |             co: vec![None; DEFAULT_COROUTINE],
+     |                 -----^^^^--------------------
+     |                 |    |
+     |                 |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |                 required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  40 |             co: vec![&None; DEFAULT_COROUTINE],
+     |                      +
+
+error[E0308]: mismatched types
+  --> src/coroutine.rs:60:21
+   |
+52 |     pub fn new_coroutine<F>(&mut self, func: F, data: Box<dyn Any>) -> i32
+   |                          - found this type parameter
+...
+60 |                     func,
+   |                     ^^^^ expected fn pointer, found type parameter `F`
+   |
+   = note:  expected fn pointer `for<'a, 'b> fn(&'a mut Schedule, &'b mut (dyn Any + 'static))`
+           found type parameter `F`
+
+error[E0599]: no method named `func` found for mutable reference `&mut Box<coroutine::Coroutine>` in the current scope
+  --> src/coroutine.rs:84:26
+   |
+84 |                     coro.func(self, &mut *(coro.data.as_mut_any().downcast_ref::<Box<dyn Any>>().unwrap()));
+   |                          ^^^^ field, not a method
+   |
+help: to call the function pointer stored in `func`, surround the field access with parentheses
+   |
+84 |                     (coro.func)(self, &mut *(coro.data.as_mut_any().downcast_ref::<Box<dyn Any>>().unwrap()));
+   |                     +         +
+
+error[E0599]: no method named `as_mut_any` found for struct `Box<(dyn Any + 'static)>` in the current scope
+  --> src/coroutine.rs:84:54
+   |
+84 |                     coro.func(self, &mut *(coro.data.as_mut_any().downcast_ref::<Box<dyn Any>>().unwrap()));
+   |                                                      ^^^^^^^^^^
+   |
+help: there is a method `as_mut` with a similar name
+   |
+84 -                     coro.func(self, &mut *(coro.data.as_mut_any().downcast_ref::<Box<dyn Any>>().unwrap()));
+84 +                     coro.func(self, &mut *(coro.data.as_mut().downcast_ref::<Box<dyn Any>>().unwrap()));
+   |
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:126:43
+    |
+126 |         unsafe { drop(Vec::from_raw_parts(stack.as_ptr(), stack.len(), stack.capacity())) };
+    |                       ------------------- ^^^^^^^^^^^^^^ types differ in mutability
+    |                       |
+    |                       arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut _`
+               found raw pointer `*const u8`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:629:25
+    |
+629 |     pub const unsafe fn from_raw_parts(ptr: *mut T, length: usize, capacity: usize) -> Self {
+    |                         ^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `coroutine` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...

@@ -1,0 +1,48 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s2_c1)
+error[E0433]: cannot find `array` in `std`
+  --> src/totp.rs:12:10
+   |
+12 |     std::array::from_fn(|i| ((counter >> (56 - 8 * i)) & 0xFF) as u8).copy_to_slice(&mut data);
+   |          ^^^^^ could not find `array` in `std`
+   |
+help: consider importing one of these modules
+   |
+ 2 + use core::array;
+   |
+ 2 + use ::std::array;
+   |
+help: if you import `array`, refer to it directly
+   |
+12 -     std::array::from_fn(|i| ((counter >> (56 - 8 * i)) & 0xFF) as u8).copy_to_slice(&mut data);
+12 +     array::from_fn(|i| ((counter >> (56 - 8 * i)) & 0xFF) as u8).copy_to_slice(&mut data);
+   |
+
+error[E0433]: cannot find `usize` in `std`
+  --> src/totp.rs:24:19
+   |
+24 |     if len > std::usize::MAX - 9 - 63 || cap < (len + 9 + 63) / 64 * 64 {
+   |                   ^^^^^ could not find `usize` in `std`
+   |
+help: consider importing one of these modules
+   |
+ 2 + use core::usize;
+   |
+ 2 + use ::std::usize;
+   |
+help: if you import `usize`, refer to it directly
+   |
+24 -     if len > std::usize::MAX - 9 - 63 || cap < (len + 9 + 63) / 64 * 64 {
+24 +     if len > usize::MAX - 9 - 63 || cap < (len + 9 + 63) / 64 * 64 {
+   |
+
+error[E0614]: type `u32` cannot be dereferenced
+  --> src/totp.rs:63:19
+   |
+63 |             *hi = *hi.wrapping_add(*lo);
+   |                   ^^^^^^^^^^^^^^^^^^^^^ can't be dereferenced
+
+Some errors have detailed explanations: E0433, E0614.
+For more information about an error, try `rustc --explain E0433`.
+error: could not compile `totp` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 3 previous errors

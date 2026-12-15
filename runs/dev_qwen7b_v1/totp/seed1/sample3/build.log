@@ -1,0 +1,42 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s1_c3)
+error[E0308]: mismatched types
+  --> src/totp.rs:28:19
+   |
+28 |         hash[i] = 0x67452301 + (i as u32);
+   |         -------   ^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+   |         |
+   |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+  --> src/totp.rs:31:24
+   |
+31 |         hash[i % 5] += buf[i] as u32;
+   |                        ^^^^^^^^^^^^^ expected `u8`, found `u32`
+
+error[E0277]: cannot add-assign `u32` to `u8`
+   --> src/totp.rs:31:21
+    |
+ 31 |         hash[i % 5] += buf[i] as u32;
+    |                     ^^ no implementation for `u8 += u32`
+    |
+    = help: the trait `AddAssign<u32>` is not implemented for `u8`
+help: `u8` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&u8>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `totp` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 3 previous errors

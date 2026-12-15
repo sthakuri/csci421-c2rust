@@ -1,0 +1,4 @@
+   Compiling c_string v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/c_string_s2_c2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/c_string_s2_c2/debug/build/c_string/cc426cde886ddef8/out/c_string-cc426cde886ddef8)
+  Executable unittests src/bin/test_string_t.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/c_string_s2_c2/debug/build/c_string/f8f7f2a499453b8c/out/test_string_t-f8f7f2a499453b8c)

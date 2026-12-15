@@ -1,0 +1,176 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/aes128_SIMD_s2_c0)
+error[E0432]: unresolved import `crate::cipher_utils::add`
+ --> src/cipher.rs:2:27
+  |
+2 | use crate::cipher_utils::{add, inv_sub, sub};
+  |                           ^^^ no `add` in `cipher_utils`
+
+error[E0425]: cannot find value `sbox` in module `crate::cipher_utils`
+  --> src/keys.rs:27:43
+   |
+27 |                 *t = crate::cipher_utils::sbox[*t as usize];
+   |                                           ^^^^ not found in `crate::cipher_utils`
+
+error[E0425]: cannot find value `sbox` in module `crate::cipher_utils`
+  --> src/keys.rs:32:43
+   |
+32 |                 *t = crate::cipher_utils::sbox[*t as usize];
+   |                                           ^^^^ not found in `crate::cipher_utils`
+
+error[E0425]: cannot find value `NB` in module `super`
+  --> src/base64.rs:39:46
+   |
+39 | pub fn columns_sse(_state: &mut [[u8; super::NB]; 4]) {
+   |                                              ^^ not found in `super`
+   |
+help: consider importing this constant
+   |
+ 1 + use crate::aes::NB;
+   |
+help: if you import `NB`, refer to it directly
+   |
+39 - pub fn columns_sse(_state: &mut [[u8; super::NB]; 4]) {
+39 + pub fn columns_sse(_state: &mut [[u8; NB]; 4]) {
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:10:26
+   |
+10 |     add(&mut state, &[[w[i]; NB]; 4]);
+   |                          ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+10 -     add(&mut state, &[[w[i]; NB]; 4]);
+10 +     add(&mut state, &[[w[w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find function `shift` in module `super`
+  --> src/cipher.rs:13:16
+   |
+13 |         super::shift(&mut state);
+   |                ^^^^^ not found in `super`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+help: if you import `shift`, refer to it directly
+   |
+13 -         super::shift(&mut state);
+13 +         shift(&mut state);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:15:47
+   |
+15 |         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+   |                                               ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+15 -         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+15 +         add(&mut state, &[[w[round * 4 * NB + w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find function `shift` in module `super`
+  --> src/cipher.rs:18:12
+   |
+18 |     super::shift(&mut state);
+   |            ^^^^^ not found in `super`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+help: if you import `shift`, refer to it directly
+   |
+18 -     super::shift(&mut state);
+18 +     shift(&mut state);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:19:40
+   |
+19 |     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+   |                                        ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+19 -     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+19 +     add(&mut state, &[[w[NR * 4 * NB + w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:30:40
+   |
+30 |     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+   |                                        ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+30 -     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+30 +     add(&mut state, &[[w[NR * 4 * NB + w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find function `inv_shift` in module `super`
+  --> src/cipher.rs:32:16
+   |
+32 |         super::inv_shift(&mut state);
+   |                ^^^^^^^^^ not found in `super`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+help: if you import `inv_shift`, refer to it directly
+   |
+32 -         super::inv_shift(&mut state);
+32 +         inv_shift(&mut state);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:34:47
+   |
+34 |         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+   |                                               ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+34 -         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+34 +         add(&mut state, &[[w[round * 4 * NB + w]; NB]; 4]);
+   |
+
+error[E0425]: cannot find function `inv_shift` in module `super`
+  --> src/cipher.rs:37:12
+   |
+37 |     super::inv_shift(&mut state);
+   |            ^^^^^^^^^ not found in `super`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+help: if you import `inv_shift`, refer to it directly
+   |
+37 -     super::inv_shift(&mut state);
+37 +     inv_shift(&mut state);
+   |
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:39:26
+   |
+39 |     add(&mut state, &[[w[i]; NB]; 4]);
+   |                          ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+39 -     add(&mut state, &[[w[i]; NB]; 4]);
+39 +     add(&mut state, &[[w[w]; NB]; 4]);
+   |
+
+Some errors have detailed explanations: E0425, E0432.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `aes128_SIMD` (lib) due to 14 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 14 previous errors

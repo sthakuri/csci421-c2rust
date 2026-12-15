@@ -1,0 +1,148 @@
+   Compiling quadtree v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/quadtree_s0_c2)
+error[E0308]: mismatched types
+  --> src/quadtree.rs:69:36
+   |
+69 |             if self.node_contains_(self.nw.as_ref().unwrap()) { return self.nw.as_ref(); }
+   |                     -------------- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&QuadtreePoint`, found `&Box<QuadtreeNode<T>>`
+   |                     |
+   |                     arguments to this method are incorrect
+   |
+   = note: expected reference `&QuadtreePoint`
+              found reference `&Box<QuadtreeNode<T>>`
+note: method defined here
+  --> src/quadtree.rs:61:16
+   |
+61 |         pub fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |                ^^^^^^^^^^^^^^        ---------------------
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:70:36
+   |
+70 |             if self.node_contains_(self.ne.as_ref().unwrap()) { return self.ne.as_ref(); }
+   |                     -------------- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&QuadtreePoint`, found `&Box<QuadtreeNode<T>>`
+   |                     |
+   |                     arguments to this method are incorrect
+   |
+   = note: expected reference `&QuadtreePoint`
+              found reference `&Box<QuadtreeNode<T>>`
+note: method defined here
+  --> src/quadtree.rs:61:16
+   |
+61 |         pub fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |                ^^^^^^^^^^^^^^        ---------------------
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:71:36
+   |
+71 |             if self.node_contains_(self.sw.as_ref().unwrap()) { return self.sw.as_ref(); }
+   |                     -------------- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&QuadtreePoint`, found `&Box<QuadtreeNode<T>>`
+   |                     |
+   |                     arguments to this method are incorrect
+   |
+   = note: expected reference `&QuadtreePoint`
+              found reference `&Box<QuadtreeNode<T>>`
+note: method defined here
+  --> src/quadtree.rs:61:16
+   |
+61 |         pub fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |                ^^^^^^^^^^^^^^        ---------------------
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:72:36
+   |
+72 |             if self.node_contains_(self.se.as_ref().unwrap()) { return self.se.as_ref(); }
+   |                     -------------- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&QuadtreePoint`, found `&Box<QuadtreeNode<T>>`
+   |                     |
+   |                     arguments to this method are incorrect
+   |
+   = note: expected reference `&QuadtreePoint`
+              found reference `&Box<QuadtreeNode<T>>`
+note: method defined here
+  --> src/quadtree.rs:61:16
+   |
+61 |         pub fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |                ^^^^^^^^^^^^^^        ---------------------
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:179:44
+    |
+179 |                 node.point = Some(Box::new(point.clone()));
+    |                                   -------- ^^^^^^^^^^^^^ expected `QuadtreePoint`, found `&QuadtreePoint`
+    |                                   |
+    |                                   arguments to this function are incorrect
+    |
+note: `QuadtreePoint` does not implement `Clone`, so `&QuadtreePoint` was cloned instead
+   --> src/quadtree.rs:179:44
+    |
+179 |                 node.point = Some(Box::new(point.clone()));
+    |                                            ^^^^^
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:300:12
+    |
+300 |     pub fn new(x: T) -> Self {
+    |            ^^^
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+    |
+  5 +     #[derive(Clone)]
+  6 |     pub struct QuadtreePoint {
+    |
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:185:48
+    |
+185 |                     node.point = Some(Box::new(point.clone()));
+    |                                       -------- ^^^^^^^^^^^^^ expected `QuadtreePoint`, found `&QuadtreePoint`
+    |                                       |
+    |                                       arguments to this function are incorrect
+    |
+note: `QuadtreePoint` does not implement `Clone`, so `&QuadtreePoint` was cloned instead
+   --> src/quadtree.rs:185:48
+    |
+185 |                     node.point = Some(Box::new(point.clone()));
+    |                                                ^^^^^
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:300:12
+    |
+300 |     pub fn new(x: T) -> Self {
+    |            ^^^
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+    |
+  5 +     #[derive(Clone)]
+  6 |     pub struct QuadtreePoint {
+    |
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+   --> src/quadtree.rs:232:33
+    |
+232 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                 ^^^^^-------^---------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                 |    |       |
+    |                                 |    |       first mutable borrow occurs here
+    |                                 |    first borrow later used by call
+    |                                 second mutable borrow occurs here
+
+error[E0499]: cannot borrow `self.root` as mutable more than once at a time
+   --> src/quadtree.rs:232:46
+    |
+232 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                 ---- ------- ^^^^^^^^^ second mutable borrow occurs here
+    |                                 |    |
+    |                                 |    first borrow later used by call
+    |                                 first mutable borrow occurs here
+    |
+help: try adding a local storing this argument...
+   --> src/quadtree.rs:232:46
+    |
+232 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                              ^^^^^^^^^^^^^^^^^^
+help: ...and then using that local as the argument to this call
+   --> src/quadtree.rs:232:33
+    |
+232 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0308, E0499.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `quadtree` (lib test) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `quadtree` (lib) due to 8 previous errors

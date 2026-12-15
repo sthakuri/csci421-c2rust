@@ -1,0 +1,129 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s1_r3/src/bin/test_001.rs` found to be present in multiple build targets:
+  * `bin` target `test_001`
+  * `integration-test` target `test_001`
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s1_r3/src/bin/test_002.rs` found to be present in multiple build targets:
+  * `bin` target `test_002`
+  * `integration-test` target `test_002`
+warning: `ljmm` (manifest) generated 2 warnings
+   Compiling ljmm v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s1_r3)
+error[E0432]: unresolved import `libc`
+ --> src/ljmm.rs:1:5
+  |
+1 | use libc::{self, off_t};
+  |     ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/ljmm.rs:23:16
+   |
+23 |     dummy_blk: ptr::null_mut(),
+   |                ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+23 -     dummy_blk: ptr::null_mut(),
+23 +     dummy_blk: str::null_mut(),
+   |
+help: consider importing this module
+   |
+ 1 + use std::ptr;
+   |
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/ljmm.rs:25:13
+   |
+25 |     buffer: ptr::null_mut(),
+   |             ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+25 -     buffer: ptr::null_mut(),
+25 +     buffer: str::null_mut(),
+   |
+help: consider importing this module
+   |
+ 1 + use std::ptr;
+   |
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/ljmm.rs:71:13
+   |
+71 |             ptr::null_mut(),
+   |             ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+71 -             ptr::null_mut(),
+71 +             str::null_mut(),
+   |
+help: consider importing this module
+   |
+ 1 + use std::ptr;
+   |
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/ljmm.rs:91:30
+   |
+91 |             LJMM.dummy_blk = ptr::null_mut();
+   |                              ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+91 -             LJMM.dummy_blk = ptr::null_mut();
+91 +             LJMM.dummy_blk = str::null_mut();
+   |
+help: consider importing this module
+   |
+ 1 + use std::ptr;
+   |
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+   --> src/ljmm.rs:263:34
+    |
+263 |             let blk = libc::mmap(ptr::null_mut(), length, prot, flags, fd, offset);
+    |                                  ^^^ use of unresolved module or unlinked crate `ptr`
+    |
+    = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+263 -             let blk = libc::mmap(ptr::null_mut(), length, prot, flags, fd, offset);
+263 +             let blk = libc::mmap(str::null_mut(), length, prot, flags, fd, offset);
+    |
+help: consider importing this module
+    |
+  1 + use std::ptr;
+    |
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+   --> src/ljmm.rs:274:20
+    |
+274 |         libc::mmap(ptr::null_mut(), length, prot, flags, fd, offset)
+    |                    ^^^ use of unresolved module or unlinked crate `ptr`
+    |
+    = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+274 -         libc::mmap(ptr::null_mut(), length, prot, flags, fd, offset)
+274 +         libc::mmap(str::null_mut(), length, prot, flags, fd, offset)
+    |
+help: consider importing this module
+    |
+  1 + use std::ptr;
+    |
+
+error[E0599]: no associated function or constant named `from_bytes_with_nul_unchecked` found for struct `OsStr` in the current scope
+   --> src/ljmm.rs:105:31
+    |
+105 |         let map_file = OsStr::from_bytes_with_nul_unchecked(LJMM.map_file);
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ associated function or constant not found in `OsStr`
+
+Some errors have detailed explanations: E0432, E0433, E0599.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `ljmm` (lib test) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ljmm` (lib) due to 8 previous errors

@@ -1,0 +1,180 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hydra_s1_c2)
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:149:9
+    |
+149 |     use termion::input::TermRead;
+    |         ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:150:9
+    |
+150 |     use termion::raw::IntoRawMode;
+    |         ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `termion`
+   --> src/hydra.rs:165:9
+    |
+165 |     use termion::terminal_size;
+    |         ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:157:9
+    |
+157 |         termion::event::Key::Char(c) => Some(c),
+    |         ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find value `EXIT_FAILURE` in this scope
+  --> src/hydra.rs:47:28
+   |
+47 |         std::process::exit(EXIT_FAILURE);
+   |                            ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `EXIT_FAILURE` in this scope
+   --> src/hydra.rs:253:28
+    |
+253 |         std::process::exit(EXIT_FAILURE);
+    |                            ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `EXIT_FAILURE` in this scope
+   --> src/hydra.rs:259:28
+    |
+259 |         std::process::exit(EXIT_FAILURE);
+    |                            ^^^^^^^^^^^^ not found in this scope
+
+error[E0599]: no method named `into_raw_mode` found for struct `StdinLock<'a>` in the current scope
+   --> src/hydra.rs:154:35
+    |
+154 |     let mut handle = stdin.lock().into_raw_mode().unwrap();
+    |                                   ^^^^^^^^^^^^^ method not found in `StdinLock<'static>`
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:172:18
+    |
+172 |         writeln!(stderr, "{}{}:{}{}", BLUE, c.name, COLOR_OFF, "\n").unwrap();
+    |         ---------^^^^^^--------------------------------------------- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:172:18
+    |
+172 |         writeln!(stderr, "{}{}:{}{}", BLUE, c.name, COLOR_OFF, "\n").unwrap();
+    |                  ^^^^^^
+help: use parentheses to call this function
+    |
+172 |         writeln!(stderr(), "{}{}:{}{}", BLUE, c.name, COLOR_OFF, "\n").unwrap();
+    |                        ++
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:196:20
+    |
+196 | ...   write!(stderr, "{}{}{} {}➔{} {}+{:<width$}{}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, BLUE, cmd.name, COLOR_OFF, width = max_line_width).un...
+    |       -------^^^^^^----------------------------------------------------------------------------------------------------------------------------------- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:196:20
+    |
+196 | ...   write!(stderr, "{}{}{} {}➔{} {}+{:<width$}{}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, BLUE, cmd.name, COLOR_OFF, widt...
+    |              ^^^^^^
+help: use parentheses to call this function
+    |
+196 |             write!(stderr(), "{}{}{} {}➔{} {}+{:<width$}{}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, BLUE, cmd.name, COLOR_OFF, width = max_line_width).unwrap();
+    |                          ++
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:198:20
+    |
+198 | ...   write!(stderr, "{}{}{} {}➔{}  {:<width$}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, cmd.name, width = max_line_width).un...
+    |       -------^^^^^^-------------------------------------------------------------------------------------------------------------- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:198:20
+    |
+198 | ...   write!(stderr, "{}{}{} {}➔{}  {:<width$}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, cmd.name, width = max_line_width).u...
+    |              ^^^^^^
+help: use parentheses to call this function
+    |
+198 |             write!(stderr(), "{}{}{} {}➔{}  {:<width$}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, cmd.name, width = max_line_width).unwrap();
+    |                          ++
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:202:22
+    |
+202 |             writeln!(stderr, "").unwrap();
+    |             ---------^^^^^^----- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:202:22
+    |
+202 |             writeln!(stderr, "").unwrap();
+    |                      ^^^^^^
+help: use parentheses to call this function
+    |
+202 |             writeln!(stderr(), "").unwrap();
+    |                            ++
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:209:14
+    |
+209 |     writeln!(stderr, "").unwrap();
+    |     ---------^^^^^^----- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:209:14
+    |
+209 |     writeln!(stderr, "").unwrap();
+    |              ^^^^^^
+help: use parentheses to call this function
+    |
+209 |     writeln!(stderr(), "").unwrap();
+    |                    ++
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:219:16
+    |
+219 |         write!(stderr, "\x1b[A\r\x1b[2K").unwrap();
+    |         -------^^^^^^-------------------- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:219:16
+    |
+219 |         write!(stderr, "\x1b[A\r\x1b[2K").unwrap();
+    |                ^^^^^^
+help: use parentheses to call this function
+    |
+219 |         write!(stderr(), "\x1b[A\r\x1b[2K").unwrap();
+    |                      ++
+
+error[E0594]: cannot assign to `new_child.next`, as `new_child` is not declared as mutable
+   --> src/hydra.rs:119:9
+    |
+119 |         new_child.next = current.next.take();
+    |         ^^^^^^^^^^^^^^ cannot assign
+    |
+help: consider changing this to be mutable
+    |
+118 |         let mut new_child = Box::new(child);
+    |             +++
+
+error[E0594]: cannot assign to `new_child.next`, as `new_child` is not declared as mutable
+   --> src/hydra.rs:133:5
+    |
+133 |     new_child.next = current.next.take();
+    |     ^^^^^^^^^^^^^^ cannot assign
+    |
+help: consider changing this to be mutable
+    |
+132 |     let mut new_child = Box::new(child);
+    |         +++
+
+Some errors have detailed explanations: E0425, E0432, E0433, E0594, E0599.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `hydra` (lib) due to 16 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 16 previous errors

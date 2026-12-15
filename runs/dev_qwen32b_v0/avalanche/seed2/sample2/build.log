@@ -1,0 +1,26 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen32b_v0/proj/avalanche_s2_c2/src/bin/matrix_test.rs` found to be present in multiple build targets:
+  * `bin` target `matrix_test`
+  * `integration-test` target `matrix_test`
+warning: `avalanche` (manifest) generated 1 warning
+   Compiling avalanche v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/avalanche_s2_c2)
+error[E0061]: this method takes 2 arguments but 3 arguments were supplied
+   --> src/avalanche.rs:90:43
+    |
+ 90 | ...   write!(fout, "{}", format.replace("{}{}", "", &self.matrix_get(r, c).to_string())).expect("Failed to write to output stream");
+    |                                 ^^^^^^^             ---------------------------------- unexpected argument #3 of type `&String`
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/str.rs:311:12
+    |
+311 |     pub fn replace<P: Pattern>(&self, from: P, to: &str) -> String {
+    |            ^^^^^^^
+help: remove the extra argument
+    |
+ 90 -                 write!(fout, "{}", format.replace("{}{}", "", &self.matrix_get(r, c).to_string())).expect("Failed to write to output stream");
+ 90 +                 write!(fout, "{}", format.replace("{}{}", "")).expect("Failed to write to output stream");
+    |
+
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `avalanche` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `avalanche` (lib test) due to 1 previous error

@@ -1,0 +1,401 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hamta_s0_c2)
+error[E0425]: cannot find value `old_key` in this scope
+  --> src/hamta.rs:51:58
+   |
+51 |                 (false, oldValue.map(|old| KeyValue::new(old_key.clone(), old)))
+   |                                                          ^^^^^^^ not found in this scope
+
+error[E0116]: cannot define inherent `impl` for a type outside of the crate where the type is defined
+   --> src/hamta.rs:199:1
+    |
+199 | impl<T, U> Option<HamtNode<T, U>> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ impl for type defined outside of crate
+    |
+    = help: consider defining a trait and implementing it for the type or using a newtype wrapper like `struct MyType(ExternalType);` and implement it
+    = note: for more details about the orphan rules, see <https://doc.rust-lang.org/reference/items/implementations.html?highlight=orphan#orphan-rules>
+
+error[E0599]: no method named `take` found for type parameter `U` in the current scope
+  --> src/hamta.rs:49:41
+   |
+29 | impl<T, U> HamtNode<T, U> {
+   |         - method `take` not found for this type parameter
+...
+49 |                 let oldValue = kv.value.take();
+   |                                         ^^^^ method cannot be called on `U` due to unsatisfied trait bounds
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+   |
+29 | impl<T, U: Iterator> HamtNode<T, U> {
+   |          ++++++++++
+29 | impl<T, U: std::io::Read> HamtNode<T, U> {
+   |          +++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/hamta.rs:50:28
+   |
+29 | impl<T, U> HamtNode<T, U> {
+   |         - expected this type parameter
+...
+50 |                 kv.value = Some(value);
+   |                 --------   ^^^^^^^^^^^ expected type parameter `U`, found `Option<U>`
+   |                 |
+   |                 expected due to the type of this binding
+   |
+   = note: expected type parameter `U`
+                        found enum `Option<U>`
+
+error[E0599]: `&mut KeyValue<T, U>` is not an iterator
+  --> src/hamta.rs:65:76
+   |
+13 | pub struct KeyValue<T, U> {
+   | ------------------------- doesn't satisfy `KeyValue<T, U>: Iterator`
+...
+65 |             HamtNode::Leaf(Some(kv)) if equals_fn(&kv.key, key) => Some(kv.take().unwrap()),
+   |                                                                            ^^^^ `&mut KeyValue<T, U>` is not an iterator
+   |
+   = note: the following trait bounds were not satisfied:
+           `KeyValue<T, U>: Iterator`
+           which is required by `&mut KeyValue<T, U>: Iterator`
+           `&mut KeyValue<T, U>: Iterator`
+           which is required by `&mut &mut KeyValue<T, U>: Iterator`
+note: the trait `Iterator` must be implemented
+  --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+   |
+42 | pub const trait Iterator {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following traits define an item `take`, perhaps you need to implement one of them:
+           candidate #1: `std::io::Read`
+   = note: the trait `Iterator` defines an item `take`, but is explicitly unimplemented
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:117:37
+    |
+117 |         let symbol = hash >> (lvl * CHUNK_SIZE);
+    |                                     ^^^^^^^^^^ expected `i32`, found `usize`
+
+error[E0277]: cannot multiply `i32` by `usize`
+   --> src/hamta.rs:117:35
+    |
+117 |         let symbol = hash >> (lvl * CHUNK_SIZE);
+    |                                   ^ no implementation for `i32 * usize`
+    |
+    = help: the trait `Mul<usize>` is not implemented for `i32`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Mul<i32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Mul<&i32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:136:37
+    |
+136 |         let symbol = hash >> (lvl * CHUNK_SIZE);
+    |                                     ^^^^^^^^^^ expected `i32`, found `usize`
+
+error[E0277]: cannot multiply `i32` by `usize`
+   --> src/hamta.rs:136:35
+    |
+136 |         let symbol = hash >> (lvl * CHUNK_SIZE);
+    |                                   ^ no implementation for `i32 * usize`
+    |
+    = help: the trait `Mul<usize>` is not implemented for `i32`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Mul<i32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Mul<&i32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: the method `clone` exists for struct `Vec<HamtNode<T, U>>`, but its trait bounds were not satisfied
+   --> src/hamta.rs:144:50
+    |
+ 24 |   pub enum HamtNode<T, U> {
+    |   ----------------------- doesn't satisfy `HamtNode<T, U>: Clone`
+...
+144 |               let mut new_children = self.children.clone();
+    |                                                    ^^^^^ method cannot be called on `Vec<HamtNode<T, U>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<HamtNode<T, U>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `HamtNode<T, U>: Clone`
+            which is required by `Vec<HamtNode<T, U>>: Clone`
+help: consider annotating `HamtNode<T, U>` with `#[derive(Clone)]`
+    |
+ 24 + #[derive(Clone)]
+ 25 | pub enum HamtNode<T, U> {
+    |
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:153:37
+    |
+153 |         let symbol = hash >> (lvl * CHUNK_SIZE);
+    |                                     ^^^^^^^^^^ expected `i32`, found `usize`
+
+error[E0277]: cannot multiply `i32` by `usize`
+   --> src/hamta.rs:153:35
+    |
+153 |         let symbol = hash >> (lvl * CHUNK_SIZE);
+    |                                   ^ no implementation for `i32 * usize`
+    |
+    = help: the trait `Mul<usize>` is not implemented for `i32`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Mul<i32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Mul<&i32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: `&mut HamtNode<T, U>` is not an iterator
+   --> src/hamta.rs:191:41
+    |
+ 24 | pub enum HamtNode<T, U> {
+    | ----------------------- doesn't satisfy `HamtNode<T, U>: Iterator`
+...
+191 |                 new_children.push(child.take().unwrap());
+    |                                         ^^^^ `&mut HamtNode<T, U>` is not an iterator
+    |
+    = note: the following trait bounds were not satisfied:
+            `HamtNode<T, U>: Iterator`
+            which is required by `&mut HamtNode<T, U>: Iterator`
+            `&mut HamtNode<T, U>: Iterator`
+            which is required by `&mut &mut HamtNode<T, U>: Iterator`
+note: the trait `Iterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `take`, perhaps you need to implement one of them:
+            candidate #1: `std::io::Read`
+    = note: the trait `Iterator` defines an item `take`, but is explicitly unimplemented
+
+error[E0308]: arguments to this method are incorrect
+   --> src/hamta.rs:238:64
+    |
+222 | impl<T, U> Hamt<T, U> {
+    |      -  - expected this type parameter
+    |      |
+    |      expected this type parameter
+...
+238 |         let (inserted, conflict) = self.root.as_mut().unwrap().hamt_node_insert(
+    |                                                                ^^^^^^^^^^^^^^^^
+    |
+note: expected type parameter `T`, found `&T`
+   --> src/hamta.rs:241:13
+    |
+241 |             key.clone(),
+    |             ^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `T` does not implement `Clone`, so `&T` was cloned instead
+   --> src/hamta.rs:241:13
+    |
+241 |             key.clone(),
+    |             ^^^
+help: the return type of this call is `&T` due to the type of the argument passed
+   --> src/hamta.rs:238:36
+    |
+238 |           let (inserted, conflict) = self.root.as_mut().unwrap().hamt_node_insert(
+    |  ____________________________________^
+239 | |             hash,
+240 | |             0,
+241 | |             key.clone(),
+    | |             ----------- this argument influences the return type of `hamt_node_insert`
+...   |
+244 | |             &self.equals_fn,
+245 | |         );
+    | |_________^
+note: expected type parameter `U`, found `&U`
+   --> src/hamta.rs:242:13
+    |
+242 |             value.clone(),
+    |             ^^^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `U` does not implement `Clone`, so `&U` was cloned instead
+   --> src/hamta.rs:242:13
+    |
+242 |             value.clone(),
+    |             ^^^^^
+help: the return type of this call is `&U` due to the type of the argument passed
+   --> src/hamta.rs:238:36
+    |
+238 |           let (inserted, conflict) = self.root.as_mut().unwrap().hamt_node_insert(
+    |  ____________________________________^
+239 | |             hash,
+240 | |             0,
+241 | |             key.clone(),
+242 | |             value.clone(),
+    | |             ------------- this argument influences the return type of `hamt_node_insert`
+243 | |             &self.hash_fn,
+244 | |             &self.equals_fn,
+245 | |         );
+    | |_________^
+note: method defined here
+   --> src/hamta.rs:38:12
+    |
+ 38 |     pub fn hamt_node_insert(
+    |            ^^^^^^^^^^^^^^^^
+...
+ 42 |         key: T,
+    |         ------
+ 43 |         value: U,
+    |         --------
+
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+   --> src/hamta.rs:247:51
+    |
+222 | impl<T, U> Hamt<T, U> {
+    |      - method `clone` not found for this type parameter
+...
+247 |             *conflict_kv = KeyValue::new(conf.key.clone(), conf.value.clone());
+    |                                                   ^^^^^ method not found in `T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+222 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+   --> src/hamta.rs:247:71
+    |
+222 | impl<T, U> Hamt<T, U> {
+    |         - method `clone` not found for this type parameter
+...
+247 |             *conflict_kv = KeyValue::new(conf.key.clone(), conf.value.clone());
+    |                                                                       ^^^^^ method not found in `U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+222 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0597]: `root_kv.key` does not live long enough
+   --> src/hamta.rs:264:34
+    |
+260 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<&T, &U>) -> bool {
+    |                                                                      - let's call the lifetime of this reference `'1`
+...
+263 |             if let Some(root_kv) = self.root.as_mut().unwrap().hamt_node_remove(hash, 0, key, &self.equals_fn) {
+    |                         ------- binding `root_kv` declared here
+264 |                 removed_kv.key = &root_kv.key;
+    |                 -----------------^^^^^^^^^^^^
+    |                 |                |
+    |                 |                borrowed value does not live long enough
+    |                 assignment requires that `root_kv.key` is borrowed for `'1`
+...
+269 |             }
+    |             - `root_kv.key` dropped here while still borrowed
+
+error[E0597]: `root_kv.value` does not live long enough
+   --> src/hamta.rs:265:36
+    |
+260 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<&T, &U>) -> bool {
+    |                                                                          - let's call the lifetime of this reference `'2`
+...
+263 |             if let Some(root_kv) = self.root.as_mut().unwrap().hamt_node_remove(hash, 0, key, &self.equals_fn) {
+    |                         ------- binding `root_kv` declared here
+264 |                 removed_kv.key = &root_kv.key;
+265 |                 removed_kv.value = &root_kv.value;
+    |                 -------------------^^^^^^^^^^^^^^
+    |                 |                  |
+    |                 |                  borrowed value does not live long enough
+    |                 assignment requires that `root_kv.value` is borrowed for `'2`
+...
+277 |     }
+    |     - `root_kv.value` dropped here while still borrowed
+
+error[E0597]: `remove_kv.key` does not live long enough
+   --> src/hamta.rs:271:30
+    |
+260 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<&T, &U>) -> bool {
+    |                                                                      - let's call the lifetime of this reference `'1`
+...
+270 |         } else if let Some(remove_kv) = self.root.as_mut().unwrap().hamt_node_remove(hash, 0, key, &self.equals_fn) {
+    |                            --------- binding `remove_kv` declared here
+271 |             removed_kv.key = &remove_kv.key;
+    |             -----------------^^^^^^^^^^^^^^
+    |             |                |
+    |             |                borrowed value does not live long enough
+    |             assignment requires that `remove_kv.key` is borrowed for `'1`
+...
+275 |         }
+    |         - `remove_kv.key` dropped here while still borrowed
+
+error[E0597]: `remove_kv.value` does not live long enough
+   --> src/hamta.rs:272:32
+    |
+260 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<&T, &U>) -> bool {
+    |                                                                          - let's call the lifetime of this reference `'2`
+...
+270 |         } else if let Some(remove_kv) = self.root.as_mut().unwrap().hamt_node_remove(hash, 0, key, &self.equals_fn) {
+    |                            --------- binding `remove_kv` declared here
+271 |             removed_kv.key = &remove_kv.key;
+272 |             removed_kv.value = &remove_kv.value;
+    |             -------------------^^^^^^^^^^^^^^^^
+    |             |                  |
+    |             |                  borrowed value does not live long enough
+    |             assignment requires that `remove_kv.value` is borrowed for `'2`
+...
+277 |     }
+    |     - `remove_kv.value` dropped here while still borrowed
+
+Some errors have detailed explanations: E0116, E0277, E0308, E0425, E0597, E0599.
+For more information about an error, try `rustc --explain E0116`.
+error: could not compile `hamta` (lib test) due to 20 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib) due to 20 previous errors

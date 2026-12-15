@@ -1,0 +1,182 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0433]: cannot find module or crate `stack` in this scope
+  --> src/slothvm.rs:43:21
+   |
+43 |     let mut stack = stack::Stack::new();
+   |                     ^^^^^ use of unresolved module or unlinked crate `stack`
+   |
+help: to make use of source file src/stack.rs, use `mod stack` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod stack;
+   |
+help: consider importing this struct
+   |
+ 1 + use crate::stack::Stack;
+   |
+help: if you import `Stack`, refer to it directly
+   |
+43 -     let mut stack = stack::Stack::new();
+43 +     let mut stack = Stack::new();
+   |
+
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:113:25
+    |
+113 |                         io::stdout().flush().unwrap();
+    |                         ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+113 -                         io::stdout().flush().unwrap();
+113 +                         i8::stdout().flush().unwrap();
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:114:37
+    |
+114 |                         let input = io::stdin().bytes().next().unwrap().unwrap() as i32;
+    |                                     ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+114 -                         let input = io::stdin().bytes().next().unwrap().unwrap() as i32;
+114 +                         let input = i8::stdin().bytes().next().unwrap().unwrap() as i32;
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:119:25
+    |
+119 |                         io::stdout().flush().unwrap();
+    |                         ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+119 -                         io::stdout().flush().unwrap();
+119 +                         i8::stdout().flush().unwrap();
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:120:37
+    |
+120 |                         let input = io::stdin().bytes().next().unwrap().unwrap() as i32;
+    |                                     ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+120 -                         let input = io::stdin().bytes().next().unwrap().unwrap() as i32;
+120 +                         let input = i8::stdin().bytes().next().unwrap().unwrap() as i32;
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+ --> src/parser.rs:4:40
+  |
+4 | pub fn parse(filename: &str) -> Option<slothvm::SlothProgram> {
+  |                                        ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+  |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+ --> src/lib.rs:1:1
+  |
+1 + mod slothvm;
+  |
+help: consider importing this module
+  |
+1 + use crate::slothvm;
+  |
+
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+  --> src/parser.rs:46:10
+   |
+46 |     Some(slothvm::SlothProgram {
+   |          ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+   |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod slothvm;
+   |
+help: consider importing this module
+   |
+ 1 + use crate::slothvm;
+   |
+
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+  --> src/parser.rs:52:38
+   |
+52 | pub fn free_program(_program: Option<slothvm::SlothProgram>) {}
+   |                                      ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+   |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod slothvm;
+   |
+help: consider importing this module
+   |
+ 1 + use crate::slothvm;
+   |
+
+
+error[E0599]: the method `clone` exists for enum `Option<Box<ListNode>>`, but its trait bounds were not satisfied
+   --> src/stack.rs:35:36
+    |
+ 35 |               self.bottom = self.top.clone();
+    |                                      ^^^^^ method cannot be called on `Option<Box<ListNode>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<ListNode>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<ListNode>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<ListNode>: Clone`
+            which is required by `Option<Box<ListNode>>: Clone`
+
+
+error[E0308]: mismatched types
+  --> src/slothvm.rs:49:13
+   |
+48 |         match code[program.pc] {
+   |               ---------------- this expression has type `u8`
+49 |             Opcodes::Exit => {
+   |             ^^^^^^^^^^^^^ expected `u8`, found `Opco
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

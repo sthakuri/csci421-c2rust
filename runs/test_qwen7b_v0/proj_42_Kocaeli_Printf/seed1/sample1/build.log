@@ -1,0 +1,209 @@
+   Compiling proj_42_Kocaeli_Printf v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/proj_42_Kocaeli_Printf_s1_c1)
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:35:26
+   |
+35 |         'c' => writechar(args[0].downcast_ref::<char>().unwrap(), len),
+   |                --------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `char`, found `&char`
+   |                |
+   |                arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/ft_printf.rs:46:4
+   |
+46 | fn writechar(c: char, len: &mut i32) -> i32 {
+   |    ^^^^^^^^^ -------
+help: consider dereferencing the borrow
+   |
+35 |         'c' => writechar(*args[0].downcast_ref::<char>().unwrap(), len),
+   |                          +
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:37:31
+   |
+37 |         'd' | 'i' => writeint(args[0].downcast_ref::<i32>().unwrap(), len),
+   |                      -------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `i32`, found `&i32`
+   |                      |
+   |                      arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/ft_printf.rs:79:4
+   |
+79 | fn writeint(n: i32, len: &mut i32) -> i32 {
+   |    ^^^^^^^^ ------
+help: consider dereferencing the borrow
+   |
+37 |         'd' | 'i' => writeint(*args[0].downcast_ref::<i32>().unwrap(), len),
+   |                               +
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:38:26
+   |
+38 |         'u' => writeuint(args[0].downcast_ref::<u64>().unwrap(), len),
+   |                --------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `&u64`
+   |                |
+   |                arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/ft_printf.rs:11:4
+   |
+11 | fn writeuint(n: u64, len: &mut i32) -> i32 {
+   |    ^^^^^^^^^ ------
+help: consider dereferencing the borrow
+   |
+38 |         'u' => writeuint(*args[0].downcast_ref::<u64>().unwrap(), len),
+   |                          +
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:39:27
+   |
+39 |         'p' => writepoint(args[0].downcast_ref::<*const c_void>().unwrap(), len),
+   |                ---------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const c_void`, found `&*const c_void`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `_`
+                found reference `&_`
+note: function defined here
+  --> src/ft_printf.rs:52:4
+   |
+52 | fn writepoint(n: *const c_void, len: &mut i32) -> i32 {
+   |    ^^^^^^^^^^ ----------------
+help: consider using clone here
+   |
+39 |         'p' => writepoint(args[0].downcast_ref::<*const c_void>().unwrap().clone(), len),
+   |                                                                           ++++++++
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:40:31
+    |
+ 40 |         'x' | 'X' => writehex(args[0].downcast_ref::<u64>().unwrap(), c, len),
+    |                      -------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `&u64`
+    |                      |
+    |                      arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/ft_printf.rs:120:4
+    |
+120 | fn writehex(n: u64, c: char, len: &mut i32) -> i32 {
+    |    ^^^^^^^^ ------
+help: consider dereferencing the borrow
+    |
+ 40 |         'x' | 'X' => writehex(*args[0].downcast_ref::<u64>().unwrap(), c, len),
+    |                               +
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/ft_printf.rs:66:26
+    |
+ 66 |         arr[i] = HEXALOW[(nb % 16) as usize].as_bytes()[0];
+    |                          ^^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0604]: only `u8` can be cast as `char`, not `{integer}`
+  --> src/ft_printf.rs:72:22
+   |
+72 |         if writechar(digit as char, len) == -1 {
+   |                      ^^^^^^^^^^^^^ invalid cast
+   |
+help: consider using `char::from_u32` instead (via a `u32`)
+  --> src/ft_printf.rs:72:22
+   |
+72 |         if writechar(digit as char, len) == -1 {
+   |                      ^^^^^^^^^^^^^
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/ft_printf.rs:95:26
+    |
+ 95 |         arr[i] = DECIMAL[(num % 10) as usize].as_bytes()[0];
+    |                          ^^^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0604]: only `u8` can be cast as `char`, not `{integer}`
+   --> src/ft_printf.rs:101:22
+    |
+101 |         if writechar(digit as char, len) == -1 {
+    |                      ^^^^^^^^^^^^^ invalid cast
+    |
+help: consider using `char::from_u32` instead (via a `u32`)
+   --> src/ft_printf.rs:101:22
+    |
+101 |         if writechar(digit as char, len) == -1 {
+    |                      ^^^^^^^^^^^^^
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/ft_printf.rs:128:44
+    |
+128 |             arr[i] = if c == 'x' { HEXALOW[(n % 16) as usize].as_bytes()[0] } else { HEXAUP[(n % 16) as usize].as_bytes()[0] };
+    |                                            ^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/ft_printf.rs:128:93
+    |
+128 |             arr[i] = if c == 'x' { HEXALOW[(n % 16) as usize].as_bytes()[0] } else { HEXAUP[(n % 16) as usize].as_bytes()[0] };
+    |                                                                                             ^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0384]: cannot assign to immutable argument `n`
+  --> src/ft_printf.rs:21:13
+   |
+21 |             n /= 10;
+   |             ^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+11 | fn writeuint(mut n: u64, len: &mut i32) -> i32 {
+   |              +++
+
+Some errors have detailed explanations: E0277, E0308, E0384, E0604.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `proj_42_Kocaeli_Printf` (lib) due to 12 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `proj_42_Kocaeli_Printf` (lib test) due to 12 previous errors

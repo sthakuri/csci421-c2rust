@@ -1,0 +1,418 @@
+SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `Vec<u8>` to implement `Index<u64>`
+
+error[E0277]: the type `[u8]` cannot be indexed by `u64`
+   --> src/rhbloom.rs:74:34
+    |
+ 74 |             } else if (self.bits[byte_index] & (1 << bit_index)) == 0 {
+    |                                  ^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u64`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `Vec<u8>` to implement `Index<u64>`
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:165:27
+    |
+165 |         let mut i = key & (self.nbuckets - 1);
+    |                           ^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+
+error[E0277]: no implementation for `u64 & usize`
+   --> src/rhbloom.rs:165:25
+    |
+165 |         let mut i = key & (self.nbuckets - 1);
+    |                         ^ no implementation for `u64 & usize`
+    |
+    = help: the trait `BitAnd<usize>` is not implemented for `u64`
+help: the following other types implement trait `BitAnd<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `BitAnd<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `BitAnd<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `BitAnd`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:174:9
+    |
+174 |         const impl BitAnd for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `BitAnd`
+...
+187 | bitand_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitand_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: no method named `dib` found for mutable reference `&mut RHBloom` in the current scope
+   --> src/rhbloom.rs:167:20
+    |
+167 |         while self.dib(self.buckets[i]) != 0 {
+    |                    ^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `RHBloom`
+   --> src/rhbloom.rs:216:5
+    |
+216 |     fn dib(bucket: u64) -> u64 {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+167 -         while self.dib(self.buckets[i]) != 0 {
+167 +         while RHBloom::dib(self.buckets[i]) != 0 {
+    |
+
+error[E0277]: the type `[u64]` cannot be indexed by `u64`
+   --> src/rhbloom.rs:167:37
+    |
+167 |         while self.dib(self.buckets[i]) != 0 {
+    |                                     ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u64]>` is not implemented for `u64`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `Vec<u64>` to implement `Index<u64>`
+
+error[E0599]: no method named `key` found for mutable reference `&mut RHBloom` in the current scope
+   --> src/rhbloom.rs:168:21
+    |
+168 |             if self.key(self.buckets[i]) == key {
+    |                     ^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `RHBloom`
+   --> src/rhbloom.rs:212:5
+    |
+212 |     fn key(bucket: u64) -> u64 {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+168 -             if self.key(self.buckets[i]) == key {
+168 +             if RHBloom::key(self.buckets[i]) == key {
+    |
+help: there is a method `addkey` with a similar name
+    |
+168 |             if self.addkey(self.buckets[i]) == key {
+    |                     +++
+
+error[E0277]: the type `[u64]` cannot be indexed by `u64`
+   --> src/rhbloom.rs:168:38
+    |
+168 |             if self.key(self.buckets[i]) == key {
+    |                                      ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u64]>` is not implemented for `u64`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `Vec<u64>` to implement `Index<u64>`
+
+error[E0599]: no method named `dib` found for mutable reference `&mut RHBloom` in the current scope
+   --> src/rhbloom.rs:171:21
+    |
+171 |             if self.dib(self.buckets[i]) < dib {
+    |                     ^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `RHBloom`
+   --> src/rhbloom.rs:216:5
+    |
+216 |     fn dib(bucket: u64) -> u64 {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+171 -             if self.dib(self.buckets[i]) < dib {
+171 +             if RHBloom::dib(self.buckets[i]) < dib {
+    |
+
+error[E0277]: the type `[u64]` cannot be indexed by `u64`
+   --> src/rhbloom.rs:171:38
+    |
+171 |             if self.dib(self.buckets[i]) < dib {
+    |                                      ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u64]>` is not implemented for `u64`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `Vec<u64>` to implement `Index<u64>`
+
+error[E0277]: the type `[u64]` cannot be indexed by `u64`
+   --> src/rhbloom.rs:172:40
+    |
+172 |                 let tmp = self.buckets[i];
+    |                                        ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u64]>` is not implemented for `u64`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `Vec<u64>` to implement `Index<u64>`
+
+error[E0277]: the type `[u64]` cannot be indexed by `u64`
+   --> src/rhbloom.rs:173:30
+    |
+173 |                 self.buckets[i] = Self::set_key_dib(key, dib);
+    |                              ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u64]>` is not implemented for `u64`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `Vec<u64>` to implement `Index<u64>`
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:178:31
+    |
+178 |                 i = (i + 1) & (self.nbuckets - 1);
+    |                               ^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+
+error[E0277]: no implementation for `u64 & usize`
+   --> src/rhbloom.rs:178:29
+    |
+178 |                 i = (i + 1) & (self.nbuckets - 1);
+    |                             ^ no implementation for `u64 & usize`
+    |
+    = help: the trait `BitAnd<usize>` is not implemented for `u64`
+help: the following other types implement trait `BitAnd<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `BitAnd<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `BitAnd<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `BitAnd`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:174:9
+    |
+174 |         const impl BitAnd for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `BitAnd`
+...
+187 | bitand_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitand_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the type `[u64]` cannot be indexed by `u64`
+   --> src/rhbloom.rs:182:22
+    |
+182 |         self.buckets[i] = Self::set_key_dib(key, dib);
+    |                      ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u64]>` is not implemented for `u64`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `Vec<u64>` to implement `Index<u64>`
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:198:27
+    |
+198 |         let mut i = key & (self.nbuckets - 1);
+    |                           ^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+
+error[E0277]: no implementation for `u64 & usize`
+   --> src/rhbloom.rs:198:25
+    |
+198 |         let mut i = key & (self.nbuckets - 1);
+    |                         ^ no implementation for `u64 & usize`
+    |
+    = help: the trait `BitAnd<usize>` is not implemented for `u64`
+help: the following other types implement trait `BitAnd<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `BitAnd<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `BitAnd<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `BitAnd`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:174:9
+    |
+174 |         const impl BitAnd for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `BitAnd`
+...
+187 | bitand_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitand_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: no method named `dib` found for reference `&RHBloom` in the current scope
+   --> src/rhbloom.rs:200:20
+    |
+200 |         while self.dib(self.buckets[i]) >= dib {
+    |                    ^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `RHBloom`
+   --> src/rhbloom.rs:216:5
+    |
+216 |     fn dib(bucket: u64) -> u64 {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+200 -         while self.dib(self.buckets[i]) >= dib {
+200 +         while RHBloom::dib(self.buckets[i]) >= dib {
+    |
+
+error[E0277]: the type `[u64]` cannot be indexed by `u64`
+   --> src/rhbloom.rs:200:37
+    |
+200 |         while self.dib(self.buckets[i]) >= dib {
+    |                                     ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u64]>` is not implemented for `u64`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `Vec<u64>` to implement `Index<u64>`
+
+error[E0599]: no method named `key` found for reference `&RHBloom` in the current scope
+   --> src/rhbloom.rs:201:21
+    |
+201 |             if self.key(self.buckets[i]) == key {
+    |                     ^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `RHBloom`
+   --> src/rhbloom.rs:212:5
+    |
+212 |     fn key(bucket: u64) -> u64 {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+201 -             if self.key(self.buckets[i]) == key {
+201 +             if RHBloom::key(self.buckets[i]) == key {
+    |
+help: there is a method `addkey` with a similar name
+    |
+201 |             if self.addkey(self.buckets[i]) == key {
+    |                     +++
+
+error[E0277]: the type `[u64]` cannot be indexed by `u64`
+   --> src/rhbloom.rs:201:38
+    |
+201 |             if self.key(self.buckets[i]) == key {
+    |                                      ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u64]>` is not implemented for `u64`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `Vec<u64>` to implement `Index<u64>`
+
+error[E0308]: mismatched types
+   --> src/rhbloom.rs:205:27
+    |
+205 |             i = (i + 1) & (self.nbuckets - 1);
+    |                           ^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+
+error[E0277]: no implementation for `u64 & usize`
+   --> src/rhbloom.rs:205:25
+    |
+205 |             i = (i + 1) & (self.nbuckets - 1);
+    |                         ^ no implementation for `u64 & usize`
+    |
+    = help: the trait `BitAnd<usize>` is not implemented for `u64`
+help: the following other types implement trait `BitAnd<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `BitAnd<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `BitAnd<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `BitAnd`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:174:9
+    |
+174 |         const impl BitAnd for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `BitAnd`
+...
+187 | bitand_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitand_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `rhbloom` (lib) due to 25 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib test) due to 25 previous errors

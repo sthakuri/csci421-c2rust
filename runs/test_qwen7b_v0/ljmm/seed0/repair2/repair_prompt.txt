@@ -1,0 +1,148 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0433]: cannot find module or crate `libc` in this scope
+ --> src/ljmm.rs:1:5
+  |
+1 | use libc::{c_void, mman::{mmap64, munmap}, shm_open, ftruncate, MAP_ANONYMOUS, MAP_PRIVATE, PROT_NONE, PROT_READ, PROT_WRITE, O_RDWR,...
+  |     ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0432]: unresolved import `libc`
+ --> src/ljmm.rs:1:5
+  |
+1 | use libc::{c_void, mman::{mmap64, munmap}, shm_open, ftruncate, MAP_ANONYMOUS, MAP_PRIVATE, PROT_NONE, PROT_READ, PROT_WRITE, O_RDWR,...
+  |     ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0425]: cannot find value `LJMMLocked` in this scope
+   --> src/ljmm.rs:259:20
+    |
+259 |     let mut ljmm = LJMMLocked.lock().unwrap();
+    |                    ^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `LJMMLocked` in this scope
+   --> src/ljmm.rs:269:5
+    |
+269 |     LJMMLocked.lock().unwrap().os_take_care_1g_2g = turn_on != 0;
+    |     ^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `LJMMLocked` in this scope
+   --> src/ljmm.rs:273:20
+    |
+273 |     let mut ljmm = LJMMLocked.lock().unwrap();
+    |                    ^^^^^^^^^^ not found in this scope
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:49:39
+   |
+49 |         self.addr_lowbound = unsafe { libc::sbrk(0) };
+   |                                       ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:52:35
+   |
+52 |         self.page_size = unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize };
+   |                                   ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:52:49
+   |
+52 |         self.page_size = unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize };
+   |                                                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0599]: no method named `unmap_dummy_block` found for reference `&ljmm_t` in the current scope
+  --> src/ljmm.rs:75:34
+   |
+75 |             if let Err(_) = self.unmap_dummy_block(dummy_blk) {
+   |                                  ^^^^^^^^^^^^^^^^^
+   |
+help: there is a method `unmmap_dummy_block` with a similar name
+   |
+75 |             if let Err(_) = self.unmmap_dummy_block(dummy_blk) {
+   |                                     +
+
+
+error[E0599]: no method named `unmap_buffer` found for reference `&ljmm_t` in the current scope
+  --> src/ljmm.rs:81:34
+   |
+81 |             if let Err(_) = self.unmap_buffer(buffer) {
+   |                                  ^^^^^^^^^^^^
+   |
+help: there is a method `unmmap_buffer` with a similar name
+   |
+81 |             if let Err(_) = self.unmmap_buffer(buffer) {
+   |                                     +
+
+
+error[E0277]: the trait bound `CString: AsRef<Path>` is not satisfied
+    --> src/ljmm.rs:90:60
+     |
+  90 |         let mut file = OpenOptions::new().read(true).open(&self.map_file)?;
+     |                                                      ----  ^^^^^^^^^^^^^ the trait `AsRef<Path>` is not implemented for `CString`
+     |                                                      |
+     |                                                      required by a bound introduced by this call
+     |
+help: the trait `AsRef<Path>` is not implemented for `CString`
+      but trait `AsRef<CStr>` is implemented for it
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/ffi/c_str.rs:1167:1
+     |
+1167 | impl AsRef<CStr> for CString {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = help: for that trait implementation, expected `CStr`, found `Path`
+     = note: required for `&CString` to implement `AsRef<Path>`
+note: required by a bound in `OpenOptions::open`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/fs.rs:2159:20
+     |
+1920 | impl OpenOptions {
+...
+2159 |     pub fn open<P: AsRef<Path>>(&self, path: P) -> io::Result<File> {
+     |                    ^^^^^^^^^^^ required by this bound in `OpenOptions::open`
+
+
+error[E0277]: `?` couldn't convert the error to `String`
+  --> src/ljmm.rs:90:74
+   |
+90 |         let mut file = OpenOptions::new().read(true).open(&self.map_file)?;
+   |                                                      --------------------^ the trait `From<std::io::Error>` is not implemented for `String`
+   |                                                      |
+   |                                                      this can't be annotated with `?` because it has type `Result<_, std::io::Error>`
+   |
+   = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+   = help: `String` implements trait `From<T>`:
+             From<&String>
+             From<&mut str>
+             From<&str>
+             From<Box<str>>
+             From<Cow<'_, str>>
+             From<char>
+
+
+error[E0599]: no method named `read_exact` found for struct `File` in the current scope
+   --> src/ljmm.rs:91:14
+    |
+ 91 |         file.read_exact(&mut self.buffer.as_mut().unwrap()[..self.buffer.as_ref().unwrap().len() - 1])?;
+    |              ^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,131 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/gfc.rs:40:41
+   |
+40 |             speck_exp: vec![0; rounds * SPECK_ROUNDS],
+   |                                         ^^^^^^^^^^^^ expected `u64`, found `usize`
+
+
+error[E0277]: cannot multiply `u64` by `usize`
+   --> src/gfc.rs:40:39
+    |
+ 40 |             speck_exp: vec![0; rounds * SPECK_ROUNDS],
+    |                                       ^ no implementation for `u64 * usize`
+    |
+    = help: the trait `Mul<usize>` is not implemented for `u64`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+    --> src/gfc.rs:40:32
+     |
+  40 |             speck_exp: vec![0; rounds * SPECK_ROUNDS],
+     |                        --------^^^^^^^^^^^^^^^^^^^^^-
+     |                        |       |
+     |                        |       expected `usize`, found `u64`
+     |                        arguments to this function are incorrect
+     |
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:8
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |        ^^^^^^^^^
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+  40 |             speck_exp: vec![0; (rounds * SPECK_ROUNDS).try_into().unwrap()],
+     |                                +                     +++++++++++++++++++++
+
+
+error[E0308]: mismatched types
+  --> src/gfc.rs:51:55
+   |
+51 |             speck_expand(&key, &mut gfc.speck_exp[i * SPECK_ROUNDS..(i + 1) * SPECK_ROUNDS]);
+   |                                                       ^^^^^^^^^^^^ expected `u64`, found `usize`
+
+
+error[E0277]: cannot multiply `u64` by `usize`
+   --> src/gfc.rs:51:53
+    |
+ 51 |             speck_expand(&key, &mut gfc.speck_exp[i * SPECK_ROUNDS..(i + 1) * SPECK_ROUNDS]);
+    |                                                     ^ no implementation for `u64 * usize`
+    |
+    = help: the trait `Mul<usize>` is not implemented for `u64`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+  --> src/gfc.rs:51:79
+   |
+51 |             speck_expand(&key, &mut gfc.speck_exp[i * SPECK_ROUNDS..(i + 1) * SPECK_ROUNDS]);
+   |                                                                               ^^^^^^^^^^^^ expected `u64`, found `usize`
+
+
+error[E0277]: cannot multiply `u64` by `usize`
+   --> src/gfc.rs:51:77
+    |
+ 51 |             speck_expand(&key, &mut gfc.speck_exp[i * SPECK_ROUNDS..(i + 1) * SPECK_ROUNDS]);
+    |                                                                             ^ no implementation for `u64 * usize`
+    |
+    = help: the trait `Mul<usize>` is not implemented for `u64`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this m
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

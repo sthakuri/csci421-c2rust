@@ -1,0 +1,270 @@
+   Compiling NandC v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/NandC_s0_c1)
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:68:98
+   |
+68 |     result |= (add_bit(((a >> 0) & 0b1) == true, ((b >> 0) & 0b1) == true, carry, &mut carry) as u4) << 0;
+   |                                                                                                  ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+68 -     result |= (add_bit(((a >> 0) & 0b1) == true, ((b >> 0) & 0b1) == true, carry, &mut carry) as u4) << 0;
+68 +     result |= (add_bit(((a >> 0) & 0b1) == true, ((b >> 0) & 0b1) == true, carry, &mut carry) as U4) << 0;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:69:98
+   |
+69 |     result |= (add_bit(((a >> 1) & 0b1) == true, ((b >> 1) & 0b1) == true, carry, &mut carry) as u4) << 1;
+   |                                                                                                  ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+69 -     result |= (add_bit(((a >> 1) & 0b1) == true, ((b >> 1) & 0b1) == true, carry, &mut carry) as u4) << 1;
+69 +     result |= (add_bit(((a >> 1) & 0b1) == true, ((b >> 1) & 0b1) == true, carry, &mut carry) as U4) << 1;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:70:98
+   |
+70 |     result |= (add_bit(((a >> 2) & 0b1) == true, ((b >> 2) & 0b1) == true, carry, &mut carry) as u4) << 2;
+   |                                                                                                  ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+70 -     result |= (add_bit(((a >> 2) & 0b1) == true, ((b >> 2) & 0b1) == true, carry, &mut carry) as u4) << 2;
+70 +     result |= (add_bit(((a >> 2) & 0b1) == true, ((b >> 2) & 0b1) == true, carry, &mut carry) as U4) << 2;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:71:98
+   |
+71 |     result |= (add_bit(((a >> 3) & 0b1) == true, ((b >> 3) & 0b1) == true, carry, &mut carry) as u4) << 3;
+   |                                                                                                  ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+71 -     result |= (add_bit(((a >> 3) & 0b1) == true, ((b >> 3) & 0b1) == true, carry, &mut carry) as u4) << 3;
+71 +     result |= (add_bit(((a >> 3) & 0b1) == true, ((b >> 3) & 0b1) == true, carry, &mut carry) as U4) << 3;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:78:98
+   |
+78 |     result |= (sub_bit(((a >> 0) & 0b1) == true, ((b >> 0) & 0b1) == true, carry, &mut carry) as u4) << 0;
+   |                                                                                                  ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+78 -     result |= (sub_bit(((a >> 0) & 0b1) == true, ((b >> 0) & 0b1) == true, carry, &mut carry) as u4) << 0;
+78 +     result |= (sub_bit(((a >> 0) & 0b1) == true, ((b >> 0) & 0b1) == true, carry, &mut carry) as U4) << 0;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:79:98
+   |
+79 |     result |= (sub_bit(((a >> 1) & 0b1) == true, ((b >> 1) & 0b1) == true, carry, &mut carry) as u4) << 1;
+   |                                                                                                  ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+79 -     result |= (sub_bit(((a >> 1) & 0b1) == true, ((b >> 1) & 0b1) == true, carry, &mut carry) as u4) << 1;
+79 +     result |= (sub_bit(((a >> 1) & 0b1) == true, ((b >> 1) & 0b1) == true, carry, &mut carry) as U4) << 1;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:80:98
+   |
+80 |     result |= (sub_bit(((a >> 2) & 0b1) == true, ((b >> 2) & 0b1) == true, carry, &mut carry) as u4) << 2;
+   |                                                                                                  ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+80 -     result |= (sub_bit(((a >> 2) & 0b1) == true, ((b >> 2) & 0b1) == true, carry, &mut carry) as u4) << 2;
+80 +     result |= (sub_bit(((a >> 2) & 0b1) == true, ((b >> 2) & 0b1) == true, carry, &mut carry) as U4) << 2;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:81:98
+   |
+81 |     result |= (sub_bit(((a >> 3) & 0b1) == true, ((b >> 3) & 0b1) == true, carry, &mut carry) as u4) << 3;
+   |                                                                                                  ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+81 -     result |= (sub_bit(((a >> 3) & 0b1) == true, ((b >> 3) & 0b1) == true, carry, &mut carry) as u4) << 3;
+81 +     result |= (sub_bit(((a >> 3) & 0b1) == true, ((b >> 3) & 0b1) == true, carry, &mut carry) as U4) << 3;
+   |
+
+error[E0308]: mismatched types
+  --> src/nand.rs:68:44
+   |
+68 |     result |= (add_bit(((a >> 0) & 0b1) == true, ((b >> 0) & 0b1) == true, carry, &mut carry) as u4) << 0;
+   |                        ----------------    ^^^^ expected `u8`, found `bool`
+   |                        |
+   |                        expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:68:70
+   |
+68 |     result |= (add_bit(((a >> 0) & 0b1) == true, ((b >> 0) & 0b1) == true, carry, &mut carry) as u4) << 0;
+   |                                                  ----------------    ^^^^ expected `u8`, found `bool`
+   |                                                  |
+   |                                                  expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:69:44
+   |
+69 |     result |= (add_bit(((a >> 1) & 0b1) == true, ((b >> 1) & 0b1) == true, carry, &mut carry) as u4) << 1;
+   |                        ----------------    ^^^^ expected `u8`, found `bool`
+   |                        |
+   |                        expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:69:70
+   |
+69 |     result |= (add_bit(((a >> 1) & 0b1) == true, ((b >> 1) & 0b1) == true, carry, &mut carry) as u4) << 1;
+   |                                                  ----------------    ^^^^ expected `u8`, found `bool`
+   |                                                  |
+   |                                                  expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:70:44
+   |
+70 |     result |= (add_bit(((a >> 2) & 0b1) == true, ((b >> 2) & 0b1) == true, carry, &mut carry) as u4) << 2;
+   |                        ----------------    ^^^^ expected `u8`, found `bool`
+   |                        |
+   |                        expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:70:70
+   |
+70 |     result |= (add_bit(((a >> 2) & 0b1) == true, ((b >> 2) & 0b1) == true, carry, &mut carry) as u4) << 2;
+   |                                                  ----------------    ^^^^ expected `u8`, found `bool`
+   |                                                  |
+   |                                                  expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:71:44
+   |
+71 |     result |= (add_bit(((a >> 3) & 0b1) == true, ((b >> 3) & 0b1) == true, carry, &mut carry) as u4) << 3;
+   |                        ----------------    ^^^^ expected `u8`, found `bool`
+   |                        |
+   |                        expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:71:70
+   |
+71 |     result |= (add_bit(((a >> 3) & 0b1) == true, ((b >> 3) & 0b1) == true, carry, &mut carry) as u4) << 3;
+   |                                                  ----------------    ^^^^ expected `u8`, found `bool`
+   |                                                  |
+   |                                                  expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:78:44
+   |
+78 |     result |= (sub_bit(((a >> 0) & 0b1) == true, ((b >> 0) & 0b1) == true, carry, &mut carry) as u4) << 0;
+   |                        ----------------    ^^^^ expected `u8`, found `bool`
+   |                        |
+   |                        expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:78:70
+   |
+78 |     result |= (sub_bit(((a >> 0) & 0b1) == true, ((b >> 0) & 0b1) == true, carry, &mut carry) as u4) << 0;
+   |                                                  ----------------    ^^^^ expected `u8`, found `bool`
+   |                                                  |
+   |                                                  expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:79:44
+   |
+79 |     result |= (sub_bit(((a >> 1) & 0b1) == true, ((b >> 1) & 0b1) == true, carry, &mut carry) as u4) << 1;
+   |                        ----------------    ^^^^ expected `u8`, found `bool`
+   |                        |
+   |                        expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:79:70
+   |
+79 |     result |= (sub_bit(((a >> 1) & 0b1) == true, ((b >> 1) & 0b1) == true, carry, &mut carry) as u4) << 1;
+   |                                                  ----------------    ^^^^ expected `u8`, found `bool`
+   |                                                  |
+   |                                                  expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:80:44
+   |
+80 |     result |= (sub_bit(((a >> 2) & 0b1) == true, ((b >> 2) & 0b1) == true, carry, &mut carry) as u4) << 2;
+   |                        ----------------    ^^^^ expected `u8`, found `bool`
+   |                        |
+   |                        expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:80:70
+   |
+80 |     result |= (sub_bit(((a >> 2) & 0b1) == true, ((b >> 2) & 0b1) == true, carry, &mut carry) as u4) << 2;
+   |                                                  ----------------    ^^^^ expected `u8`, found `bool`
+   |                                                  |
+   |                                                  expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:81:44
+   |
+81 |     result |= (sub_bit(((a >> 3) & 0b1) == true, ((b >> 3) & 0b1) == true, carry, &mut carry) as u4) << 3;
+   |                        ----------------    ^^^^ expected `u8`, found `bool`
+   |                        |
+   |                        expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:81:70
+   |
+81 |     result |= (sub_bit(((a >> 3) & 0b1) == true, ((b >> 3) & 0b1) == true, carry, &mut carry) as u4) << 3;
+   |                                                  ----------------    ^^^^ expected `u8`, found `bool`
+   |                                                  |
+   |                                                  expected because this is `u8`
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `NandC` (lib) due to 24 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `NandC` (lib test) due to 24 previous errors

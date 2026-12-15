@@ -1,0 +1,21 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: unexpected closing delimiter: `}`
+  --> src/hamta.rs:96:5
+   |
+39 |                 if sub.bitmap & (1 << symbol) != 0 {
+   |                                                    - the nearest open delimiter
+40 |                     let child_index = sub.bitmap & ((1 << symbol) - 1)).count_ones() as usize;
+   |                                                                       - missing open `(` for this delimiter
+...
+76 |                 if sub.bitmap & (1 << symbol) != 0 {
+   |                                                    - the nearest open delimiter
+77 |                     let child_index = sub.bitmap & ((1 << symbol) - 1)).count_ones() as usize;
+   |                                                                       - missing open `(` for this delimiter
+...
+96 |     }
+   |     ^ unexpected closing delimiter
+
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

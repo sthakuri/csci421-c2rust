@@ -1,0 +1,39 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/nand.rs:52:42
+   |
+52 |     let result = half_sub(half_sub(a, b, &b1), carry, &b2);
+   |                           --------       ^^^ types differ in mutability
+   |                           |
+   |                           arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut _`
+                      found reference `&_`
+note: function defined here
+  --> src/nand.rs:44:4
+   |
+44 | fn half_sub(a: bool, b: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^^                   -----------------------
+
+
+error[E0308]: mismatched types
+  --> src/nand.rs:52:55
+   |
+52 |     let result = half_sub(half_sub(a, b, &b1), carry, &b2);
+   |                  --------                             ^^^ types differ in mutability
+   |                  |
+   |                  arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut _`
+                      found reference `&_`
+note: function defined here
+  --> src/nand.rs:44:4
+   |
+44 | fn half_sub(a: bool, b: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^^                   -----------------------
+
+For more information about this error, try `rustc --explain E0308`.
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

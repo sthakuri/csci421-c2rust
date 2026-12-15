@@ -1,0 +1,144 @@
+   Compiling Math_Library_in_C v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Math_Library_in_C_s0_c1)
+error: expected a pattern, found an expression
+  --> src/castom_math.rs:33:9
+   |
+33 |         S21_M_PI / 6 => 1.0 / (3.0f64.sqrt()),
+   |         ^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+33 -         S21_M_PI / 6 => 1.0 / (3.0f64.sqrt()),
+33 +         val if val == S21_M_PI / 6 => 1.0 / (3.0f64.sqrt()),
+   |
+help: consider extracting the expression into a `const`
+   |
+31 +     const VAL: /* Type */ = S21_M_PI / 6;
+32 |     match x % (2.0 * S21_M_PI) {
+33 |         0.0 | S21_M_PI => 0.0,
+34 ~         VAL => 1.0 / (3.0f64.sqrt()),
+   |
+
+error: expected a pattern, found an expression
+  --> src/castom_math.rs:34:9
+   |
+34 |         S21_M_PI / 4 => 1.0,
+   |         ^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+34 -         S21_M_PI / 4 => 1.0,
+34 +         val if val == S21_M_PI / 4 => 1.0,
+   |
+help: consider extracting the expression into a `const`
+   |
+31 +     const VAL: /* Type */ = S21_M_PI / 4;
+32 |     match x % (2.0 * S21_M_PI) {
+33 |         0.0 | S21_M_PI => 0.0,
+34 |         S21_M_PI / 6 => 1.0 / (3.0f64.sqrt()),
+35 ~         VAL => 1.0,
+   |
+
+error: expected a pattern, found an expression
+  --> src/castom_math.rs:35:9
+   |
+35 |         S21_M_PI / 3 => 3.0f64.sqrt(),
+   |         ^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+35 -         S21_M_PI / 3 => 3.0f64.sqrt(),
+35 +         val if val == S21_M_PI / 3 => 3.0f64.sqrt(),
+   |
+help: consider extracting the expression into a `const`
+   |
+31 +     const VAL: /* Type */ = S21_M_PI / 3;
+32 |     match x % (2.0 * S21_M_PI) {
+33 |         0.0 | S21_M_PI => 0.0,
+34 |         S21_M_PI / 6 => 1.0 / (3.0f64.sqrt()),
+35 |         S21_M_PI / 4 => 1.0,
+36 ~         VAL => 3.0f64.sqrt(),
+   |
+
+error[E0689]: can't call method `abs` on ambiguous numeric type `{float}`
+  --> src/castom_math.rs:95:15
+   |
+95 |     while cur.abs() > EPS_10 {
+   |               ^^^
+   |
+help: you must specify a type for this binding, like `f32`
+   |
+93 |     let mut cur: f32 = 1.0;
+   |                +++++
+
+error[E0425]: cannot find function `castom_ln` in this scope
+   --> src/castom_math.rs:162:61
+    |
+162 |     result = integer_part * castom_exp((exp - div as f64) * castom_ln(base)) * flag;
+    |                                                             ^^^^^^^^^ not found in this scope
+    |
+note: similarly named function `castom_log` defined here
+   --> src/castom_math.rs:170:1
+    |
+170 | pub fn castom_log(x: f64) -> f64 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+162 -     result = integer_part * castom_exp((exp - div as f64) * castom_ln(base)) * flag;
+162 +     result = integer_part * castom_exp((exp - div as f64) * castom_log(base)) * flag;
+    |
+
+error[E0689]: can't call method `abs` on ambiguous numeric type `{float}`
+   --> src/castom_math.rs:218:16
+    |
+218 |     while last.abs() > EPS_10 {
+    |                ^^^
+    |
+help: you must specify a type for this binding, like `f32`
+    |
+216 |     let mut last: f32 = 1.0;
+    |                 +++++
+
+error[E0277]: cannot multiply `{float}` by `{integer}`
+   --> src/castom_math.rs:220:39
+    |
+220 |         last *= -x_mod * x_mod / (2.0 * k - 1.0) / (2.0 * k);
+    |                                       ^ no implementation for `{float} * {integer}`
+    |
+    = help: the trait `Mul<{integer}>` is not implemented for `{float}`
+    = help: the following other types implement trait `Mul<Rhs>`:
+              `&f128` implements `Mul<f128>`
+              `&f128` implements `Mul`
+              `&f16` implements `Mul<f16>`
+              `&f16` implements `Mul`
+              `&f32` implements `Mul<f32>`
+              `&f32` implements `Mul`
+              `&f64` implements `Mul<f64>`
+              `&f64` implements `Mul`
+            and 57 others
+
+error[E0277]: cannot multiply `{float}` by `{integer}`
+   --> src/castom_math.rs:220:57
+    |
+220 |         last *= -x_mod * x_mod / (2.0 * k - 1.0) / (2.0 * k);
+    |                                                         ^ no implementation for `{float} * {integer}`
+    |
+    = help: the trait `Mul<{integer}>` is not implemented for `{float}`
+    = help: the following other types implement trait `Mul<Rhs>`:
+              `&f128` implements `Mul<f128>`
+              `&f128` implements `Mul`
+              `&f16` implements `Mul<f16>`
+              `&f16` implements `Mul`
+              `&f32` implements `Mul<f32>`
+              `&f32` implements `Mul`
+              `&f64` implements `Mul<f64>`
+              `&f64` implements `Mul`
+            and 57 others
+
+Some errors have detailed explanations: E0277, E0425, E0689.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Math_Library_in_C` (lib test) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Math_Library_in_C` (lib) due to 8 previous errors

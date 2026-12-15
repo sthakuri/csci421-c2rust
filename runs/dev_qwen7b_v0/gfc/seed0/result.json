@@ -1,0 +1,52 @@
+{
+ "project": "gfc",
+ "seed": 0,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 2446,
+  "completion_tokens": 1395,
+  "llm_s": 32.5,
+  "build_s": 0.1
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 20061,
+  "completion_tokens": 6379,
+  "llm_s": 140.6,
+  "build_s": 0.4,
+  "rounds_used": 3,
+  "errors_per_round": [
+   12,
+   16,
+   16,
+   7
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 9784,
+  "completion_tokens": 5100,
+  "llm_s": 119.2,
+  "build_s": 0.4,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

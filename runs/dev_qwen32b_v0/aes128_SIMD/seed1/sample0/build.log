@@ -1,0 +1,190 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/aes128_SIMD_s1_c0)
+error[E0432]: unresolved imports `crate::aes::sbox`, `crate::aes::rsbox`
+ --> src/cipher_utils.rs:2:18
+  |
+2 | use crate::aes::{sbox, rsbox};
+  |                  ^^^^  ^^^^^ no `rsbox` in `aes`
+  |                  |
+  |                  no `sbox` in `aes`
+
+error[E0432]: unresolved imports `crate::cipher_utils::shift`, `crate::cipher_utils::columns`, `crate::cipher_utils::add`
+ --> src/cipher.rs:2:32
+  |
+2 | use crate::cipher_utils::{sub, shift, columns, add};
+  |                                ^^^^^  ^^^^^^^  ^^^ no `add` in `cipher_utils`
+  |                                |      |
+  |                                |      no `columns` in `cipher_utils`
+  |                                no `shift` in `cipher_utils`
+
+error[E0432]: unresolved imports `crate::matrix::inv_shift`, `crate::matrix::inv_sub`
+ --> src/cipher.rs:3:34
+  |
+3 | use crate::matrix::{inv_columns, inv_shift, inv_sub};
+  |                                  ^^^^^^^^^  ^^^^^^^ no `inv_sub` in `matrix`
+  |                                  |
+  |                                  no `inv_shift` in `matrix`
+
+error[E0425]: cannot find value `Nk` in this scope
+  --> src/keys.rs:15:18
+   |
+15 |     for i in 0..(Nk * 4) {
+   |                  ^^ not found in this scope
+   |
+note: similarly named constant `NK` defined here
+  --> src/aes.rs:3:1
+   |
+ 3 | pub const NK: usize = 4;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists (notice the capitalization)
+   |
+15 -     for i in 0..(Nk * 4) {
+15 +     for i in 0..(NK * 4) {
+   |
+
+error[E0425]: cannot find value `Nk` in this scope
+  --> src/keys.rs:20:14
+   |
+20 |     for i in Nk..(NB * (NR + 1)) {
+   |              ^^ not found in this scope
+   |
+note: similarly named constant `NK` defined here
+  --> src/aes.rs:3:1
+   |
+ 3 | pub const NK: usize = 4;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists (notice the capitalization)
+   |
+20 -     for i in Nk..(NB * (NR + 1)) {
+20 +     for i in NK..(NB * (NR + 1)) {
+   |
+
+error[E0425]: cannot find value `Nk` in this scope
+  --> src/keys.rs:23:16
+   |
+23 |         if i % Nk == 0 {
+   |                ^^ not found in this scope
+   |
+note: similarly named constant `NK` defined here
+  --> src/aes.rs:3:1
+   |
+ 3 | pub const NK: usize = 4;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists (notice the capitalization)
+   |
+23 -         if i % Nk == 0 {
+23 +         if i % NK == 0 {
+   |
+
+error[E0425]: cannot find value `RCON` in module `super::aes`
+  --> src/keys.rs:28:36
+   |
+28 |             temp[0] ^= super::aes::RCON[i / Nk];
+   |                                    ^^^^ not found in `super::aes`
+
+error[E0425]: cannot find value `Nk` in this scope
+  --> src/keys.rs:28:45
+   |
+28 |             temp[0] ^= super::aes::RCON[i / Nk];
+   |                                             ^^ not found in this scope
+   |
+note: similarly named constant `NK` defined here
+  --> src/aes.rs:3:1
+   |
+ 3 | pub const NK: usize = 4;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists (notice the capitalization)
+   |
+28 -             temp[0] ^= super::aes::RCON[i / Nk];
+28 +             temp[0] ^= super::aes::RCON[i / NK];
+   |
+
+error[E0425]: cannot find value `Nk` in this scope
+  --> src/keys.rs:29:19
+   |
+29 |         } else if Nk > 6 && i % Nk == 4 {
+   |                   ^^ not found in this scope
+   |
+note: similarly named constant `NK` defined here
+  --> src/aes.rs:3:1
+   |
+ 3 | pub const NK: usize = 4;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists (notice the capitalization)
+   |
+29 -         } else if Nk > 6 && i % Nk == 4 {
+29 +         } else if NK > 6 && i % Nk == 4 {
+   |
+
+error[E0425]: cannot find value `Nk` in this scope
+  --> src/keys.rs:29:33
+   |
+29 |         } else if Nk > 6 && i % Nk == 4 {
+   |                                 ^^ not found in this scope
+   |
+note: similarly named constant `NK` defined here
+  --> src/aes.rs:3:1
+   |
+ 3 | pub const NK: usize = 4;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists (notice the capitalization)
+   |
+29 -         } else if Nk > 6 && i % Nk == 4 {
+29 +         } else if Nk > 6 && i % NK == 4 {
+   |
+
+error[E0425]: cannot find value `Nk` in this scope
+  --> src/keys.rs:36:35
+   |
+36 |             w[i * 4 + j] = w[(i - Nk) * 4 + j] ^ temp[j];
+   |                                   ^^ not found in this scope
+   |
+note: similarly named constant `NK` defined here
+  --> src/aes.rs:3:1
+   |
+ 3 | pub const NK: usize = 4;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists (notice the capitalization)
+   |
+36 -             w[i * 4 + j] = w[(i - Nk) * 4 + j] ^ temp[j];
+36 +             w[i * 4 + j] = w[(i - NK) * 4 + j] ^ temp[j];
+   |
+
+error[E0603]: unresolved item import `sbox` is private
+  --> src/keys.rs:26:48
+   |
+26 |                 temp[j] = super::cipher_utils::sbox[temp[j] as usize];
+   |                                                ^^^^ private unresolved item import
+   |
+note: the unresolved item import `sbox` is defined here
+  --> src/cipher_utils.rs:2:18
+   |
+ 2 | use crate::aes::{sbox, rsbox};
+   |                  ^^^^
+help: import `sbox` directly
+   |
+26 -                 temp[j] = super::cipher_utils::sbox[temp[j] as usize];
+26 +                 temp[j] = crate::aes::sbox[temp[j] as usize];
+   |
+
+error[E0603]: unresolved item import `sbox` is private
+  --> src/keys.rs:31:48
+   |
+31 |                 temp[j] = super::cipher_utils::sbox[temp[j] as usize];
+   |                                                ^^^^ private unresolved item import
+   |
+note: the unresolved item import `sbox` is defined here
+  --> src/cipher_utils.rs:2:18
+   |
+ 2 | use crate::aes::{sbox, rsbox};
+   |                  ^^^^
+help: import `sbox` directly
+   |
+31 -                 temp[j] = super::cipher_utils::sbox[temp[j] as usize];
+31 +                 temp[j] = crate::aes::sbox[temp[j] as usize];
+   |
+
+Some errors have detailed explanations: E0425, E0432, E0603.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `aes128_SIMD` (lib) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 13 previous errors

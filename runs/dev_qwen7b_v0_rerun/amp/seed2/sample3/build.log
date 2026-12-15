@@ -1,0 +1,113 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s2_c3/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s2_c3)
+error[E0308]: mismatched types
+  --> src/amp.rs:20:21
+   |
+20 |         self.argc = buf[0] & 0xf;
+   |         ---------   ^^^^^^^^^^^^ expected `i16`, found `u8`
+   |         |
+   |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+  --> src/amp.rs:59:33
+   |
+59 |     *ptr = (AMP_VERSION << 4) | argv.len() as i8;
+   |                                 ^^^^^^^^^^^^^^^^ expected `i16`, found `i8`
+
+error[E0277]: no implementation for `i16 | i8`
+   --> src/amp.rs:59:31
+    |
+ 59 |     *ptr = (AMP_VERSION << 4) | argv.len() as i8;
+    |                               ^ no implementation for `i16 | i8`
+    |
+    = help: the trait `BitOr<i8>` is not implemented for `i16`
+help: the following other types implement trait `BitOr<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:278:9
+    |
+278 |         const impl BitOr for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ `i16` implements `BitOr`
+...
+291 | bitor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------ in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i16` implements `BitOr<i16>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i16` implements `BitOr<&i16>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i16` implements `BitOr`
+    = note: this error originates in the macro `bitor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/amp.rs:59:12
+   |
+59 |     *ptr = (AMP_VERSION << 4) | argv.len() as i8;
+   |     ----   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `[{integer}]`, found `i16`
+   |     |
+   |     expected due to the type of this binding
+
+error[E0277]: the size for values of type `[{integer}]` cannot be known at compilation time
+  --> src/amp.rs:59:5
+   |
+59 |     *ptr = (AMP_VERSION << 4) | argv.len() as i8;
+   |     ^^^^ doesn't have a size known at compile-time
+   |
+   = help: the trait `Sized` is not implemented for `[{integer}]`
+   = note: the left-hand-side of an assignment must have a statically known size
+
+error[E0599]: no method named `write_all` found for mutable reference `&mut [{integer}]` in the current scope
+   --> src/amp.rs:64:13
+    |
+ 64 |         ptr.write_all(&len.to_be_bytes()).unwrap();
+    |             ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:214:8
+    |
+214 |     fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
+    |        --------- the method is available for `&mut [{integer}]` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `write_all` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+help: there is a method `write` with a similar name
+    |
+ 64 -         ptr.write_all(&len.to_be_bytes()).unwrap();
+ 64 +         ptr.write(&len.to_be_bytes()).unwrap();
+    |
+
+error[E0599]: no method named `write_all` found for mutable reference `&mut [{integer}]` in the current scope
+   --> src/amp.rs:66:13
+    |
+ 66 |         ptr.write_all(arg.as_bytes()).unwrap();
+    |             ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:214:8
+    |
+214 |     fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
+    |        --------- the method is available for `&mut [{integer}]` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `write_all` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+help: there is a method `write` with a similar name
+    |
+ 66 -         ptr.write_all(arg.as_bytes()).unwrap();
+ 66 +         ptr.write(arg.as_bytes()).unwrap();
+    |
+
+Some errors have detailed explanations: E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `amp` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (lib test) due to 7 previous errors

@@ -1,0 +1,379 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/coroutine_s1_r3)
+error[E0255]: the name `clone` is defined multiple times
+  --> src/coroutine.rs:12:5
+   |
+ 2 | use nix::sched::{clone, CLONE_VM, SIGCHLD};
+   |                  ----- previous import of the value `clone` here
+...
+12 |     fn clone(child_stack: *mut c_void, flags: u32, child_fn: *mut c_void, arg: *mut c_void, pidfd: *mut c_int, ptid: *mut c_int) -> c_int;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `clone` redefined here
+   |
+   = note: `clone` must be defined only once in the value namespace of this module
+help: you can use `as` to change the binding name of the import
+   |
+ 2 | use nix::sched::{clone as other_clone, CLONE_VM, SIGCHLD};
+   |                        ++++++++++++++
+
+error[E0432]: unresolved imports `nix::sched::CLONE_VM`, `nix::sched::SIGCHLD`
+ --> src/coroutine.rs:2:25
+  |
+2 | use nix::sched::{clone, CLONE_VM, SIGCHLD};
+  |                         ^^^^^^^^  ^^^^^^^ no `SIGCHLD` in `sched`
+  |                         |
+  |                         no `CLONE_VM` in `sched`
+
+error[E0425]: cannot find type `ssize_t` in this scope
+  --> src/coroutine.rs:13:60
+   |
+13 |     fn write(fd: i32, buf: *const c_void, count: usize) -> ssize_t;
+   |                                                            ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `clone_child` in this scope
+   --> src/coroutine.rs:106:18
+    |
+106 |             Some(clone_child as *mut _),
+    |                  ^^^^^^^^^^^ not found in this scope
+...
+127 |     extern "C" fn clone_child(arg: *mut c_void) -> i32 {
+    |                   ----------- an associated function by that name is available on `Self` here
+
+error[E0425]: cannot find function `getcontext` in this scope
+  --> src/coroutine.rs:47:18
+   |
+47 |         unsafe { getcontext(&mut stack.as_mut_ptr().cast()) };
+   |                  ^^^^^^^^^^ not found in this scope
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:54:22
+     |
+  54 |             co: vec![None; DEFAULT_COROUTINE],
+     |                 -----^^^^--------------------
+     |                 |    |
+     |                 |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |                 required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  54 |             co: vec![&None; DEFAULT_COROUTINE],
+     |                      +
+
+error[E0599]: the method `resize` exists for struct `Vec<Option<Box<coroutine::Coroutine>>>`, but its trait bounds were not satisfied
+   --> src/coroutine.rs:59:17
+    |
+ 25 | pub struct Coroutine {
+    | -------------------- doesn't satisfy `coroutine::Coroutine: Clone`
+...
+ 59 |         self.co.resize(self.co.len() * 2, None);
+    |                 ^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 | pub enum Option<T> {
+    | ------------------ doesn't satisfy `Option<Box<coroutine::Coroutine>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `coroutine::Coroutine: Clone`
+            which is required by `Option<Box<coroutine::Coroutine>>: Clone`
+help: consider annotating `coroutine::Coroutine` with `#[derive(Clone)]`
+    |
+ 25 + #[derive(Clone)]
+ 26 | pub struct Coroutine {
+    |
+
+error[E0599]: no method named `as_mut_ptr` found for enum `Option<T>` in the current scope
+    --> src/coroutine.rs:74:36
+     |
+  74 |             memcpy(coroutine.stack.as_mut_ptr(), &dummy as *const _ as *const _, top as usize - (&dummy as *const _) as usize);
+     |                                    ^^^^^^^^^^
+     |
+note: the method `as_mut_ptr` exists on the type `Vec<u8>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:1972:5
+     |
+1972 |     pub const fn as_mut_ptr(&mut self) -> *mut T {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<u8>` value, panicking if the value is an `Option::None`
+     |
+  74 |             memcpy(coroutine.stack.expect("REASON").as_mut_ptr(), &dummy as *const _ as *const _, top as usize - (&dummy as *const _) as usize);
+     |                                   +++++++++++++++++
+help: there is a method `as_mut` with a similar name
+     |
+  74 -             memcpy(coroutine.stack.as_mut_ptr(), &dummy as *const _ as *const _, top as usize - (&dummy as *const _) as usize);
+  74 +             memcpy(coroutine.stack.as_mut(), &dummy as *const _ as *const _, top as usize - (&dummy as *const _) as usize);
+     |
+
+error[E0425]: cannot find function `memcpy` in this scope
+  --> src/coroutine.rs:74:13
+   |
+74 |             memcpy(coroutine.stack.as_mut_ptr(), &dummy as *const _ as *const _, top as usize - (&dummy as *const _) as usize);
+   |             ^^^^^^ not found in this scope
+
+error[E0061]: this function takes 6 arguments but 7 arguments were supplied
+   --> src/coroutine.rs:102:39
+    |
+102 |         let child_stack_fd = unsafe { clone(
+    |                                       ^^^^^
+103 |             child_stack_ptr.add(STACK_SIZE),
+    |             ------------------------------- unexpected argument #1 of type `*mut {integer}`
+104 |             child_stack_ptr,
+    |             ---------------
+    |             |
+    |             unexpected argument #2 of type `*mut {integer}`
+    |             argument #2 of type `u32` is missing
+105 |             CLONE_VM | SIGCHLD,
+106 |             Some(clone_child as *mut _),
+    |             ---------------------------
+    |             |
+    |             unexpected argument #4
+    |             argument #4 of type `*mut c_void` is missing
+    |
+note: function defined here
+   --> src/coroutine.rs:12:8
+    |
+ 12 |     fn clone(child_stack: *mut c_void, flags: u32, child_fn: *mut c_void, arg: *mut c_void, pidfd: *mut c_int, ptid: *mut c_int) ->...
+    |        ^^^^^                           -----                              ---
+help: did you mean
+    |
+102 ~         let child_stack_fd = unsafe { clone(
+103 +             ptr::null_mut(),
+104 +             /* u32 */,
+105 +             CLONE_VM | SIGCHLD,
+106 +             /* *mut c_void */,
+107 +             self as *mut _,
+108 +             ptr::null_mut(),
+109 ~         ) };
+    |
+
+error[E0599]: no method named `func` found for mutable reference `&mut coroutine::Coroutine` in the current scope
+   --> src/coroutine.rs:118:18
+    |
+118 |             self.func(&mut child_schedule, &mut *self.data);
+    |                  ^^^^ field, not a method
+    |
+help: to call the function pointer stored in `func`, surround the field access with parentheses
+    |
+118 |             (self.func)(&mut child_schedule, &mut *self.data);
+    |             +         +
+
+error[E0606]: casting `&mut coroutine::Coroutine` as `*mut i32` is invalid
+   --> src/coroutine.rs:107:13
+    |
+107 |             self as *mut _,
+    |             ^^^^^^^^^^^^^^
+
+error[E0425]: cannot find function `setcontext` in this scope
+   --> src/coroutine.rs:129:18
+    |
+129 |         unsafe { setcontext(&coroutine.ctx) };
+    |                  ^^^^^^^^^^ not found in this scope
+
+error[E0599]: no method named `is_empty` found for enum `Option<T>` in the current scope
+    --> src/coroutine.rs:136:32
+     |
+ 136 |         if !(*coroutine).stack.is_empty() && (*coroutine).stack.len() < top as usize - (&dummy as *const _) as usize {
+     |                                ^^^^^^^^ method not found in `Option<Vec<u8>>`
+     |
+note: the method `is_empty` exists on the type `Vec<u8>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3079:5
+     |
+3079 |     pub const fn is_empty(&self) -> bool {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<u8>` value, panicking if the value is an `Option::None`
+     |
+ 136 |         if !(*coroutine).stack.expect("REASON").is_empty() && (*coroutine).stack.len() < top as usize - (&dummy as *const _) as usize {
+     |                               +++++++++++++++++
+
+error[E0624]: method `len` is private
+    --> src/coroutine.rs:136:65
+     |
+ 136 |         if !(*coroutine).stack.is_empty() && (*coroutine).stack.len() < top as usize - (&dummy as *const _) as usize {
+     |                                                                 ^^^ private method
+     |
+    ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:810:5
+     |
+ 810 |     const fn len(&self) -> usize {
+     |     ---------------------------- private method defined here
+     |
+note: the method `len` exists on the type `Vec<u8>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3054:5
+     |
+3054 |     pub const fn len(&self) -> usize {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<u8>` value, panicking if the value is an `Option::None`
+     |
+ 136 |         if !(*coroutine).stack.is_empty() && (*coroutine).stack.expect("REASON").len() < top as usize - (&dummy as *const _) as usize {
+     |                                                                +++++++++++++++++
+
+error[E0599]: no method named `clear` found for enum `Option<T>` in the current scope
+    --> src/coroutine.rs:137:32
+     |
+ 137 |             (*coroutine).stack.clear();
+     |                                ^^^^^ method not found in `Option<Vec<u8>>`
+     |
+note: the method `clear` exists on the type `Vec<u8>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3022:5
+     |
+3022 |     pub fn clear(&mut self) {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<u8>` value, panicking if the value is an `Option::None`
+     |
+ 137 |             (*coroutine).stack.expect("REASON").clear();
+     |                               +++++++++++++++++
+
+error[E0599]: no method named `resize` found for enum `Option<T>` in the current scope
+    --> src/coroutine.rs:139:28
+     |
+ 139 |         (*coroutine).stack.resize(top as usize - (&dummy as *const _) as usize, 0);
+     |                            ^^^^^^ method not found in `Option<Vec<u8>>`
+     |
+note: the method `resize` exists on the type `Vec<u8>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3528:5
+     |
+3528 |     pub fn resize(&mut self, new_len: usize, value: T) {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<u8>` value, panicking if the value is an `Option::None`
+     |
+ 139 |         (*coroutine).stack.expect("REASON").resize(top as usize - (&dummy as *const _) as usize, 0);
+     |                           +++++++++++++++++
+
+error[E0599]: no method named `as_mut_ptr` found for enum `Option<T>` in the current scope
+    --> src/coroutine.rs:141:39
+     |
+ 141 |             memcpy((*coroutine).stack.as_mut_ptr(), &dummy as *const _ as *const _, top as usize - (&dummy as *const _) as usize);
+     |                                       ^^^^^^^^^^
+     |
+note: the method `as_mut_ptr` exists on the type `Vec<u8>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:1972:5
+     |
+1972 |     pub const fn as_mut_ptr(&mut self) -> *mut T {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<u8>` value, panicking if the value is an `Option::None`
+     |
+ 141 |             memcpy((*coroutine).stack.expect("REASON").as_mut_ptr(), &dummy as *const _ as *const _, top as usize - (&dummy as *const _) as usize);
+     |                                      +++++++++++++++++
+help: there is a method `as_mut` with a similar name
+     |
+ 141 -             memcpy((*coroutine).stack.as_mut_ptr(), &dummy as *const _ as *const _, top as usize - (&dummy as *const _) as usize);
+ 141 +             memcpy((*coroutine).stack.as_mut(), &dummy as *const _ as *const _, top as usize - (&dummy as *const _) as usize);
+     |
+
+error[E0425]: cannot find function `memcpy` in this scope
+   --> src/coroutine.rs:141:13
+    |
+141 |             memcpy((*coroutine).stack.as_mut_ptr(), &dummy as *const _ as *const _, top as usize - (&dummy as *const _) as usize);
+    |             ^^^^^^ not found in this scope
+
+error[E0599]: the method `clone` exists for struct `Box<(dyn Any + 'static)>`, but its trait bounds were not satisfied
+   --> src/coroutine.rs:166:90
+    |
+166 |               schedule.co[id as usize] = Some(Box::new(Coroutine::new(schedule, func, data.clone())));
+    |                                                                                            ^^^^^ method cannot be called on `Box<(dyn Any + 'static)>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/any.rs:116:1
+    |
+116 |   pub trait Any: 'static {
+    |   ---------------------- doesn't satisfy `dyn Any: Clone` or `dyn Any: Sized`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<dyn Any>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `dyn Any: Sized`
+            which is required by `Box<dyn Any>: Clone`
+            `dyn Any: Clone`
+            which is required by `Box<dyn Any>: Clone`
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:185:39
+    |
+185 |                 Coroutine::save_stack(coroutine, schedule.stack.as_ptr().add(STACK_SIZE) as *const c_void);
+    |                 --------------------- ^^^^^^^^^ expected `*mut Coroutine`, found `&mut Box<Coroutine>`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*mut coroutine::Coroutine`
+            found mutable reference `&mut Box<coroutine::Coroutine>`
+note: associated function defined here
+   --> src/coroutine.rs:133:19
+    |
+133 |     extern "C" fn save_stack(coroutine: *mut Coroutine, top: *const c_void) {
+    |                   ^^^^^^^^^^ -------------------------
+
+error[E0425]: cannot find function `setcontext` in this scope
+   --> src/coroutine.rs:189:21
+    |
+189 |                     setcontext(&coroutine.ctx);
+    |                     ^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:201:31
+    |
+201 |         Coroutine::save_stack(coroutine, schedule.stack.as_ptr().add(STACK_SIZE) as *const c_void);
+    |         --------------------- ^^^^^^^^^ expected `*mut Coroutine`, found `&mut Box<Coroutine>`
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*mut coroutine::Coroutine`
+            found mutable reference `&mut Box<coroutine::Coroutine>`
+note: associated function defined here
+   --> src/coroutine.rs:133:19
+    |
+133 |     extern "C" fn save_stack(coroutine: *mut Coroutine, top: *const c_void) {
+    |                   ^^^^^^^^^^ -------------------------
+
+error[E0425]: cannot find function `setcontext` in this scope
+   --> src/coroutine.rs:205:13
+    |
+205 |             setcontext(&schedule.co[0].as_ref().unwrap().ctx);
+    |             ^^^^^^^^^^ not found in this scope
+
+error[E0133]: call to unsafe function `zeroed` is unsafe and requires unsafe function or block
+  --> src/coroutine.rs:85:33
+   |
+85 |             ctx: ucontext_t { ..std::mem::zeroed() },
+   |                                 ^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0596]: cannot borrow `self.stack` as mutable, as `self` is not declared as mutable
+  --> src/coroutine.rs:95:9
+   |
+95 |         self.stack.take();
+   |         ^^^^^^^^^^ cannot borrow as mutable
+   |
+help: consider changing this to be mutable
+   |
+94 |     fn delete(mut self) {
+   |               +++
+
+error[E0596]: cannot borrow `schedule.co` as mutable, as `schedule` is not declared as mutable
+   --> src/coroutine.rs:152:22
+    |
+152 |     for coroutine in schedule.co.iter_mut() {
+    |                      ^^^^^^^^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+151 | pub fn coroutine_close(mut schedule: Box<Schedule>) {
+    |                        +++
+
+Some errors have detailed explanations: E0061, E0133, E0255, E0277, E0308, E0425, E0432, E0596, E0599...
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `coroutine` (lib) due to 27 previous errors
+warning: build failed, waiting for other jobs to finish...

@@ -1,0 +1,44 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v1/proj/libwecan_s1_c3/src/bin/tests.rs` found to be present in multiple build targets:
+  * `bin` target `tests`
+  * `integration-test` target `test`
+warning: `libwecan` (manifest) generated 1 warning
+   Compiling libwecan v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/libwecan_s1_c3)
+error[E0308]: mismatched types
+  --> src/libwecan.rs:31:26
+   |
+31 |         msb = startbit + len - 1;
+   |                          ^^^ expected `u16`, found `u8`
+
+error[E0277]: cannot add `u8` to `u16`
+   --> src/libwecan.rs:31:24
+    |
+ 31 |         msb = startbit + len - 1;
+    |                        ^ no implementation for `u16 + u8`
+    |
+    = help: the trait `Add<u8>` is not implemented for `u16`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u16` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u16` implements `Add<u16>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u16` implements `Add<&u16>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u16` implements `Add`
+    = note: this error originates in the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libwecan` (lib test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libwecan` (lib) due to 2 previous errors

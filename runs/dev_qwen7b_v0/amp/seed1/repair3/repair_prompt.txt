@@ -1,0 +1,16 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0506]: cannot assign to `self.buf` because it is borrowed
+  --> src/amp.rs:42:9
+   |
+41 |         let arg = &self.buf[4..4 + len as usize];
+   |                    -------- `self.buf` is borrowed here
+42 |         self.buf = self.buf[4 + len as usize..].to_vec();
+   |         ^^^^^^^^ `self.buf` is assigned to here but it was already borrowed
+43 |         std::str::from_utf8(arg)
+   |                             --- borrow later used here
+
+For more information about this error, try `rustc --explain E0506`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

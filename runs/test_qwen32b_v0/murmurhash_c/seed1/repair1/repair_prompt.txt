@@ -1,0 +1,23 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0277]: the trait bound `u32: TryFrom<&[u8]>` is not satisfied
+  --> src/murmurhash.rs:28:19
+   |
+28 |         k = chunk.try_into().map(htole32).unwrap_or(0);
+   |                   ^^^^^^^^ the trait `From<&[u8]>` is not implemented for `u32`
+   |
+   = help: `u32` implements trait `From<T>`:
+             From<Ipv4Addr>
+             From<bool>
+             From<char>
+             From<std::ascii::Char>
+             From<u16>
+             From<u8>
+   = note: required for `&[u8]` to implement `Into<u32>`
+   = note: required for `u32` to implement `TryFrom<&[u8]>`
+   = note: required for `&[u8]` to implement `TryInto<u32>`
+
+For more information about this error, try `rustc --explain E0277`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

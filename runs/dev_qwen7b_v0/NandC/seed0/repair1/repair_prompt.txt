@@ -1,0 +1,23 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:67:62
+   |
+67 |         result |= (add_bit(bit_a, bit_b, carry, &mut carry)) << i;
+   |                   ------------------------------------------ ^^ - {integer}
+   |                   |
+   |                   bool
+
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:80:62
+   |
+80 |         result |= (sub_bit(bit_a, bit_b, carry, &mut carry)) << i;
+   |                   ------------------------------------------ ^^ - {integer}
+   |                   |
+   |                   bool
+
+For more information about this error, try `rustc --explain E0369`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

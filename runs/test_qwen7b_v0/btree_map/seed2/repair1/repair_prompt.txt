@@ -1,0 +1,136 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find value `successor` in this scope
+   --> src/btree.rs:152:135
+    |
+152 | ...d_right.as_mut().unwrap(), successor_key_hash(&successor), successor_key(&successor), successor_key_len(&successor)).take() {
+    |                                                   ^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `successor` in this scope
+   --> src/btree.rs:152:162
+    |
+152 | ...successor_key_hash(&successor), successor_key(&successor), successor_key_len(&successor)).take() {
+    |                                                   ^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `successor` in this scope
+   --> src/btree.rs:152:193
+    |
+152 | ... successor_key(&successor), successor_key_len(&successor)).take() {
+    |                                                   ^^^^^^^^^ not found in this scope
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:152:147
+    |
+152 | ...r) = Node::delete_node(current.child_right.as_mut().unwrap(), successor_key_hash(&successor), successor_key(&successor), success...
+    |         ----------------- arguments to this function are incorrect                               ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Vec<u8>`, found `&[u8]`
+    |
+    = note: expected struct `Vec<u8>`
+            found reference `&[u8]`
+note: associated function defined here
+   --> src/btree.rs:125:12
+    |
+125 |     pub fn delete_node(root: &mut Arc<Node>, key_hash: u32, key: Vec<u8>, key_len: usize) -> Option<Arc<Node>> {
+    |            ^^^^^^^^^^^                                      ------------
+help: try using a conversion method
+    |
+152 |                             if let Some(mut successor) = Node::delete_node(current.child_right.as_mut().unwrap(), successor_key_hash(&successor), successor_key(&successor).to_vec(), successor_key_len(&successor)).take() {
+    |                                                                                                                                                                            +++++++++
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:211:28
+    |
+211 |         key_sum += (byte * (i as u32 + 1)) % u32::MAX;
+    |                            ^^^^^^^^^^^^^^ expected `u8`, found `u32`
+
+
+error[E0277]: cannot multiply `&u8` by `u32`
+   --> src/btree.rs:211:26
+    |
+211 |         key_sum += (byte * (i as u32 + 1)) % u32::MAX;
+    |                          ^ no implementation for `&u8 * u32`
+    |
+    = help: the trait `Mul<u32>` is not implemented for `&u8`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Mul<u8>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Mul<&u8>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:211:46
+    |
+211 |         key_sum += (byte * (i as u32 + 1)) % u32::MAX;
+    |                                              ^^^^^^^^ expected `u8`, found `u32`
+
+
+error[E0277]: cannot calculate the remainder of `u8` divided by `u32`
+   --> src/btree.rs:211:44
+    |
+211 |         key_sum += (byte * (i as u32 + 1)) % u32::MAX;
+    |                                            ^ no implementation for `u8 % u32`
+    |
+    = help: the trait `Rem<u32>` is not implemented for `u8`
+    = help: the following other types implement trait `Rem<Rhs>`:
+              `&u8` implements `Rem<u8>`
+              `&u8` implements `Rem`
+              `u8` implements `Rem<&u8>`
+              `u8` implements `Rem<NonZero<u8>>`
+              `u8` implements `Rem`
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:211:20
+    |
+211 |         key_sum += (byte * (i as u32 + 1)) % u32::MAX;
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `u8`
+
+
+error[E0277]: cannot add-assign `u8` to `u32`
+   --> src/btree.rs:211:17
+    |
+211 |         key_sum += (byte * (i as u32 + 1)) % u32::MAX;
+    |                 ^^ no implementation for `u32 += u8`
+    |
+    = help: the trait `AddAssign<u8>` is not implemented for `u32`
+help: `u32` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&u32>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+    --> src/btree.rs:216:
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,68 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rect_pack_h_s0_c3)
+error[E0432]: unresolved import `std::slice::SortKey`
+ --> src/rect_pack.rs:2:5
+  |
+2 | use std::slice::SortKey;
+  |     ^^^^^^^^^^^^-------
+  |                 |
+  |                 no `SortKey` in `slice`
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:128:53
+    |
+128 | ...   return self.right.as_mut().and_then(|r| r.fit(rect, max_w, max_h, current_page)).or_else(|| self.down.as_mut().and_then(|d| d...
+    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<_>`, found `bool`
+    |
+    = note: expected enum `Option<_>`
+               found type `bool`
+help: try wrapping the expression in `Some`
+    |
+128 |             return self.right.as_mut().and_then(|r| Some(r.fit(rect, max_w, max_h, current_page))).or_else(|| self.down.as_mut().and_then(|d| d.fit(rect, max_w, max_h, current_page))).is_some();
+    |                                                     +++++                                       +
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:128:137
+    |
+128 | ...down.as_mut().and_then(|d| d.fit(rect, max_w, max_h, current_page))).is_some();
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<_>`, found `bool`
+    |
+    = note: expected enum `Option<_>`
+               found type `bool`
+help: try wrapping the expression in `Some`
+    |
+128 |             return self.right.as_mut().and_then(|r| r.fit(rect, max_w, max_h, current_page)).or_else(|| self.down.as_mut().and_then(|d| Some(d.fit(rect, max_w, max_h, current_page)))).is_some();
+    |                                                                                                                                         +++++                                       +
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/rect_pack.rs:76:17
+   |
+76 |             if !root.as_ref().unwrap().fit(rect, max_w, max_h, current_page) {
+   |                 ^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/rect_pack.rs:81:25
+   |
+81 |                     if !root.as_ref().unwrap().fit(rect, max_w, max_h, current_page) {
+   |                         ^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0594]: cannot assign to `rect.info`, which is behind a `&` reference
+   --> src/rect_pack.rs:148:9
+    |
+148 | /         rect.info = RectOutInfo {
+149 | |             x: self.x,
+150 | |             y: self.y,
+151 | |             packed: true,
+152 | |             page: current_page,
+153 | |         };
+    | |_________^ `rect` is a `&` reference, so it cannot be written to
+    |
+help: consider changing this to be a mutable reference
+    |
+140 |         rect: &mut Rect,
+    |                +++
+
+Some errors have detailed explanations: E0308, E0432, E0594, E0596.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rect_pack_h` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib test) due to 6 previous errors

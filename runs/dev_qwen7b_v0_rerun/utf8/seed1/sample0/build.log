@@ -1,0 +1,102 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s1_c0)
+error[E0308]: mismatched types
+   --> src/utf8.rs:95:34
+    |
+ 95 |         if is_utf8_char_boundary(*byte) {
+    |            --------------------- ^^^^^ expected `&[u8]`, found `&u8`
+    |            |
+    |            arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&u8`
+note: function defined here
+   --> src/utf8.rs:215:4
+    |
+215 | fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^ ------------
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:101:43
+    |
+101 |                 if !is_utf8_char_boundary(b) {
+    |                     --------------------- ^ expected `&[u8]`, found `&u8`
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&u8`
+note: function defined here
+   --> src/utf8.rs:215:4
+    |
+215 | fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^ ------------
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:121:9
+    |
+120 | /      if (*byte & 0b10000000) == 0b00000000 {
+121 | |/         Utf8CharValidity {
+122 | ||             valid: true,
+123 | ||             next_offset: offset + 1,
+124 | ||         }
+    | ||_________^ expected `()`, found `Utf8CharValidity`
+...   |
+178 | |      }
+    | |______- expected this to be `()`
+    |
+help: you might have meant to return this value
+    |
+121 ~         return Utf8CharValidity {
+122 |             valid: true,
+123 |             next_offset: offset + 1,
+124 ~         };
+    |
+
+error[E0631]: type mismatch in function arguments
+    --> src/utf8.rs:238:31
+     |
+ 215 | fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+     | ---------------------------------------------- found signature defined here
+...
+ 238 |     let start = iter.str.find(is_utf8_char_boundary).unwrap_or(0);
+     |                          ---- ^^^^^^^^^^^^^^^^^^^^^ expected due to this
+     |                          |
+     |                          required by a bound introduced by this call
+     |
+     = note: expected function signature `fn(char) -> _`
+                found function signature `fn(&[u8]) -> _`
+     = note: required for `for<'a> fn(&'a [u8]) -> bool {is_utf8_char_boundary}` to implement `Pattern`
+note: required by a bound in `core::str::<impl str>::find`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/mod.rs:1495:20
+     |
+ 131 | impl str {
+...
+1495 |     pub fn find<P: Pattern>(&self, pat: P) -> Option<usize> {
+     |                    ^^^^^^^ required by this bound in `core::str::<impl str>::find`
+help: consider wrapping the function in a closure
+     |
+ 238 |     let start = iter.str.find(|arg0: char| is_utf8_char_boundary(/* &[u8] */)).unwrap_or(0);
+     |                               ++++++++++++                      +++++++++++++
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:248:19
+    |
+248 |         byte_len: end - start,
+    |                   ^^^^^^^^^^^ expected `u8`, found `usize`
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:306:15
+    |
+306 |     while let Some(ch) = next_utf8_char(&mut iter) {
+    |               ^^^^^^^^   ------------------------- this expression has type `Utf8Char`
+    |               |
+    |               expected `Utf8Char`, found `Option<_>`
+    |
+    = note: expected struct `Utf8Char`
+                 found enum `Option<_>`
+
+Some errors have detailed explanations: E0308, E0631.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `utf8` (lib test) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib) due to 6 previous errors

@@ -1,0 +1,143 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:37:31
+    |
+ 37 | pub fn fs_stat(path: &str) -> Result<fs::Metadata> {
+    |                               ^^^^^^ ------------ supplied 1 generic argument
+    |                               |
+    |                               expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+ 37 | pub fn fs_stat(path: &str) -> Result<fs::Metadata, E> {
+    |                                                  +++
+
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:41:34
+    |
+ 41 | pub fn fs_fstat(fd: &OwnedFd) -> Result<fs::Metadata> {
+    |                                  ^^^^^^ ------------ supplied 1 generic argument
+    |                                  |
+    |                                  expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+ 41 | pub fn fs_fstat(fd: &OwnedFd) -> Result<fs::Metadata, E> {
+    |                                                     +++
+
+
+error[E0107]: enum takes 2 generic arguments but 1 generic argument was supplied
+   --> src/fs.rs:45:32
+    |
+ 45 | pub fn fs_lstat(path: &str) -> Result<fs::Metadata> {
+    |                                ^^^^^^ ------------ supplied 1 generic argument
+    |                                |
+    |                                expected 2 generic arguments
+    |
+note: enum defined here, with 2 generic parameters: `T`, `E`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:10
+    |
+558 | pub enum Result<T, E> {
+    |          ^^^^^^ -  -
+help: add missing generic argument
+    |
+ 45 | pub fn fs_lstat(path: &str) -> Result<fs::Metadata, E> {
+    |                                                   +++
+
+
+error[E0277]: the trait bound `i32: AsFd` is not satisfied
+    --> src/fs.rs:82:16
+     |
+  82 |         fchown(fd.as_raw_fd(), Some(uid), Some(gid))
+     |         ------ ^^^^^^^^^^^^^^ the trait `AsFd` is not implemented for `i32`
+     |         |
+     |         required by a bound introduced by this call
+     |
+     = help: the following other types implement trait `AsFd`:
+               &T
+               &mut T
+               Arc<T>
+               BorrowedFd<'_>
+               Box<T, A>
+               ChildStderr
+               ChildStdin
+               ChildStdout
+             and 23 others
+note: required by a bound in `fchown`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:1181:18
+     |
+1181 | pub fn fchown<F: AsFd>(fd: F, uid: Option<u32>, gid: Option<u32>) -> io::Result<()> {
+     |                  ^^^^ required by this bound in `fchown`
+help: consider removing this method call, as the receiver has type `&OwnedFd` and `&OwnedFd: AsFd` trivially holds
+     |
+  82 -         fchown(fd.as_raw_fd(), Some(uid), Some(gid))
+  82 +         fchown(fd, Some(uid), Some(gid))
+     |
+
+
+error[E0308]: mismatched types
+    --> src/fs.rs:149:41
+     |
+ 149 |     let data_to_write = &data[..len.min(data.len()) as usize];
+     |                                     --- ^^^^^^^^^^ expected `u64`, found `usize`
+     |                                     |
+     |                                     arguments to this method are incorrect
+     |
+help: the return type of this call is `usize` due to the type of the argument passed
+    --> src/fs.rs:149:33
+     |
+ 149 |     let data_to_write = &data[..len.min(data.len()) as usize];
+     |                                 ^^^^^^^^----------^
+     |                                         |
+     |                                         this argument influences the return type of `min`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1136:8
+     |
+1136 |     fn min(self, other: Self) -> Self
+     |        ^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+ 149 |     let data_to_write = &data[..len.min(data.len().try_into().unwrap()) as usize];
+     |                                                   ++++++++++++++++++++
+
+
+error[E0308]: mismatched types
+    --> src/fs.rs:161:41
+     |
+ 161 |     let data_to_write = &data[..len.min(data.len()) as usize];
+     |                                     --- ^^^^^^^^^^ expected `u64`, found `usize`
+     |                                     |
+     |                                     arguments to this method are incorrect
+     |
+help: the return type of this call is `usize` due to the type of the argument passed
+    --> src/fs.rs:161:33
+     |
+ 161 |     let data_to_write = &data[..len.min(data.len()) as usize];
+     |                                 ^^^^^^^^----------^
+     |                                         |
+     |                                         this argument influences the return type of `min`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1136:8
+     |
+1136 |     fn min(self, other: Self) -> Self
+     |        ^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+ 161 |     let data_to_write = &data[..len.min(data.len().try_into().unwrap()) as usize];
+     |                                                   ++++++++++++++
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

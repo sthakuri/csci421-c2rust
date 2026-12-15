@@ -1,0 +1,29 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: unexpected closing delimiter: `}`
+  --> src/utf8.rs:81:9
+   |
+47 | ...       if bytes.len() >= 2 && (bytes[1] & 0b11000000) == 0b10000000 {
+   |                                                                        - the nearest open delimiter
+...
+52 | ...           ))
+   |                - missing open `(` for this delimiter
+...
+58 | ...       if bytes.len() >= 3 && (bytes[1] & 0b11000000) == 0b10000000 && (bytes[2] & 0b11000000) == 0b10000000 {
+   |                                                                                                                 - the nearest open delimiter
+...
+64 | ...           ))
+   |                - missing open `(` for this delimiter
+...
+70 | ...       if bytes.len() >= 4 && (bytes[1] & 0b11000000) == 0b10000000 && (bytes[2] & 0b11000000) == 0b10000000 && (bytes[3] & 0b11000000) == 0b10000000 {
+   |                                                                                                                                                          - the nearest open delimiter
+...
+77 | ...           ))
+   |                - missing open `(` for this delimiter
+...
+81 | ...   }
+   |       ^ unexpected closing delimiter
+
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

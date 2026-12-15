@@ -1,0 +1,17 @@
+   Compiling SlothLang v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/SlothLang_s2_r3)
+error[E0604]: only `u8` can be cast as `char`, not `i32`
+   --> src/slothvm.rs:129:33
+    |
+129 |                         let x = stack.pop().unwrap() as char;
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+    |
+help: consider using `char::from_u32` instead (via a `u32`)
+   --> src/slothvm.rs:129:33
+    |
+129 |                         let x = stack.pop().unwrap() as char;
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0604`.
+error: could not compile `SlothLang` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `SlothLang` (lib test) due to 1 previous error

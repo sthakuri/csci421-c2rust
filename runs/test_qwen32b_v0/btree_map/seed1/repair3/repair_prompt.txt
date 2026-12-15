@@ -1,0 +1,39 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+   --> src/btree.rs:145:97
+    |
+145 | ...e(|| Arc::new(RwLock::new(Node::new_node(Vec::new(), 0, Vec::new(), 0))));
+    |                  ----------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Node`, found `Arc<RwLock<Node>>`
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note: expected struct `Node`
+               found struct `Arc<std::sync::RwLock<Node>>`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sync/poison/rwlock.rs:258:18
+    |
+258 |     pub const fn new(t: T) -> RwLock<T> {
+    |                  ^^^
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:147:96
+    |
+147 | ...e(|| Arc::new(RwLock::new(Node::new_node(Vec::new(), 0, Vec::new(), 0))));
+    |                  ----------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Node`, found `Arc<RwLock<Node>>`
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note: expected struct `Node`
+               found struct `Arc<std::sync::RwLock<Node>>`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sync/poison/rwlock.rs:258:18
+    |
+258 |     pub const fn new(t: T) -> RwLock<T> {
+    |                  ^^^
+
+For more information about this error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

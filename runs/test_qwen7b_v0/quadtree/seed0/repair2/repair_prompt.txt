@@ -1,0 +1,158 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/quadtree.rs:26:61
+   |
+26 |             let mut nw = self.nw.as_mut().unwrap_or_else(|| Box::new(QuadtreePoint::default()));
+   |                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut Box<QuadtreePoint>`, found `Box<QuadtreePoint>`
+   |
+   = note: expected mutable reference `&mut Box<_>`
+                         found struct `Box<_>`
+help: consider mutably borrowing here
+   |
+26 |             let mut nw = self.nw.as_mut().unwrap_or_else(|| &mut Box::new(QuadtreePoint::default()));
+   |                                                             ++++
+
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:27:61
+   |
+27 |             let mut se = self.se.as_mut().unwrap_or_else(|| Box::new(QuadtreePoint::default()));
+   |                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut Box<QuadtreePoint>`, found `Box<QuadtreePoint>`
+   |
+   = note: expected mutable reference `&mut Box<_>`
+                         found struct `Box<_>`
+help: consider mutably borrowing here
+   |
+27 |             let mut se = self.se.as_mut().unwrap_or_else(|| &mut Box::new(QuadtreePoint::default()));
+   |                                                             ++++
+
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+  --> src/quadtree.rs:97:13
+   |
+97 |             QuadtreeNode::default()
+   |             ^^^^^^^^^^^^ the trait `Default` is not implemented for `T`
+   |
+note: required for `QuadtreeNode<T>` to implement `Default`
+  --> src/quadtree.rs:45:16
+   |
+44 |     #[derive(Default)]
+   |              ------- in this derive macro expansion
+45 |     pub struct QuadtreeNode<T> {
+   |                ^^^^^^^^^^^^ - type parameter would need to implement `Default`
+   = help: consider manually implementing `Default` to avoid undesired bounds caused by "imperfect derives"
+   = note: to learn more, visit <https://github.com/rust-lang/rust/issues/26925>
+help: consider restricting type parameter `T` with trait `Default`
+   |
+54 |     impl <T: std::default::Default> QuadtreeNode<T> {
+   |            +++++++++++++++++++++++
+
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+   --> src/quadtree.rs:132:19
+    |
+132 |                 ..Default::default()
+    |                   ^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `T`
+    |
+note: required for `QuadtreeNode<T>` to implement `Default`
+   --> src/quadtree.rs:45:16
+    |
+ 44 |     #[derive(Default)]
+    |              ------- in this derive macro expansion
+ 45 |     pub struct QuadtreeNode<T> {
+    |                ^^^^^^^^^^^^ - type parameter would need to implement `Default`
+    = help: consider manually implementing `Default` to avoid undesired bounds caused by "imperfect derives"
+    = note: to learn more, visit <https://github.com/rust-lang/rust/issues/26925>
+help: consider restricting type parameter `T` with trait `Default`
+    |
+ 54 |     impl <T: std::default::Default> QuadtreeNode<T> {
+    |            +++++++++++++++++++++++
+
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:156:23
+    |
+156 |             node.ne = ne;
+    |             -------   ^^ expected `Option<Box<QuadtreeNode<T>>>`, found `Option<QuadtreeNode<_>>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected enum `Option<Box<QuadtreeNode<T>>>`
+               found enum `Option<QuadtreeNode<_>>`
+
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:157:23
+    |
+157 |             node.nw = nw;
+    |             -------   ^^ expected `Option<Box<QuadtreeNode<T>>>`, found `Option<QuadtreeNode<_>>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected enum `Option<Box<QuadtreeNode<T>>>`
+               found enum `Option<QuadtreeNode<_>>`
+
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:158:23
+    |
+158 |             node.se = se;
+    |             -------   ^^ expected `Option<Box<QuadtreeNode<T>>>`, found `Option<QuadtreeNode<_>>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected enum `Option<Box<QuadtreeNode<T>>>`
+               found enum `Option<QuadtreeNode<_>>`
+
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:159:23
+    |
+159 |             node.sw = sw;
+    |             -------   ^^ expected `Option<Box<QuadtreeNode<T>>>`, found `Option<QuadtreeNode<_>>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected enum `Option<Box<QuadtreeNode<T>>>`
+               found enum `Option<QuadtreeNode<_>>`
+
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:177:38
+    |
+177 |                         node.point = point;
+    |                         ----------   ^^^^^ expected `Option<Box<QuadtreePoint>>`, found `Box<QuadtreePoint>`
+    |                         |
+    |                         expected due to the type of this binding
+    |
+    = note: expected enum `Option<Box<_>>`
+             found struct `Box<_>`
+help: try wrapping the expression in `Some`
+    |
+177 |                         node.point = Some(point);
+    |                                      +++++     +
+
+
+error[E0599]: no method named `reset_node_` found for mutable reference `&mut Box<QuadtreeNode<T>>` in the current scope
+   --> src/quadtree.rs:182:34
+    |
+182 | ...                   node.reset_node_(self.key_free);
+    |                            ^^^^^^^^^^^ method not found in `&mut Box<QuadtreeNode<T>>`
+
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:183:42
+    |
+183 | ...                   node.point = point;
+    |                       ----------   ^^^^^ expected `Option<Box<QuadtreePoint>>`, found `Box<QuadtreePoint>`
+    |                       |
+    |                       expected due to the type of this binding
+    |
+    = note: expected enum `Option<Box<_>>`
+             found struct `Box<_>`
+he
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,195 @@
+   Compiling libqueue v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libqueue_s0_r3)
+error[E0277]: the trait bound `dyn Any: Clone` is not satisfied
+  --> src/bin/test.rs:6:17
+   |
+ 6 |     let mut q = queue::Queue::new();
+   |                 ^^^^^^^^^^^^^^^^^^^ the trait `Clone` is not implemented for `dyn Any`
+   |
+   = note: required for `Box<dyn Any>` to implement `Clone`
+note: required by a bound in `Queue::<T>::new`
+  --> src/queue.rs:11:9
+   |
+11 | impl<T: Clone> Queue<T> {
+   |         ^^^^^ required by this bound in `Queue::<T>::new`
+12 |     /// Creates a new, empty queue.
+13 |     pub fn new() -> Self {
+   |
+
+error[E0599]: the method `front` exists for struct `Queue<Box<dyn Any>>`, but its trait bounds were not satisfied
+   --> src/bin/test.rs:18:11
+    |
+ 18 |           q.front().unwrap().downcast_ref::<i32>(),
+    |             ^^^^^ method cannot be called on `Queue<Box<dyn Any>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/any.rs:116:1
+    |
+116 |   pub trait Any: 'static {
+    |   ---------------------- doesn't satisfy `dyn Any: Clone` or `dyn Any: Sized`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<dyn Any>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `dyn Any: Sized`
+            which is required by `Box<dyn Any>: Clone`
+            `dyn Any: Clone`
+            which is required by `Box<dyn Any>: Clone`
+
+error[E0599]: the method `back` exists for struct `Queue<Box<dyn Any>>`, but its trait bounds were not satisfied
+   --> src/bin/test.rs:19:11
+    |
+ 19 |           q.back().unwrap().downcast_ref::<i32>()
+    |             ^^^^ method cannot be called on `Queue<Box<dyn Any>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/any.rs:116:1
+    |
+116 |   pub trait Any: 'static {
+    |   ---------------------- doesn't satisfy `dyn Any: Clone` or `dyn Any: Sized`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<dyn Any>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `dyn Any: Sized`
+            which is required by `Box<dyn Any>: Clone`
+            `dyn Any: Clone`
+            which is required by `Box<dyn Any>: Clone`
+
+error[E0599]: the method `push` exists for struct `Queue<Box<dyn Any>>`, but its trait bounds were not satisfied
+   --> src/bin/test.rs:24:7
+    |
+ 24 |       q.push(b);
+    |         ^^^^ method cannot be called on `Queue<Box<dyn Any>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/any.rs:116:1
+    |
+116 |   pub trait Any: 'static {
+    |   ---------------------- doesn't satisfy `dyn Any: Clone` or `dyn Any: Sized`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<dyn Any>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `dyn Any: Sized`
+            which is required by `Box<dyn Any>: Clone`
+            `dyn Any: Clone`
+            which is required by `Box<dyn Any>: Clone`
+
+error[E0599]: the method `front` exists for struct `Queue<Box<dyn Any>>`, but its trait bounds were not satisfied
+   --> src/bin/test.rs:27:12
+    |
+ 27 |           *q.front().unwrap().downcast_ref::<i32>().unwrap(),
+    |              ^^^^^ method cannot be called on `Queue<Box<dyn Any>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/any.rs:116:1
+    |
+116 |   pub trait Any: 'static {
+    |   ---------------------- doesn't satisfy `dyn Any: Clone` or `dyn Any: Sized`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<dyn Any>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `dyn Any: Sized`
+            which is required by `Box<dyn Any>: Clone`
+            `dyn Any: Clone`
+            which is required by `Box<dyn Any>: Clone`
+
+error[E0599]: the method `back` exists for struct `Queue<Box<dyn Any>>`, but its trait bounds were not satisfied
+   --> src/bin/test.rs:32:12
+    |
+ 32 |           *q.back().unwrap().downcast_ref::<i32>().unwrap(),
+    |              ^^^^ method cannot be called on `Queue<Box<dyn Any>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/any.rs:116:1
+    |
+116 |   pub trait Any: 'static {
+    |   ---------------------- doesn't satisfy `dyn Any: Clone` or `dyn Any: Sized`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<dyn Any>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `dyn Any: Sized`
+            which is required by `Box<dyn Any>: Clone`
+            `dyn Any: Clone`
+            which is required by `Box<dyn Any>: Clone`
+
+error[E0599]: the method `pop` exists for struct `Queue<Box<dyn Any>>`, but its trait bounds were not satisfied
+   --> src/bin/test.rs:38:26
+    |
+ 38 |       let popped_value = q.pop().unwrap();
+    |                            ^^^ method cannot be called on `Queue<Box<dyn Any>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/any.rs:116:1
+    |
+116 |   pub trait Any: 'static {
+    |   ---------------------- doesn't satisfy `dyn Any: Clone` or `dyn Any: Sized`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<dyn Any>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `dyn Any: Sized`
+            which is required by `Box<dyn Any>: Clone`
+            `dyn Any: Clone`
+            which is required by `Box<dyn Any>: Clone`
+
+error[E0599]: the method `free` exists for struct `Queue<Box<dyn Any>>`, but its trait bounds were not satisfied
+   --> src/bin/test.rs:47:7
+    |
+ 47 |       q.free();
+    |         ^^^^ method cannot be called on `Queue<Box<dyn Any>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/any.rs:116:1
+    |
+116 |   pub trait Any: 'static {
+    |   ---------------------- doesn't satisfy `dyn Any: Clone` or `dyn Any: Sized`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<dyn Any>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `dyn Any: Sized`
+            which is required by `Box<dyn Any>: Clone`
+            `dyn Any: Clone`
+            which is required by `Box<dyn Any>: Clone`
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libqueue` (bin "test" test) due to 8 previous errors

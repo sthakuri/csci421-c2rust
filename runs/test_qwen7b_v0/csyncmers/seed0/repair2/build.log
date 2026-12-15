@@ -1,0 +1,25 @@
+   Compiling libc v0.2.171
+   Compiling zerocopy v0.8.23
+   Compiling cfg-if v1.0.0
+   Compiling getrandom v0.2.15
+   Compiling rand_core v0.6.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.5
+   Compiling csyncmers v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/csyncmers_s0_r2)
+error[E0425]: cannot find value `s_mer_pos` in this scope
+  --> src/closed_syncmers_naive.rs:51:32
+   |
+51 |                 smer_position: s_mer_pos,
+   |                                ^^^^^^^^^
+   |
+help: the binding `s_mer_pos` is available in a different scope in the same function
+  --> src/closed_syncmers_naive.rs:18:17
+   |
+18 |             let s_mer_pos = i + j;
+   |                 ^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `csyncmers` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `csyncmers` (lib test) due to 1 previous error

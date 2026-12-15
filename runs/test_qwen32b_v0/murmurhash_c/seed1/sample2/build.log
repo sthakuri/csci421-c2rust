@@ -1,0 +1,4 @@
+   Compiling murmurhash-c v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/murmurhash_c_s1_c2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/murmurhash_c_s1_c2/debug/build/murmurhash-c/eac9cddd4344e4dc/out/murmurhash_c-eac9cddd4344e4dc)
+  Executable unittests src/bin/test_murmurhash.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/murmurhash_c_s1_c2/debug/build/murmurhash-c/963b2984a1e5082b/out/test_murmurhash-963b2984a1e5082b)

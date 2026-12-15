@@ -1,0 +1,247 @@
+   Compiling libbase122 v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libbase122_s0_c1)
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:216:45
+    |
+216 |             let illegal_index = (byte_val & 0x1Cu) >> 2;
+    |                                             ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error[E0308]: mismatched types
+    --> src/base122.rs:46:60
+     |
+  46 |             let to_read = std::cmp::min(nbits - bits_read, remaining_bits);
+     |                           -------------                    ^^^^^^^^^^^^^^ expected `u8`, found `usize`
+     |                           |
+     |                           arguments to this function are incorrect
+     |
+help: the return type of this call is `usize` due to the type of the argument passed
+    --> src/base122.rs:46:27
+     |
+  46 |             let to_read = std::cmp::min(nbits - bits_read, remaining_bits);
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------^
+     |                                                            |
+     |                                                            this argument influences the return type of `min`
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1666:14
+     |
+1666 | pub const fn min<T: [const] Ord + [const] Destruct>(v1: T, v2: T) -> T {
+     |              ^^^
+help: you can convert a `usize` to a `u8` and panic if the converted value doesn't fit
+     |
+  46 |             let to_read = std::cmp::min(nbits - bits_read, remaining_bits.try_into().unwrap());
+     |                                                                          ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/base122.rs:47:66
+   |
+47 |             let mask = ((1 << to_read) - 1) << (remaining_bits - to_read);
+   |                                                                  ^^^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot subtract `u8` from `usize`
+   --> src/base122.rs:47:64
+    |
+ 47 |             let mask = ((1 << to_read) - 1) << (remaining_bits - to_read);
+    |                                                                ^ no implementation for `usize - u8`
+    |
+    = help: the trait `Sub<u8>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/base122.rs:48:58
+   |
+48 |             value |= ((byte & mask) >> (remaining_bits - to_read)) << (nbits - bits_read - to_read);
+   |                                                          ^^^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot subtract `u8` from `usize`
+   --> src/base122.rs:48:56
+    |
+ 48 |             value |= ((byte & mask) >> (remaining_bits - to_read)) << (nbits - bits_read - to_read);
+    |                                                        ^ no implementation for `usize - u8`
+    |
+    = help: the trait `Sub<u8>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/base122.rs:50:29
+   |
+50 |             self.bit_pos += to_read;
+   |                             ^^^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot add-assign `u8` to `usize`
+   --> src/base122.rs:50:26
+    |
+ 50 |             self.bit_pos += to_read;
+    |                          ^^ no implementation for `usize += u8`
+    |
+    = help: the trait `AddAssign<u8>` is not implemented for `usize`
+help: `usize` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&usize>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: no method named `read` found for mutable reference `&mut BitWriter<'_>` in the current scope
+   --> src/base122.rs:144:41
+    |
+144 |             let mut next_nbits = writer.read(7).0;
+    |                                         ^^^^ method not found in `&mut BitWriter<'_>`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `read`, perhaps you need to implement it:
+            candidate #1: `std::io::Read`
+
+error[E0599]: no method named `read` found for mutable reference `&mut BitWriter<'_>` in the current scope
+   --> src/base122.rs:146:36
+    |
+146 |                 next_byte = writer.read(next_nbits).1;
+    |                                    ^^^^ method not found in `&mut BitWriter<'_>`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `read`, perhaps you need to implement it:
+            candidate #1: `std::io::Read`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:203:25
+    |
+203 |                 *writer.error = Base122Error::new("First byte of two byte sequence malformed");
+    |                         ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:204:36
+    |
+204 |                 return Err(*writer.error);
+    |                                    ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:207:25
+    |
+207 |                 *writer.error = Base122Error::new("Two byte sequence is missing second byte");
+    |                         ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:208:36
+    |
+208 |                 return Err(*writer.error);
+    |                                    ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:213:25
+    |
+213 |                 *writer.error = Base122Error::new("Second byte of two byte sequence malformed");
+    |                         ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:214:36
+    |
+214 |                 return Err(*writer.error);
+    |                                    ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:219:29
+    |
+219 |                     *writer.error = Base122Error::new("Got unexpected extra data after shortened two byte sequence");
+    |                             ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:220:40
+    |
+220 |                     return Err(*writer.error);
+    |                                        ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:229:25
+    |
+229 |                 *writer.error = Base122Error::new("Got unrecognized illegal index");
+    |                         ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0609]: no field `error` on type `&mut BitWriter<'_>`
+   --> src/base122.rs:230:36
+    |
+230 |                 return Err(*writer.error);
+    |                                    ^^^^^ unknown field
+    |
+    = note: available fields are: `output`, `len`, `cur_bit`, `count_only`
+
+error[E0507]: cannot move out of `*error` which is behind a mutable reference
+   --> src/base122.rs:166:20
+    |
+166 |         return Err(*error);
+    |                    ^^^^^^ move occurs because `*error` has type `Base122Error`, which does not implement the `Copy` trait
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+166 -         return Err(*error);
+166 +         return Err(error.clone());
+    |
+
+Some errors have detailed explanations: E0277, E0308, E0507, E0599, E0609.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libbase122` (lib test) due to 21 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libbase122` (lib) due to 21 previous errors

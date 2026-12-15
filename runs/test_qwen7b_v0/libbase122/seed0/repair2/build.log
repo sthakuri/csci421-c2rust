@@ -1,0 +1,50 @@
+   Compiling libbase122 v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libbase122_s0_r2)
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:254:41
+    |
+254 |             let illegal_index = (bits & 0x1Cu) >> 2;
+    |                                         ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error[E0308]: mismatched types
+   --> src/base122.rs:211:18
+    |
+211 |     writer.write(nbits, byte_val)?;
+    |            ----- ^^^^^ expected `u8`, found `usize`
+    |            |
+    |            arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/base122.rs:92:12
+    |
+ 92 |     pub fn write(&mut self, nbits: u8, value: u8) -> Result<usize, Base122Error> {
+    |            ^^^^^            ---------
+help: you can convert a `usize` to a `u8` and panic if the converted value doesn't fit
+    |
+211 |     writer.write(nbits.try_into().unwrap(), byte_val)?;
+    |                       ++++++++++++++++++++
+
+error[E0384]: cannot assign twice to immutable variable `bits`
+   --> src/base122.rs:170:13
+    |
+168 |         let (nbits, bits) = reader.read(7);
+    |                     ---- first assignment to `bits`
+169 |         if nbits < 7 {
+170 |             bits <<= 7 - nbits;
+    |             ^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+168 |         let (nbits, mut bits) = reader.read(7);
+    |                     +++
+help: to modify the original value, take a borrow instead
+    |
+168 |         let (nbits, ref mut bits) = reader.read(7);
+    |                     +++++++
+
+Some errors have detailed explanations: E0308, E0384.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `libbase122` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libbase122` (lib test) due to 3 previous errors

@@ -1,0 +1,164 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen7b_v0/proj/ljmm_s2_r1/src/bin/test_001.rs` found to be present in multiple build targets:
+  * `bin` target `test_001`
+  * `integration-test` target `test_001`
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen7b_v0/proj/ljmm_s2_r1/src/bin/test_002.rs` found to be present in multiple build targets:
+  * `bin` target `test_002`
+  * `integration-test` target `test_002`
+warning: `ljmm` (manifest) generated 2 warnings
+   Compiling ljmm v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ljmm_s2_r1)
+error[E0432]: unresolved import `libc`
+ --> src/ljmm.rs:1:5
+  |
+1 | use libc::{self, c_int, c_void, mmap, munmap, mprotect};
+  |     ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find type `off_t` in this scope
+  --> src/ljmm.rs:29:71
+   |
+29 |     fn new(size: usize, prot: c_int, flags: c_int, fd: c_int, offset: off_t) -> Result<Self, Box<dyn std::error::Error>> {
+   |                                                                       ^^^^^ not found in this scope
+   |
+help: consider importing this type alias
+   |
+ 1 + use std::os::linux::raw::off_t;
+   |
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/ljmm.rs:30:34
+   |
+30 |         Ok(MemMap(mmap::mmap_mut(ptr::null_mut(), size, prot, flags, fd, offset)?))
+   |                                  ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+30 -         Ok(MemMap(mmap::mmap_mut(ptr::null_mut(), size, prot, flags, fd, offset)?))
+30 +         Ok(MemMap(mmap::mmap_mut(str::null_mut(), size, prot, flags, fd, offset)?))
+   |
+help: consider importing this module
+   |
+ 1 + use std::ptr;
+   |
+
+error[E0277]: the trait bound `CString: AsRef<Path>` is not satisfied
+    --> src/ljmm.rs:97:36
+     |
+  97 |         let mut file = File::open(&self.map_file)?;
+     |                        ----------  ^^^^^^^^^^^^^ the trait `AsRef<Path>` is not implemented for `CString`
+     |                        |
+     |                        required by a bound introduced by this call
+     |
+help: the trait `AsRef<Path>` is not implemented for `CString`
+      but trait `AsRef<CStr>` is implemented for it
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/ffi/c_str.rs:1167:1
+     |
+1167 | impl AsRef<CStr> for CString {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = help: for that trait implementation, expected `CStr`, found `Path`
+     = note: required for `&CString` to implement `AsRef<Path>`
+note: required by a bound in `File::open`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/fs.rs:577:20
+     |
+ 549 | impl File {
+...
+ 577 |     pub fn open<P: AsRef<Path>>(path: P) -> io::Result<File> {
+     |                    ^^^^^^^^^^^ required by this bound in `File::open`
+
+error[E0608]: cannot index into a value of type `&MemMap`
+   --> src/ljmm.rs:138:23
+    |
+138 |         assert!(buffer[buf_len - 1] == b'\n');
+    |                       ^^^^^^^^^^^^^
+
+error[E0061]: this function takes 3 arguments but 2 arguments were supplied
+   --> src/ljmm.rs:145:44
+    |
+145 |             let advance = self.parse_addr(&addr_str(ofst, buf_len))? as usize;
+    |                                            ^^^^^^^^--------------- argument #3 of type `&[u8]` is missing
+    |
+note: function defined here
+   --> src/ljmm.rs:206:4
+    |
+206 | fn addr_str(offset: usize, len: usize, buffer: &[u8]) -> &str {
+    |    ^^^^^^^^                            -------------
+help: provide the argument
+    |
+145 |             let advance = self.parse_addr(&addr_str(ofst, buf_len, /* &[u8] */))? as usize;
+    |                                                                  +++++++++++++
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:146:16
+    |
+146 |             if advance && buffer[ofst + advance] == b'-' {
+    |                ^^^^^^^ expected `bool`, found `usize`
+
+error[E0608]: cannot index into a value of type `&MemMap`
+   --> src/ljmm.rs:146:33
+    |
+146 |             if advance && buffer[ofst + advance] == b'-' {
+    |                                 ^^^^^^^^^^^^^^^^
+
+error[E0061]: this function takes 3 arguments but 2 arguments were supplied
+   --> src/ljmm.rs:154:40
+    |
+154 |             advance = self.parse_addr(&addr_str(ofst, buf_len))? as usize;
+    |                                        ^^^^^^^^--------------- argument #3 of type `&[u8]` is missing
+    |
+note: function defined here
+   --> src/ljmm.rs:206:4
+    |
+206 | fn addr_str(offset: usize, len: usize, buffer: &[u8]) -> &str {
+    |    ^^^^^^^^                            -------------
+help: provide the argument
+    |
+154 |             advance = self.parse_addr(&addr_str(ofst, buf_len, /* &[u8] */))? as usize;
+    |                                                              +++++++++++++
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:155:16
+    |
+155 |             if advance && buffer[ofst + advance] == b' ' {
+    |                ^^^^^^^ expected `bool`, found `usize`
+
+error[E0608]: cannot index into a value of type `&MemMap`
+   --> src/ljmm.rs:155:33
+    |
+155 |             if advance && buffer[ofst + advance] == b' ' {
+    |                                 ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `&MemMap`
+   --> src/ljmm.rs:159:29
+    |
+159 |                 while buffer[ofst] != b'\n' {
+    |                             ^^^^^^
+
+error[E0277]: the trait bound `usize: Neg` is not satisfied
+   --> src/ljmm.rs:132:29
+    |
+132 |         let mut best_fit = (-1, usize::MAX);
+    |                             ^^ the trait `Neg` is not implemented for `usize`
+    |
+help: consider specifying an integer type that can be negative
+    |
+132 |         let mut best_fit = (-1isize, usize::MAX);
+    |                               +++++
+
+error[E0605]: non-primitive cast: `(usize, usize)` as `usize`
+   --> src/ljmm.rs:145:27
+    |
+145 |             let advance = self.parse_addr(&addr_str(ofst, buf_len))? as usize;
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `(usize, usize)` as `usize`
+   --> src/ljmm.rs:154:23
+    |
+154 |             advance = self.parse_addr(&addr_str(ofst, buf_len))? as usize;
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+Some errors have detailed explanations: E0061, E0277, E0308, E0425, E0432, E0433, E0605, E0608.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `ljmm` (lib test) due to 15 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ljmm` (lib) due to 15 previous errors

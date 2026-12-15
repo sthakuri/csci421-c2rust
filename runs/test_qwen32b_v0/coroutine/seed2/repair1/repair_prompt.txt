@@ -1,0 +1,134 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/coroutine.rs:54:21
+   |
+54 |                     ptr::copy_nonoverlapping(ctx.stack_base, stack.as_mut_ptr(), coroutine.size as usize);
+   |                     ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+54 -                     ptr::copy_nonoverlapping(ctx.stack_base, stack.as_mut_ptr(), coroutine.size as usize);
+54 +                     str::copy_nonoverlapping(ctx.stack_base, stack.as_mut_ptr(), coroutine.size as usize);
+   |
+help: consider importing this module
+   |
+ 1 + use std::ptr;
+   |
+
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/coroutine.rs:59:21
+   |
+59 |                     ptr::copy_nonoverlapping(ctx.stack_base, coroutine.stack.as_mut().unwrap().as_mut_ptr(), coroutine.size as usize);
+   |                     ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+59 -                     ptr::copy_nonoverlapping(ctx.stack_base, coroutine.stack.as_mut().unwrap().as_mut_ptr(), coroutine.size as usize);
+59 +                     str::copy_nonoverlapping(ctx.stack_base, coroutine.stack.as_mut().unwrap().as_mut_ptr(), coroutine.size as usize);
+   |
+help: consider importing this module
+   |
+ 1 + use std::ptr;
+   |
+
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/coroutine.rs:70:21
+   |
+70 |                     ptr::copy_nonoverlapping(stack.as_ptr(), ctx.stack_base, coroutine.size as usize);
+   |                     ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+70 -                     ptr::copy_nonoverlapping(stack.as_ptr(), ctx.stack_base, coroutine.size as usize);
+70 +                     str::copy_nonoverlapping(stack.as_ptr(), ctx.stack_base, coroutine.size as usize);
+   |
+help: consider importing this module
+   |
+ 1 + use std::ptr;
+   |
+
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:84:18
+     |
+  84 |         co: vec![None; DEFAULT_COROUTINE],
+     |             -----^^^^--------------------
+     |             |    |
+     |             |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |             required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  84 |         co: vec![&None; DEFAULT_COROUTINE],
+     |                  +
+
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+   --> src/coroutine.rs:110:28
+    |
+110 |         schedule.co.extend(std::iter::repeat(None).take(schedule.cap));
+    |                     ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+    |                     |
+    |                     required by a bound introduced by this call
+    |
+    = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+    = note: 1 redundant requirement hidden
+    = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+    = note: required for `std::iter::Repeat<Option<Box<coroutine::Coroutine>>>` to implement `Iterator`
+note: required by a bound in `extend`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/collect.rs:416:31
+    |
+397 | pub trait Extend<T> {
+...
+416 |     fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I);
+    |                               ^^^^^^^^ required by this bound in `Extend::extend`
+help: consider borrowing here
+    |
+110 |         schedule.co.extend(&std::iter::repeat(None).take(schedule.cap));
+    |                            +
+
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+   --> src/coroutine.rs:110:52
+    |
+110 |         schedule.co.extend(std::iter::repeat(None).take(schedule.cap));
+    |                                                    ^^^^ the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+    |
+    = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+    = note: 1 redundant requirement hidden
+    = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+    = note: required for `std::iter::Repeat<Option<Box<coroutine::Coroutine>>>` to implement `Iterator`
+help: consider borrowing here
+    |
+110 |         schedule.co.extend((&std::iter::repeat(None)).take(schedule.cap));
+    |                            ++                       +
+
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+   --> src/coroutine.rs:110:46
+    |
+110 |         schedule.co.extend(std::iter::repeat(None).take(schedule.cap));
+    |                            ----------------- ^^^^ the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+    |                            |
+    |                            required by a bound introduced by this call
+    |
+    = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+    = note: 1 redundant requirement
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -31,5 +31,8 @@ nohup.out
 .env
 *token*
 
-runs/
 report/
+
+# Keep experiment logs in runs/ (build/test logs are part of the reproducible outputs)
+!runs/**/*.log
+!runs/*.log

@@ -1,0 +1,281 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/totp_s2_r1)
+error[E0435]: attempt to use a non-constant value in a constant
+  --> src/totp.rs:10:44
+   |
+10 |     sha1(&mut data, 8, std::mem::size_of::<data>(), &mut hash).unwrap();
+   |                                            ^^^^ non-constant value
+   |
+help: consider using `const` instead of `let`
+   |
+ 7 -     let mut data = [0u8; 8];
+ 7 +     const data: /* Type */ = [0u8; 8];
+   |
+
+error[E0435]: attempt to use a non-constant value in a constant
+   --> src/totp.rs:179:50
+    |
+179 |     sha1(&mut buf, 64 + len, std::mem::size_of::<buf>(), hash).unwrap();
+    |                                                  ^^^ non-constant value
+    |
+help: consider using `const` instead of `let`
+    |
+167 -     let mut buf = [0u8; 196];
+167 +     const buf: /* Type */ = [0u8; 196];
+    |
+
+error[E0435]: attempt to use a non-constant value in a constant
+   --> src/totp.rs:185:49
+    |
+185 |     sha1(&mut buf, 64 + 20, std::mem::size_of::<buf>(), hash).unwrap();
+    |                                                 ^^^ non-constant value
+    |
+help: consider using `const` instead of `let`
+    |
+167 -     let mut buf = [0u8; 196];
+167 +     const buf: /* Type */ = [0u8; 196];
+    |
+
+error[E0433]: cannot find `io` in `std`
+ --> src/totp.rs:8:10
+  |
+8 |     std::io::Write::write_all(&mut std::io::Cursor::new(&mut data), &counter.to_be_bytes()).unwrap();
+  |          ^^ could not find `io` in `std`
+  |
+help: consider importing one of these traits
+  |
+2 + use core::fmt::Write;
+  |
+2 + use ::std::fmt::Write;
+  |
+2 + use ::std::io::Write;
+  |
+help: if you import `Write`, refer to it directly
+  |
+8 -     std::io::Write::write_all(&mut std::io::Cursor::new(&mut data), &counter.to_be_bytes()).unwrap();
+8 +     Write::write_all(&mut std::io::Cursor::new(&mut data), &counter.to_be_bytes()).unwrap();
+  |
+
+error[E0433]: cannot find `io` in `std`
+ --> src/totp.rs:8:41
+  |
+8 |     std::io::Write::write_all(&mut std::io::Cursor::new(&mut data), &counter.to_be_bytes()).unwrap();
+  |                                         ^^ could not find `io` in `std`
+  |
+help: consider importing this struct
+  |
+2 + use ::std::io::Cursor;
+  |
+help: if you import `Cursor`, refer to it directly
+  |
+8 -     std::io::Write::write_all(&mut std::io::Cursor::new(&mut data), &counter.to_be_bytes()).unwrap();
+8 +     std::io::Write::write_all(&mut Cursor::new(&mut data), &counter.to_be_bytes()).unwrap();
+  |
+
+error[E0433]: cannot find `mem` in `std`
+  --> src/totp.rs:10:29
+   |
+10 |     sha1(&mut data, 8, std::mem::size_of::<data>(), &mut hash).unwrap();
+   |                             ^^^ could not find `mem` in `std`
+   |
+help: consider importing one of these modules
+   |
+ 2 + use core::mem;
+   |
+ 2 + use ::std::mem;
+   |
+help: if you import `mem`, refer to it directly
+   |
+10 -     sha1(&mut data, 8, std::mem::size_of::<data>(), &mut hash).unwrap();
+10 +     sha1(&mut data, 8, mem::size_of::<data>(), &mut hash).unwrap();
+   |
+
+error[E0433]: cannot find `usize` in `std`
+  --> src/totp.rs:17:19
+   |
+17 |     if len > std::usize::MAX - 9 - 63 || cap < (len + 9 + 63) / 64 * 64 {
+   |                   ^^^^^ could not find `usize` in `std`
+   |
+help: consider importing one of these modules
+   |
+ 2 + use core::usize;
+   |
+ 2 + use ::std::usize;
+   |
+help: if you import `usize`, refer to it directly
+   |
+17 -     if len > std::usize::MAX - 9 - 63 || cap < (len + 9 + 63) / 64 * 64 {
+17 +     if len > usize::MAX - 9 - 63 || cap < (len + 9 + 63) / 64 * 64 {
+   |
+
+error[E0433]: cannot find `io` in `std`
+  --> src/totp.rs:24:10
+   |
+24 |     std::io::Write::write_all(&mut std::io::Cursor::new(&mut buf[new_len - 8]), &len.to_le_bytes()).unwrap();
+   |          ^^ could not find `io` in `std`
+   |
+help: consider importing one of these traits
+   |
+ 2 + use core::fmt::Write;
+   |
+ 2 + use ::std::fmt::Write;
+   |
+ 2 + use ::std::io::Write;
+   |
+help: if you import `Write`, refer to it directly
+   |
+24 -     std::io::Write::write_all(&mut std::io::Cursor::new(&mut buf[new_len - 8]), &len.to_le_bytes()).unwrap();
+24 +     Write::write_all(&mut std::io::Cursor::new(&mut buf[new_len - 8]), &len.to_le_bytes()).unwrap();
+   |
+
+error[E0433]: cannot find `io` in `std`
+  --> src/totp.rs:24:41
+   |
+24 |     std::io::Write::write_all(&mut std::io::Cursor::new(&mut buf[new_len - 8]), &len.to_le_bytes()).unwrap();
+   |                                         ^^ could not find `io` in `std`
+   |
+help: consider importing this struct
+   |
+ 2 + use ::std::io::Cursor;
+   |
+help: if you import `Cursor`, refer to it directly
+   |
+24 -     std::io::Write::write_all(&mut std::io::Cursor::new(&mut buf[new_len - 8]), &len.to_le_bytes()).unwrap();
+24 +     std::io::Write::write_all(&mut Cursor::new(&mut buf[new_len - 8]), &len.to_le_bytes()).unwrap();
+   |
+
+error[E0425]: cannot find value `k` in this scope
+   --> src/totp.rs:49:83
+    |
+ 49 |             let t = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(k[t / 20]).wrapping_add(w[t]);
+    |                                                                                   ^ not found in this scope
+    |
+note: similarly named tuple variant `Ok` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:562:5
+    |
+562 |     Ok(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^
+help: a tuple variant with a similar name exists
+    |
+ 49 |             let t = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(Ok[t / 20]).wrapping_add(w[t]);
+    |                                                                                   +
+
+error[E0433]: cannot find `mem` in `std`
+   --> src/totp.rs:179:35
+    |
+179 |     sha1(&mut buf, 64 + len, std::mem::size_of::<buf>(), hash).unwrap();
+    |                                   ^^^ could not find `mem` in `std`
+    |
+help: consider importing one of these modules
+    |
+  2 + use core::mem;
+    |
+  2 + use ::std::mem;
+    |
+help: if you import `mem`, refer to it directly
+    |
+179 -     sha1(&mut buf, 64 + len, std::mem::size_of::<buf>(), hash).unwrap();
+179 +     sha1(&mut buf, 64 + len, mem::size_of::<buf>(), hash).unwrap();
+    |
+
+error[E0433]: cannot find `mem` in `std`
+   --> src/totp.rs:185:34
+    |
+185 |     sha1(&mut buf, 64 + 20, std::mem::size_of::<buf>(), hash).unwrap();
+    |                                  ^^^ could not find `mem` in `std`
+    |
+help: consider importing one of these modules
+    |
+  2 + use core::mem;
+    |
+  2 + use ::std::mem;
+    |
+help: if you import `mem`, refer to it directly
+    |
+185 -     sha1(&mut buf, 64 + 20, std::mem::size_of::<buf>(), hash).unwrap();
+185 +     sha1(&mut buf, 64 + 20, mem::size_of::<buf>(), hash).unwrap();
+    |
+
+error[E0599]: no method named `unwrap` found for type `i32` in the current scope
+  --> src/totp.rs:10:64
+   |
+10 |     sha1(&mut data, 8, std::mem::size_of::<data>(), &mut hash).unwrap();
+   |                                                                ^^^^^^ method not found in `i32`
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:49:23
+   |
+37 |         let (mut a, mut b, mut c, mut d, mut e) = (h[0], h[1], h[2], h[3], h[4]);
+   |              ----- you must specify a type for this binding, like `i32`
+...
+49 |             let t = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(k[t / 20]).wrapping_add(w[t]);
+   |                       ^^^^^^^^^^^
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:52:19
+   |
+37 |         let (mut a, mut b, mut c, mut d, mut e) = (h[0], h[1], h[2], h[3], h[4]);
+   |                     ----- you must specify a type for this binding, like `i32`
+...
+52 |             c = b.rotate_left(30);
+   |                   ^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:57:21
+   |
+57 |         h[0] = h[0].wrapping_add(a);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:58:21
+   |
+58 |         h[1] = h[1].wrapping_add(b);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:59:21
+   |
+59 |         h[2] = h[2].wrapping_add(c);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:60:21
+   |
+60 |         h[3] = h[3].wrapping_add(d);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:61:21
+   |
+61 |         h[4] = h[4].wrapping_add(e);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `to_be_bytes` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:64:47
+   |
+64 |     hash.copy_from_slice(&h.iter().map(|&x| x.to_be_bytes()).flatten().collect::<Vec<_>>()[..20]);
+   |                                          -    ^^^^^^^^^^^
+   |                                          |
+   |                                          you must specify a type for this binding
+   |
+help: specify the type in the closure argument list
+   |
+64 |     hash.copy_from_slice(&h.iter().map(|&x: &i32| x.to_be_bytes()).flatten().collect::<Vec<_>>()[..20]);
+   |                                           ++++++
+
+error[E0599]: no method named `unwrap` found for type `i32` in the current scope
+   --> src/totp.rs:179:64
+    |
+179 |     sha1(&mut buf, 64 + len, std::mem::size_of::<buf>(), hash).unwrap();
+    |                                                                ^^^^^^ method not found in `i32`
+
+error[E0599]: no method named `unwrap` found for type `i32` in the current scope
+   --> src/totp.rs:185:63
+    |
+185 |     sha1(&mut buf, 64 + 20, std::mem::size_of::<buf>(), hash).unwrap();
+    |                                                               ^^^^^^ method not found in `i32`
+
+Some errors have detailed explanations: E0425, E0433, E0435, E0599, E0689.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `totp` (lib test) due to 23 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib) due to 23 previous errors

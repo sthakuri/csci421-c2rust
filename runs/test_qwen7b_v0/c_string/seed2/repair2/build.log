@@ -1,0 +1,17 @@
+   Compiling c_string v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/c_string_s2_r2)
+error[E0433]: cannot find module or crate `mem` in this scope
+  --> src/string_t.rs:35:9
+   |
+35 |         mem::drop(self.bytes);
+   |         ^^^ use of unresolved module or unlinked crate `mem`
+   |
+   = help: if you wanted to use a crate named `mem`, use `cargo add mem` to add it to your `Cargo.toml`
+help: consider importing this module
+   |
+ 2 + use std::mem;
+   |
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `c_string` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `c_string` (lib test) due to 1 previous error

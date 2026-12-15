@@ -1,0 +1,74 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/FastHamming_s2_c0)
+error[E0425]: cannot find value `j` in this scope
+  --> src/fast_hamming.rs:86:11
+   |
+86 |     while j < insize {
+   |           ^ not found in this scope
+
+error[E0425]: cannot find value `j` in this scope
+  --> src/fast_hamming.rs:87:22
+   |
+87 |         if power2 == j + 3 {
+   |                      ^ not found in this scope
+
+error[E0425]: cannot find value `j` in this scope
+  --> src/fast_hamming.rs:92:12
+   |
+92 |         if j % 8 == 0 {
+   |            ^ not found in this scope
+
+error[E0425]: cannot find value `j` in this scope
+  --> src/fast_hamming.rs:93:27
+   |
+93 |             data = input[(j / 8) as usize];
+   |                           ^ not found in this scope
+
+error[E0425]: cannot find value `j` in this scope
+  --> src/fast_hamming.rs:98:25
+   |
+98 |             p1 = p1 ^ ((j + 3) as u8);
+   |                         ^ not found in this scope
+
+error[E0425]: cannot find value `j` in this scope
+   --> src/fast_hamming.rs:102:9
+    |
+102 |         j += 1;
+    |         ^ not found in this scope
+
+error[E0599]: no method named `push` found for mutable reference `&mut [u8]` in the current scope
+  --> src/fast_hamming.rs:81:16
+   |
+81 |         output.push(*byte);
+   |                ^^^^ method not found in `&mut [u8]`
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:127:5
+    |
+126 | pub fn log2uint8(x: u8) -> u8 {
+    |                            -- expected `u8` because of return type
+127 |     31 - x.leading_zeros()
+    |     ^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+    |
+help: you can convert a `u32` to a `u8` and panic if the converted value doesn't fit
+    |
+127 |     (31 - x.leading_zeros()).try_into().unwrap()
+    |     +                      +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:131:5
+    |
+130 | fn parity(byte: u8) -> u8 {
+    |                        -- expected `u8` because of return type
+131 |     byte.count_ones() % 2
+    |     ^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+    |
+help: you can convert a `u32` to a `u8` and panic if the converted value doesn't fit
+    |
+131 |     (byte.count_ones() % 2).try_into().unwrap()
+    |     +                     +++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0425, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `FastHamming` (lib) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib test) due to 9 previous errors

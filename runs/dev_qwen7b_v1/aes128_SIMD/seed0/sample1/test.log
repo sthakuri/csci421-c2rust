@@ -1,0 +1,56 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test test_base64_encode ... FAILED
+test test_cipher ... FAILED
+test test_inv_cipher ... FAILED
+test test_padding ... FAILED
+
+failures:
+
+---- test_base64_encode stdout ----
+
+thread 'test_base64_encode' (2737845) panicked at src/base64.rs:4:5:
+not implemented
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_cipher stdout ----
+
+thread 'test_cipher' (2737846) panicked at src/keys.rs:6:5:
+not implemented
+
+---- test_inv_cipher stdout ----
+
+thread 'test_inv_cipher' (2737847) panicked at src/keys.rs:6:5:
+not implemented
+
+---- test_padding stdout ----
+
+thread 'test_padding' (2737848) panicked at src/padding.rs:2:5:
+not implemented
+
+
+failures:
+    test_base64_encode
+    test_cipher
+    test_inv_cipher
+    test_padding
+
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/aes128_SIMD_s0_c1/debug/build/aes128_SIMD/503d870d8fb53aac/out/aes128_SIMD-503d870d8fb53aac)
+     Running unittests src/bin/tests.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/aes128_SIMD_s0_c1/debug/build/aes128_SIMD/1c6b183188820ce9/out/tests-1c6b183188820ce9)
+error: test failed, to rerun pass `--bin tests`
+   Doc-tests aes128_SIMD
+error: 1 target failed:
+    `--bin tests`

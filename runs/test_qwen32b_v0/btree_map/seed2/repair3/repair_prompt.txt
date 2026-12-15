@@ -1,0 +1,48 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: no method named `delete_node` found for struct `RefMut<'_, Node>` in the current scope
+   --> src/btree.rs:72:43
+    |
+ 72 |             self.node = node.borrow_mut().delete_node(calc_key_hash(key, key_len), key.clone(), key_len);
+    |                                           ^^^^^^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `Node`
+   --> src/btree.rs:140:5
+    |
+140 | /     pub fn delete_node(
+141 | |         root: &mut Option<Arc<RefCell<Node>>>,
+142 | |         key_hash: u32,
+143 | |         key: Vec<u8>,
+144 | |         key_len: usize,
+145 | |     ) -> Option<Arc<RefCell<Node>>> {
+    | |___________________________________^
+help: use associated function syntax instead
+    |
+ 72 -             self.node = node.borrow_mut().delete_node(calc_key_hash(key, key_len), key.clone(), key_len);
+ 72 +             self.node = Node::delete_node(calc_key_hash(key, key_len), key.clone(), key_len);
+    |
+
+
+error[E0506]: cannot assign to `successor` because it is borrowed
+    --> src/btree.rs:165:25
+     |
+ 165 |                         successor = successor.borrow().child_left.as_ref().unwrap().clone();
+     |                         ^^^^^^^^^   ------------------                                     - ... and the borrow might be used here, when that temporary is dropped and runs the destructor for type `Ref<'_, Node>`
+     |                         |           |
+     |                         |           `successor` is borrowed here
+     |                         |           a temporary with access to the borrow is created here ...
+     |                         `successor` is assigned to here but it was already borrowed
+     |
+     = note: borrow occurs due to deref coercion to `RefCell<Node>`
+note: deref defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:2566:5
+     |
+2566 |     type Target = T;
+     |     ^^^^^^^^^^^
+
+Some errors have detailed explanations: E0506, E0599.
+For more information about an error, try `rustc --explain E0506`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

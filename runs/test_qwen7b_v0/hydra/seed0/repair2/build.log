@@ -1,0 +1,76 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hydra_s0_r2)
+error[E0432]: unresolved import `termios`
+ --> src/hydra.rs:5:5
+  |
+5 | use termios::{self, Termios};
+  |     ^^^^^^^ use of unresolved module or unlinked crate `termios`
+  |
+  = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `libc`
+ --> src/hydra.rs:6:5
+  |
+6 | use libc::{self, winsize};
+  |     ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0277]: the trait bound `Vec<u8>: BufRead` is not satisfied
+  --> src/hydra.rs:80:22
+   |
+80 |         read_line(c, &mut buffer);
+   |                      ^^^^^^^^^^^ the trait `BufRead` is not implemented for `Vec<u8>`
+   |
+   = note: required for the cast from `&mut Vec<u8>` to `&mut dyn BufRead`
+
+error[E0308]: mismatched types
+    --> src/hydra.rs:109:29
+     |
+ 109 |             current.replace(child);
+     |                     ------- ^^^^^ types differ in mutability
+     |                     |
+     |                     arguments to this method are incorrect
+     |
+     = note: expected mutable reference `&mut Command`
+                        found reference `&Command`
+help: the return type of this call is `&hydra::Command` due to the type of the argument passed
+    --> src/hydra.rs:109:13
+     |
+ 109 |             current.replace(child);
+     |             ^^^^^^^^^^^^^^^^-----^
+     |                             |
+     |                             this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/hydra.rs:113:29
+     |
+ 113 |             current.replace(current.unwrap().find_command(key).unwrap());
+     |                     ------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+     |                     |
+     |                     arguments to this method are incorrect
+     |
+     = note: expected mutable reference `&mut Command`
+                        found reference `&Command`
+help: the return type of this call is `&hydra::Command` due to the type of the argument passed
+    --> src/hydra.rs:113:13
+     |
+ 113 |             current.replace(current.unwrap().find_command(key).unwrap());
+     |             ^^^^^^^^^^^^^^^^-------------------------------------------^
+     |                             |
+     |                             this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+
+Some errors have detailed explanations: E0277, E0308, E0432.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hydra` (lib test) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib) due to 5 previous errors

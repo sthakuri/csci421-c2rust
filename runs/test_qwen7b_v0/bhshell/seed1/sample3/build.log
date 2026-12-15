@@ -1,0 +1,16 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/bhshell_s1_c3)
+error: unexpected closing delimiter: `)`
+  --> src/bhshell.rs:87:6
+   |
+71 |     if let Some(mut pipe_child) = cmd.pipe_args.as_mut().and_then(|pipe_args| {
+   |                                                                               - the nearest open delimiter
+...
+78 |         );
+   |         - missing open `(` for this delimiter
+...
+87 |     }) {
+   |      ^ unexpected closing delimiter
+
+error: could not compile `bhshell` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib test) due to 1 previous error

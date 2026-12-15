@@ -1,0 +1,16 @@
+   Compiling proj_42_Kocaeli_Printf v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/proj_42_Kocaeli_Printf_s2_c1)
+error[E0384]: cannot assign to immutable argument `num`
+  --> src/ft_printf.rs:40:9
+   |
+40 |         num /= 16;
+   |         ^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+29 | fn hex_to_string(mut num: u64, uppercase: bool) -> String {
+   |                  +++
+
+For more information about this error, try `rustc --explain E0384`.
+error: could not compile `proj_42_Kocaeli_Printf` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `proj_42_Kocaeli_Printf` (lib test) due to 1 previous error

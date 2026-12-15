@@ -1,0 +1,121 @@
+   Compiling Math_Library_in_C v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Math_Library_in_C_s2_c1)
+error: expected `{`, found `=>`
+  --> src/castom_math.rs:52:19
+   |
+52 |     if x.is_nan() => f64::NAN,
+   |                   ^^ expected `{`
+   |
+note: the `if` expression is missing a block after this condition
+  --> src/castom_math.rs:52:8
+   |
+52 |     if x.is_nan() => f64::NAN,
+   |        ^^^^^^^^^^
+help: you might have meant to write a "greater than or equal to" comparison
+   |
+52 -     if x.is_nan() => f64::NAN,
+52 +     if x.is_nan() >= f64::NAN,
+   |
+
+error[E0599]: no method named `is_zero` found for type `f64` in the current scope
+  --> src/castom_math.rs:90:10
+   |
+90 |     if x.is_zero() {
+   |          ^^^^^^^ method not found in `f64`
+
+error[E0689]: can't call method `abs` on ambiguous numeric type `{float}`
+   --> src/castom_math.rs:123:15
+    |
+123 |     while cur.abs() > EPS_10 {
+    |               ^^^
+    |
+help: you must specify a type for this binding, like `f32`
+    |
+120 |     let mut cur: f32 = 1.0;
+    |                +++++
+
+error[E0599]: no method named `is_zero` found for type `f64` in the current scope
+   --> src/castom_math.rs:140:10
+    |
+140 |     if x.is_zero() {
+    |          ^^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `is_zero` found for type `f64` in the current scope
+   --> src/castom_math.rs:162:10
+    |
+162 |     if y.is_zero() {
+    |          ^^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `is_zero` found for type `f64` in the current scope
+   --> src/castom_math.rs:174:10
+    |
+174 |     if x.is_zero() {
+    |          ^^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `is_zero` found for type `f64` in the current scope
+   --> src/castom_math.rs:185:13
+    |
+185 |     if base.is_zero() {
+    |             ^^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `is_zero` found for type `f64` in the current scope
+   --> src/castom_math.rs:186:23
+    |
+186 |         return if exp.is_zero() { f64::NAN } else { 0.0 };
+    |                       ^^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `is_positive_infinity` found for type `f64` in the current scope
+   --> src/castom_math.rs:192:23
+    |
+192 |         return if exp.is_positive_infinity() { f64::INFINITY } else { 0.0 };
+    |                       ^^^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `is_infinite` with a similar name
+    |
+192 -         return if exp.is_positive_infinity() { f64::INFINITY } else { 0.0 };
+192 +         return if exp.is_infinite() { f64::INFINITY } else { 0.0 };
+    |
+
+error[E0599]: no method named `is_negative` found for type `f64` in the current scope
+   --> src/castom_math.rs:208:12
+    |
+208 |     if exp.is_negative() {
+    |            ^^^^^^^^^^^
+    |
+help: there is a method `is_sign_negative` with a similar name
+    |
+208 |     if exp.is_sign_negative() {
+    |               +++++
+
+error[E0599]: no method named `is_le` found for type `f64` in the current scope
+   --> src/castom_math.rs:224:24
+    |
+224 |     if x.is_nan() || x.is_le(0.0) {
+    |                        ^^^^^ method not found in `f64`
+
+error[E0277]: cannot multiply `{integer}` by `f64`
+   --> src/castom_math.rs:254:23
+    |
+254 |         b += 1.0 / (d * e);
+    |                       ^ no implementation for `{integer} * f64`
+    |
+    = help: the trait `Mul<f64>` is not implemented for `{integer}`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Mul<f64>`
+    = note: this error originates in the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0599, E0689.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Math_Library_in_C` (lib) due to 12 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Math_Library_in_C` (lib test) due to 12 previous errors

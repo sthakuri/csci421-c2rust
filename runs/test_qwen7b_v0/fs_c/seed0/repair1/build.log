@@ -1,0 +1,81 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/fs_c_s0_r1)
+error[E0308]: mismatched types
+  --> src/fs.rs:93:5
+   |
+92 | pub fn fs_size(path: &str) -> Result<u64> {
+   |                               ----------- expected `Result<u64, std::io::Error>` because of return type
+93 |     fs::metadata(path)?.len()
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<u64, Error>`, found `u64`
+   |
+   = note: expected enum `Result<u64, std::io::Error>`
+              found type `u64`
+help: try wrapping the expression in `Ok`
+   |
+93 |     Ok(fs::metadata(path)?.len())
+   |     +++                         +
+
+error[E0308]: mismatched types
+  --> src/fs.rs:98:5
+   |
+96 | pub fn fs_fsize(fd: &OwnedFd) -> Result<u64> {
+   |                                  ----------- expected `Result<u64, std::io::Error>` because of return type
+97 |     let file = unsafe { File::from_raw_fd(fd.as_raw_fd()) };
+98 |     file.metadata()?.len()
+   |     ^^^^^^^^^^^^^^^^^^^^^^ expected `Result<u64, Error>`, found `u64`
+   |
+   = note: expected enum `Result<u64, std::io::Error>`
+              found type `u64`
+help: try wrapping the expression in `Ok`
+   |
+98 |     Ok(file.metadata()?.len())
+   |     +++                      +
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:118:5
+    |
+118 |     file.read_to_end(&mut buffer)?;
+    |     ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+116 |     let mut file = unsafe { File::from_raw_fd(fd.as_raw_fd()) };
+    |         +++
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:125:5
+    |
+125 |     file.read_exact(&mut buffer)?;
+    |     ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+123 |     let mut file = unsafe { File::from_raw_fd(fd.as_raw_fd()) };
+    |         +++
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:141:5
+    |
+141 |     file.write_all(data)?;
+    |     ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+140 |     let mut file = unsafe { File::from_raw_fd(fd.as_raw_fd()) };
+    |         +++
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:147:5
+    |
+147 |     file.write_all(&data[..len as usize])?;
+    |     ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+146 |     let mut file = unsafe { File::from_raw_fd(fd.as_raw_fd()) };
+    |         +++
+
+Some errors have detailed explanations: E0308, E0596.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `fs-c` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib test) due to 6 previous errors

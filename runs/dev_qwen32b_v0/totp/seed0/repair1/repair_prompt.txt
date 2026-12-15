@@ -1,0 +1,148 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0433]: cannot find `mem` in `std`
+  --> src/totp.rs:31:10
+   |
+31 |     std::mem::set_zeroes(&mut buf[len..new_len]);
+   |          ^^^ could not find `mem` in `std`
+
+
+error[E0425]: cannot find value `SIZE_MAX` in this scope
+  --> src/totp.rs:27:18
+   |
+27 |     if new_len > SIZE_MAX || new_len > cap {
+   |                  ^^^^^^^^ not found in this scope
+   |
+help: consider importing this constant
+   |
+ 2 + use crate::std::SIZE_MAX;
+   |
+
+
+error[E0433]: cannot find `slice` in `std`
+   --> src/totp.rs:156:10
+    |
+156 |     std::slice::from_raw_parts_mut(&mut buf[64] as *mut u8, len).copy_from_slice(data);
+    |          ^^^^^ could not find `slice` in `std`
+    |
+help: consider importing one of these modules
+    |
+  2 + use core::slice;
+    |
+  2 + use ::std::slice;
+    |
+help: if you import `slice`, refer to it directly
+    |
+156 -     std::slice::from_raw_parts_mut(&mut buf[64] as *mut u8, len).copy_from_slice(data);
+156 +     slice::from_raw_parts_mut(&mut buf[64] as *mut u8, len).copy_from_slice(data);
+    |
+
+
+error[E0433]: cannot find `slice` in `std`
+   --> src/totp.rs:164:10
+    |
+164 |     std::slice::from_raw_parts_mut(&mut buf[64] as *mut u8, 20).copy_from_slice(hash);
+    |          ^^^^^ could not find `slice` in `std`
+    |
+help: consider importing one of these modules
+    |
+  2 + use core::slice;
+    |
+  2 + use ::std::slice;
+    |
+help: if you import `slice`, refer to it directly
+    |
+164 -     std::slice::from_raw_parts_mut(&mut buf[64] as *mut u8, 20).copy_from_slice(hash);
+164 +     slice::from_raw_parts_mut(&mut buf[64] as *mut u8, 20).copy_from_slice(hash);
+    |
+
+
+error[E0308]: mismatched types
+   --> src/totp.rs:33:32
+    |
+ 33 |     unpack64((len * 8) as u64, &mut buf[new_len - 8..]);
+    |     --------                   ^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut [u8; 8]`, found `&mut [u8]`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 8]`
+               found mutable reference `&mut [u8]`
+note: function defined here
+   --> src/totp.rs:127:8
+    |
+127 | pub fn unpack64(x: u64, a: &mut [u8; 8]) {
+    |        ^^^^^^^^         ---------------
+
+
+error[E0308]: mismatched types
+   --> src/totp.rs:40:27
+    |
+ 40 |             w[t] = pack32(&buf[i * 64 + t * 4..]);
+    |                    ------ ^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 4]`, found `&[u8]`
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8; 4]`
+               found reference `&[u8]`
+note: function defined here
+   --> src/totp.rs:132:8
+    |
+132 | pub fn pack32(a: &[u8; 4]) -> u32 {
+    |        ^^^^^^ -----------
+
+
+error[E0308]: mismatched types
+   --> src/totp.rs:75:24
+    |
+ 75 |         unpack32(h[i], &mut hash[i * 4..]);
+    |         --------       ^^^^^^^^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 4]`
+               found mutable reference `&mut [u8]`
+note: function defined here
+   --> src/totp.rs:136:8
+    |
+136 | pub fn unpack32(x: u32, a: &mut [u8; 4]) {
+    |        ^^^^^^^^         ---------------
+
+
+error[E0308]: mismatched types
+   --> src/totp.rs:128:32
+    |
+128 |     unpack32((x >> 32) as u32, &mut a[..4]);
+    |     --------                   ^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 4]`
+               found mutable reference `&mut [u8]`
+note: function defined here
+   --> src/totp.rs:136:8
+    |
+136 | pub fn unpack32(x: u32, a: &mut [u8; 4]) {
+    |        ^^^^^^^^         ---------------
+
+
+error[E0308]: mismatched types
+   --> src/totp.rs:129:39
+    |
+129 |     unpack32((x & 0xFFFFFFFF) as u32, &mut a[4..]);
+    |     --------                          ^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 4]`
+               found mutable reference `&mut [u8]`
+note: function defined here
+   --> src/totp.rs:136:8
+    |
+136 | pub fn unpack32(x: u32, a: &mut [u8; 4]) {
+    |        ^^^^^^^^         ---------------
+
+Some errors have detailed explanations: E0308, E0425, E0433.
+For more information about an error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

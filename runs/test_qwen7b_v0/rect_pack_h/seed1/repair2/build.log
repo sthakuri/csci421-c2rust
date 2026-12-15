@@ -1,0 +1,219 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rect_pack_h_s1_r2)
+error[E0425]: cannot find value `all_fit` in this scope
+   --> src/rect_pack.rs:115:9
+    |
+115 |         all_fit
+    |         ^^^^^^^
+    |
+help: the binding `all_fit` is available in a different scope in the same function
+   --> src/rect_pack.rs:74:21
+    |
+ 74 |             let mut all_fit = true;
+    |                     ^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:85:37
+    |
+ 85 |                         root = Some(Box::new(node.split(rect.w, rect.h)));
+    |                                ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `BinNode`, found `Box<BinNode>`
+    |                                |
+    |                                arguments to this enum variant are incorrect
+    |
+    = note: expected struct `BinNode`
+               found struct `Box<BinNode>`
+help: the type constructed contains `Box<BinNode>` due to the type of the argument passed
+   --> src/rect_pack.rs:85:32
+    |
+ 85 |                         root = Some(Box::new(node.split(rect.w, rect.h)));
+    |                                ^^^^^------------------------------------^
+    |                                     |
+    |                                     this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider removing the Box
+    |
+ 85 -                         root = Some(Box::new(node.split(rect.w, rect.h)));
+ 85 +                         root = Some(node.split(rect.w, rect.h));
+    |
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:94:41
+    |
+ 94 | ...                   root = Some(expanded);
+    |                              ---- ^^^^^^^^ expected `BinNode`, found `Box<BinNode>`
+    |                              |
+    |                              arguments to this enum variant are incorrect
+    |
+    = note: expected struct `BinNode`
+               found struct `Box<BinNode>`
+help: the type constructed contains `Box<BinNode>` due to the type of the argument passed
+   --> src/rect_pack.rs:94:36
+    |
+ 94 | ...                   root = Some(expanded);
+    |                              ^^^^^--------^
+    |                                   |
+    |                                   this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider unboxing the value
+    |
+ 94 |                             root = Some(*expanded);
+    |                                         +
+
+error[E0308]: mismatched types
+    --> src/rect_pack.rs:161:28
+     |
+ 161 |         self.right.replace(Some(Box::new(right)));
+     |                    ------- ^^^^^^^^^^^^^^^^^^^^^ expected `Box<BinNode>`, found `Option<Box<BinNode>>`
+     |                    |
+     |                    arguments to this method are incorrect
+     |
+     = note: expected struct `Box<_>`
+                  found enum `Option<Box<_>>`
+help: the return type of this call is `Option<Box<BinNode>>` due to the type of the argument passed
+    --> src/rect_pack.rs:161:9
+     |
+ 161 |         self.right.replace(Some(Box::new(right)));
+     |         ^^^^^^^^^^^^^^^^^^^---------------------^
+     |                            |
+     |                            this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/rect_pack.rs:162:27
+     |
+ 162 |         self.down.replace(Some(Box::new(down)));
+     |                   ------- ^^^^^^^^^^^^^^^^^^^^ expected `Box<BinNode>`, found `Option<Box<BinNode>>`
+     |                   |
+     |                   arguments to this method are incorrect
+     |
+     = note: expected struct `Box<_>`
+                  found enum `Option<Box<_>>`
+help: the return type of this call is `Option<Box<BinNode>>` due to the type of the argument passed
+    --> src/rect_pack.rs:162:9
+     |
+ 162 |         self.down.replace(Some(Box::new(down)));
+     |         ^^^^^^^^^^^^^^^^^^--------------------^
+     |                           |
+     |                           this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:163:9
+    |
+157 |     fn split(&mut self, w: i32, h: i32) -> BinNode {
+    |                                            ------- expected `BinNode` because of return type
+...
+163 |         self.right.as_ref().unwrap().clone()
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `BinNode`, found `&Box<BinNode>`
+    |
+    = note: expected struct `BinNode`
+            found reference `&Box<BinNode>`
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:172:48
+    |
+172 |             std::mem::swap(&mut new_root.down, Some(self));
+    |             --------------                     ^^^^^^^^^^ expected `&mut Option<Box<BinNode>>`, found `Option<&mut BinNode>`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<BinNode>>`
+                            found enum `Option<&mut BinNode>`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:832:14
+    |
+832 | pub const fn swap<T>(x: &mut T, y: &mut T) {
+    |              ^^^^
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:179:29
+    |
+179 |                 return Some(new_root.split(rect.w, rect.h));
+    |                        ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Box<BinNode>`, found `BinNode`
+    |                        |
+    |                        arguments to this enum variant are incorrect
+    |
+    = note: expected struct `Box<BinNode>`
+               found struct `BinNode`
+    = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: the type constructed contains `BinNode` due to the type of the argument passed
+   --> src/rect_pack.rs:179:24
+    |
+179 |                 return Some(new_root.split(rect.w, rect.h));
+    |                        ^^^^^------------------------------^
+    |                             |
+    |                             this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: store this in the heap by calling `Box::new`
+    |
+179 |                 return Some(Box::new(new_root.split(rect.w, rect.h)));
+    |                             +++++++++                              +
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:191:49
+    |
+191 |             std::mem::swap(&mut new_root.right, Some(self));
+    |             --------------                      ^^^^^^^^^^ expected `&mut Option<Box<BinNode>>`, found `Option<&mut BinNode>`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<BinNode>>`
+                            found enum `Option<&mut BinNode>`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:832:14
+    |
+832 | pub const fn swap<T>(x: &mut T, y: &mut T) {
+    |              ^^^^
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:198:29
+    |
+198 |                 return Some(new_root.split(rect.w, rect.h));
+    |                        ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Box<BinNode>`, found `BinNode`
+    |                        |
+    |                        arguments to this enum variant are incorrect
+    |
+    = note: expected struct `Box<BinNode>`
+               found struct `BinNode`
+    = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: the type constructed contains `BinNode` due to the type of the argument passed
+   --> src/rect_pack.rs:198:24
+    |
+198 |                 return Some(new_root.split(rect.w, rect.h));
+    |                        ^^^^^------------------------------^
+    |                             |
+    |                             this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: store this in the heap by calling `Box::new`
+    |
+198 |                 return Some(Box::new(new_root.split(rect.w, rect.h)));
+    |                             +++++++++                              +
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rect_pack_h` (lib test) due to 10 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib) due to 10 previous errors

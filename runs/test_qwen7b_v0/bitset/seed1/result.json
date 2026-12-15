@@ -1,0 +1,52 @@
+{
+ "project": "bitset",
+ "seed": 1,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 1971,
+  "completion_tokens": 906,
+  "llm_s": 13.9,
+  "build_s": 0.1
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 11595,
+  "completion_tokens": 3784,
+  "llm_s": 60.7,
+  "build_s": 0.4,
+  "rounds_used": 3,
+  "errors_per_round": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 7884,
+  "completion_tokens": 3625,
+  "llm_s": 55.5,
+  "build_s": 0.4,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

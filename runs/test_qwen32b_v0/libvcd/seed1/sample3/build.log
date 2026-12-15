@@ -1,0 +1,20 @@
+   Compiling libvcd v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/libvcd_s1_c3)
+error[E0599]: no associated function or constant named `new` found for struct `VCD` in the current scope
+  --> src/vcd.rs:53:29
+   |
+42 | pub struct VCD {
+   | -------------- associated function or constant `new` not found for this struct
+...
+53 |         let mut vcd = Self::new();
+   |                             ^^^ associated function or constant not found in `VCD`
+   |
+note: if you're trying to build a new `VCD`, consider using `VCD::read_from_path` which returns `Result<VCD, std::io::Error>`
+  --> src/vcd.rs:50:5
+   |
+50 |     pub fn read_from_path(path: &str) -> Result<Self, io::Error> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `libvcd` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libvcd` (lib test) due to 1 previous error

@@ -1,0 +1,68 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/bhshell_s2_c0)
+error[E0308]: mismatched types
+  --> src/bhshell.rs:68:12
+   |
+68 |     if let Some(ref pipe_args) = cmd.pipe_args {
+   |            ^^^^^^^^^^^^^^^^^^^   ------------- this expression has type `Vec<String>`
+   |            |
+   |            expected `Vec<String>`, found `Option<_>`
+   |
+   = note: expected struct `Vec<String>`
+                found enum `Option<_>`
+
+error[E0599]: no method named `lines` found for struct `BufReader<R>` in the current scope
+   --> src/bhshell.rs:81:32
+    |
+ 81 |             for line in reader.lines() {
+    |                                ^^^^^ method not found in `BufReader<ChildStdout>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/buf_read.rs:422:8
+    |
+422 |     fn lines(self) -> Lines<Self>
+    |        ----- the method is available for `BufReader<ChildStdout>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `BufRead` which provides `lines` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::BufRead;
+    |
+
+error[E0599]: no method named `lines` found for struct `BufReader<R>` in the current scope
+   --> src/bhshell.rs:106:33
+    |
+106 |         for line in pipe_reader.lines() {
+    |                                 ^^^^^ method not found in `BufReader<ChildStdout>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/buf_read.rs:422:8
+    |
+422 |     fn lines(self) -> Lines<Self>
+    |        ----- the method is available for `BufReader<ChildStdout>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `BufRead` which provides `lines` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::BufRead;
+    |
+
+error[E0599]: no method named `lines` found for struct `BufReader<R>` in the current scope
+   --> src/bhshell.rs:135:28
+    |
+135 |         for line in reader.lines() {
+    |                            ^^^^^ method not found in `BufReader<ChildStdout>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/buf_read.rs:422:8
+    |
+422 |     fn lines(self) -> Lines<Self>
+    |        ----- the method is available for `BufReader<ChildStdout>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `BufRead` which provides `lines` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::BufRead;
+    |
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `bhshell` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib test) due to 4 previous errors

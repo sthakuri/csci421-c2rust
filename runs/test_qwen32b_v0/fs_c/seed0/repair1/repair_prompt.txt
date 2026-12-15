@@ -1,0 +1,166 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0277]: the trait bound `OwnedFd: TryFrom<i32>` is not satisfied
+  --> src/fs.rs:26:40
+   |
+26 |     File::open(path).ok()?.as_raw_fd().try_into().ok()
+   |                                        ^^^^^^^^ the trait `From<i32>` is not implemented for `OwnedFd`
+   |
+   = help: `OwnedFd` implements trait `From<T>`:
+             From<ChildStderr>
+             From<ChildStdin>
+             From<ChildStdout>
+             From<Dir>
+             From<File>
+             From<PidFd>
+             From<PipeReader>
+             From<PipeWriter>
+           and 6 others
+   = note: required for `i32` to implement `Into<OwnedFd>`
+   = note: required for `OwnedFd` to implement `TryFrom<i32>`
+   = note: required for `i32` to implement `TryInto<OwnedFd>`
+
+
+error[E0599]: no method named `into_raw_fd` found for struct `File` in the current scope
+   --> src/fs.rs:47:18
+    |
+ 47 |     let _ = file.into_raw_fd();
+    |                  ^^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:146:8
+    |
+146 |     fn into_raw_fd(self) -> RawFd;
+    |        ----------- the method is available for `File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `IntoRawFd` which provides `into_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::IntoRawFd;
+    |
+help: there is a method `as_raw_fd` with a similar name
+    |
+ 47 -     let _ = file.into_raw_fd();
+ 47 +     let _ = file.as_raw_fd();
+    |
+
+
+error[E0599]: no method named `into_raw_fd` found for struct `File` in the current scope
+   --> src/fs.rs:67:18
+    |
+ 67 |     let _ = file.into_raw_fd();
+    |                  ^^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:146:8
+    |
+146 |     fn into_raw_fd(self) -> RawFd;
+    |        ----------- the method is available for `File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `IntoRawFd` which provides `into_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::IntoRawFd;
+    |
+help: there is a method `as_raw_fd` with a similar name
+    |
+ 67 -     let _ = file.into_raw_fd();
+ 67 +     let _ = file.as_raw_fd();
+    |
+
+
+error[E0599]: no method named `as_raw_fd` found for struct `Metadata` in the current scope
+  --> src/fs.rs:79:29
+   |
+79 |         fs::metadata(path)?.as_raw_fd().try_into().map_err(|_| io::Error::from(io::ErrorKind::Other))?;
+   |                             ^^^^^^^^^
+   |
+help: there is a method `as_raw_stat` with a similar name
+   |
+79 -         fs::metadata(path)?.as_raw_fd().try_into().map_err(|_| io::Error::from(io::ErrorKind::Other))?;
+79 +         fs::metadata(path)?.as_raw_stat().try_into().map_err(|_| io::Error::from(io::ErrorKind::Other))?;
+   |
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/fs.rs:81:13
+   |
+81 |             libc::chown(path.as_ptr() as *const _, uid as libc::uid_t, gid as libc::gid_t);
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/fs.rs:95:13
+   |
+95 |             libc::fchown(fd.as_raw_fd(), uid as libc::uid_t, gid as libc::gid_t);
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/fs.rs:109:13
+    |
+109 |             libc::lchown(path.as_ptr() as *const _, uid as libc::uid_t, gid as libc::gid_t);
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0599]: no method named `into_raw_fd` found for struct `File` in the current scope
+   --> src/fs.rs:128:18
+    |
+128 |     let _ = file.into_raw_fd();
+    |                  ^^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:146:8
+    |
+146 |     fn into_raw_fd(self) -> RawFd;
+    |        ----------- the method is available for `File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `IntoRawFd` which provides `into_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::IntoRawFd;
+    |
+help: there is a method `as_raw_fd` with a similar name
+    |
+128 -     let _ = file.into_raw_fd();
+128 +     let _ = file.as_raw_fd();
+    |
+
+
+error[E0599]: no method named `into_raw_fd` found for struct `File` in the current scope
+   --> src/fs.rs:151:18
+    |
+151 |     let _ = file.into_raw_fd();
+    |                  ^^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:146:8
+    |
+146 |     fn into_raw_fd(self) -> RawFd;
+    |        ----------- the method is available for `File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `IntoRawFd` which provides `into_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::IntoRawFd;
+    |
+help: there is a method `as_raw_fd` with a similar name
+    |
+151 -     let _ = file.into_raw_fd();
+151 +     let _ = file.as_raw_fd();
+    |
+
+
+error[E0599]: no method named `into_raw_fd` found for struct `File` in the current scope
+   --> src/fs.rs:161:18
+    |
+161 |     let _ = file.into_raw_fd();
+    |                  ^^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/li
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

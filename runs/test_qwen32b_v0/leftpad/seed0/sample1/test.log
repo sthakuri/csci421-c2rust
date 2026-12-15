@@ -1,0 +1,11 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test tests::test_leftpad has been running for over 60 seconds
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/leftpad_s0_c1/debug/build/leftpad/1f2e181487ed1c4d/out/leftpad-1f2e181487ed1c4d)
+     Running unittests src/bin/tests.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/leftpad_s0_c1/debug/build/leftpad/f954bdf6453429e7/out/tests-f954bdf6453429e7)

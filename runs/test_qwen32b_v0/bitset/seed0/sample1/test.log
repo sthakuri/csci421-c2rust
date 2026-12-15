@@ -1,0 +1,84 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test test_bitset_all ... FAILED
+test test_bitset_any ... FAILED
+test test_bitset_count ... FAILED
+test test_bitset_new ... ok
+test test_bitset_none ... FAILED
+test test_bitset_flip ... ok
+test test_bitset_reset ... ok
+test test_bitset_set ... FAILED
+test test_bitset_size ... ok
+test test_bitset_read_write ... ok
+test test_bitset_to_string ... ok
+test test_bitset_test ... FAILED
+
+failures:
+
+---- test_bitset_all stdout ----
+
+thread 'test_bitset_all' (2795703) panicked at src/bin/test_bitset.rs:150:5:
+assertion `left == right` failed
+  left: true
+ right: false
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_bitset_any stdout ----
+
+thread 'test_bitset_any' (2795704) panicked at src/bin/test_bitset.rs:104:5:
+assertion `left == right` failed
+  left: true
+ right: false
+
+---- test_bitset_count stdout ----
+
+thread 'test_bitset_count' (2795705) panicked at src/bitset.rs:81:9:
+attempt to add with overflow
+
+---- test_bitset_none stdout ----
+
+thread 'test_bitset_none' (2795708) panicked at src/bin/test_bitset.rs:127:5:
+assertion `left == right` failed
+  left: false
+ right: true
+
+---- test_bitset_set stdout ----
+
+thread 'test_bitset_set' (2795711) panicked at src/bitset.rs:81:9:
+attempt to add with overflow
+
+---- test_bitset_test stdout ----
+
+thread 'test_bitset_test' (2795713) panicked at src/bin/test_bitset.rs:78:9:
+assertion `left == right` failed
+  left: true
+ right: false
+
+
+failures:
+    test_bitset_all
+    test_bitset_any
+    test_bitset_count
+    test_bitset_none
+    test_bitset_set
+    test_bitset_test
+
+test result: FAILED. 6 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/bitset_s0_c1/debug/build/bitset/ecf68328de4a3bde/out/bitset-ecf68328de4a3bde)
+     Running unittests src/bin/test_bitset.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/bitset_s0_c1/debug/build/bitset/a01b37ae69cfb412/out/test_bitset-a01b37ae69cfb412)
+error: test failed, to rerun pass `--bin test_bitset`
+   Doc-tests bitset
+error: 1 target failed:
+    `--bin test_bitset`

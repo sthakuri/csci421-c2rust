@@ -1,0 +1,99 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s2_c2/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s2_c2)
+error[E0308]: mismatched types
+  --> src/amp.rs:22:30
+   |
+22 |         self.argc = buf[0] & 0xf as i16;
+   |                              ^^^^^^^^^^ expected `u8`, found `i16`
+
+error[E0308]: mismatched types
+  --> src/amp.rs:22:21
+   |
+22 |         self.argc = buf[0] & 0xf as i16;
+   |         ---------   ^^^^^^^^^^^^^^^^^^^ expected `i16`, found `u8`
+   |         |
+   |         expected due to the type of this binding
+
+error[E0277]: no implementation for `u8 & i16`
+   --> src/amp.rs:22:28
+    |
+ 22 |         self.argc = buf[0] & 0xf as i16;
+    |                            ^ no implementation for `u8 & i16`
+    |
+    = help: the trait `BitAnd<i16>` is not implemented for `u8`
+help: the following other types implement trait `BitAnd<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `BitAnd<u8>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `BitAnd<&u8>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `BitAnd`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:174:9
+    |
+174 |         const impl BitAnd for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `BitAnd`
+...
+187 | bitand_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitand_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/amp.rs:62:34
+   |
+62 |     buf.push((AMP_VERSION << 4 | argv.len() as u8) as u8);
+   |                                  ^^^^^^^^^^^^^^^^ expected `i16`, found `u8`
+
+error[E0277]: no implementation for `i16 | u8`
+   --> src/amp.rs:62:32
+    |
+ 62 |     buf.push((AMP_VERSION << 4 | argv.len() as u8) as u8);
+    |                                ^ no implementation for `i16 | u8`
+    |
+    = help: the trait `BitOr<u8>` is not implemented for `i16`
+help: the following other types implement trait `BitOr<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i16` implements `BitOr<i16>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i16` implements `BitOr<&i16>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i16` implements `BitOr`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:278:9
+    |
+278 |         const impl BitOr for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ `i16` implements `BitOr`
+...
+291 | bitor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------ in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0502]: cannot borrow `self.buf` as mutable because it is also borrowed as immutable
+  --> src/amp.rs:41:9
+   |
+32 |     pub fn decode_arg(&mut self) -> Result<&str, &'static str> {
+   |                       - let's call the lifetime of this reference `'1`
+...
+40 |         let arg = std::str::from_utf8(&self.buf[4..4 + len as usize]).map_err(|_| "Invalid UTF-8")?;
+   |                                        -------- immutable borrow occurs here
+41 |         self.buf.drain(..4 + len as usize);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+42 |         Ok(arg)
+   |         ------- returning this value requires that `self.buf` is borrowed for `'1`
+
+Some errors have detailed explanations: E0277, E0308, E0502.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `amp` (lib test) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (lib) due to 6 previous errors

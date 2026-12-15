@@ -1,0 +1,50 @@
+{
+ "project": "avalanche",
+ "seed": 1,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v1",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 1733,
+  "completion_tokens": 922,
+  "llm_s": 17.1,
+  "build_s": 0.0
+ },
+ "B": {
+  "build_ok": true,
+  "test_pass": true,
+  "unsafe": 0,
+  "tests_passed": 2,
+  "tests_failed": 0,
+  "calls": 2,
+  "prompt_tokens": 4587,
+  "completion_tokens": 1816,
+  "llm_s": 31.3,
+  "build_s": 0.1,
+  "rounds_used": 1,
+  "errors_per_round": [
+   1,
+   0
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 6932,
+  "completion_tokens": 3691,
+  "llm_s": 68.0,
+  "build_s": 0.0,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

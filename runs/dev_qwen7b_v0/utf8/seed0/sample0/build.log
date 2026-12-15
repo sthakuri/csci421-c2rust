@@ -1,0 +1,374 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/utf8_s0_c0)
+error[E0119]: conflicting implementations of trait `From<Utf8Char>` for type `char`
+   --> src/utf8.rs:479:1
+    |
+171 | impl<'a> From<Utf8Char> for char {
+    | -------------------------------- first implementation here
+...
+479 | impl<'a> From<Utf8Char> for char {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ conflicting implementation for `char`
+
+error[E0592]: duplicate definitions with name `as_utf8_string`
+   --> src/utf8.rs:160:5
+    |
+160 |     pub fn as_utf8_string(&self) -> Utf8String {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `as_utf8_string`
+...
+468 |     pub fn as_utf8_string(&self) -> Utf8String {
+    |     ------------------------------------------ other definition for `as_utf8_string`
+
+error[E0592]: duplicate definitions with name `free`
+   --> src/utf8.rs:166:5
+    |
+166 |     pub fn free(&mut self) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `free`
+...
+474 |     pub fn free(&mut self) {
+    |     ---------------------- other definition for `free`
+
+error[E0592]: duplicate definitions with name `slice_utf8_string`
+   --> src/utf8.rs:207:5
+    |
+207 |     pub fn slice_utf8_string(&self, byte_index: usize, byte_len: usize) -> Utf8String {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `slice_utf8_string`
+...
+409 |     pub fn slice_utf8_string(&self, byte_index: usize, byte_len: usize) -> Utf8String {
+    |     --------------------------------------------------------------------------------- other definition for `slice_utf8_string`
+
+error[E0592]: duplicate definitions with name `utf8_char_count`
+   --> src/utf8.rs:224:5
+    |
+224 |     pub fn utf8_char_count(&self) -> usize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `utf8_char_count`
+...
+462 |     pub fn utf8_char_count(&self) -> usize {
+    |     -------------------------------------- other definition for `utf8_char_count`
+
+error[E0592]: duplicate definitions with name `nth_utf8_char`
+   --> src/utf8.rs:230:5
+    |
+230 |     pub fn nth_utf8_char(&self, char_index: usize) -> Utf8Char {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `nth_utf8_char`
+...
+442 |     pub fn nth_utf8_char(&self, char_index: usize) -> Utf8Char {
+    |     ---------------------------------------------------------- other definition for `nth_utf8_char`
+
+error[E0592]: duplicate definitions with name `next_utf8_char`
+   --> src/utf8.rs:250:5
+    |
+250 |     pub fn next_utf8_char(&mut self) -> Option<Utf8Char> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `next_utf8_char`
+...
+426 |     pub fn next_utf8_char(&mut self) -> Option<Utf8Char> {
+    |     ---------------------------------------------------- other definition for `next_utf8_char`
+
+error[E0592]: duplicate definitions with name `is_utf8_char_boundary`
+   --> src/utf8.rs:266:5
+    |
+266 |     pub fn is_utf8_char_boundary(&self, byte_index: usize) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `is_utf8_char_boundary`
+...
+389 |     pub fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |     -------------------------------------------------- other definition for `is_utf8_char_boundary`
+
+error[E0308]: mismatched types
+  --> src/utf8.rs:50:21
+   |
+50 | /                     (first & 0b00001111) as u32
+51 | |                         | ((second & 0b00111111) as u32) << 6
+52 | |                         | 0xD800,
+   | |________________________________^ expected `char`, found `u32`
+
+error[E0308]: mismatched types
+  --> src/utf8.rs:68:21
+   |
+68 | /                     (first & 0b00000111) as u32
+69 | |                         | ((second & 0b00111111) as u32) << 6
+70 | |                         | ((third & 0b00111111) as u32) << 12
+71 | |                         | 0xE000,
+   | |________________________________^ expected `char`, found `u32`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/utf8.rs:124:13
+    |
+124 |             libc::free(self.str.as_ptr() as *mut libc::c_void);
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0040]: explicit use of destructor method
+   --> src/utf8.rs:167:14
+    |
+167 |         self.drop();
+    |              ^^^^ explicit destructor calls not allowed
+    |
+help: consider using `drop` function
+    |
+167 -         self.drop();
+167 +         drop(self);
+    |
+
+error[E0425]: cannot find function `is_utf8_char_boundary` in this scope
+   --> src/utf8.rs:198:17
+    |
+198 |             if !is_utf8_char_boundary(&[byte]) {
+    |                 ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `is_utf8_char_boundary` in this scope
+   --> src/utf8.rs:270:9
+    |
+270 |         is_utf8_char_boundary(&self.str.as_bytes()[byte_index..])
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+help: consider using the method on `Self`
+    |
+270 |         self.is_utf8_char_boundary(&self.str.as_bytes()[byte_index..])
+    |         +++++
+
+error[E0040]: explicit use of destructor method
+   --> src/utf8.rs:475:14
+    |
+475 |         self.drop();
+    |              ^^^^ explicit destructor calls not allowed
+    |
+help: consider using `drop` function
+    |
+475 -         self.drop();
+475 +         drop(self);
+    |
+
+error[E0382]: borrow of moved value: `s`
+   --> src/utf8.rs:110:23
+    |
+107 |     fn new(s: String) -> Self {
+    |            - move occurs because `s` has type `String`, which does not implement the `Copy` trait
+108 |         Self {
+109 |             str: s,
+    |                  - value moved here
+110 |             byte_len: s.len(),
+    |                       ^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+109 |             str: s.clone(),
+    |                   ++++++++
+
+error[E0382]: borrow of moved value: `utf8_chars`
+   --> src/utf8.rs:238:31
+    |
+234 |                 let mut utf8_chars = encode_utf8_char(ch);
+    |                     -------------- move occurs because `utf8_chars` has type `Vec<u8>`, which does not implement the `Copy` trait
+...
+237 |                     str: String::from_utf8(utf8_chars).unwrap(),
+    |                                            ---------- value moved here
+238 |                     byte_len: utf8_chars.len() as u8,
+    |                               ^^^^^^^^^^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+237 |                     str: String::from_utf8(utf8_chars.clone()).unwrap(),
+    |                                                      ++++++++
+
+error[E0382]: borrow of moved value: `utf8_chars`
+   --> src/utf8.rs:257:27
+    |
+253 |             let mut utf8_chars = encode_utf8_char(ch);
+    |                 -------------- move occurs because `utf8_chars` has type `Vec<u8>`, which does not implement the `Copy` trait
+...
+256 |                 str: String::from_utf8(utf8_chars).unwrap(),
+    |                                        ---------- value moved here
+257 |                 byte_len: utf8_chars.len() as u8,
+    |                           ^^^^^^^^^^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+256 |                 str: String::from_utf8(utf8_chars.clone()).unwrap(),
+    |                                                  ++++++++
+
+error[E0382]: borrow of moved value: `remaining`
+   --> src/utf8.rs:301:33
+    |
+297 |         let mut remaining = bytes[offset..].iter().peekable();
+    |             ------------- move occurs because `remaining` has type `Peekable<std::slice::Iter<'_, u8>>`, which does not implement the `Copy` trait
+...
+301 |         while let Some(&byte) = remaining.peek() {
+    |         ------------------------^^^^^^^^^-------
+    |         |                       |
+    |         |                       value borrowed here after move
+    |         inside of this loop
+    |         inside of this loop
+    |         inside of this loop
+302 |             if (byte & 0b11110000) == 0b11000000 {
+303 |                 if remaining.count() < 2 {
+    |                              ------- `remaining` moved due to this method call, in previous iteration of loop
+...
+309 |                 if remaining.count() < 3 {
+    |                              ------- `remaining` moved due to this method call, in previous iteration of loop
+...
+315 |                 if remaining.count() < 4 {
+    |                              ------- `remaining` moved due to this method call, in previous iteration of loop
+    |
+note: `std::iter::Iterator::count` takes ownership of the receiver `self`, which moves `remaining`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:224:14
+    |
+224 |     fn count(self) -> usize
+    |              ^^^^
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+315 |                 if remaining.clone().count() < 4 {
+    |                             ++++++++
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+309 |                 if remaining.clone().count() < 3 {
+    |                             ++++++++
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+303 |                 if remaining.clone().count() < 2 {
+    |                             ++++++++
+
+error[E0382]: borrow of moved value: `remaining`
+   --> src/utf8.rs:352:33
+    |
+348 |         let mut remaining = bytes.iter().peekable();
+    |             ------------- move occurs because `remaining` has type `Peekable<std::slice::Iter<'_, u8>>`, which does not implement the `Copy` trait
+...
+352 |         while let Some(&byte) = remaining.peek() {
+    |         ------------------------^^^^^^^^^-------
+    |         |                       |
+    |         |                       value borrowed here after move
+    |         inside of this loop
+    |         inside of this loop
+    |         inside of this loop
+353 |             if (byte & 0b11110000) == 0b11000000 {
+354 |                 if remaining.count() < 2 {
+    |                              ------- `remaining` moved due to this method call, in previous iteration of loop
+...
+360 |                 if remaining.count() < 3 {
+    |                              ------- `remaining` moved due to this method call, in previous iteration of loop
+...
+366 |                 if remaining.count() < 4 {
+    |                              ------- `remaining` moved due to this method call, in previous iteration of loop
+    |
+note: `std::iter::Iterator::count` takes ownership of the receiver `self`, which moves `remaining`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:224:14
+    |
+224 |     fn count(self) -> usize
+    |              ^^^^
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+366 |                 if remaining.clone().count() < 4 {
+    |                             ++++++++
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+360 |                 if remaining.clone().count() < 3 {
+    |                             ++++++++
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+354 |                 if remaining.clone().count() < 2 {
+    |                             ++++++++
+
+error[E0382]: borrow of moved value: `remaining`
+   --> src/utf8.rs:358:30
+    |
+348 |         let mut remaining = bytes.iter().peekable();
+    |             ------------- move occurs because `remaining` has type `Peekable<std::slice::Iter<'_, u8>>`, which does not implement the `Copy` trait
+...
+352 |         while let Some(&byte) = remaining.peek() {
+    |         ---------------------------------------- inside of this loop
+353 |             if (byte & 0b11110000) == 0b11000000 {
+354 |                 if remaining.count() < 2 {
+    |                              ------- `remaining` moved due to this method call
+...
+358 |                 valid_upto = remaining.position(|&byte| byte & 0b10000000 != 0).unwrap_or_else(|| bytes.len()) + 2;
+    |                              ^^^^^^^^^ value borrowed here after move
+    |
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+354 |                 if remaining.clone().count() < 2 {
+    |                             ++++++++
+
+error[E0382]: borrow of moved value: `remaining`
+   --> src/utf8.rs:364:30
+    |
+348 |         let mut remaining = bytes.iter().peekable();
+    |             ------------- move occurs because `remaining` has type `Peekable<std::slice::Iter<'_, u8>>`, which does not implement the `Copy` trait
+...
+352 |         while let Some(&byte) = remaining.peek() {
+    |         ---------------------------------------- inside of this loop
+...
+360 |                 if remaining.count() < 3 {
+    |                              ------- `remaining` moved due to this method call
+...
+364 |                 valid_upto = remaining.position(|&byte| byte & 0b10000000 != 0).unwrap_or_else(|| bytes.len()) + 3;
+    |                              ^^^^^^^^^ value borrowed here after move
+    |
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+360 |                 if remaining.clone().count() < 3 {
+    |                             ++++++++
+
+error[E0382]: borrow of moved value: `remaining`
+   --> src/utf8.rs:370:30
+    |
+348 |         let mut remaining = bytes.iter().peekable();
+    |             ------------- move occurs because `remaining` has type `Peekable<std::slice::Iter<'_, u8>>`, which does not implement the `Copy` trait
+...
+352 |         while let Some(&byte) = remaining.peek() {
+    |         ---------------------------------------- inside of this loop
+...
+366 |                 if remaining.count() < 4 {
+    |                              ------- `remaining` moved due to this method call
+...
+370 |                 valid_upto = remaining.position(|&byte| byte & 0b10000000 != 0).unwrap_or_else(|| bytes.len()) + 4;
+    |                              ^^^^^^^^^ value borrowed here after move
+    |
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+366 |                 if remaining.clone().count() < 4 {
+    |                             ++++++++
+
+error[E0382]: borrow of moved value: `utf8_chars`
+   --> src/utf8.rs:433:27
+    |
+429 |             let mut utf8_chars = encode_utf8_char(ch);
+    |                 -------------- move occurs because `utf8_chars` has type `Vec<u8>`, which does not implement the `Copy` trait
+...
+432 |                 str: String::from_utf8(utf8_chars).unwrap(),
+    |                                        ---------- value moved here
+433 |                 byte_len: utf8_chars.len() as u8,
+    |                           ^^^^^^^^^^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+432 |                 str: String::from_utf8(utf8_chars.clone()).unwrap(),
+    |                                                  ++++++++
+
+error[E0382]: borrow of moved value: `utf8_chars`
+   --> src/utf8.rs:450:31
+    |
+446 |                 let mut utf8_chars = encode_utf8_char(ch);
+    |                     -------------- move occurs because `utf8_chars` has type `Vec<u8>`, which does not implement the `Copy` trait
+...
+449 |                     str: String::from_utf8(utf8_chars).unwrap(),
+    |                                            ---------- value moved here
+450 |                     byte_len: utf8_chars.len() as u8,
+    |                               ^^^^^^^^^^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+449 |                     str: String::from_utf8(utf8_chars.clone()).unwrap(),
+    |                                                      ++++++++
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/utf8.rs:124:50
+    |
+124 |             libc::free(self.str.as_ptr() as *mut libc::c_void);
+    |                                                  ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0040, E0119, E0308, E0382, E0425, E0433, E0592.
+For more information about an error, try `rustc --explain E0040`.
+error: could not compile `utf8` (lib) due to 26 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 26 previous errors

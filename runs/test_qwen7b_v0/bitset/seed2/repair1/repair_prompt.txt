@@ -1,0 +1,39 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0277]: no implementation for `{integer} ^ bool`
+  --> src/bitset.rs:42:48
+   |
+42 |         (self.array[byte_idx] & bit_mask) != 0 ^ self.flip
+   |                                                ^ no implementation for `{integer} ^ bool`
+   |
+   = help: the trait `BitXor<bool>` is not implemented for `{integer}`
+   = help: the following other types implement trait `BitXor<Rhs>`:
+             `&i128` implements `BitXor<i128>`
+             `&i128` implements `BitXor`
+             `&i16` implements `BitXor<i16>`
+             `&i16` implements `BitXor`
+             `&i32` implements `BitXor<i32>`
+             `&i32` implements `BitXor`
+             `&i64` implements `BitXor<i64>`
+             `&i64` implements `BitXor`
+           and 40 others
+
+
+error[E0599]: no method named `to_ne_bytes` found for type `bool` in the current scope
+   --> src/bitset.rs:100:35
+    |
+100 |         file.write_all(&self.flip.to_ne_bytes())?;
+    |                                   ^^^^^^^^^^^ method not found in `bool`
+
+
+error[E0599]: no associated function or constant named `from_ne_bytes` found for type `bool` in the current scope
+   --> src/bitset.rs:117:26
+    |
+117 |         let flip = bool::from_ne_bytes(flip_bytes);
+    |                          ^^^^^^^^^^^^^ associated function or constant not found in `bool`
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

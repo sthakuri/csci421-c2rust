@@ -1,0 +1,58 @@
+   Compiling proj_42_Kocaeli_Printf v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/proj_42_Kocaeli_Printf_s1_c3)
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/ft_printf.rs:89:40
+    |
+ 89 |         write!(buffer, "{}", hex_chars[(num % 16) as usize]).unwrap();
+    |                                        ^^^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/ft_printf.rs:114:38
+    |
+114 |         write!(buffer, "{}", HEXALOW[(num % 16) as usize]).unwrap();
+    |                                      ^^^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0507]: cannot move out of a shared reference
+   --> src/ft_printf.rs:136:39
+    |
+136 |             if let Some(&str_value) = args.first().and_then(|a| a.downcast_ref::<String>()) {
+    |                          ---------    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                          |
+    |                          data moved here because `str_value` has type `String`, which does not implement the `Copy` trait
+    |
+help: consider removing the borrow
+    |
+136 -             if let Some(&str_value) = args.first().and_then(|a| a.downcast_ref::<String>()) {
+136 +             if let Some(str_value) = args.first().and_then(|a| a.downcast_ref::<String>()) {
+    |
+
+Some errors have detailed explanations: E0277, E0507.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `proj_42_Kocaeli_Printf` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `proj_42_Kocaeli_Printf` (lib test) due to 3 previous errors

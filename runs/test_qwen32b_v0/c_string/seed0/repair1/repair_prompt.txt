@@ -1,0 +1,20 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0384]: cannot assign twice to immutable variable `pos`
+  --> src/string_t.rs:98:21
+   |
+90 |     for (pos, &byte) in str.bytes.iter().enumerate() {
+   |          --- first assignment to `pos`
+...
+98 |                     pos += 1;
+   |                     ^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+90 |     for (mut pos, &byte) in str.bytes.iter().enumerate() {
+   |          +++
+
+For more information about this error, try `rustc --explain E0384`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

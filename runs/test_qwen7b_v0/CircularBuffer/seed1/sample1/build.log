@@ -1,0 +1,85 @@
+   Compiling CircularBuffer v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/CircularBuffer_s1_c1)
+error: expected one of `,`, `:`, or `}`, found `.`
+  --> src/circular_buffer.rs:39:24
+   |
+38 |                 if i as isize > self.tail_offset && i as isize < self.head_offset {
+   |                                                                       ----------- while parsing this struct
+39 |                     str.push('_');
+   |                     ---^ expected one of `,`, `:`, or `}`
+   |                     |
+   |                     while parsing this struct field
+   |
+help: try naming a field
+   |
+39 |                     str: str.push('_');
+   |                     ++++
+
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:38:64
+   |
+38 |                 if i as isize > self.tail_offset && i as isize < self.head_offset {
+   |                                                                ^ ----- interpreted as generic arguments
+   |                                                                |
+   |                                                                not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+38 |                 if i as isize > self.tail_offset && (i as isize) < self.head_offset {
+   |                                                     +          +
+
+error: expected one of `,`, `:`, or `}`, found `.`
+  --> src/circular_buffer.rs:45:24
+   |
+44 |                 if i as isize > self.tail_offset || i as isize < self.head_offset {
+   |                                                                       ----------- while parsing this struct
+45 |                     str.push('_');
+   |                     ---^ expected one of `,`, `:`, or `}`
+   |                     |
+   |                     while parsing this struct field
+   |
+help: try naming a field
+   |
+45 |                     str: str.push('_');
+   |                     ++++
+
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:44:64
+   |
+44 |                 if i as isize > self.tail_offset || i as isize < self.head_offset {
+   |                                                                ^ ----- interpreted as generic arguments
+   |                                                                |
+   |                                                                not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+44 |                 if i as isize > self.tail_offset || (i as isize) < self.head_offset {
+   |                                                     +          +
+
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:85:70
+   |
+85 |         let reset_head = if self.tail_offset + writable_len as isize < self.size as isize {
+   |                                                                      ^ ----- interpreted as generic arguments
+   |                                                                      |
+   |                                                                      not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+85 |         let reset_head = if self.tail_offset + (writable_len as isize) < self.size as isize {
+   |                                                +                     +
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+  --> src/circular_buffer.rs:27:9
+   |
+27 |         self.inter_read(length, data_out, false)
+   |         ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+26 |     pub fn read(&mut self, length: usize, data_out: &mut [u8]) -> usize {
+   |                  +++
+
+For more information about this error, try `rustc --explain E0596`.
+error: could not compile `CircularBuffer` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `CircularBuffer` (lib test) due to 6 previous errors

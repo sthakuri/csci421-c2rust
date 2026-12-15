@@ -1,0 +1,52 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: the method `clone` exists for enum `Option<&'a mut [u8]>`, but its trait bounds were not satisfied
+   --> src/base122.rs:84:28
+    |
+ 84 |             output: output.clone(), // Clone the option to avoid moving it
+    |                            ^^^^^ method cannot be called on `Option<&'a mut [u8]>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 | pub enum Option<T> {
+    | ------------------ doesn't satisfy `Option<&mut [u8]>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `&mut [u8]: Clone`
+            which is required by `Option<&mut [u8]>: Clone`
+
+
+error[E0382]: borrow of moved value: `output`
+   --> src/base122.rs:164:45
+    |
+162 | fn encode_internal(input: &[u8], mut output: Option<&mut [u8]>, out_written: &mut usize) -> Result<(), Base122Error> {
+    |                                  ---------- move occurs because `output` has type `Option<&mut [u8]>`, which does not implement the `Copy` trait
+163 |     let mut reader = BitReader::new(input);
+164 |     let mut writer = BitWriter::new(output, output.as_ref().map_or(0, |o| o.len()));
+    |                                     ------  ^^^^^^ value borrowed here after move
+    |                                     |
+    |                                     value moved here
+    |
+note: consider changing this parameter type in method `new` to borrow instead if owning the value isn't necessary
+   --> src/base122.rs:82:24
+    |
+ 82 |     pub fn new(output: Option<&'a mut [u8]>, len: usize) -> Self {
+    |            ---         ^^^^^^^^^^^^^^^^^^^^ this parameter takes ownership of the value
+    |            |
+    |            in this method
+
+
+error[E0502]: cannot borrow `output` as immutable because it is also borrowed as mutable
+   --> src/base122.rs:230:80
+    |
+230 |     let result = decode_internal(input, &mut BitWriter::new(Some(&mut output), output.len()), &mut out_written);
+    |                                              --------------      -----------   ^^^^^^ immutable borrow occurs here
+    |                                              |                   |
+    |                                              |                   mutable borrow occurs here
+    |                                              mutable borrow later used by call
+
+Some errors have detailed explanations: E0382, E0502, E0599.
+For more information about an error, try `rustc --explain E0382`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

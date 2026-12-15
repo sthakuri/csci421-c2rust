@@ -1,0 +1,68 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find type `long` in this scope
+  --> src/ulidgen.rs:19:76
+   |
+19 |                     n = isize::from_str(&args[optind + 1]).unwrap_or(1) as long;
+   |                                                                            ^^^^ not found in this scope
+   |
+help: you might have intended to use the `i64` primitive type
+   |
+19 -                     n = isize::from_str(&args[optind + 1]).unwrap_or(1) as long;
+19 +                     n = isize::from_str(&args[optind + 1]).unwrap_or(1) as i64;
+   |
+
+
+error[E0425]: cannot find value `stdout` in this scope
+  --> src/ulidgen.rs:54:8
+   |
+54 |     if stdout.flush().is_err() {
+   |        ^^^^^^ not found in this scope
+   |
+help: consider importing one of these functions
+   |
+ 2 + use crate::ulidgen::io::stdout;
+   |
+ 2 + use std::io::stdout;
+   |
+
+
+error[E0433]: cannot find module or crate `ulidgen` in this scope
+  --> src/ulidgen.rs:43:13
+   |
+43 |             ulidgen::ulidgen_r(&mut ulid);
+   |             ^^^^^^^ use of unresolved module or unlinked crate `ulidgen`
+   |
+help: to make use of source file src/ulidgen.rs, use `mod ulidgen` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod ulidgen;
+   |
+
+
+error[E0433]: cannot find module or crate `ulidgen` in this scope
+  --> src/ulidgen.rs:49:13
+   |
+49 |             ulidgen::ulidgen_r(&mut ulid);
+   |             ^^^^^^^ use of unresolved module or unlinked crate `ulidgen`
+   |
+help: to make use of source file src/ulidgen.rs, use `mod ulidgen` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod ulidgen;
+   |
+
+
+error[E0433]: cannot find module or crate `getrandom` in this scope
+  --> src/ulid.rs:55:5
+   |
+55 |     getrandom::getrandom(&mut rnd).expect("Failed to generate random numbers");
+   |     ^^^^^^^^^ use of unresolved module or unlinked crate `getrandom`
+   |
+   = help: if you wanted to use a crate named `getrandom`, use `cargo add getrandom` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0425, E0433.
+For more information about an error, try `rustc --explain E0425`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

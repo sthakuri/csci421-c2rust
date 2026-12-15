@@ -1,0 +1,12 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find function `lat2rad` in this scope
+  --> src/geofence.rs:16:6
+   |
+16 |     (lat2rad(lat) / 2.0 + PI / 4.0).tan().ln() * EARTH_RADIUS
+   |      ^^^^^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

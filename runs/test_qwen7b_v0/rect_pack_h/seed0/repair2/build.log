@@ -1,0 +1,14 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rect_pack_h_s0_r2)
+error[E0596]: cannot borrow `*node` as mutable, as it is behind a `&` reference
+  --> src/rect_pack.rs:78:17
+   |
+71 |             if let Some(node) = root.as_mut().unwrap().find(rect.w, rect.h) {
+   |                         ---- consider changing this binding's type to be: `&mut BinNode`
+...
+78 |                 node.split(rect.w, rect.h);
+   |                 ^^^^ `node` is a `&` reference, so it cannot be borrowed as mutable
+
+For more information about this error, try `rustc --explain E0596`.
+error: could not compile `rect_pack_h` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib test) due to 1 previous error

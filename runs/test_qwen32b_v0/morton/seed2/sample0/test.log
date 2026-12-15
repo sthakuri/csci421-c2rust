@@ -1,0 +1,37 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test test_morton ... FAILED
+
+failures:
+
+---- test_morton stdout ----
+
+thread 'test_morton' (2817970) panicked at src/bin/test.rs:25:5:
+assertion `left == right` failed
+  left: 5089375474218362451
+ right: 6499936813637297747
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    test_morton
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/morton_s2_c0/debug/build/morton/969f726759f3eceb/out/morton-969f726759f3eceb)
+     Running unittests src/bin/test.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/morton_s2_c0/debug/build/morton/6c953fee459a3f09/out/test-6c953fee459a3f09)
+error: test failed, to rerun pass `--bin test`
+   Doc-tests morton
+error: 1 target failed:
+    `--bin test`

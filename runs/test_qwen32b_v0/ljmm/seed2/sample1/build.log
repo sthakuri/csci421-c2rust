@@ -1,0 +1,164 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s2_c1/src/bin/test_001.rs` found to be present in multiple build targets:
+  * `bin` target `test_001`
+  * `integration-test` target `test_001`
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s2_c1/src/bin/test_002.rs` found to be present in multiple build targets:
+  * `bin` target `test_002`
+  * `integration-test` target `test_002`
+warning: `ljmm` (manifest) generated 2 warnings
+   Compiling ljmm v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s2_c1)
+error[E0432]: unresolved import `libc`
+ --> src/ljmm.rs:6:5
+  |
+6 | use libc::{self, off_t, mmap64, munmap, PROT_READ, PROT_WRITE, MAP_PRIVATE, MAP_ANONYMOUS, MAP_FAILED, _SC_PAGESIZE, sbrk};
+  |     ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `ctor` in this scope
+   --> src/ljmm.rs:148:3
+    |
+148 | #[ctor::ctor]
+    |   ^^^^ use of unresolved module or unlinked crate `ctor`
+
+error[E0433]: cannot find module or crate `ctor` in this scope
+   --> src/ljmm.rs:175:3
+    |
+175 | #[ctor::dtor]
+    |   ^^^^ use of unresolved module or unlinked crate `ctor`
+
+error[E0277]: the type `[u8]` cannot be indexed by `std::ops::RangeFrom<isize>`
+   --> src/ljmm.rs:86:80
+    |
+ 86 |             let (start_addr, advance) = parse_addr(std::str::from_utf8(&buffer[ofst..]).unwrap());
+    |                                                                                ^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `std::ops::RangeFrom<isize>`
+help: `std::ops::RangeFrom<usize>` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:234:9
+    |
+234 |         unsafe impl SliceIndex<ByteStr> for $index {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+...
+270 | impl_slice_index!(ops::RangeFrom<usize>);
+    | ---------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:516:1
+    |
+516 | const unsafe impl<T> SliceIndex<[T]> for ops::RangeFrom<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/traits.rs:491:1
+    |
+491 | const unsafe impl SliceIndex<str> for ops::RangeFrom<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<str>`
+    = note: required for `[u8]` to implement `Index<std::ops::RangeFrom<isize>>`
+    = note: this error originates in the macro `impl_slice_index` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/ljmm.rs:87:21
+   |
+87 |             ofst += advance + 1;
+   |                     ^^^^^^^^^^^ expected `isize`, found `usize`
+
+error[E0277]: cannot add-assign `usize` to `isize`
+   --> src/ljmm.rs:87:18
+    |
+ 87 |             ofst += advance + 1;
+    |                  ^^ no implementation for `isize += usize`
+    |
+    = help: the trait `AddAssign<usize>` is not implemented for `isize`
+help: `isize` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&isize>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the type `[u8]` cannot be indexed by `std::ops::RangeFrom<isize>`
+   --> src/ljmm.rs:89:78
+    |
+ 89 |             let (end_addr, advance) = parse_addr(std::str::from_utf8(&buffer[ofst..]).unwrap());
+    |                                                                              ^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `std::ops::RangeFrom<isize>`
+help: `std::ops::RangeFrom<usize>` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:234:9
+    |
+234 |         unsafe impl SliceIndex<ByteStr> for $index {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+...
+270 | impl_slice_index!(ops::RangeFrom<usize>);
+    | ---------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:516:1
+    |
+516 | const unsafe impl<T> SliceIndex<[T]> for ops::RangeFrom<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/traits.rs:491:1
+    |
+491 | const unsafe impl SliceIndex<str> for ops::RangeFrom<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<str>`
+    = note: required for `[u8]` to implement `Index<std::ops::RangeFrom<isize>>`
+    = note: this error originates in the macro `impl_slice_index` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/ljmm.rs:90:21
+   |
+90 |             ofst += advance + 1;
+   |                     ^^^^^^^^^^^ expected `isize`, found `usize`
+
+error[E0277]: cannot add-assign `usize` to `isize`
+   --> src/ljmm.rs:90:18
+    |
+ 90 |             ofst += advance + 1;
+    |                  ^^ no implementation for `isize += usize`
+    |
+    = help: the trait `AddAssign<usize>` is not implemented for `isize`
+help: `isize` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&isize>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the type `[u8]` cannot be indexed by `isize`
+   --> src/ljmm.rs:92:40
+    |
+ 92 |             while ofst < len && buffer[ofst] != b'\n' {
+    |                                        ^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `isize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `[u8]` to implement `Index<isize>`
+
+Some errors have detailed explanations: E0277, E0308, E0432, E0433.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `ljmm` (lib) due to 10 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ljmm` (lib test) due to 10 previous errors

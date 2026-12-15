@@ -1,0 +1,160 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: no method named `hamt_node_search` found for reference `&SubNode<T, U>` in the current scope
+  --> src/hamta.rs:39:39
+   |
+39 |             HamtNode::Sub(sub) => sub.hamt_node_search(hash, lvl, key, equals_fn),
+   |                                       ^^^^^^^^^^^^^^^^ method not found in `&SubNode<T, U>`
+
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:63:22
+   |
+63 |                 self.sub.bitmap = 1 << original_next_symbol;
+   |                      ^^^ unknown field
+
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:64:22
+   |
+64 |                 self.sub.children = new_children;
+   |                      ^^^ unknown field
+
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+   --> src/hamta.rs:103:22
+    |
+103 |                 self.sub.bitmap = 0;
+    |                      ^^^ unknown field
+
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+   --> src/hamta.rs:104:22
+    |
+104 |                 self.sub.children.clear();
+    |                      ^^^ unknown field
+
+
+error[E0599]: `&mut HamtNode<T, U>` is not an iterator
+   --> src/hamta.rs:116:43
+    |
+ 29 | pub enum HamtNode<T, U> {
+    | ----------------------- doesn't satisfy `HamtNode<T, U>: Iterator`
+...
+116 |                             *self = child.take().unwrap();
+    |                                           ^^^^ `&mut HamtNode<T, U>` is not an iterator
+    |
+    = note: the following trait bounds were not satisfied:
+            `HamtNode<T, U>: Iterator`
+            which is required by `&mut HamtNode<T, U>: Iterator`
+            `&mut HamtNode<T, U>: Iterator`
+            which is required by `&mut &mut HamtNode<T, U>: Iterator`
+note: the trait `Iterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `take`, perhaps you need to implement one of them:
+            candidate #1: `std::io::Read`
+    = note: the trait `Iterator` defines an item `take`, but is explicitly unimplemented
+
+
+error[E0277]: `HamtNode<T, U>` doesn't implement `Debug`
+    --> src/hamta.rs:161:5
+     |
+ 158 | #[derive(Debug, Clone)]
+     |          ----- in this derive macro expansion
+...
+ 161 |     pub children: Vec<HamtNode<T, U>>,
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `HamtNode<T, U>`
+     |
+help: the trait `Debug` is implemented for `Vec<T, A>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:4344:1
+     |
+4344 | impl<T: fmt::Debug, A: Allocator> fmt::Debug for Vec<T, A> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider annotating `HamtNode<T, U>` with `#[derive(Debug)]`
+     |
+  29 + #[derive(Debug)]
+  30 | pub enum HamtNode<T, U> {
+     |
+
+
+error[E0277]: the trait bound `HamtNode<T, U>: Clone` is not satisfied
+   --> src/hamta.rs:161:5
+    |
+158 | #[derive(Debug, Clone)]
+    |                 ----- in this derive macro expansion
+...
+161 |     pub children: Vec<HamtNode<T, U>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Clone` is not implemented for `HamtNode<T, U>`
+    |
+    = note: required for `Vec<HamtNode<T, U>>` to implement `Clone`
+help: consider annotating `HamtNode<T, U>` with `#[derive(Clone)]`
+    |
+ 29 + #[derive(Clone)]
+ 30 | pub enum HamtNode<T, U> {
+    |
+
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:243:30
+    |
+180 | impl<T: Debug + PartialEq + Clone, U: Debug + PartialEq + Clone> Hamt<T, U> {
+    |      - found this type parameter
+...
+243 |             removed_kv.key = kv.key;
+    |             --------------   ^^^^^^ expected `&mut T`, found type parameter `T`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected mutable reference `&mut _`
+                  found type parameter `_`
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+243 |             *removed_kv.key = kv.key;
+    |             +
+
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:244:32
+    |
+180 | impl<T: Debug + PartialEq + Clone, U: Debug + PartialEq + Clone> Hamt<T, U> {
+    |                                    - found this type parameter
+...
+244 |             removed_kv.value = kv.value;
+    |             ----------------   ^^^^^^^^ expected `&mut U`, found type parameter `U`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected mutable reference `&mut _`
+                  found type parameter `_`
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+244 |             *removed_kv.value = kv.value;
+    |             +
+
+
+error[E0507]: cannot move out of `sub.children` which is behind a shared reference
+   --> src/hamta.rs:149:30
+    |
+149 |                 for child in sub.children {
+    |                              ^^^^^^^^^^^^
+    |                              |
+    |                              `sub.children` moved due to this implicit call to `.into_iter()`
+    |                              move occurs because `sub.children` has type `Vec<HamtNode<T, U>>`, which does not implement the `Copy` trait
+    |
+note: the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves `sub.children`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/collect.rs:312:18
+    |
+312 |     fn into_iter(self) -> Self::IntoIter;
+    |                  ^^^^
+note: if `HamtNode<T, U>` implemented `Clone`, you could clone the value
+   --> src/hamta.rs:29:1
+    |
+ 29 | pub enum HamtNode<T, 
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

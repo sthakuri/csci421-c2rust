@@ -1,0 +1,9 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen7b_v0/proj/file2str_s0_c3/src/bin/test_file2str.rs` found to be present in multiple build targets:
+  * `bin` target `test_file2str`
+  * `integration-test` target `test_file2str`
+warning: `file2str` (manifest) generated 1 warning
+   Compiling file2str v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/file2str_s0_c3)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/file2str_s0_c3/debug/build/file2str/da85f220b0ad3fde/out/file2str-da85f220b0ad3fde)
+  Executable unittests src/bin/test_file2str.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/file2str_s0_c3/debug/build/file2str/dfcae3e12492f749/out/test_file2str-dfcae3e12492f749)
+  Executable src/bin/test_file2str.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/file2str_s0_c3/debug/build/file2str/4b4993453b20fdf0/out/test_file2str-4b4993453b20fdf0)

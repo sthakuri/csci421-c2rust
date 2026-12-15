@@ -1,0 +1,141 @@
+   Compiling proj_42_Kocaeli_Printf v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/proj_42_Kocaeli_Printf_s2_c2)
+error[E0599]: no method named `write_all` found for struct `Stdout` in the current scope
+   --> src/ft_printf.rs:12:23
+    |
+ 12 |     std::io::stdout().write_all(c.to_string().as_bytes()).unwrap_or(-1) as i32
+    |                       ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:214:8
+    |
+214 |     fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
+    |        --------- the method is available for `Stdout` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `write_all` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+help: there is a method `write` with a similar name
+    |
+ 12 -     std::io::stdout().write_all(c.to_string().as_bytes()).unwrap_or(-1) as i32
+ 12 +     std::io::stdout().write(c.to_string().as_bytes()).unwrap_or(-1) as i32
+    |
+
+error[E0599]: no method named `write_all` found for struct `Stdout` in the current scope
+   --> src/ft_printf.rs:17:23
+    |
+ 17 |     std::io::stdout().write_all(s.as_bytes()).unwrap_or(-1) as i32
+    |                       ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:214:8
+    |
+214 |     fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
+    |        --------- the method is available for `Stdout` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `write_all` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+help: there is a method `write` with a similar name
+    |
+ 17 -     std::io::stdout().write_all(s.as_bytes()).unwrap_or(-1) as i32
+ 17 +     std::io::stdout().write(s.as_bytes()).unwrap_or(-1) as i32
+    |
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:31:42
+   |
+31 |         arr[i] = DECIMAL.chars().nth(n % 10 as usize).unwrap() as u8;
+   |                                          ^^^^^^^^^^^ expected `i32`, found `usize`
+
+error[E0277]: cannot calculate the remainder of `i32` divided by `usize`
+   --> src/ft_printf.rs:31:40
+    |
+ 31 |         arr[i] = DECIMAL.chars().nth(n % 10 as usize).unwrap() as u8;
+    |                                        ^ no implementation for `i32 % usize`
+    |
+    = help: the trait `Rem<usize>` is not implemented for `i32`
+help: the following other types implement trait `Rem<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |           const impl $imp<$u> for &$t {
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Rem<i32>`
+...
+ 33 |           const impl $imp<&$u> for $t {
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Rem<&i32>`
+...
+ 44 |           const impl $imp<&$u> for &$t {
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Rem`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:597:9
+    |
+597 |           const impl Rem for $t {
+    |           ^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Rem`
+...
+611 | / rem_impl_integer! {
+612 | |     (usize u8 u16 u32 u64 u128) => "This operation will panic if `other == 0`.",
+613 | |     (isize i8 i16 i32 i64 i128) => "This operation will panic if `other == 0` or if `self / other` results in overflow."
+614 | | }
+    | |_- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `rem_impl_integer` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:31:38
+    |
+ 31 |         arr[i] = DECIMAL.chars().nth(n % 10 as usize).unwrap() as u8;
+    |                                  --- ^^^^^^^^^^^^^^^ expected `usize`, found `i32`
+    |                                  |
+    |                                  arguments to this method are incorrect
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:388:8
+    |
+388 |     fn nth(&mut self, n: usize) -> Option<Self::Item> {
+    |        ^^^
+help: you can convert an `i32` to a `usize` and panic if the converted value doesn't fit
+    |
+ 31 |         arr[i] = DECIMAL.chars().nth((n % 10 as usize).try_into().unwrap()).unwrap() as u8;
+    |                                      +               +++++++++++++++++++++
+
+error[E0384]: cannot assign to immutable argument `n`
+  --> src/ft_printf.rs:56:9
+   |
+56 |         n /= 10;
+   |         ^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+48 | fn writeuint(mut n: u64, len: &mut i32) -> i32 {
+   |              +++
+
+error[E0384]: cannot assign twice to immutable variable `nb`
+  --> src/ft_printf.rs:86:13
+   |
+77 |     let nb = n as u64;
+   |         -- first assignment to `nb`
+...
+86 |             nb /= 16;
+   |             ^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+77 |     let mut nb = n as u64;
+   |         +++
+
+error[E0384]: cannot assign to immutable argument `n`
+   --> src/ft_printf.rs:111:13
+    |
+111 |             n /= 16;
+    |             ^^^^^^^ cannot assign to immutable argument
+    |
+help: consider making this binding mutable
+    |
+ 98 | fn writehex(mut n: u64, c: char, len: &mut i32) -> i32 {
+    |             +++
+
+Some errors have detailed explanations: E0277, E0308, E0384, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `proj_42_Kocaeli_Printf` (lib test) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `proj_42_Kocaeli_Printf` (lib) due to 8 previous errors

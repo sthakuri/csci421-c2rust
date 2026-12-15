@@ -1,0 +1,37 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/FastHamming_s1_r2)
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:155:30
+    |
+155 |         if !hecc_decode_impl(&remainder[..16], output) {
+    |             ---------------- ^^^^^^^^^^^^^^^^ expected `&[u8; 16]`, found `&[u8]`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8; 16]`
+               found reference `&[u8]`
+note: function defined here
+   --> src/fast_hamming.rs:52:4
+    |
+ 52 | fn hecc_decode_impl(input: &[u8; 16], output: &mut Vec<u8>) -> bool {
+    |    ^^^^^^^^^^^^^^^^ ----------------
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:164:29
+    |
+164 |         if hecc_decode_impl(&buffer[..16], output) {
+    |            ---------------- ^^^^^^^^^^^^^ expected `&[u8; 16]`, found `&[u8]`
+    |            |
+    |            arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8; 16]`
+               found reference `&[u8]`
+note: function defined here
+   --> src/fast_hamming.rs:52:4
+    |
+ 52 | fn hecc_decode_impl(input: &[u8; 16], output: &mut Vec<u8>) -> bool {
+    |    ^^^^^^^^^^^^^^^^ ----------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `FastHamming` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib test) due to 2 previous errors

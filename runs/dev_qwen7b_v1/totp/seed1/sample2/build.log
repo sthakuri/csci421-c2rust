@@ -1,0 +1,127 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s1_c2)
+error[E0425]: cannot find function `unpack64` in module `std`
+ --> src/totp.rs:8:10
+  |
+8 |     std::unpack64(counter, &mut data);
+  |          ^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `hmac_sha1` in module `std`
+  --> src/totp.rs:10:16
+   |
+10 |     match std::hmac_sha1(key, &data, 8, &mut hash) {
+   |                ^^^^^^^^^ not found in `std`
+
+error[E0531]: cannot find unit struct, unit variant or constant `TOTP_OK` in module `std`
+  --> src/totp.rs:11:14
+   |
+11 |         std::TOTP_OK => {}
+   |              ^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `pack32` in module `std`
+  --> src/totp.rs:14:22
+   |
+14 |     let trunc = std::pack32(&hash[hash[19] & 0xf]) & 0x7fffffff;
+   |                      ^^^^^^ not found in `std`
+
+error[E0425]: cannot find value `TOTP_EBOUNDS` in module `std`
+  --> src/totp.rs:19:21
+   |
+19 |         return std::TOTP_EBOUNDS;
+   |                     ^^^^^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `unpack64` in module `std`
+  --> src/totp.rs:24:10
+   |
+24 |     std::unpack64((len * 8) as u64, &mut buf[len + 64..len + 72]);
+   |          ^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `pack32` in module `std`
+  --> src/totp.rs:29:25
+   |
+29 |             w[t] = std::pack32(&buf[i * 64 + t * 4]);
+   |                         ^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:32:25
+   |
+32 |             w[t] = std::rotl(w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16], 1);
+   |                         ^^^^ not found in `std`
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:49:26
+   |
+49 |             let t = std::rotl(a, 5) + f + e + std::k[(t / 20) as usize] + w[t];
+   |                          ^^^^ not found in `std`
+
+error[E0425]: cannot find value `k` in module `std`
+  --> src/totp.rs:49:52
+   |
+49 |             let t = std::rotl(a, 5) + f + e + std::k[(t / 20) as usize] + w[t];
+   |                                                    ^ not found in `std`
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:52:22
+   |
+52 |             c = std::rotl(b, 30);
+   |                      ^^^^ not found in `std`
+
+error[E0425]: cannot find function `unpack32` in module `std`
+  --> src/totp.rs:63:14
+   |
+63 |         std::unpack32(h[i], &mut hash[i * 4]);
+   |              ^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find value `TOTP_OK` in module `std`
+  --> src/totp.rs:65:10
+   |
+65 |     std::TOTP_OK
+   |          ^^^^^^^ not found in `std`
+
+error[E0425]: cannot find value `TOTP_EBOUNDS` in module `std`
+   --> src/totp.rs:127:21
+    |
+127 |         return std::TOTP_EBOUNDS;
+    |                     ^^^^^^^^^^^^ not found in `std`
+
+error[E0531]: cannot find unit struct, unit variant or constant `TOTP_OK` in module `std`
+   --> src/totp.rs:133:14
+    |
+133 |         std::TOTP_OK => {}
+    |              ^^^^^^^ not found in `std`
+
+error[E0425]: cannot find value `TOTP_EBOUNDS` in module `std`
+   --> src/totp.rs:134:26
+    |
+134 |         _ => return std::TOTP_EBOUNDS,
+    |                          ^^^^^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find value `TOTP_OK` in module `std`
+   --> src/totp.rs:139:10
+    |
+139 |     std::TOTP_OK
+    |          ^^^^^^^ not found in `std`
+
+error[E0277]: the type `[u8]` cannot be indexed by `u8`
+   --> src/totp.rs:14:35
+    |
+ 14 |     let trunc = std::pack32(&hash[hash[19] & 0xf]) & 0x7fffffff;
+    |                                   ^^^^^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `[u8]` to implement `Index<u8>`
+
+Some errors have detailed explanations: E0277, E0425, E0531.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `totp` (lib test) due to 18 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib) due to 18 previous errors

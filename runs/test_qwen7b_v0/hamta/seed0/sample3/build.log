@@ -1,0 +1,448 @@
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Mul<&i32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:85:35
+    |
+ 85 |         print!("{}{{", " ".repeat(lvl * 2));
+    |                            ------ ^^^^^^^ expected `usize`, found `i32`
+    |                            |
+    |                            arguments to this method are incorrect
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/str.rs:825:12
+    |
+825 |     pub fn repeat(&self, n: usize) -> String {
+    |            ^^^^^^
+help: you can convert an `i32` to a `usize` and panic if the converted value doesn't fit
+    |
+ 85 |         print!("{}{{", " ".repeat((lvl * 2).try_into().unwrap()));
+    |                                   +       +++++++++++++++++++++
+
+error[E0599]: `&mut T` is not an iterator
+   --> src/hamta.rs:126:93
+    |
+126 | ...   let (inserted, conf_kv) = self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.take().unwrap(), value.take().unwrap(), &...
+    |                                                                                           ^^^^ `&mut T` is not an iterator
+    |
+    = note: the following trait bounds were not satisfied:
+            `T: Iterator`
+            which is required by `&mut T: Iterator`
+            `&mut T: Iterator`
+            which is required by `&mut &mut T: Iterator`
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `T` with one of them:
+    |
+112 | impl<T: Iterator, U> Hamt<T, U> {
+    |       ++++++++++
+112 | impl<T: std::io::Read, U> Hamt<T, U> {
+    |       +++++++++++++++
+
+error[E0599]: `&mut U` is not an iterator
+   --> src/hamta.rs:126:116
+    |
+126 | ...node_insert(hash, 0, key.take().unwrap(), value.take().unwrap(), &self.hash_fn, &self.equals_fn);
+    |                                                    ^^^^ `&mut U` is not an iterator
+    |
+    = note: the following trait bounds were not satisfied:
+            `U: Iterator`
+            which is required by `&mut U: Iterator`
+            `&mut U: Iterator`
+            which is required by `&mut &mut U: Iterator`
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+    |
+112 | impl<T, U: Iterator> Hamt<T, U> {
+    |          ++++++++++
+112 | impl<T, U: std::io::Read> Hamt<T, U> {
+    |          +++++++++++++++
+
+error[E0599]: no method named `replace` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:131:29
+    |
+131 |             conflict_kv.key.replace(kv.key.take().unwrap());
+    |                             ^^^^^^^ method not found in `&mut T`
+
+error[E0599]: no method named `take` found for type parameter `T` in the current scope
+   --> src/hamta.rs:131:44
+    |
+112 | impl<T, U> Hamt<T, U> {
+    |      - method `take` not found for this type parameter
+...
+131 |             conflict_kv.key.replace(kv.key.take().unwrap());
+    |                                            ^^^^ method cannot be called on `T` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `T` with one of them:
+    |
+112 | impl<T: Iterator, U> Hamt<T, U> {
+    |       ++++++++++
+112 | impl<T: std::io::Read, U> Hamt<T, U> {
+    |       +++++++++++++++
+
+error[E0599]: no method named `replace` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:132:31
+    |
+132 |             conflict_kv.value.replace(kv.value.take().unwrap());
+    |                               ^^^^^^^ method not found in `&mut U`
+
+error[E0599]: no method named `take` found for type parameter `U` in the current scope
+   --> src/hamta.rs:132:48
+    |
+112 | impl<T, U> Hamt<T, U> {
+    |         - method `take` not found for this type parameter
+...
+132 |             conflict_kv.value.replace(kv.value.take().unwrap());
+    |                                                ^^^^ method cannot be called on `U` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+    |
+112 | impl<T, U: Iterator> Hamt<T, U> {
+    |          ++++++++++
+112 | impl<T, U: std::io::Read> Hamt<T, U> {
+    |          +++++++++++++++
+
+error[E0599]: no method named `replace` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:144:28
+    |
+144 |             removed_kv.key.replace(kv.key.take().unwrap());
+    |                            ^^^^^^^ method not found in `&mut T`
+
+error[E0599]: no method named `take` found for type parameter `T` in the current scope
+   --> src/hamta.rs:144:43
+    |
+112 | impl<T, U> Hamt<T, U> {
+    |      - method `take` not found for this type parameter
+...
+144 |             removed_kv.key.replace(kv.key.take().unwrap());
+    |                                           ^^^^ method cannot be called on `T` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `T` with one of them:
+    |
+112 | impl<T: Iterator, U> Hamt<T, U> {
+    |       ++++++++++
+112 | impl<T: std::io::Read, U> Hamt<T, U> {
+    |       +++++++++++++++
+
+error[E0599]: no method named `replace` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:145:30
+    |
+145 |             removed_kv.value.replace(kv.value.take().unwrap());
+    |                              ^^^^^^^ method not found in `&mut U`
+
+error[E0599]: no method named `take` found for type parameter `U` in the current scope
+   --> src/hamta.rs:145:47
+    |
+112 | impl<T, U> Hamt<T, U> {
+    |         - method `take` not found for this type parameter
+...
+145 |             removed_kv.value.replace(kv.value.take().unwrap());
+    |                                               ^^^^ method cannot be called on `U` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+    |
+112 | impl<T, U: Iterator> Hamt<T, U> {
+    |          ++++++++++
+112 | impl<T, U: std::io::Read> Hamt<T, U> {
+    |          +++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:146:44
+    |
+146 |             *self.root.as_mut().unwrap() = HamtNode::Leaf(None);
+    |             ----------------------------   ^^^^^^^^^^^^^^^^^^^^ expected `Box<HamtNode<T, U>>`, found `HamtNode<_, _>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected struct `Box<HamtNode<T, U>>`
+                 found enum `HamtNode<_, _>`
+    = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: store this in the heap by calling `Box::new`
+    |
+146 |             *self.root.as_mut().unwrap() = Box::new(HamtNode::Leaf(None));
+    |                                            +++++++++                    +
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+146 |             **self.root.as_mut().unwrap() = HamtNode::Leaf(None);
+    |             +
+
+error[E0599]: no method named `replace` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:151:28
+    |
+151 |             removed_kv.key.replace(kv.key.take().unwrap());
+    |                            ^^^^^^^ method not found in `&mut T`
+
+error[E0599]: no method named `take` found for type parameter `T` in the current scope
+   --> src/hamta.rs:151:43
+    |
+112 | impl<T, U> Hamt<T, U> {
+    |      - method `take` not found for this type parameter
+...
+151 |             removed_kv.key.replace(kv.key.take().unwrap());
+    |                                           ^^^^ method cannot be called on `T` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `T` with one of them:
+    |
+112 | impl<T: Iterator, U> Hamt<T, U> {
+    |       ++++++++++
+112 | impl<T: std::io::Read, U> Hamt<T, U> {
+    |       +++++++++++++++
+
+error[E0599]: no method named `replace` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:152:30
+    |
+152 |             removed_kv.value.replace(kv.value.take().unwrap());
+    |                              ^^^^^^^ method not found in `&mut U`
+
+error[E0599]: no method named `take` found for type parameter `U` in the current scope
+   --> src/hamta.rs:152:47
+    |
+112 | impl<T, U> Hamt<T, U> {
+    |         - method `take` not found for this type parameter
+...
+152 |             removed_kv.value.replace(kv.value.take().unwrap());
+    |                                               ^^^^ method cannot be called on `U` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+    |
+112 | impl<T, U: Iterator> Hamt<T, U> {
+    |          ++++++++++
+112 | impl<T, U: std::io::Read> Hamt<T, U> {
+    |          +++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:174:47
+    |
+172 | pub fn hamt_int_hash<T>(key: &T) -> u32 {
+    |                                     --- this return type influences the call expression's return type
+173 |     let key = key as *const T as *const i32;
+174 |     unsafe { std::mem::transmute::<&i32, u32>(key) }
+    |              -------------------------------- ^^^ expected `&i32`, found `*const i32`
+    |              |
+    |              arguments to this function are incorrect
+    |
+    = note: expected reference `&i32`
+             found raw pointer `*const i32`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/intrinsics/mod.rs:922:21
+    |
+922 | pub const unsafe fn transmute<Src, Dst>(src: Src) -> Dst;
+    |                     ^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/hamta.rs:181:62
+     |
+ 181 |             hash = hash.wrapping_mul(FNV_PRIME).wrapping_add(*key);
+     |                                                 ------------ ^^^^ expected `u64`, found `u8`
+     |                                                 |
+     |                                                 arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:2681:22
+     |
+2681 |           pub const fn wrapping_add(self, rhs: Self) -> Self {
+     |                        ^^^^^^^^^^^^
+     |
+    ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:1327:5
+     |
+1327 | /     uint_impl! {
+1328 | |         Self = u64,
+1329 | |         ActualT = u64,
+1330 | |         SignedT = i64,
+...    |
+1350 | |         bound_condition = "",
+1351 | |     }
+     | |_____- in this macro invocation
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u8` to a `u64`
+     |
+ 181 |             hash = hash.wrapping_mul(FNV_PRIME).wrapping_add((*key).into());
+     |                                                              +    ++++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:185:5
+    |
+176 | pub fn hamt_str_hash<T>(key: &T) -> u32 {
+    |                                     --- expected `u32` because of return type
+...
+185 |     hash
+    |     ^^^^ expected `u32`, found `u64`
+    |
+help: you can convert a `u64` to a `u32` and panic if the converted value doesn't fit
+    |
+185 |     hash.try_into().unwrap()
+    |         ++++++++++++++++++++
+
+error[E0369]: binary operation `==` cannot be applied to type `&T`
+   --> src/hamta.rs:188:7
+    |
+188 |     a == b
+    |     - ^^ - &T
+    |     |
+    |     &T
+    |
+help: consider restricting type parameter `T` with trait `PartialEq`
+    |
+187 | pub fn hamt_int_equals<T: std::cmp::PartialEq>(a: &T, b: &T) -> bool {
+    |                         +++++++++++++++++++++
+
+error[E0369]: binary operation `==` cannot be applied to type `&T`
+   --> src/hamta.rs:191:7
+    |
+191 |     a == b
+    |     - ^^ - &T
+    |     |
+    |     &T
+    |
+help: consider restricting type parameter `T` with trait `PartialEq`
+    |
+190 | pub fn hamt_str_equals<T: std::cmp::PartialEq>(a: &T, b: &T) -> bool {
+    |                         +++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/hamta.rs:196:58
+     |
+ 196 |         hash = hash.wrapping_mul(FNV_PRIME).wrapping_add(*byte);
+     |                                             ------------ ^^^^^ expected `u64`, found `u8`
+     |                                             |
+     |                                             arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:2681:22
+     |
+2681 |           pub const fn wrapping_add(self, rhs: Self) -> Self {
+     |                        ^^^^^^^^^^^^
+     |
+    ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:1327:5
+     |
+1327 | /     uint_impl! {
+1328 | |         Self = u64,
+1329 | |         ActualT = u64,
+1330 | |         SignedT = i64,
+...    |
+1350 | |         bound_condition = "",
+1351 | |     }
+     | |_____- in this macro invocation
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u8` to a `u64`
+     |
+ 196 |         hash = hash.wrapping_mul(FNV_PRIME).wrapping_add((*byte).into());
+     |                                                          +     ++++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:198:5
+    |
+193 | pub fn hamt_fnv1_hash(key: &[u8]) -> u32 {
+    |                                      --- expected `u32` because of return type
+...
+198 |     hash
+    |     ^^^^ expected `u32`, found `u64`
+    |
+help: you can convert a `u64` to a `u32` and panic if the converted value doesn't fit
+    |
+198 |     hash.try_into().unwrap()
+    |         ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:201:22
+    |
+201 |     let left = lvl * CHUNK_SIZE;
+    |                      ^^^^^^^^^^ expected `i32`, found `usize`
+
+error[E0277]: cannot multiply `i32` by `usize`
+   --> src/hamta.rs:201:20
+    |
+201 |     let left = lvl * CHUNK_SIZE;
+    |                    ^ no implementation for `i32 * usize`
+    |
+    = help: the trait `Mul<usize>` is not implemented for `i32`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Mul<i32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Mul<&i32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:202:34
+    |
+202 |     let left_plus_chunk = left + CHUNK_SIZE;
+    |                                  ^^^^^^^^^^ expected `i32`, found `usize`
+
+error[E0277]: cannot add `usize` to `i32`
+   --> src/hamta.rs:202:32
+    |
+202 |     let left_plus_chunk = left + CHUNK_SIZE;
+    |                                ^ no implementation for `i32 + usize`
+    |
+    = help: the trait `Add<usize>` is not implemented for `i32`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Add<i32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Add<&i32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:208:5
+    |
+200 | pub fn hamt_get_symbol(hash: u32, lvl: i32) -> i32 {
+    |                                                --- expected `i32` because of return type
+...
+208 |     symbol >> (right + left)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^ expected `i32`, found `u32`
+    |
+help: you can convert a `u32` to an `i32` and panic if the converted value doesn't fit
+    |
+208 |     (symbol >> (right + left)).try_into().unwrap()
+    |     +                        +++++++++++++++++++++
+
+Some errors have detailed explanations: E0277, E0308, E0369, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hamta` (lib) due to 43 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib test) due to 43 previous errors

@@ -1,0 +1,177 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `crate::Str`
+ --> src/input.rs:1:34
+  |
+1 | use crate::{dynamicarr::ArgList, Str};
+  |                                  ^^^ no `Str` in the root
+  |
+  = help: consider importing this struct instead:
+          crate::dynamicarr::Str
+
+
+error[E0425]: cannot find function `bhshell_read_line` in this scope
+  --> src/bhshell.rs:13:20
+   |
+13 |         let line = bhshell_read_line();
+   |                    ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_read_line;
+   |
+
+
+error[E0425]: cannot find function `bhshell_parse` in this scope
+  --> src/bhshell.rs:14:19
+   |
+14 |         let cmd = bhshell_parse(&line);
+   |                   ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_parse;
+   |
+
+
+error[E0425]: cannot find function `destroy_command` in this scope
+  --> src/bhshell.rs:26:9
+   |
+26 |         destroy_command(&cmd.unwrap());
+   |         ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::destroy_command;
+   |
+
+
+error[E0425]: cannot find value `bhshell_builtin_str` in this scope
+  --> src/bhshell.rs:37:26
+   |
+37 |     if let Some(index) = bhshell_builtin_str.iter().position(|&builtin| builtin == cmd.args[0]) {
+   |                          ^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `change_dir` in module `std::fs`
+   --> src/bhshell.rs:102:17
+    |
+102 |     if std::fs::change_dir(&_args[1]).is_err() {
+    |                 ^^^^^^^^^^ not found in `std::fs`
+
+
+error[E0425]: cannot find value `bhshell_builtin_str` in this scope
+   --> src/bhshell.rs:116:26
+    |
+116 |     for (i, &builtin) in bhshell_builtin_str.iter().enumerate() {
+    |                          ^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `bhshell_builtin_str` in this scope
+   --> src/bhshell.rs:131:5
+    |
+131 |     bhshell_builtin_str.len() as i32
+    |     ^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:10:62
+   |
+10 |         let dir = std::env::current_dir().unwrap_or_else(|_| "/".to_string());
+   |                                                              ^^^^^^^^^^^^^^^ expected `PathBuf`, found `String`
+   |
+help: call `Into::into` on this expression to convert `String` into `PathBuf`
+   |
+10 |         let dir = std::env::current_dir().unwrap_or_else(|_| "/".to_string().into());
+   |                                                                             +++++++
+
+
+error[E0277]: the trait bound `Stdio: From<UnixStream>` is not satisfied
+    --> src/bhshell.rs:59:21
+     |
+  59 |             .stdout(writer.try_clone().unwrap())
+     |              ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<UnixStream>` is not implemented for `Stdio`
+     |              |
+     |              required by a bound introduced by this call
+     |
+     = help: `Stdio` implements trait `From<T>`:
+               From<ChildStderr>
+               From<ChildStdin>
+               From<ChildStdout>
+               From<File>
+               From<OwnedFd>
+               From<PipeReader>
+               From<PipeWriter>
+               From<Stderr>
+               From<Stdout>
+     = note: required for `UnixStream` to implement `Into<Stdio>`
+note: required by a bound in `std::process::Command::stdout`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/process.rs:1029:22
+     |
+ 596 | impl Command {
+...
+1029 |     pub fn stdout<T: Into<Stdio>>(&mut self, cfg: T) -> &mut Command {
+     |                      ^^^^^^^^^^^ required by this bound in `Command::stdout`
+
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:64:19
+   |
+64 |     } else if let Some(ref pipe_args) = cmd.pipe_args {
+   |                   ^^^^^^^^^^^^^^^^^^^   ------------- this expression has type `Vec<String>`
+   |                   |
+   |                   expected `Vec<String>`, found `Option<_>`
+   |
+   = note: expected struct `Vec<String>`
+                found enum `Option<_>`
+
+
+error[E0277]: the trait bound `Stdio: From<UnixStream>` is not satisfied
+    --> src/bhshell.rs:68:21
+     |
+  68 |             .stdout(writer.try_clone().unwrap())
+     |              ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<UnixStream>` is not implemented for `Stdio`
+     |              |
+     |              required by a bound introduced by this call
+     |
+     = help: `Stdio` implements trait `From<T>`:
+               From<ChildStderr>
+               From<ChildStdin>
+               From<ChildStdout>
+               From<File>
+               From<OwnedFd>
+               From<PipeReader>
+               From<PipeWriter>
+               From<Stderr>
+               From<Stdout>
+     = note: required for `UnixStream` to implement `Into<Stdio>`
+note: required by a bound in `std::process::Command::stdout`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/process.rs:1029:22
+     |
+ 596 | impl Command {
+...
+1029 |     pub fn stdout<T: Into<Stdio>>(&mut self, cfg: T) -> &mut Command {
+     |                      ^^^^^^^^^^^ required by this bound in `Command::stdout`
+
+
+error[E0277]: the trait bound `Stdio: From<UnixStream>` is not satisfied
+    --> src/bhshell.rs:74:20
+     |
+  74 |             .stdin(reader.try_clone().unwrap())
+     |              ----- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<UnixStream>` is not implemented for `Stdio`
+     |              |
+     |              required by a bound introduced by this call
+     |
+     = help: `Stdio` implements trait `From<T>`:
+               From<ChildStderr>
+               From<ChildStdin>
+               From<ChildStdout>
+               From<File>
+               From<OwnedFd>
+               From<PipeReader>
+               From<PipeWriter>
+               Fr
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

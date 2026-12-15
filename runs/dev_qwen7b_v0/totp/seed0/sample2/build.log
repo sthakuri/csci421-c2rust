@@ -1,0 +1,45 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/totp_s0_c2)
+error[E0308]: mismatched types
+  --> src/totp.rs:24:32
+   |
+24 |     unpack32((x >> 32) as u32, &mut a[0..4]);
+   |     --------                   ^^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 4]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/totp.rs:12:4
+   |
+12 | fn unpack32(x: u32, a: &mut [u8; 4]) {
+   |    ^^^^^^^^         ---------------
+
+error[E0308]: mismatched types
+  --> src/totp.rs:25:24
+   |
+25 |     unpack32(x as u32, &mut a[4..8]);
+   |     --------           ^^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 4]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/totp.rs:12:4
+   |
+12 | fn unpack32(x: u32, a: &mut [u8; 4]) {
+   |    ^^^^^^^^         ---------------
+
+error[E0308]: mismatched types
+  --> src/totp.rs:68:28
+   |
+68 |         map[ch as usize] = i as u8;
+   |         ----------------   ^^^^^^^ expected `char`, found `u8`
+   |         |
+   |         expected due to the type of this binding
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `totp` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 3 previous errors

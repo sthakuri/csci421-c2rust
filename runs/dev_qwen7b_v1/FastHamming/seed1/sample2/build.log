@@ -1,0 +1,91 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/FastHamming_s1_c2)
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+  --> src/fast_hamming.rs:50:28
+   |
+50 |                 p2 ^= data.parity();
+   |                            ^^^^^^ method not found in `u8`
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:85:30
+   |
+85 |         if !hecc_decode_impl(chunk, &mut output) {
+   |             ---------------- ^^^^^ expected `&[u8; 16]`, found `&[u8]`
+   |             |
+   |             arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 16]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/fast_hamming.rs:93:4
+   |
+93 | fn hecc_decode_impl(input: &[u8; 16], output: &mut Vec<u8>) -> bool {
+   |    ^^^^^^^^^^^^^^^^ ----------------
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+   --> src/fast_hamming.rs:123:28
+    |
+123 |                 p2 ^= data.parity();
+    |                            ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+   --> src/fast_hamming.rs:135:21
+    |
+135 |         p2 ^= check.parity();
+    |                     ^^^^^^ method not found in `u8`
+
+error[E0277]: the type `[u8]` cannot be indexed by `u8`
+   --> src/fast_hamming.rs:145:39
+    |
+145 |             *output.get_unchecked_mut(pm) ^= 1 << p2;
+    |                     ----------------- ^^ slice indices are of type `usize` or ranges of `usize`
+    |                     |
+    |                     required by a bound introduced by this call
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+note: required by a bound in `core::slice::<impl [T]>::get_unchecked_mut`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:690:12
+    |
+103 | impl<T> [T] {
+...
+688 |     pub const unsafe fn get_unchecked_mut<I>(&mut self, index: I) -> &mut I::Output
+689 |     where
+690 |         I: [const] SliceIndex<Self>,
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `core::slice::<impl [T]>::get_unchecked_mut`
+
+error[E0384]: cannot assign to immutable argument `input`
+  --> src/fast_hamming.rs:18:9
+   |
+18 |         input = &input[15..];
+   |         ^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+ 4 | pub fn hecc_encode(mut input: &[u8]) -> Vec<u8> {
+   |                    +++
+
+error[E0384]: cannot assign to immutable argument `x`
+   --> src/fast_hamming.rs:159:13
+    |
+159 |             x >>= bit;
+    |             ^^^^^^^^^ cannot assign to immutable argument
+    |
+help: consider making this binding mutable
+    |
+152 | pub fn log2uint8(mut x: u8) -> u8 {
+    |                  +++
+
+Some errors have detailed explanations: E0277, E0308, E0384, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `FastHamming` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib) due to 7 previous errors

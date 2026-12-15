@@ -1,0 +1,265 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hydra_s0_c3)
+error[E0432]: unresolved import `termios`
+   --> src/hydra.rs:139:9
+    |
+139 |     use termios::{self, Termios};
+    |         ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find value `EXIT_FAILURE` in this scope
+  --> src/hydra.rs:45:28
+   |
+45 |         std::process::exit(EXIT_FAILURE);
+   |                            ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `EXIT_FAILURE` in this scope
+   --> src/hydra.rs:251:28
+    |
+251 |         std::process::exit(EXIT_FAILURE);
+    |                            ^^^^^^^^^^^^ not found in this scope
+
+error[E0599]: no method named `as_raw_fd` found for struct `StdinLock<'a>` in the current scope
+   --> src/hydra.rs:142:58
+    |
+142 |     let mut old_settings = Termios::from_fd(stdin.lock().as_raw_fd()).unwrap();
+    |                                                          ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `StdinLock<'static>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+142 -     let mut old_settings = Termios::from_fd(stdin.lock().as_raw_fd()).unwrap();
+142 +     let mut old_settings = Termios::from_fd(stdin.lock().as_fd()).unwrap();
+    |
+
+error[E0599]: no method named `as_raw_fd` found for struct `StdinLock<'a>` in the current scope
+   --> src/hydra.rs:149:37
+    |
+149 |     termios::tcsetattr(stdin.lock().as_raw_fd(), termios::TCSANOW, &new_settings).unwrap();
+    |                                     ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `StdinLock<'static>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+149 -     termios::tcsetattr(stdin.lock().as_raw_fd(), termios::TCSANOW, &new_settings).unwrap();
+149 +     termios::tcsetattr(stdin.lock().as_fd(), termios::TCSANOW, &new_settings).unwrap();
+    |
+
+error[E0599]: no method named `as_raw_fd` found for struct `StdinLock<'a>` in the current scope
+   --> src/hydra.rs:154:37
+    |
+154 |     termios::tcsetattr(stdin.lock().as_raw_fd(), termios::TCSADRAIN, &old_settings).unwrap();
+    |                                     ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `StdinLock<'static>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+154 -     termios::tcsetattr(stdin.lock().as_raw_fd(), termios::TCSADRAIN, &old_settings).unwrap();
+154 +     termios::tcsetattr(stdin.lock().as_fd(), termios::TCSADRAIN, &old_settings).unwrap();
+    |
+
+error[E0599]: no method named `columns` found for fn item `fn() -> Stderr {stderr}` in the current scope
+   --> src/hydra.rs:161:23
+    |
+161 |     let size = stderr.columns();
+    |                       ^^^^^^^ method not found in `fn() -> Stderr {stderr}`
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:167:18
+    |
+167 |         writeln!(stderr, "{}{}:{}{}", BLUE, c.name, COLOR_OFF, COLOR_OFF).unwrap();
+    |         ---------^^^^^^-------------------------------------------------- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:167:18
+    |
+167 |         writeln!(stderr, "{}{}:{}{}", BLUE, c.name, COLOR_OFF, COLOR_OFF).unwrap();
+    |                  ^^^^^^
+help: use parentheses to call this function
+    |
+167 |         writeln!(stderr(), "{}{}:{}{}", BLUE, c.name, COLOR_OFF, COLOR_OFF).unwrap();
+    |                        ++
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:191:20
+    |
+191 | ...   write!(stderr, "{}{}{} {}➔{} {}+{:<width$}{}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, BLUE, cmd.name, COLOR_OFF, width = max_line_width).un...
+    |       -------^^^^^^----------------------------------------------------------------------------------------------------------------------------------- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:191:20
+    |
+191 | ...   write!(stderr, "{}{}{} {}➔{} {}+{:<width$}{}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, BLUE, cmd.name, COLOR_OFF, widt...
+    |              ^^^^^^
+help: use parentheses to call this function
+    |
+191 |             write!(stderr(), "{}{}{} {}➔{} {}+{:<width$}{}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, BLUE, cmd.name, COLOR_OFF, width = max_line_width).unwrap();
+    |                          ++
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:193:20
+    |
+193 | ...   write!(stderr, "{}{}{} {}➔{}  {:<width$}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, cmd.name, width = max_line_width).un...
+    |       -------^^^^^^-------------------------------------------------------------------------------------------------------------- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:193:20
+    |
+193 | ...   write!(stderr, "{}{}{} {}➔{}  {:<width$}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, cmd.name, width = max_line_width).u...
+    |              ^^^^^^
+help: use parentheses to call this function
+    |
+193 |             write!(stderr(), "{}{}{} {}➔{}  {:<width$}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, cmd.name, width = max_line_width).unwrap();
+    |                          ++
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:197:22
+    |
+197 |             writeln!(stderr).unwrap();
+    |             ---------^^^^^^- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:197:22
+    |
+197 |             writeln!(stderr).unwrap();
+    |                      ^^^^^^
+help: use parentheses to call this function
+    |
+197 |             writeln!(stderr()).unwrap();
+    |                            ++
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:204:14
+    |
+204 |     writeln!(stderr).unwrap();
+    |     ---------^^^^^^- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:204:14
+    |
+204 |     writeln!(stderr).unwrap();
+    |              ^^^^^^
+help: use parentheses to call this function
+    |
+204 |     writeln!(stderr()).unwrap();
+    |                    ++
+
+error[E0599]: no method named `set_buf` found for fn item `fn() -> Stderr {stderr}` in the current scope
+   --> src/hydra.rs:210:12
+    |
+210 |     stderr.set_buf(None);
+    |            ^^^^^^^ method not found in `fn() -> Stderr {stderr}`
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:213:16
+    |
+213 |         write!(stderr, "\x1b[F\x1b[0J").unwrap();
+    |         -------^^^^^^------------------ method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:213:16
+    |
+213 |         write!(stderr, "\x1b[F\x1b[0J").unwrap();
+    |                ^^^^^^
+help: use parentheses to call this function
+    |
+213 |         write!(stderr(), "\x1b[F\x1b[0J").unwrap();
+    |                      ++
+
+error[E0599]: no method named `flush` found for fn item `fn() -> Stderr {stderr}` in the current scope
+   --> src/hydra.rs:215:12
+    |
+215 |     stderr.flush().unwrap();
+    |            ^^^^^ method not found in `fn() -> Stderr {stderr}`
+    |
+help: use parentheses to call this function
+    |
+215 |     stderr().flush().unwrap();
+    |           ++
+
+error[E0499]: cannot borrow `*current_command` as mutable more than once at a time
+  --> src/hydra.rs:87:39
+   |
+83 |             match find_command_mut(current_command, first_key) {
+   |                                    --------------- first mutable borrow occurs here
+...
+87 |                     command_add_child(current_command, new_command);
+   |                                       ^^^^^^^^^^^^^^^
+   |                                       |
+   |                                       second mutable borrow occurs here
+   |                                       first borrow later used here
+
+error[E0499]: cannot borrow `*current_command` as mutable more than once at a time
+  --> src/hydra.rs:88:56
+   |
+83 |             match find_command_mut(current_command, first_key) {
+   |                                    --------------- first mutable borrow occurs here
+...
+88 |                     current_command = find_command_mut(current_command, first_key).unwrap();
+   |                                                        ^^^^^^^^^^^^^^^
+   |                                                        |
+   |                                                        second mutable borrow occurs here
+   |                                                        first borrow later used here
+
+error[E0384]: cannot assign twice to immutable variable `first_key`
+  --> src/hydra.rs:91:13
+   |
+81 |     if let Some(first_key) = keys_iter.next() {
+   |                 --------- first assignment to `first_key`
+...
+91 |             first_key = next_key;
+   |             ^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+81 |     if let Some(mut first_key) = keys_iter.next() {
+   |                 +++
+help: to modify the original value, take a borrow instead
+   |
+81 |     if let Some(ref mut first_key) = keys_iter.next() {
+   |                 +++++++
+
+error[E0506]: cannot assign to `last_child.next` because it is borrowed
+   --> src/hydra.rs:129:13
+    |
+126 |             while let Some(next) = &mut last_child.next {
+    |                                    -------------------- `last_child.next` is borrowed here
+...
+129 |             last_child.next = Some(Box::new(child));
+    |             ^^^^^^^^^^^^^^^
+    |             |
+    |             `last_child.next` is assigned to here but it was already borrowed
+    |             borrow later used here
+
+Some errors have detailed explanations: E0384, E0425, E0432, E0499, E0506, E0599.
+For more information about an error, try `rustc --explain E0384`.
+error: could not compile `hydra` (lib) due to 19 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 19 previous errors

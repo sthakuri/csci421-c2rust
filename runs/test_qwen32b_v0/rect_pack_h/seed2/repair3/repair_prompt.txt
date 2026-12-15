@@ -1,0 +1,54 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0605]: non-primitive cast: `&BinNode` as `&mut BinNode`
+   --> src/rect_pack.rs:167:25
+    |
+167 |             return Some(self as &mut BinNode);
+    |                         ^^^^^^^^^^^^^^^^^^^^ invalid cast
+    |
+note: this reference is immutable
+   --> src/rect_pack.rs:167:25
+    |
+167 |             return Some(self as &mut BinNode);
+    |                         ^^^^
+note: trying to cast to a mutable reference type
+   --> src/rect_pack.rs:167:33
+    |
+167 |             return Some(self as &mut BinNode);
+    |                                 ^^^^^^^^^^^^
+
+
+error[E0499]: cannot borrow `*rects` as mutable more than once at a time
+  --> src/rect_pack.rs:94:21
+   |
+84 |             r: rects,
+   |                ----- first mutable borrow occurs here
+...
+94 |         for rect in rects.iter_mut() {
+   |                     ^^^^^ second mutable borrow occurs here
+...
+99 |             let res = pack_bin_tree(&mut ctx);
+   |                                     -------- first borrow later used here
+
+
+error[E0382]: use of moved value: `old`
+   --> src/rect_pack.rs:183:67
+    |
+180 |         let old = self.clone();
+    |             --- move occurs because `old` has type `BinNode`, which does not implement the `Copy` trait
+181 |         *self = BinNode::new(0, 0, old.w + rect.w, old.h);
+182 |         self.down = Some(Box::new(old));
+    |                                   --- value moved here
+183 |         self.right = Some(Box::new(BinNode::new(old.w, 0, rect.w, old.h)));
+    |                                                                   ^^^^^ value used here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+182 |         self.down = Some(Box::new(old.clone()));
+    |                                      ++++++++
+
+Some errors have detailed explanations: E0382, E0499, E0605.
+For more information about an error, try `rustc --explain E0382`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

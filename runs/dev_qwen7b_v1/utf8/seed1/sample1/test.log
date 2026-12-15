@@ -1,0 +1,203 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 25 tests
+test test_is_utf8_char_boundary ... FAILED
+test test_make_utf8_string_err ... FAILED
+test test_make_utf8_string_lossy_invalid_sequence ... FAILED
+test test_make_utf8_string_lossy_ok ... FAILED
+test test_make_utf8_string_lossy_completely_invalid ... FAILED
+test test_make_utf8_string_ok ... FAILED
+test test_make_utf8_string_slice_end_out_of_bounds_ok ... FAILED
+test test_make_utf8_string_slice_end_non_boundary_err ... FAILED
+test test_make_utf8_string_slice_ok ... FAILED
+test test_make_utf8_string_slice_start_non_boundary_err ... FAILED
+test test_make_utf8_string_slice_start_out_of_bounds_ok ... FAILED
+test test_nth_utf8_char_empty_string_err ... FAILED
+test test_nth_utf8_char_first_index_ok ... FAILED
+test test_nth_utf8_char_invalid_index_err ... FAILED
+test test_nth_utf8_char_last_index_ok ... FAILED
+test test_nth_utf8_char_valid_index_ok ... FAILED
+test test_surrogate_rejection ... FAILED
+test test_unicode_code_point ... FAILED
+test test_utf8_char_count ... FAILED
+test test_utf8_char_count_zero ... FAILED
+test test_utf8_char_iter ... FAILED
+test test_validate_utf8_boundary_ok ... FAILED
+test test_validate_utf8_err ... FAILED
+test test_validate_utf8_ok ... FAILED
+test test_validate_utf8_overlong_encoding_err ... FAILED
+
+failures:
+
+---- test_is_utf8_char_boundary stdout ----
+
+thread 'test_is_utf8_char_boundary' (2741178) panicked at src/utf8.rs:59:5:
+not implemented
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_make_utf8_string_err stdout ----
+
+thread 'test_make_utf8_string_err' (2741179) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_make_utf8_string_lossy_invalid_sequence stdout ----
+
+thread 'test_make_utf8_string_lossy_invalid_sequence' (2741181) panicked at src/utf8.rs:68:5:
+not implemented
+
+---- test_make_utf8_string_lossy_ok stdout ----
+
+thread 'test_make_utf8_string_lossy_ok' (2741182) panicked at src/utf8.rs:68:5:
+not implemented
+
+---- test_make_utf8_string_lossy_completely_invalid stdout ----
+
+thread 'test_make_utf8_string_lossy_completely_invalid' (2741180) panicked at src/utf8.rs:68:5:
+not implemented
+
+---- test_make_utf8_string_ok stdout ----
+
+thread 'test_make_utf8_string_ok' (2741183) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_make_utf8_string_slice_end_out_of_bounds_ok stdout ----
+
+thread 'test_make_utf8_string_slice_end_out_of_bounds_ok' (2741185) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_make_utf8_string_slice_end_non_boundary_err stdout ----
+
+thread 'test_make_utf8_string_slice_end_non_boundary_err' (2741184) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_make_utf8_string_slice_ok stdout ----
+
+thread 'test_make_utf8_string_slice_ok' (2741186) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_make_utf8_string_slice_start_non_boundary_err stdout ----
+
+thread 'test_make_utf8_string_slice_start_non_boundary_err' (2741187) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_make_utf8_string_slice_start_out_of_bounds_ok stdout ----
+
+thread 'test_make_utf8_string_slice_start_out_of_bounds_ok' (2741188) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_nth_utf8_char_empty_string_err stdout ----
+
+thread 'test_nth_utf8_char_empty_string_err' (2741189) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_nth_utf8_char_first_index_ok stdout ----
+
+thread 'test_nth_utf8_char_first_index_ok' (2741190) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_nth_utf8_char_invalid_index_err stdout ----
+
+thread 'test_nth_utf8_char_invalid_index_err' (2741191) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_nth_utf8_char_last_index_ok stdout ----
+
+thread 'test_nth_utf8_char_last_index_ok' (2741192) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_nth_utf8_char_valid_index_ok stdout ----
+
+thread 'test_nth_utf8_char_valid_index_ok' (2741193) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_surrogate_rejection stdout ----
+
+thread 'test_surrogate_rejection' (2741194) panicked at src/utf8.rs:56:5:
+not implemented
+
+---- test_unicode_code_point stdout ----
+
+thread 'test_unicode_code_point' (2741195) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_utf8_char_count stdout ----
+
+thread 'test_utf8_char_count' (2741196) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_utf8_char_count_zero stdout ----
+
+thread 'test_utf8_char_count_zero' (2741197) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_utf8_char_iter stdout ----
+
+thread 'test_utf8_char_iter' (2741198) panicked at src/utf8.rs:53:5:
+not implemented
+
+---- test_validate_utf8_boundary_ok stdout ----
+
+thread 'test_validate_utf8_boundary_ok' (2741199) panicked at src/utf8.rs:56:5:
+not implemented
+
+---- test_validate_utf8_err stdout ----
+
+thread 'test_validate_utf8_err' (2741200) panicked at src/utf8.rs:56:5:
+not implemented
+
+---- test_validate_utf8_ok stdout ----
+
+thread 'test_validate_utf8_ok' (2741201) panicked at src/utf8.rs:56:5:
+not implemented
+
+---- test_validate_utf8_overlong_encoding_err stdout ----
+
+thread 'test_validate_utf8_overlong_encoding_err' (2741202) panicked at src/utf8.rs:38:5:
+not implemented
+
+
+failures:
+    test_is_utf8_char_boundary
+    test_make_utf8_string_err
+    test_make_utf8_string_lossy_completely_invalid
+    test_make_utf8_string_lossy_invalid_sequence
+    test_make_utf8_string_lossy_ok
+    test_make_utf8_string_ok
+    test_make_utf8_string_slice_end_non_boundary_err
+    test_make_utf8_string_slice_end_out_of_bounds_ok
+    test_make_utf8_string_slice_ok
+    test_make_utf8_string_slice_start_non_boundary_err
+    test_make_utf8_string_slice_start_out_of_bounds_ok
+    test_nth_utf8_char_empty_string_err
+    test_nth_utf8_char_first_index_ok
+    test_nth_utf8_char_invalid_index_err
+    test_nth_utf8_char_last_index_ok
+    test_nth_utf8_char_valid_index_ok
+    test_surrogate_rejection
+    test_unicode_code_point
+    test_utf8_char_count
+    test_utf8_char_count_zero
+    test_utf8_char_iter
+    test_validate_utf8_boundary_ok
+    test_validate_utf8_err
+    test_validate_utf8_ok
+    test_validate_utf8_overlong_encoding_err
+
+test result: FAILED. 0 passed; 25 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/utf8_s1_c1/debug/build/utf8/0860d2356dee0c00/out/utf8-0860d2356dee0c00)
+     Running unittests src/bin/test_utf8.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/utf8_s1_c1/debug/build/utf8/3d62a62409a17972/out/test_utf8-3d62a62409a17972)
+error: test failed, to rerun pass `--bin test_utf8`
+   Doc-tests utf8
+error: 1 target failed:
+    `--bin test_utf8`

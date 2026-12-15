@@ -1,0 +1,115 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s1_r3)
+error[E0599]: no method named `rotate_left` found for type parameter `T` in the current scope
+  --> src/totp.rs:13:7
+   |
+ 9 | fn rotl<T>(x: T, n: usize) -> T
+   |         - method `rotate_left` not found for this type parameter
+...
+13 |     x.rotate_left(n as u32)
+   |       ^^^^^^^^^^^ method not found in `T`
+
+error[E0308]: mismatched types
+  --> src/totp.rs:53:32
+   |
+53 |     unpack64((len * 8) as u64, &mut buf[new_len - 8..new_len]);
+   |     --------                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut [u8; 8]`, found `&mut [u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 8]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/totp.rs:16:4
+   |
+16 | fn unpack64(x: u64, a: &mut [u8; 8]) {
+   |    ^^^^^^^^         ---------------
+
+error[E0308]: mismatched types
+   --> src/totp.rs:60:57
+    |
+ 60 |             w[t] = std::mem::transmute::<&[u8], &[u32]>(&buf[i * 64 + t * 4])[0];
+    |                    ------------------------------------ ^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&u8`
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&u8`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/intrinsics/mod.rs:922:21
+    |
+922 | pub const unsafe fn transmute<Src, Dst>(src: Src) -> Dst;
+    |                     ^^^^^^^^^
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:80:23
+   |
+80 |             let t = a.rotate_left(5) + f + e + K[t / 20] + w[t];
+   |                       ^^^^^^^^^^^
+   |
+help: you must specify a type for this binding, like `i32`
+   |
+67 |         let mut a: i32 = h[0];
+   |                  +++++
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:83:19
+   |
+83 |             c = b.rotate_left(30);
+   |                   ^^^^^^^^^^^
+   |
+help: you must specify a type for this binding, like `i32`
+   |
+68 |         let mut b: i32 = h[1];
+   |                  +++++
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:88:21
+   |
+88 |         h[0] = h[0].wrapping_add(a);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:89:21
+   |
+89 |         h[1] = h[1].wrapping_add(b);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:90:21
+   |
+90 |         h[2] = h[2].wrapping_add(c);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:91:21
+   |
+91 |         h[3] = h[3].wrapping_add(d);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:92:21
+   |
+92 |         h[4] = h[4].wrapping_add(e);
+   |                     ^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/totp.rs:140:24
+    |
+140 |     let trunc = pack32(&hash[hash[19] as usize & 0xf]) & 0x7FFFFFFF;
+    |                 ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 4]`, found `&u8`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8; 4]`
+               found reference `&u8`
+note: function defined here
+   --> src/totp.rs:27:4
+    |
+ 27 | fn pack32(a: &[u8; 4]) -> u32 {
+    |    ^^^^^^ -----------
+
+Some errors have detailed explanations: E0308, E0599, E0689.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `totp` (lib) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 11 previous errors

@@ -1,0 +1,419 @@
+  |                                  ------------ expected due to the type of this binding
+...
+175 |             end_addr = self.page_align_addr(end_addr as u64) as usize;
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:182:29
+    |
+182 |             if hole_size >= length && hole_start >= lowbound && (hole_start + length) <= upbound {
+    |                ---------    ^^^^^^ expected `u64`, found `usize`
+    |                |
+    |                expected because this is `u64`
+    |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+182 |             if hole_size >= length.try_into().unwrap() && hole_start >= lowbound && (hole_start + length) <= upbound {
+    |                                   ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:182:79
+    |
+182 |             if hole_size >= length && hole_start >= lowbound && (hole_start + length) <= upbound {
+    |                                                                               ^^^^^^ expected `u64`, found `usize`
+
+error[E0277]: cannot add `usize` to `u64`
+   --> src/ljmm.rs:182:77
+    |
+182 |             if hole_size >= length && hole_start >= lowbound && (hole_start + length) <= upbound {
+    |                                                                             ^ no implementation for `u64 + usize`
+    |
+    = help: the trait `Add<usize>` is not implemented for `u64`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Add<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Add<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:185:33
+    |
+185 |                 if hole_size == length {
+    |                    ---------    ^^^^^^ expected `u64`, found `usize`
+    |                    |
+    |                    expected because this is `u64`
+    |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+185 |                 if hole_size == length.try_into().unwrap() {
+    |                                       ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:204:9
+    |
+136 |     fn find_best_fit(&mut self, length: usize) -> Option<usize> {
+    |                                                   ------------- expected `Option<usize>` because of return type
+...
+183 |                 best_fit = Some(hole_start);
+    |                 -------- here the type of `best_fit` is inferred to be `Option<u64>`
+...
+204 |         best_fit
+    |         ^^^^^^^^ expected `Option<usize>`, found `Option<u64>`
+    |
+    = note: expected enum `Option<usize>`
+               found enum `Option<u64>`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:209:13
+    |
+209 |             libc::mmap64(
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:212:17
+    |
+212 |                 libc::PROT_READ | libc::PROT_WRITE,
+    |                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:212:35
+    |
+212 |                 libc::PROT_READ | libc::PROT_WRITE,
+    |                                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:213:17
+    |
+213 |                 libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+    |                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:213:37
+    |
+213 |                 libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+    |                                     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:219:19
+    |
+219 |         if ptr == libc::MAP_FAILED {
+    |                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:220:59
+    |
+220 |             Err(format!("Failed to mmap dummy block: {}", libc::strerror(errno())))
+    |                                                           ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find function `errno` in this scope
+   --> src/ljmm.rs:220:74
+    |
+220 |             Err(format!("Failed to mmap dummy block: {}", libc::strerror(errno())))
+    |                                                                          ^^^^^ not found in this scope
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:229:21
+    |
+229 |         if unsafe { libc::munmap(ptr, dummy_blk.write().unwrap().len() as _) } == -1 {
+    |                     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:230:60
+    |
+230 |             Err(format!("Failed to unmap dummy block: {}", libc::strerror(errno())))
+    |                                                            ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find function `errno` in this scope
+   --> src/ljmm.rs:230:75
+    |
+230 |             Err(format!("Failed to unmap dummy block: {}", libc::strerror(errno())))
+    |                                                                           ^^^^^ not found in this scope
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:238:13
+    |
+238 |             libc::mmap64(
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:241:17
+    |
+241 |                 libc::PROT_READ | libc::PROT_WRITE,
+    |                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:241:35
+    |
+241 |                 libc::PROT_READ | libc::PROT_WRITE,
+    |                                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:242:17
+    |
+242 |                 libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+    |                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:242:37
+    |
+242 |                 libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+    |                                     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:248:19
+    |
+248 |         if ptr == libc::MAP_FAILED {
+    |                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:249:54
+    |
+249 |             Err(format!("Failed to mmap buffer: {}", libc::strerror(errno())))
+    |                                                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find function `errno` in this scope
+   --> src/ljmm.rs:249:69
+    |
+249 |             Err(format!("Failed to mmap buffer: {}", libc::strerror(errno())))
+    |                                                                     ^^^^^ not found in this scope
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:258:21
+    |
+258 |         if unsafe { libc::munmap(ptr, buffer.write().unwrap().len() as _) } == -1 {
+    |                     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:259:55
+    |
+259 |             Err(format!("Failed to unmap buffer: {}", libc::strerror(errno())))
+    |                                                       ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find function `errno` in this scope
+   --> src/ljmm.rs:259:70
+    |
+259 |             Err(format!("Failed to unmap buffer: {}", libc::strerror(errno())))
+    |                                                                      ^^^^^ not found in this scope
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:268:13
+    |
+268 |             libc::shmget(key.encoded(), size as _, libc::IPC_CREAT | libc::SHM_R | libc::SHM_W)
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:268:52
+    |
+268 |             libc::shmget(key.encoded(), size as _, libc::IPC_CREAT | libc::SHM_R | libc::SHM_W)
+    |                                                    ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:268:70
+    |
+268 |             libc::shmget(key.encoded(), size as _, libc::IPC_CREAT | libc::SHM_R | libc::SHM_W)
+    |                                                                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:268:84
+    |
+268 |             libc::shmget(key.encoded(), size as _, libc::IPC_CREAT | libc::SHM_R | libc::SHM_W)
+    |                                                                                    ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:272:65
+    |
+272 |             Err(format!("Failed to allocate shared memory: {}", libc::strerror(errno())))
+    |                                                                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find function `errno` in this scope
+   --> src/ljmm.rs:272:80
+    |
+272 |             Err(format!("Failed to allocate shared memory: {}", libc::strerror(errno())))
+    |                                                                                ^^^^^ not found in this scope
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:281:33
+    |
+281 |             let addr = unsafe { libc::shmat(id, null_mut(), 0) };
+    |                                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:282:24
+    |
+282 |             if addr == libc::MAP_FAILED {
+    |                        ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:283:67
+    |
+283 |                 Err(format!("Failed to attach shared memory: {}", libc::strerror(errno())))
+    |                                                                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find function `errno` in this scope
+   --> src/ljmm.rs:283:82
+    |
+283 |                 Err(format!("Failed to attach shared memory: {}", libc::strerror(errno())))
+    |                                                                                  ^^^^^ not found in this scope
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:294:21
+    |
+294 |         if unsafe { libc::shmdt(self.shm_addr.unwrap()) } == -1 {
+    |                     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:295:63
+    |
+295 |             Err(format!("Failed to detach shared memory: {}", libc::strerror(errno())))
+    |                                                               ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find function `errno` in this scope
+   --> src/ljmm.rs:295:78
+    |
+295 |             Err(format!("Failed to detach shared memory: {}", libc::strerror(errno())))
+    |                                                                              ^^^^^ not found in this scope
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:298:25
+    |
+298 |             if unsafe { libc::shmctl(id, libc::IPC_RMID, null_mut()) } == -1 {
+    |                         ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:298:42
+    |
+298 |             if unsafe { libc::shmctl(id, libc::IPC_RMID, null_mut()) } == -1 {
+    |                                          ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:299:67
+    |
+299 |                 Err(format!("Failed to remove shared memory: {}", libc::strerror(errno())))
+    |                                                                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find function `errno` in this scope
+   --> src/ljmm.rs:299:82
+    |
+299 |                 Err(format!("Failed to remove shared memory: {}", libc::strerror(errno())))
+    |                                                                                  ^^^^^ not found in this scope
+
+error[E0596]: cannot borrow `self.shm_id` as mutable, as it is behind a `&` reference
+  --> src/ljmm.rs:88:31
+   |
+88 |         if let Some(shm_id) = self.shm_id.take() {
+   |                               ^^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+75 |     fn finalize(&mut self) {
+   |                  +++
+
+error[E0594]: cannot assign to `self.init_succ`, which is behind a `&` reference
+  --> src/ljmm.rs:94:9
+   |
+94 |         self.init_succ = false;
+   |         ^^^^^^^^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to
+   |
+help: consider changing this to be a mutable reference
+   |
+75 |     fn finalize(&mut self) {
+   |                  +++
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:228:75
+    |
+228 |         let ptr = unsafe { dummy_blk.write().unwrap().as_mut_ptr().cast::<libc::c_void>() };
+    |                                                                           ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:257:72
+    |
+257 |         let ptr = unsafe { buffer.write().unwrap().as_mut_ptr().cast::<libc::c_void>() };
+    |                                                                        ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0432, E0433, E0594, E0596, E0599, E0608.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `ljmm` (lib) due to 83 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ljmm` (lib test) due to 83 previous errors

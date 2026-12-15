@@ -1,0 +1,534 @@
+f the expressions' fields has a field of the same name
+    |
+266 |     assert_eq!(&ch.unwrap().str[..ch.byte_len as usize], "H");
+    |                    +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:266:29
+    |
+266 |     assert_eq!(&ch.str[..ch.byte_len as usize], "H");
+    |                             ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+266 |     assert_eq!(&ch.str[..ch.unwrap().byte_len as usize], "H");
+    |                             +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:268:19
+    |
+268 |     assert_eq!(ch.byte_len, 2);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+268 |     assert_eq!(ch.unwrap().byte_len, 2);
+    |                   +++++++++
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:269:20
+    |
+269 |     assert_eq!(&ch.str[..ch.byte_len as usize], "д");
+    |                    ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+269 |     assert_eq!(&ch.unwrap().str[..ch.byte_len as usize], "д");
+    |                    +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:269:29
+    |
+269 |     assert_eq!(&ch.str[..ch.byte_len as usize], "д");
+    |                             ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+269 |     assert_eq!(&ch.str[..ch.unwrap().byte_len as usize], "д");
+    |                             +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:271:19
+    |
+271 |     assert_eq!(ch.byte_len, 3);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+271 |     assert_eq!(ch.unwrap().byte_len, 3);
+    |                   +++++++++
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:272:20
+    |
+272 |     assert_eq!(&ch.str[..ch.byte_len as usize], "こ");
+    |                    ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+272 |     assert_eq!(&ch.unwrap().str[..ch.byte_len as usize], "こ");
+    |                    +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:272:29
+    |
+272 |     assert_eq!(&ch.str[..ch.byte_len as usize], "こ");
+    |                             ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+272 |     assert_eq!(&ch.str[..ch.unwrap().byte_len as usize], "こ");
+    |                             +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:274:19
+    |
+274 |     assert_eq!(ch.byte_len, 4);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+274 |     assert_eq!(ch.unwrap().byte_len, 4);
+    |                   +++++++++
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:275:20
+    |
+275 |     assert_eq!(&ch.str[..ch.byte_len as usize], "😁");
+    |                    ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+275 |     assert_eq!(&ch.unwrap().str[..ch.byte_len as usize], "😁");
+    |                    +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:275:29
+    |
+275 |     assert_eq!(&ch.str[..ch.byte_len as usize], "😁");
+    |                             ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+275 |     assert_eq!(&ch.str[..ch.unwrap().byte_len as usize], "😁");
+    |                             +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:279:19
+    |
+279 |     assert_eq!(ch.byte_len, 0);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+279 |     assert_eq!(ch.unwrap().byte_len, 0);
+    |                   +++++++++
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:280:19
+    |
+280 |     assert_eq!(ch.str, "");
+    |                   ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+280 |     assert_eq!(ch.unwrap().str, "");
+    |                   +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:282:19
+    |
+282 |     assert_eq!(ch.byte_len, 0);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+282 |     assert_eq!(ch.unwrap().byte_len, 0);
+    |                   +++++++++
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:283:19
+    |
+283 |     assert_eq!(ch.str, "");
+    |                   ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+283 |     assert_eq!(ch.unwrap().str, "");
+    |                   +++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:305:13
+    |
+305 |     assert!(is_utf8_char_boundary(&bytes[offset..]));   // H
+    |             ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:189:8
+    |
+189 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+305 |     assert!(is_utf8_char_boundary(&bytes[offset..], /* usize */));   // H
+    |                                                   +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:307:13
+    |
+307 |     assert!(is_utf8_char_boundary(&bytes[offset..]));    // д byte 1
+    |             ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:189:8
+    |
+189 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+307 |     assert!(is_utf8_char_boundary(&bytes[offset..], /* usize */));    // д byte 1
+    |                                                   +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:309:14
+    |
+309 |     assert!(!is_utf8_char_boundary(&bytes[offset..]));   // д byte 2
+    |              ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:189:8
+    |
+189 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+309 |     assert!(!is_utf8_char_boundary(&bytes[offset..], /* usize */));   // д byte 2
+    |                                                    +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:311:13
+    |
+311 |     assert!(is_utf8_char_boundary(&bytes[offset..]));    // こ byte 1
+    |             ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:189:8
+    |
+189 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+311 |     assert!(is_utf8_char_boundary(&bytes[offset..], /* usize */));    // こ byte 1
+    |                                                   +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:313:14
+    |
+313 |     assert!(!is_utf8_char_boundary(&bytes[offset..]));   // こ byte 2
+    |              ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:189:8
+    |
+189 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+313 |     assert!(!is_utf8_char_boundary(&bytes[offset..], /* usize */));   // こ byte 2
+    |                                                    +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:315:14
+    |
+315 |     assert!(!is_utf8_char_boundary(&bytes[offset..]));   // こ byte 3
+    |              ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:189:8
+    |
+189 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+315 |     assert!(!is_utf8_char_boundary(&bytes[offset..], /* usize */));   // こ byte 3
+    |                                                    +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:317:13
+    |
+317 |     assert!(is_utf8_char_boundary(&bytes[offset..]));    // 😁 byte 1
+    |             ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:189:8
+    |
+189 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+317 |     assert!(is_utf8_char_boundary(&bytes[offset..], /* usize */));    // 😁 byte 1
+    |                                                   +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:319:14
+    |
+319 |     assert!(!is_utf8_char_boundary(&bytes[offset..]));   // 😁 byte 2
+    |              ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:189:8
+    |
+189 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+319 |     assert!(!is_utf8_char_boundary(&bytes[offset..], /* usize */));   // 😁 byte 2
+    |                                                    +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:321:14
+    |
+321 |     assert!(!is_utf8_char_boundary(&bytes[offset..]));   // 😁 byte 3
+    |              ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:189:8
+    |
+189 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+321 |     assert!(!is_utf8_char_boundary(&bytes[offset..], /* usize */));   // 😁 byte 3
+    |                                                    +++++++++++++
+
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> src/bin/test_utf8.rs:323:14
+    |
+323 |     assert!(!is_utf8_char_boundary(&bytes[offset..]));   // 😁 byte 4
+    |              ^^^^^^^^^^^^^^^^^^^^^------------------ argument #2 of type `usize` is missing
+    |
+note: function defined here
+   --> src/utf8.rs:189:8
+    |
+189 | pub fn is_utf8_char_boundary(bytes: &[u8], offset: usize) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: provide the argument
+    |
+323 |     assert!(!is_utf8_char_boundary(&bytes[offset..], /* usize */));   // 😁 byte 4
+    |                                                    +++++++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:332:19
+    |
+332 |     assert_eq!(ch.byte_len, 3);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+332 |     assert_eq!(ch.unwrap().byte_len, 3);
+    |                   +++++++++
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:333:20
+    |
+333 |     assert_eq!(&ch.str[..ch.byte_len as usize], "ん");
+    |                    ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+333 |     assert_eq!(&ch.unwrap().str[..ch.byte_len as usize], "ん");
+    |                    +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:333:29
+    |
+333 |     assert_eq!(&ch.str[..ch.byte_len as usize], "ん");
+    |                             ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+333 |     assert_eq!(&ch.str[..ch.unwrap().byte_len as usize], "ん");
+    |                             +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:340:19
+    |
+340 |     assert_eq!(ch.byte_len, 1);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+340 |     assert_eq!(ch.unwrap().byte_len, 1);
+    |                   +++++++++
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:341:19
+    |
+341 |     assert_eq!(ch.str.chars().next().unwrap(), 'H');
+    |                   ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+341 |     assert_eq!(ch.unwrap().str.chars().next().unwrap(), 'H');
+    |                   +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:348:19
+    |
+348 |     assert_eq!(ch.byte_len, 4);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+348 |     assert_eq!(ch.unwrap().byte_len, 4);
+    |                   +++++++++
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:349:20
+    |
+349 |     assert_eq!(&ch.str[..ch.byte_len as usize], "😁");
+    |                    ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+349 |     assert_eq!(&ch.unwrap().str[..ch.byte_len as usize], "😁");
+    |                    +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:349:29
+    |
+349 |     assert_eq!(&ch.str[..ch.byte_len as usize], "😁");
+    |                             ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+349 |     assert_eq!(&ch.str[..ch.unwrap().byte_len as usize], "😁");
+    |                             +++++++++
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:356:19
+    |
+356 |     assert_eq!(ch.str, "");
+    |                   ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+356 |     assert_eq!(ch.unwrap().str, "");
+    |                   +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:357:19
+    |
+357 |     assert_eq!(ch.byte_len, 0);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+357 |     assert_eq!(ch.unwrap().byte_len, 0);
+    |                   +++++++++
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:364:19
+    |
+364 |     assert_eq!(ch.str, "");
+    |                   ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+364 |     assert_eq!(ch.unwrap().str, "");
+    |                   +++++++++
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:365:19
+    |
+365 |     assert_eq!(ch.byte_len, 0);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+365 |     assert_eq!(ch.unwrap().byte_len, 0);
+    |                   +++++++++
+
+error[E0308]: mismatched types
+   --> src/bin/test_utf8.rs:372:35
+    |
+372 |     assert_eq!(unicode_code_point(next_utf8_char(&mut iter)), 72);
+    |                ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Utf8Char`, found `Option<Utf8Char>`
+    |                |
+    |                arguments to this function are incorrect
+    |
+    = note: expected struct `Utf8Char`
+                 found enum `Option<Utf8Char>`
+note: function defined here
+   --> src/utf8.rs:59:8
+    |
+ 59 | pub fn unicode_code_point(uchar: Utf8Char) -> u32 {
+    |        ^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Option<Utf8Char>` value, panicking if the value is an `Option::None`
+    |
+372 |     assert_eq!(unicode_code_point(next_utf8_char(&mut iter).expect("REASON")), 72);
+    |                                                            +++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/bin/test_utf8.rs:373:35
+    |
+373 |     assert_eq!(unicode_code_point(next_utf8_char(&mut iter)), 1076);
+    |                ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Utf8Char`, found `Option<Utf8Char>`
+    |                |
+    |                arguments to this function are incorrect
+    |
+    = note: expected struct `Utf8Char`
+                 found enum `Option<Utf8Char>`
+note: function defined here
+   --> src/utf8.rs:59:8
+    |
+ 59 | pub fn unicode_code_point(uchar: Utf8Char) -> u32 {
+    |        ^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Option<Utf8Char>` value, panicking if the value is an `Option::None`
+    |
+373 |     assert_eq!(unicode_code_point(next_utf8_char(&mut iter).expect("REASON")), 1076);
+    |                                                            +++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/bin/test_utf8.rs:374:35
+    |
+374 |     assert_eq!(unicode_code_point(next_utf8_char(&mut iter)), 12371);
+    |                ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Utf8Char`, found `Option<Utf8Char>`
+    |                |
+    |                arguments to this function are incorrect
+    |
+    = note: expected struct `Utf8Char`
+                 found enum `Option<Utf8Char>`
+note: function defined here
+   --> src/utf8.rs:59:8
+    |
+ 59 | pub fn unicode_code_point(uchar: Utf8Char) -> u32 {
+    |        ^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Option<Utf8Char>` value, panicking if the value is an `Option::None`
+    |
+374 |     assert_eq!(unicode_code_point(next_utf8_char(&mut iter).expect("REASON")), 12371);
+    |                                                            +++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/bin/test_utf8.rs:375:35
+    |
+375 |     assert_eq!(unicode_code_point(next_utf8_char(&mut iter)), 128513);
+    |                ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Utf8Char`, found `Option<Utf8Char>`
+    |                |
+    |                arguments to this function are incorrect
+    |
+    = note: expected struct `Utf8Char`
+                 found enum `Option<Utf8Char>`
+note: function defined here
+   --> src/utf8.rs:59:8
+    |
+ 59 | pub fn unicode_code_point(uchar: Utf8Char) -> u32 {
+    |        ^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Option<Utf8Char>` value, panicking if the value is an `Option::None`
+    |
+375 |     assert_eq!(unicode_code_point(next_utf8_char(&mut iter).expect("REASON")), 128513);
+    |                                                            +++++++++++++++++
+
+Some errors have detailed explanations: E0061, E0308, E0609.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `utf8` (bin "test_utf8" test) due to 42 previous errors

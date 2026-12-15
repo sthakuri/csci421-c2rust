@@ -1,0 +1,217 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hamta_s1_c2)
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+  --> src/hamta.rs:53:46
+   |
+53 |                     let old_kv = existing_kv.clone();
+   |                                              ^^^^^ method not found in `&mut KeyValue<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+  --> src/hamta.rs:60:57
+   |
+60 |                         HamtNode::Leaf(Some(existing_kv.clone()))
+   |                                                         ^^^^^ method not found in `&mut KeyValue<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+  --> src/hamta.rs:95:29
+   |
+95 |                     Some(kv.clone())
+   |                             ^^^^^ method not found in `&mut KeyValue<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0599]: no method named `replace` found for mutable reference `&mut Box<HamtNode<T, U>>` in the current scope
+   --> src/hamta.rs:181:26
+    |
+181 |                     root.replace(HamtNode::Leaf(Some(KeyValue {
+    |                          ^^^^^^^ method not found in `&mut Box<HamtNode<T, U>>`
+
+error[E0599]: no method named `clone` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:182:34
+    |
+182 |                         key: key.clone(),
+    |                                  ^^^^^ method not found in `&mut T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+164 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:183:38
+    |
+183 |                         value: value.clone(),
+    |                                      ^^^^^ method not found in `&mut U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+164 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:188:83
+    |
+188 | ...   let (inserted, conflict) = root.hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn);
+    |                                                                     ^^^^^ method not found in `&mut T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+164 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:188:98
+    |
+188 | ...   let (inserted, conflict) = root.hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn);
+    |                                                                                    ^^^^^ method not found in `&mut U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+164 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:190:56
+    |
+190 |                         *conflict_kv = KeyValue { key: Box::new(kv.key), value: Box::new(kv.value) };
+    |                                                        ^^^^^^^^^^^^^^^^ expected `&mut T`, found `Box<T>`
+    |
+    = note: expected mutable reference `&mut T`
+                          found struct `Box<T>`
+help: consider mutably borrowing here
+    |
+190 |                         *conflict_kv = KeyValue { key: &mut Box::new(kv.key), value: Box::new(kv.value) };
+    |                                                        ++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:190:81
+    |
+190 |                         *conflict_kv = KeyValue { key: Box::new(kv.key), value: Box::new(kv.value) };
+    |                                                                                 ^^^^^^^^^^^^^^^^^^ expected `&mut U`, found `Box<U>`
+    |
+    = note: expected mutable reference `&mut U`
+                          found struct `Box<U>`
+help: consider mutably borrowing here
+    |
+190 |                         *conflict_kv = KeyValue { key: Box::new(kv.key), value: &mut Box::new(kv.value) };
+    |                                                                                 ++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:220:28
+    |
+220 |                     if let HamtNode::Leaf(Some(kv)) = root {
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^   ---- this expression has type `&mut Box<HamtNode<T, U>>`
+    |                            |
+    |                            expected `Box<HamtNode<T, U>>`, found `HamtNode<_, _>`
+    |
+    = note: expected struct `Box<HamtNode<T, U>>`
+                 found enum `HamtNode<_, _>`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+220 |                     if let HamtNode::Leaf(Some(kv)) = &**root {
+    |                                                       +++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:228:55
+    |
+228 |                         *removed_kv = KeyValue { key: Box::new(kv.key), value: Box::new(kv.value) };
+    |                                                       ^^^^^^^^^^^^^^^^ expected `&mut T`, found `Box<T>`
+    |
+    = note: expected mutable reference `&mut T`
+                          found struct `Box<T>`
+help: consider mutably borrowing here
+    |
+228 |                         *removed_kv = KeyValue { key: &mut Box::new(kv.key), value: Box::new(kv.value) };
+    |                                                       ++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:228:80
+    |
+228 |                         *removed_kv = KeyValue { key: Box::new(kv.key), value: Box::new(kv.value) };
+    |                                                                                ^^^^^^^^^^^^^^^^^^ expected `&mut U`, found `Box<U>`
+    |
+    = note: expected mutable reference `&mut U`
+                          found struct `Box<U>`
+help: consider mutably borrowing here
+    |
+228 |                         *removed_kv = KeyValue { key: Box::new(kv.key), value: &mut Box::new(kv.value) };
+    |                                                                                ++++
+
+error[E0599]: no method named `to_le_bytes` found for reference `&T` in the current scope
+   --> src/hamta.rs:259:25
+    |
+259 |     hamt_fnv1_hash(&key.to_le_bytes())
+    |                         ^^^^^^^^^^^ method not found in `&T`
+
+error[E0599]: the method `to_string` exists for reference `&T`, but its trait bounds were not satisfied
+   --> src/hamta.rs:262:24
+    |
+262 |     hamt_fnv1_hash(key.to_string().as_bytes())
+    |                        ^^^^^^^^^ method cannot be called on `&T` due to unsatisfied trait bounds
+    |
+    = note: the following trait bounds were not satisfied:
+            `T: std::fmt::Display`
+            which is required by `T: ToString`
+            `&T: std::fmt::Display`
+            which is required by `&T: ToString`
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `to_string`, perhaps you need to restrict type parameter `T` with it:
+    |
+261 | pub fn hamt_str_hash<T: ToString>(key: &T) -> u32 {
+    |                       ++++++++++
+
+error[E0369]: binary operation `==` cannot be applied to type `&T`
+   --> src/hamta.rs:265:7
+    |
+265 |     a == b
+    |     - ^^ - &T
+    |     |
+    |     &T
+    |
+help: consider restricting type parameter `T` with trait `PartialEq`
+    |
+264 | pub fn hamt_int_equals<T: std::cmp::PartialEq>(a: &T, b: &T) -> bool {
+    |                         +++++++++++++++++++++
+
+error[E0369]: binary operation `==` cannot be applied to type `&T`
+   --> src/hamta.rs:268:7
+    |
+268 |     a == b
+    |     - ^^ - &T
+    |     |
+    |     &T
+    |
+help: consider restricting type parameter `T` with trait `PartialEq`
+    |
+267 | pub fn hamt_str_equals<T: std::cmp::PartialEq>(a: &T, b: &T) -> bool {
+    |                         +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:286:5
+    |
+278 | pub fn hamt_get_symbol(hash: u32, lvl: i32) -> i32 {
+    |                                                --- expected `i32` because of return type
+...
+286 |     symbol >> (right.max(0) as u32) & 0x1f
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `i32`, found `u32`
+    |
+help: you can convert a `u32` to an `i32` and panic if the converted value doesn't fit
+    |
+286 |     (symbol >> (right.max(0) as u32) & 0x1f).try_into().unwrap()
+    |     +                                      +++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0369, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `hamta` (lib test) due to 18 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib) due to 18 previous errors

@@ -1,0 +1,126 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved imports `nix::unistd::getcontext`, `nix::unistd::setcontext`, `nix::unistd::swapcontext`
+ --> src/coroutine.rs:2:19
+  |
+2 | use nix::unistd::{getcontext, setcontext, swapcontext};
+  |                   ^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^^^^^^ no `swapcontext` in `unistd`
+  |                   |           |
+  |                   |           no `setcontext` in `unistd`
+  |                   no `getcontext` in `unistd`
+
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:43:22
+     |
+  43 |             co: vec![None; DEFAULT_COROUTINE],
+     |                 -----^^^^--------------------
+     |                 |    |
+     |                 |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |                 required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  43 |             co: vec![&None; DEFAULT_COROUTINE],
+     |                      +
+
+
+error[E0599]: the method `resize` exists for struct `Vec<Option<Box<coroutine::Coroutine>>>`, but its trait bounds were not satisfied
+   --> src/coroutine.rs:48:17
+    |
+ 14 | pub struct Coroutine {
+    | -------------------- doesn't satisfy `coroutine::Coroutine: Clone`
+...
+ 48 |         self.co.resize(self.co.len() * 2, None);
+    |                 ^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 | pub enum Option<T> {
+    | ------------------ doesn't satisfy `Option<Box<coroutine::Coroutine>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `coroutine::Coroutine: Clone`
+            which is required by `Option<Box<coroutine::Coroutine>>: Clone`
+help: consider annotating `coroutine::Coroutine` with `#[derive(Clone)]`
+    |
+ 14 + #[derive(Clone)]
+ 15 | pub struct Coroutine {
+    |
+
+
+error[E0599]: no method named `as_mut_ptr` found for enum `Option<T>` in the current scope
+    --> src/coroutine.rs:63:42
+     |
+  63 |             libc::memcpy(coroutine.stack.as_mut_ptr(), &dummy as *const _ as *const _, top as usize - (&dummy as *const _) as usize);
+     |                                          ^^^^^^^^^^
+     |
+note: the method `as_mut_ptr` exists on the type `Vec<u8>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:1972:5
+     |
+1972 |     pub const fn as_mut_ptr(&mut self) -> *mut T {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<u8>` value, panicking if the value is an `Option::None`
+     |
+  63 |             libc::memcpy(coroutine.stack.expect("REASON").as_mut_ptr(), &dummy as *const _ as *const _, top as usize - (&dummy as *const _) as usize);
+     |                                         +++++++++++++++++
+help: there is a method `as_mut` with a similar name
+     |
+  63 -             libc::memcpy(coroutine.stack.as_mut_ptr(), &dummy as *const _ as *const _, top as usize - (&dummy as *const _) as usize);
+  63 +             libc::memcpy(coroutine.stack.as_mut(), &dummy as *const _ as *const _, top as usize - (&dummy as *const _) as usize);
+     |
+
+
+error[E0277]: the type `[Option<Box<coroutine::Coroutine>>]` cannot be indexed by `i32`
+   --> src/coroutine.rs:91:44
+    |
+ 91 |         let coroutine = unsafe { (*ptr).co[id].take().unwrap() };
+    |                                            ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[Option<Box<coroutine::Coroutine>>]>` is not implemented for `i32`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `Vec<Option<Box<coroutine::Coroutine>>>` to implement `Index<i32>`
+
+
+error[E0277]: the type `[Option<Box<coroutine::Coroutine>>]` cannot be indexed by `i32`
+   --> src/coroutine.rs:94:28
+    |
+ 94 |         unsafe { (*ptr).co[id] = None };
+    |                            ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[Option<Box<coroutine::Coroutine>>]>` is not implemented for `i32`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `Vec<Option<Box<coroutine::Coroutine>>>` to implement `Index<i32>`
+
+
+error[E0599]: no method named `is_empty` found for enum `Option<T>` in the current sc
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

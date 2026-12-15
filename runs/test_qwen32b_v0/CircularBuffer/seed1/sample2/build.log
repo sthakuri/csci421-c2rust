@@ -1,0 +1,81 @@
+   Compiling CircularBuffer v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/CircularBuffer_s1_c2)
+error: expected identifier, found `'_'`
+  --> src/circular_buffer.rs:42:21
+   |
+41 |                 if i as isize > self.tail_offset && i as isize < self.head_offset {
+   |                                                                       ----------- while parsing this struct
+42 |                     '_'
+   |                     ^^^ expected identifier
+
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:41:64
+   |
+41 |                 if i as isize > self.tail_offset && i as isize < self.head_offset {
+   |                                                                ^ ----- interpreted as generic arguments
+   |                                                                |
+   |                                                                not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+41 |                 if i as isize > self.tail_offset && (i as isize) < self.head_offset {
+   |                                                     +          +
+
+error: expected identifier, found `'_'`
+  --> src/circular_buffer.rs:48:21
+   |
+47 |                 if i as isize > self.tail_offset || i as isize < self.head_offset {
+   |                                                                       ----------- while parsing this struct
+48 |                     '_'
+   |                     ^^^ expected identifier
+
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:47:64
+   |
+47 |                 if i as isize > self.tail_offset || i as isize < self.head_offset {
+   |                                                                ^ ----- interpreted as generic arguments
+   |                                                                |
+   |                                                                not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+47 |                 if i as isize > self.tail_offset || (i as isize) < self.head_offset {
+   |                                                     +          +
+
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:91:53
+   |
+91 |         if self.tail_offset + writable_len as isize < self.size as isize {
+   |                                                     ^ ----- interpreted as generic arguments
+   |                                                     |
+   |                                                     not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+91 |         if self.tail_offset + (writable_len as isize) < self.size as isize {
+   |                               +                     +
+
+error[E0596]: cannot borrow `*this` as mutable, as it is behind a `&` reference
+  --> src/circular_buffer.rs:28:9
+   |
+28 |         this.inter_read(length, data_out, false)
+   |         ^^^^ `this` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: `CircularBuffer` doesn't implement `Clone`, so this call clones the reference `&CircularBuffer`
+  --> src/circular_buffer.rs:27:29
+   |
+27 |         let mut this = self.clone();
+   |                             ^^^^^^^
+help: consider annotating `CircularBuffer` with `#[derive(Clone)]`
+   |
+ 3 + #[derive(Clone)]
+ 4 | pub struct CircularBuffer {
+   |
+help: consider specifying this binding's type
+   |
+27 |         let mut this: &mut CircularBuffer = self.clone();
+   |                     +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0596`.
+error: could not compile `CircularBuffer` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `CircularBuffer` (lib test) due to 6 previous errors

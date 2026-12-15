@@ -1,0 +1,90 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/bhshell_s1_r3)
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/input.rs:16:5
+   |
+16 |     io::stdout().flush().unwrap();
+   |     ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+16 -     io::stdout().flush().unwrap();
+16 +     i8::stdout().flush().unwrap();
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/input.rs:19:5
+   |
+19 |     io::stdin().read_line(&mut input).expect("Failed to read line");
+   |     ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+19 -     io::stdin().read_line(&mut input).expect("Failed to read line");
+19 +     i8::stdin().read_line(&mut input).expect("Failed to read line");
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0425]: cannot find function `pipe` in module `std::os::unix`
+  --> src/bhshell.rs:67:47
+   |
+67 |         let (reader, writer) = std::os::unix::pipe().expect("Failed to create pipe");
+   |                                               ^^^^ not found in `std::os::unix`
+   |
+help: consider importing one of these functions
+   |
+ 1 + use crate::bhshell::io::pipe;
+   |
+ 1 + use std::io::pipe;
+   |
+help: if you import `pipe`, refer to it directly
+   |
+67 -         let (reader, writer) = std::os::unix::pipe().expect("Failed to create pipe");
+67 +         let (reader, writer) = pipe().expect("Failed to create pipe");
+   |
+
+error[E0308]: mismatched types
+  --> src/input.rs:42:38
+   |
+42 |                     da_append_string(&mut redirect, get_string(&s));
+   |                     ---------------- ^^^^^^^^^^^^^ expected `&mut ArgList`, found `&mut Str`
+   |                     |
+   |                     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut ArgList`
+              found mutable reference `&mut dynamicarr::Str`
+note: function defined here
+  --> src/dynamicarr.rs:42:8
+   |
+42 | pub fn da_append_string(l: &mut ArgList, s: String) {
+   |        ^^^^^^^^^^^^^^^^ ---------------
+
+error[E0308]: mismatched types
+  --> src/input.rs:73:30
+   |
+73 |             da_append_string(&mut redirect, get_string(&s));
+   |             ---------------- ^^^^^^^^^^^^^ expected `&mut ArgList`, found `&mut Str`
+   |             |
+   |             arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut ArgList`
+              found mutable reference `&mut dynamicarr::Str`
+note: function defined here
+  --> src/dynamicarr.rs:42:8
+   |
+42 | pub fn da_append_string(l: &mut ArgList, s: String) {
+   |        ^^^^^^^^^^^^^^^^ ---------------
+
+Some errors have detailed explanations: E0308, E0425, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `bhshell` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib test) due to 5 previous errors

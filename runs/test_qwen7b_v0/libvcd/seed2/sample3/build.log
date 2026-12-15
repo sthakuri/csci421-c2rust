@@ -1,0 +1,148 @@
+   Compiling libvcd v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libvcd_s2_c3)
+error[E0308]: mismatched types
+  --> src/vcd.rs:73:36
+   |
+73 |             } else if isexpression(chars.first().unwrap_or(&' ')) {
+   |                       ------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `char`, found `&char`
+   |                       |
+   |                       arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/vcd.rs:5:8
+   |
+ 5 | pub fn isexpression(c: char) -> bool {
+   |        ^^^^^^^^^^^^ -------
+help: consider dereferencing the borrow
+   |
+73 |             } else if isexpression(*chars.first().unwrap_or(&' ')) {
+   |                                    +
+
+error[E0277]: `?` couldn't convert the error to `std::io::Error`
+   --> src/vcd.rs:111:36
+    |
+110 | ) -> Result<(), io::Error> {
+    |      --------------------- expected `std::io::Error` because of this
+111 |     let line = str::from_utf8(file)?;
+    |                --------------------^ the trait `From<Utf8Error>` is not implemented for `std::io::Error`
+    |                |
+    |                this can't be annotated with `?` because it has type `Result<_, Utf8Error>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+
+error[E0308]: mismatched types
+    --> src/vcd.rs:167:34
+     |
+ 167 |         vcd.date.copy_from_slice(&line[start_index + 1..end_index]);
+     |                  --------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&str`
+     |                  |
+     |                  arguments to this method are incorrect
+     |
+     = note: expected reference `&[u8]`
+                found reference `&str`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:4337:18
+     |
+4337 |     pub const fn copy_from_slice(&mut self, src: &[T])
+     |                  ^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/vcd.rs:177:37
+     |
+ 177 |         vcd.version.copy_from_slice(&line[start_index + 1..end_index]);
+     |                     --------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&str`
+     |                     |
+     |                     arguments to this method are incorrect
+     |
+     = note: expected reference `&[u8]`
+                found reference `&str`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:4337:18
+     |
+4337 |     pub const fn copy_from_slice(&mut self, src: &[T])
+     |                  ^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:199:38
+    |
+199 |     if chars.peek().copied() != Some(b'#') {
+    |                                 ---- ^^^^ expected `&u8`, found `u8`
+    |                                 |
+    |                                 arguments to this enum variant are incorrect
+    |
+help: the type constructed contains `u8` due to the type of the argument passed
+   --> src/vcd.rs:199:33
+    |
+199 |     if chars.peek().copied() != Some(b'#') {
+    |                                 ^^^^^----^
+    |                                      |
+    |                                      this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider borrowing here
+    |
+199 |     if chars.peek().copied() != Some(&b'#') {
+    |                                      +
+
+error[E0606]: casting `&u8` as `char` is invalid
+   --> src/vcd.rs:207:25
+    |
+207 |             number.push(byte as char);
+    |                         ^^^^^^^^^^^^
+    |
+help: dereference the expression
+    |
+207 |             number.push(*byte as char);
+    |                         +
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:252:72
+    |
+252 |     s.bytes().next().and_then(|b| b.checked_sub(b'!')).filter(|&i| i < VCD_SIGNAL_COUNT)
+    |                                                                    -   ^^^^^^^^^^^^^^^^ expected `u8`, found `usize`
+    |                                                                    |
+    |                                                                    expected because this is `u8`
+    |
+help: you can convert `i` from `u8` to `usize`, matching the type of `VCD_SIGNAL_COUNT`
+    |
+252 |     s.bytes().next().and_then(|b| b.checked_sub(b'!')).filter(|&i| usize::from(i) < VCD_SIGNAL_COUNT)
+    |                                                                    ++++++++++++ +
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:252:5
+    |
+251 | fn get_signal_index(s: &str) -> Option<usize> {
+    |                                 ------------- expected `Option<usize>` because of return type
+252 |     s.bytes().next().and_then(|b| b.checked_sub(b'!')).filter(|&i| i < VCD_SIGNAL_COUNT)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<usize>`, found `Option<u8>`
+    |
+    = note: expected enum `Option<usize>`
+               found enum `Option<u8>`
+
+error[E0507]: cannot move out of a shared reference
+  --> src/vcd.rs:83:35
+   |
+83 |         self.signals.iter().find(|&&signal| str::from_utf8(&signal.name).unwrap() == signal_name)
+   |                                   ^^------
+   |                                     |
+   |                                     data moved here because `signal` has type `Signal`, which does not implement the `Copy` trait
+   |
+help: consider removing the borrow
+   |
+83 -         self.signals.iter().find(|&&signal| str::from_utf8(&signal.name).unwrap() == signal_name)
+83 +         self.signals.iter().find(|&signal| str::from_utf8(&signal.name).unwrap() == signal_name)
+   |
+
+Some errors have detailed explanations: E0277, E0308, E0507, E0606.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libvcd` (lib test) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libvcd` (lib) due to 9 previous errors

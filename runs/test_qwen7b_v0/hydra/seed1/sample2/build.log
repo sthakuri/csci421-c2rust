@@ -1,0 +1,258 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hydra_s1_c2)
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:141:23
+    |
+141 |     let mut termios = termios::Termios::from_fd(std::io::stdin().as_raw_fd()).unwrap();
+    |                       ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:157:29
+    |
+157 |     let mut terminal_size = termios::Winsize::new(0, 0);
+    |                             ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find value `key` in this scope
+   --> src/hydra.rs:124:55
+    |
+124 |         current.children = Some(Box::new(Command::new(key, name.to_string(), command.to_string())));
+    |                                                       ^^^ not found in this scope
+    |
+help: a local variable with a similar name exists
+    |
+124 |         current.children = Some(Box::new(Command::new(keys, name.to_string(), command.to_string())));
+    |                                                          +
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:51:23
+   |
+46 |         let mut current = Some(self);
+   |                           ---------- expected due to this value
+...
+51 |             current = cmd.next.as_ref();
+   |                       ^^^^^^^^^^^^^^^^^ expected `Option<&Command>`, found `Option<&Box<Command>>`
+   |
+   = note: expected enum `Option<&Command>`
+              found enum `Option<&Box<Command>>`
+help: try using `.map(|v| &**v)` to convert `Option<&Box<hydra::Command>>` to `Option<&hydra::Command>`
+   |
+51 |             current = cmd.next.as_ref().map(|v| &**v);
+   |                                        ++++++++++++++
+
+error[E0599]: no method named `extend_from_slice` found for struct `String` in the current scope
+  --> src/hydra.rs:67:12
+   |
+67 |     result.extend_from_slice(&file[..index]);
+   |            ^^^^^^^^^^^^^^^^^ method not found in `String`
+
+error[E0599]: no method named `as_raw_fd` found for struct `Stdin` in the current scope
+   --> src/hydra.rs:141:66
+    |
+141 |     let mut termios = termios::Termios::from_fd(std::io::stdin().as_raw_fd()).unwrap();
+    |                                                                  ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `Stdin` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+141 -     let mut termios = termios::Termios::from_fd(std::io::stdin().as_raw_fd()).unwrap();
+141 +     let mut termios = termios::Termios::from_fd(std::io::stdin().as_fd()).unwrap();
+    |
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:143:26
+    |
+143 |     termios.c_lflag &= !(termios::ICANON | termios::ECHO);
+    |                          ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:143:44
+    |
+143 |     termios.c_lflag &= !(termios::ICANON | termios::ECHO);
+    |                                            ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:144:5
+    |
+144 |     termios::tcsetattr(std::io::stdin().as_raw_fd(), termios::TCSANOW, &termios).unwrap();
+    |     ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `as_raw_fd` found for struct `Stdin` in the current scope
+   --> src/hydra.rs:144:41
+    |
+144 |     termios::tcsetattr(std::io::stdin().as_raw_fd(), termios::TCSANOW, &termios).unwrap();
+    |                                         ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `Stdin` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+144 -     termios::tcsetattr(std::io::stdin().as_raw_fd(), termios::TCSANOW, &termios).unwrap();
+144 +     termios::tcsetattr(std::io::stdin().as_fd(), termios::TCSANOW, &termios).unwrap();
+    |
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:144:54
+    |
+144 |     termios::tcsetattr(std::io::stdin().as_raw_fd(), termios::TCSANOW, &termios).unwrap();
+    |                                                      ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `read_exact` found for struct `Stdin` in the current scope
+   --> src/hydra.rs:147:22
+    |
+147 |     std::io::stdin().read_exact(&mut buffer).unwrap();
+    |                      ^^^^^^^^^^ method not found in `Stdin`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `Stdin` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:151:5
+    |
+151 |     termios::tcsetattr(std::io::stdin().as_raw_fd(), termios::TCSANOW, &termios).unwrap();
+    |     ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `as_raw_fd` found for struct `Stdin` in the current scope
+   --> src/hydra.rs:151:41
+    |
+151 |     termios::tcsetattr(std::io::stdin().as_raw_fd(), termios::TCSANOW, &termios).unwrap();
+    |                                         ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `Stdin` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+151 -     termios::tcsetattr(std::io::stdin().as_raw_fd(), termios::TCSANOW, &termios).unwrap();
+151 +     termios::tcsetattr(std::io::stdin().as_fd(), termios::TCSANOW, &termios).unwrap();
+    |
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:151:54
+    |
+151 |     termios::tcsetattr(std::io::stdin().as_raw_fd(), termios::TCSANOW, &termios).unwrap();
+    |                                                      ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:158:5
+    |
+158 |     termios::ioctl(std::io::stderr().as_raw_fd(), termios::TIOCGWINSZ, &mut terminal_size).unwrap();
+    |     ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `as_raw_fd` found for struct `Stderr` in the current scope
+   --> src/hydra.rs:158:38
+    |
+158 |     termios::ioctl(std::io::stderr().as_raw_fd(), termios::TIOCGWINSZ, &mut terminal_size).unwrap();
+    |                                      ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `Stderr` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+158 -     termios::ioctl(std::io::stderr().as_raw_fd(), termios::TIOCGWINSZ, &mut terminal_size).unwrap();
+158 +     termios::ioctl(std::io::stderr().as_fd(), termios::TIOCGWINSZ, &mut terminal_size).unwrap();
+    |
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:158:51
+    |
+158 |     termios::ioctl(std::io::stderr().as_raw_fd(), termios::TIOCGWINSZ, &mut terminal_size).unwrap();
+    |                                                   ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `set_buf` found for struct `Stdout` in the current scope
+   --> src/hydra.rs:210:23
+    |
+210 |     std::io::stdout().set_buf(None).unwrap();
+    |                       ^^^^^^^ method not found in `Stdout`
+
+error[E0599]: no method named `extend_from_slice` found for struct `String` in the current scope
+   --> src/hydra.rs:226:12
+    |
+226 |     result.extend_from_slice(&file[..index]);
+    |            ^^^^^^^^^^^^^^^^^ method not found in `String`
+
+error[E0599]: no method named `read_to_string` found for struct `File` in the current scope
+   --> src/hydra.rs:235:29
+    |
+235 |         .and_then(|mut f| f.read_to_string(&mut content))
+    |                             ^^^^^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:342:8
+    |
+342 |     fn read_to_string(&mut self, buf: &mut String) -> Result<usize> {
+    |        -------------- the method is available for `File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_to_string` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+help: there is a method `read_to_end` with a similar name
+    |
+235 -         .and_then(|mut f| f.read_to_string(&mut content))
+235 +         .and_then(|mut f| f.read_to_end(&mut content))
+    |
+
+Some errors have detailed explanations: E0308, E0425, E0433, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `hydra` (lib test) due to 21 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib) due to 21 previous errors

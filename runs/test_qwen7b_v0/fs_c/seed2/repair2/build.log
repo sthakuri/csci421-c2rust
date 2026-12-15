@@ -1,0 +1,18 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/fs_c_s2_r2)
+error[E0425]: cannot find function `read_to_end` in module `std::fs`
+   --> src/fs.rs:113:14
+    |
+113 |     std::fs::read_to_end(path, &mut data)?;
+    |              ^^^^^^^^^^^ not found in `std::fs`
+
+error[E0599]: no method named `path` found for reference `&File` in the current scope
+  --> src/fs.rs:83:34
+   |
+83 |         fs::set_permissions(file.path(), perm)?;
+   |                                  ^^^^ method not found in `&File`
+
+Some errors have detailed explanations: E0425, E0599.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `fs-c` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib test) due to 2 previous errors

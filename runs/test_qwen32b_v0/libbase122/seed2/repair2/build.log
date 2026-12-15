@@ -1,0 +1,224 @@
+   Compiling libbase122 v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/libbase122_s2_r2)
+error[E0308]: mismatched types
+    --> src/base122.rs:48:59
+     |
+  48 |             let bits_to_read = remaining_bits_in_byte.min(nbits - bits_read);
+     |                                                       --- ^^^^^^^^^^^^^^^^^ expected `usize`, found `u8`
+     |                                                       |
+     |                                                       arguments to this method are incorrect
+     |
+help: the return type of this call is `u8` due to the type of the argument passed
+    --> src/base122.rs:48:32
+     |
+  48 |             let bits_to_read = remaining_bits_in_byte.min(nbits - bits_read);
+     |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^-----------------^
+     |                                                           |
+     |                                                           this argument influences the return type of `min`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1136:8
+     |
+1136 |     fn min(self, other: Self) -> Self
+     |        ^^^
+help: you can convert a `u8` to a `usize`
+     |
+  48 |             let bits_to_read = remaining_bits_in_byte.min((nbits - bits_read).into());
+     |                                                           +                 ++++++++
+
+error[E0308]: mismatched types
+  --> src/base122.rs:59:26
+   |
+59 |             bits_read += bits_to_read;
+   |                          ^^^^^^^^^^^^ expected `u8`, found `usize`
+
+error[E0277]: cannot add-assign `usize` to `u8`
+   --> src/base122.rs:59:23
+    |
+ 59 |             bits_read += bits_to_read;
+    |                       ^^ no implementation for `u8 += usize`
+    |
+    = help: the trait `AddAssign<usize>` is not implemented for `u8`
+help: `u8` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&u8>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+    --> src/base122.rs:96:52
+     |
+  96 |             let bits_to_write = remaining_bits.min(remaining_bits_in_byte);
+     |                                                --- ^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `usize`
+     |                                                |
+     |                                                arguments to this method are incorrect
+     |
+help: the return type of this call is `usize` due to the type of the argument passed
+    --> src/base122.rs:96:33
+     |
+  96 |             let bits_to_write = remaining_bits.min(remaining_bits_in_byte);
+     |                                 ^^^^^^^^^^^^^^^^^^^----------------------^
+     |                                                    |
+     |                                                    this argument influences the return type of `min`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1136:8
+     |
+1136 |     fn min(self, other: Self) -> Self
+     |        ^^^
+help: you can convert a `usize` to a `u8` and panic if the converted value doesn't fit
+     |
+  96 |             let bits_to_write = remaining_bits.min(remaining_bits_in_byte.try_into().unwrap());
+     |                                                                          ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/base122.rs:104:75
+    |
+104 |             let mask = ((1 << bits_to_write) - 1) << (8 - bits_to_write - (self.cur_bit % 8));
+    |                                                                           ^^^^^^^^^^^^^^^^^^ expected `u8`, found `usize`
+
+error[E0277]: cannot subtract `usize` from `u8`
+   --> src/base122.rs:104:73
+    |
+104 |             let mask = ((1 << bits_to_write) - 1) << (8 - bits_to_write - (self.cur_bit % 8));
+    |                                                                         ^ no implementation for `u8 - usize`
+    |
+    = help: the trait `Sub<usize>` is not implemented for `u8`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Sub<u8>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Sub<&u8>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/base122.rs:105:102
+    |
+105 |             let shifted_value = (current_value & ((1 << bits_to_write) - 1)) << (8 - bits_to_write - (self.cur_bit % 8));
+    |                                                                                                      ^^^^^^^^^^^^^^^^^^ expected `u8`, found `usize`
+
+error[E0277]: cannot subtract `usize` from `u8`
+   --> src/base122.rs:105:100
+    |
+105 |             let shifted_value = (current_value & ((1 << bits_to_write) - 1)) << (8 - bits_to_write - (self.cur_bit % 8));
+    |                                                                                                    ^ no implementation for `u8 - usize`
+    |
+    = help: the trait `Sub<usize>` is not implemented for `u8`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Sub<u8>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Sub<&u8>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/base122.rs:228:18
+    |
+228 |     writer.write(nbits, byte_val)?;
+    |            ----- ^^^^^ expected `u8`, found `usize`
+    |            |
+    |            arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/base122.rs:84:12
+    |
+ 84 |     pub fn write(&mut self, nbits: u8, value: u8) -> Result<usize, Base122Error> {
+    |            ^^^^^            ---------
+help: you can convert a `usize` to a `u8` and panic if the converted value doesn't fit
+    |
+228 |     writer.write(nbits.try_into().unwrap(), byte_val)?;
+    |                       ++++++++++++++++++++
+
+error[E0382]: borrow of moved value: `output`
+  --> src/base122.rs:79:25
+   |
+74 |     pub fn new(output: Option<&'a mut [u8]>, len: usize) -> Self {
+   |                ------ move occurs because `output` has type `Option<&mut [u8]>`, which does not implement the `Copy` trait
+75 |         BitWriter {
+76 |             output,
+   |             ------ value moved here
+...
+79 |             count_only: output.is_none(),
+   |                         ^^^^^^ value borrowed here after move
+
+error[E0382]: borrow of moved value: `output`
+   --> src/base122.rs:167:45
+    |
+165 | fn encode_internal(input: &[u8], mut output: Option<&mut [u8]>, out_written: &mut usize) -> Result<(), Base122Error> {
+    |                                  ---------- move occurs because `output` has type `Option<&mut [u8]>`, which does not implement the `Copy` trait
+166 |     let mut reader = BitReader::new(input);
+167 |     let mut writer = BitWriter::new(output, output.as_ref().map_or(0, |o| o.len()));
+    |                                     ------  ^^^^^^ value borrowed here after move
+    |                                     |
+    |                                     value moved here
+    |
+note: consider changing this parameter type in method `new` to borrow instead if owning the value isn't necessary
+   --> src/base122.rs:74:24
+    |
+ 74 |     pub fn new(output: Option<&'a mut [u8]>, len: usize) -> Self {
+    |            ---         ^^^^^^^^^^^^^^^^^^^^ this parameter takes ownership of the value
+    |            |
+    |            in this method
+
+error[E0502]: cannot borrow `output` as immutable because it is also borrowed as mutable
+   --> src/base122.rs:247:56
+    |
+247 |     let mut writer = BitWriter::new(Some(&mut output), output.len());
+    |                      --------------      -----------   ^^^^^^ immutable borrow occurs here
+    |                      |                   |
+    |                      |                   mutable borrow occurs here
+    |                      mutable borrow later used by call
+
+error[E0384]: cannot assign twice to immutable variable `i`
+   --> src/base122.rs:303:13
+    |
+257 |     for i in 0..input.len() {
+    |         - first assignment to `i`
+...
+303 |             i += 1; // Skip the next byte as it's part of the two-byte sequence
+    |             ^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+257 |     for mut i in 0..input.len() {
+    |         +++
+
+Some errors have detailed explanations: E0277, E0308, E0382, E0384, E0502.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libbase122` (lib) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libbase122` (lib test) due to 13 previous errors

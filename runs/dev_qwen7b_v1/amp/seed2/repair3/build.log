@@ -1,0 +1,24 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s2_r3/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s2_r3)
+error[E0502]: cannot borrow `self.buf` as mutable because it is also borrowed as immutable
+  --> src/amp.rs:40:9
+   |
+31 |     pub fn decode_arg(&mut self) -> &str {
+   |                       - let's call the lifetime of this reference `'1`
+...
+37 |         let arg_bytes = &self.buf[4..(4 + len as usize)];
+   |                          -------- immutable borrow occurs here
+...
+40 |         self.buf.drain(..(4 + len as usize));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+41 |
+42 |         result
+   |         ------ returning this value requires that `self.buf` is borrowed for `'1`
+
+For more information about this error, try `rustc --explain E0502`.
+error: could not compile `amp` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (lib test) due to 1 previous error

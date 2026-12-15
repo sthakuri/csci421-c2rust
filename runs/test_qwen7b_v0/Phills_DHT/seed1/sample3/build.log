@@ -1,0 +1,36 @@
+   Compiling Phills_DHT v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Phills_DHT_s1_c3)
+error[E0271]: type mismatch resolving `<Vec<Option<&T>> as IntoIterator>::Item == Option<T>`
+   --> src/dht.rs:42:52
+    |
+ 10 |     impl <T> HASHTABLE<T> {
+    |           - expected this type parameter
+...
+ 42 |             self.hash_table.lock().unwrap().extend(new_hash_table);
+    |                                             ------ ^^^^^^^^^^^^^^ expected `Option<T>`, found `Option<&T>`
+    |                                             |
+    |                                             required by a bound introduced by this call
+    |
+    = note: expected enum `Option<_>`
+               found enum `Option<&_>`
+note: required by a bound in `extend`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/collect.rs:416:31
+    |
+397 | pub trait Extend<T> {
+...
+416 |     fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I);
+    |                               ^^^^^^^^ required by this bound in `Extend::extend`
+
+error[E0515]: cannot return value referencing temporary value
+  --> src/dht.rs:61:13
+   |
+61 |             &self.hash_table.lock().unwrap()[((location - self.lower_bound) as usize)]
+   |             ^-------------------------------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |             ||
+   |             |temporary value created here
+   |             returns a value referencing data owned by the current function
+
+Some errors have detailed explanations: E0271, E0515.
+For more information about an error, try `rustc --explain E0271`.
+error: could not compile `Phills_DHT` (lib test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Phills_DHT` (lib) due to 2 previous errors

@@ -1,0 +1,297 @@
+   Compiling Graph_recogniser v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/Graph_recogniser_s2_r1)
+error[E0432]: unresolved import `lazy_static`
+ --> src/log.rs:2:5
+  |
+2 | use lazy_static::lazy_static;
+  |     ^^^^^^^^^^^ use of unresolved module or unlinked crate `lazy_static`
+  |
+  = help: if you wanted to use a crate named `lazy_static`, use `cargo add lazy_static` to add it to your `Cargo.toml`
+
+error: cannot find macro `check` in this scope
+  --> src/cuckoohash.rs:26:9
+   |
+26 |         check!(initial_size >= 2);
+   |         ^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+  --> src/cuckoohash.rs:96:9
+   |
+96 |         check!(entry.key.is_some() && crate::hash::compare_keys(entry.key.unwrap(), key) == std::cmp::Ordering::Equal);
+   |         ^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:112:9
+    |
+112 |         check!(new_size > 0);
+    |         ^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:113:9
+    |
+113 |         check!((new_size as f32 * LOAD_FACTOR + EPS) > self.cur_size as f32);
+    |         ^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:159:13
+    |
+159 |             check!(crate::hash::compare_keys(entry.key.unwrap(), key) != std::cmp::Ordering::Equal);
+    |             ^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:23:9
+   |
+23 |         check!(initial_size != 0);
+   |         ^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:33:9
+   |
+33 |         check!(key != crate::hash::EMPTY_KEY.unwrap());
+   |         ^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:50:9
+   |
+50 |         check!(((self.cur_size as f32) / (self.max_size as f32)) < LOAD_FACTOR + EPS);
+   |         ^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:72:9
+   |
+72 |         check!(cell.key.is_none());
+   |         ^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:84:9
+   |
+84 |         check!(cell.key.is_some());
+   |         ^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error[E0425]: cannot find value `LOGGER` in this scope
+  --> src/log.rs:55:5
+   |
+55 |     LOGGER.insert_log(log_type, priority, format_args!("{}", message));
+   |     ^^^^^^ not found in this scope
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+  --> src/cuckoohash.rs:46:12
+   |
+45 |         let mut first_entry = self.get_first_entry(key);
+   |                               ---- immutable borrow occurs here
+46 |         if self.try_to_store(key, data, &mut first_entry) {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+...
+56 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                                      -------------------- immutable borrow later used here
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/cuckoohash.rs:46:41
+   |
+46 |         if self.try_to_store(key, data, &mut first_entry) {
+   |                                         ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+  --> src/cuckoohash.rs:51:12
+   |
+45 |         let mut first_entry = self.get_first_entry(key);
+   |                               ---- immutable borrow occurs here
+...
+51 |         if self.try_to_store(key, data, &mut second_entry) {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+...
+56 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                                      -------------------- immutable borrow later used here
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/cuckoohash.rs:51:41
+   |
+51 |         if self.try_to_store(key, data, &mut second_entry) {
+   |                                         ^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+  --> src/cuckoohash.rs:56:13
+   |
+45 |         let mut first_entry = self.get_first_entry(key);
+   |                               ---- immutable borrow occurs here
+...
+56 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+57 |             first_entry.marker = self.cur_marker;
+   |             ------------------------------------ immutable borrow later used here
+
+error[E0596]: cannot borrow `first_entry.key` as mutable, as it is behind a `&` reference
+  --> src/cuckoohash.rs:56:38
+   |
+56 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                                      ^^^^^^^^^^^^^^^^^^^^ `first_entry` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider specifying this binding's type
+   |
+45 |         let mut first_entry: &mut CuckooEntry = self.get_first_entry(key);
+   |                            ++++++++++++++++++
+
+error[E0596]: cannot borrow `first_entry.data` as mutable, as it is behind a `&` reference
+  --> src/cuckoohash.rs:56:60
+   |
+56 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                                                            ^^^^^^^^^^^^^^^^^^^^^ `first_entry` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider specifying this binding's type
+   |
+45 |         let mut first_entry: &mut CuckooEntry = self.get_first_entry(key);
+   |                            ++++++++++++++++++
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/cuckoohash.rs:56:83
+   |
+56 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                                                                                   ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0594]: cannot assign to `first_entry.marker`, which is behind a `&` reference
+  --> src/cuckoohash.rs:57:13
+   |
+57 |             first_entry.marker = self.cur_marker;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `first_entry` is a `&` reference, so it cannot be written to
+   |
+help: consider specifying this binding's type
+   |
+45 |         let mut first_entry: &mut CuckooEntry = self.get_first_entry(key);
+   |                            ++++++++++++++++++
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+  --> src/cuckoohash.rs:66:16
+   |
+59 |             second_entry = self.get_second_entry(key);
+   |                            ---- immutable borrow occurs here
+...
+66 |             if self.try_to_store(key, data, &mut second_entry) {
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+...
+70 |             self.swap_key_data_entry(&mut second_entry.key, &mut second_entry.data, &mut second_entry);
+   |                                      --------------------- immutable borrow later used here
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/cuckoohash.rs:66:45
+   |
+66 |             if self.try_to_store(key, data, &mut second_entry) {
+   |                                             ^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+  --> src/cuckoohash.rs:70:13
+   |
+59 |             second_entry = self.get_second_entry(key);
+   |                            ---- immutable borrow occurs here
+...
+70 |             self.swap_key_data_entry(&mut second_entry.key, &mut second_entry.data, &mut second_entry);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+71 |             second_entry.marker = self.cur_marker;
+   |             ------------------------------------- immutable borrow later used here
+
+error[E0596]: cannot borrow `second_entry.key` as mutable, as it is behind a `&` reference
+  --> src/cuckoohash.rs:70:38
+   |
+70 |             self.swap_key_data_entry(&mut second_entry.key, &mut second_entry.data, &mut second_entry);
+   |                                      ^^^^^^^^^^^^^^^^^^^^^ `second_entry` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider specifying this binding's type
+   |
+50 |         let mut second_entry: &mut CuckooEntry = self.get_second_entry(key);
+   |                             ++++++++++++++++++
+
+error[E0596]: cannot borrow `second_entry.data` as mutable, as it is behind a `&` reference
+  --> src/cuckoohash.rs:70:61
+   |
+70 |             self.swap_key_data_entry(&mut second_entry.key, &mut second_entry.data, &mut second_entry);
+   |                                                             ^^^^^^^^^^^^^^^^^^^^^^ `second_entry` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider specifying this binding's type
+   |
+50 |         let mut second_entry: &mut CuckooEntry = self.get_second_entry(key);
+   |                             ++++++++++++++++++
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/cuckoohash.rs:70:85
+   |
+70 |             self.swap_key_data_entry(&mut second_entry.key, &mut second_entry.data, &mut second_entry);
+   |                                                                                     ^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0594]: cannot assign to `second_entry.marker`, which is behind a `&` reference
+  --> src/cuckoohash.rs:71:13
+   |
+71 |             second_entry.marker = self.cur_marker;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `second_entry` is a `&` reference, so it cannot be written to
+   |
+help: consider specifying this binding's type
+   |
+50 |         let mut second_entry: &mut CuckooEntry = self.get_second_entry(key);
+   |                             ++++++++++++++++++
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+  --> src/cuckoohash.rs:80:16
+   |
+56 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                                      -------------------- immutable borrow later used here
+...
+73 |             first_entry = self.get_first_entry(key);
+   |                           ---- immutable borrow occurs here
+...
+80 |             if self.try_to_store(key, data, &mut first_entry) {
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/cuckoohash.rs:80:45
+   |
+80 |             if self.try_to_store(key, data, &mut first_entry) {
+   |                                             ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:137:17
+    |
+136 |     fn get_first_entry(&self, key: &str) -> &CuckooEntry {
+    |                               ---  - let's call the lifetime of this reference `'1`
+    |                               |
+    |                               `key` is only valid in the method body
+137 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:144:17
+    |
+143 |     fn get_second_entry(&self, key: &str) -> &CuckooEntry {
+    |                                ---  - let's call the lifetime of this reference `'1`
+    |                                |
+    |                                `key` is only valid in the method body
+144 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+Some errors have detailed explanations: E0425, E0432, E0502, E0521, E0594, E0596.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `Graph_recogniser` (lib test) due to 32 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib) due to 32 previous errors

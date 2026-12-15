@@ -1,0 +1,12 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0405]: cannot find trait `One` in this scope
+  --> src/castom_math.rs:81:55
+   |
+81 |     T: std::ops::Mul<Output = T> + From<u32> + Copy + One,
+   |                                                       ^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0405`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

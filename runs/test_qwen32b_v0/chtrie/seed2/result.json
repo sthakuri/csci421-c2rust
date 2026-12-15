@@ -1,0 +1,52 @@
+{
+ "project": "chtrie",
+ "seed": 2,
+ "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 1693,
+  "completion_tokens": 1126,
+  "llm_s": 45.3,
+  "build_s": 0.0
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 12024,
+  "completion_tokens": 4693,
+  "llm_s": 183.1,
+  "build_s": 0.2,
+  "rounds_used": 3,
+  "errors_per_round": [
+   3,
+   3,
+   3,
+   3
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 6772,
+  "completion_tokens": 4280,
+  "llm_s": 173.7,
+  "build_s": 0.1,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

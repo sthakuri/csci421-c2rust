@@ -1,0 +1,43 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0277]: the trait bound `CString: AsRef<Path>` is not satisfied
+    --> src/file2str.rs:10:23
+     |
+  10 |     match File::open(&c_path) {
+     |           ----------  ^^^^^^ the trait `AsRef<Path>` is not implemented for `CString`
+     |           |
+     |           required by a bound introduced by this call
+     |
+help: the trait `AsRef<Path>` is not implemented for `CString`
+      but trait `AsRef<CStr>` is implemented for it
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/ffi/c_str.rs:1167:1
+     |
+1167 | impl AsRef<CStr> for CString {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = help: for that trait implementation, expected `CStr`, found `Path`
+     = note: required for `&CString` to implement `AsRef<Path>`
+note: required by a bound in `File::open`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/fs.rs:577:20
+     |
+ 549 | impl File {
+...
+ 577 |     pub fn open<P: AsRef<Path>>(path: P) -> io::Result<File> {
+     |                    ^^^^^^^^^^^ required by this bound in `File::open`
+
+
+error[E0308]: mismatched types
+  --> src/file2str.rs:26:28
+   |
+26 |                     if let Some(ref mut len_out) = *len {
+   |                            ^^^^^^^^^^^^^^^^^^^^^   ---- this expression has type `u32`
+   |                            |
+   |                            expected `u32`, found `Option<_>`
+   |
+   = note: expected type `u32`
+              found enum `Option<_>`
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

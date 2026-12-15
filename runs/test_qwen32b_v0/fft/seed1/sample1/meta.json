@@ -1,0 +1,19 @@
+{
+ "finish_reason": "stop",
+ "prompt_tokens": 2588,
+ "completion_tokens": 1610,
+ "latency_s": 64.44,
+ "missing_files": [],
+ "build_ok": true,
+ "compiles": true,
+ "n_errors": 0,
+ "build_s": 0.1,
+ "build_timeout": false,
+ "unsafe": 0,
+ "leftover_unimplemented": 0,
+ "tests_passed": 0,
+ "tests_failed": 1,
+ "test_pass": false,
+ "test_s": 0.0,
+ "test_timeout": false
+}

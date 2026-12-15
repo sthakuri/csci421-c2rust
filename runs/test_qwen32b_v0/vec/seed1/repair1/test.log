@@ -1,0 +1,41 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 22 tests
+test test_vec_clear ... ok
+test test_vec_compact ... ok
+test test_vec_extend ... ok
+test test_vec_find ... ok
+test test_vec_first ... ok
+test test_vec_foreach ... ok
+test test_vec_foreach_ptr ... ok
+test test_vec_foreach_ptr_rev ... ok
+test test_vec_foreach_rev ... ok
+test test_vec_last ... ok
+test test_vec_pop ... ok
+test test_vec_insert ... ok
+test test_vec_push ... ok
+test test_vec_pusharr ... ok
+test test_vec_remove ... ok
+test test_vec_reserve ... ok
+test test_vec_reverse ... ok
+test test_vec_sort ... ok
+test test_vec_splice ... ok
+test test_vec_swap ... ok
+test test_vec_swapsplice ... ok
+test test_vec_truncate ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/vec_s1_r1/debug/build/vec/42bcf2338cddcbbe/out/vec-42bcf2338cddcbbe)
+     Running unittests src/bin/test_vec.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/vec_s1_r1/debug/build/vec/f431b564fc4811aa/out/test_vec-f431b564fc4811aa)
+   Doc-tests vec

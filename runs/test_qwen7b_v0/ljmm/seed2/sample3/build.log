@@ -1,0 +1,458 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen7b_v0/proj/ljmm_s2_c3/src/bin/test_002.rs` found to be present in multiple build targets:
+  * `bin` target `test_002`
+  * `integration-test` target `test_002`
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen7b_v0/proj/ljmm_s2_c3/src/bin/test_001.rs` found to be present in multiple build targets:
+  * `bin` target `test_001`
+  * `integration-test` target `test_001`
+warning: `ljmm` (manifest) generated 2 warnings
+   Compiling ljmm v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ljmm_s2_c3)
+error[E0658]: attributes on expressions are experimental
+  --> src/ljmm.rs:25:9
+   |
+25 |         #[cfg(stress_test)]
+   |         ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #15701 <https://github.com/rust-lang/rust/issues/15701> for more information
+
+error: removing an expression is not supported in this position
+  --> src/ljmm.rs:25:9
+   |
+25 |         #[cfg(stress_test)]
+   |         ^^^^^^^^^^^^^^^^^^^
+
+error[E0658]: attributes on expressions are experimental
+  --> src/ljmm.rs:27:9
+   |
+27 |         #[cfg(not(stress_test))]
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #15701 <https://github.com/rust-lang/rust/issues/15701> for more information
+
+error: cannot find macro `lazy_static` in this scope
+ --> src/ljmm.rs:7:1
+  |
+7 | lazy_static! {
+  | ^^^^^^^^^^^
+
+error[E0425]: cannot find value `LJM` in this scope
+   --> src/ljmm.rs:224:21
+    |
+224 |     let mut state = LJM.lock().unwrap();
+    |                     ^^^ not found in this scope
+
+error[E0425]: cannot find value `LJM` in this scope
+   --> src/ljmm.rs:238:21
+    |
+238 |     let mut state = LJM.lock().unwrap();
+    |                     ^^^ not found in this scope
+
+error[E0425]: cannot find value `LJM` in this scope
+   --> src/ljmm.rs:249:21
+    |
+249 |     let mut state = LJM.lock().unwrap();
+    |                     ^^^ not found in this scope
+
+error[E0425]: cannot find value `LJM` in this scope
+   --> src/ljmm.rs:259:21
+    |
+259 |     let mut state = LJM.lock().unwrap();
+    |                     ^^^ not found in this scope
+
+error[E0277]: the trait bound `Mapping: Default` is not satisfied
+   --> src/ljmm.rs:18:5
+    |
+ 11 | #[derive(Default)]
+    |          ------- in this derive macro expansion
+...
+ 18 |     buffer: Mapping,
+    |     ^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `Default` is not implemented for `Mapping`
+   --> src/ljmm.rs:176:1
+    |
+176 | struct Mapping {
+    | ^^^^^^^^^^^^^^
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:30:39
+   |
+30 |         self.addr_lowbound = unsafe { libc::sbrk(0) as usize };
+   |                                       ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0609]: no field `page_size` on type `&mut LjmState`
+  --> src/ljmm.rs:33:14
+   |
+33 |         self.page_size = unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize };
+   |              ^^^^^^^^^ unknown field
+   |
+   = note: available fields are: `os_take_care_1g_2g`, `addr_lowbound`, `addr_upbound`, `dummy_blk`, `map_file` ... and 3 others
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:33:35
+   |
+33 |         self.page_size = unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize };
+   |                                   ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:33:49
+   |
+33 |         self.page_size = unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize };
+   |                                                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0609]: no field `page_mask` on type `&mut LjmState`
+  --> src/ljmm.rs:34:14
+   |
+34 |         self.page_mask = self.page_size - 1;
+   |              ^^^^^^^^^ unknown field
+   |
+   = note: available fields are: `os_take_care_1g_2g`, `addr_lowbound`, `addr_upbound`, `dummy_blk`, `map_file` ... and 3 others
+
+error[E0609]: no field `page_size` on type `&mut LjmState`
+  --> src/ljmm.rs:34:31
+   |
+34 |         self.page_mask = self.page_size - 1;
+   |                               ^^^^^^^^^ unknown field
+   |
+   = note: available fields are: `os_take_care_1g_2g`, `addr_lowbound`, `addr_upbound`, `dummy_blk`, `map_file` ... and 3 others
+
+error[E0609]: no field `page_size` on type `&mut LjmState`
+  --> src/ljmm.rs:40:18
+   |
+40 |             self.page_size,
+   |                  ^^^^^^^^^ unknown field
+   |
+   = note: available fields are: `os_take_care_1g_2g`, `addr_lowbound`, `addr_upbound`, `dummy_blk`, `map_file` ... and 3 others
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:41:13
+   |
+41 |             libc::PROT_READ | libc::PROT_WRITE,
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:41:31
+   |
+41 |             libc::PROT_READ | libc::PROT_WRITE,
+   |                               ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:42:13
+   |
+42 |             libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:42:33
+   |
+42 |             libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+   |                                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:56:13
+   |
+56 |             libc::PROT_READ | libc::PROT_WRITE,
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:56:31
+   |
+56 |             libc::PROT_READ | libc::PROT_WRITE,
+   |                               ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:57:13
+   |
+57 |             libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:57:33
+   |
+57 |             libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+   |                                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: `Mapping` is not an iterator
+   --> src/ljmm.rs:73:47
+    |
+ 73 |         if let Some(mut buffer) = self.buffer.take() {
+    |                                               ^^^^ `Mapping` is not an iterator
+...
+176 | struct Mapping {
+    | -------------- method `take` not found for this struct because it doesn't satisfy `Mapping: Iterator`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Mapping: Iterator`
+            which is required by `&mut Mapping: Iterator`
+note: the trait `Iterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `take`, perhaps you need to implement one of them:
+            candidate #1: `Iterator`
+            candidate #2: `std::io::Read`
+
+error[E0599]: no method named `read_exact` found for struct `BufReader<R>` in the current scope
+   --> src/ljmm.rs:84:26
+    |
+ 84 |         let len = reader.read_exact(&mut buffer)?;
+    |                          ^^^^^^^^^^ method not found in `BufReader<File>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `BufReader<File>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:90:41
+    |
+ 90 |         self.buffer = Mapping::new(Some(buffer), 8192, libc::PROT_READ, libc::MAP_SHARED, -1, 0)?;
+    |                                    ---- ^^^^^^ expected `*mut u8`, found `Vec<u8>`
+    |                                    |
+    |                                    arguments to this enum variant are incorrect
+    |
+    = note: expected raw pointer `*mut u8`
+                    found struct `Vec<u8>`
+help: the type constructed contains `Vec<u8>` due to the type of the argument passed
+   --> src/ljmm.rs:90:36
+    |
+ 90 |         self.buffer = Mapping::new(Some(buffer), 8192, libc::PROT_READ, libc::MAP_SHARED, -1, 0)?;
+    |                                    ^^^^^------^
+    |                                         |
+    |                                         this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:90:56
+   |
+90 |         self.buffer = Mapping::new(Some(buffer), 8192, libc::PROT_READ, libc::MAP_SHARED, -1, 0)?;
+   |                                                        ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:90:73
+   |
+90 |         self.buffer = Mapping::new(Some(buffer), 8192, libc::PROT_READ, libc::MAP_SHARED, -1, 0)?;
+   |                                                                         ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0609]: no field `page_size` on type `&LjmState`
+  --> src/ljmm.rs:96:22
+   |
+96 |         (addr + self.page_size - 1) & !(self.page_size - 1)
+   |                      ^^^^^^^^^ unknown field
+   |
+   = note: available fields are: `os_take_care_1g_2g`, `addr_lowbound`, `addr_upbound`, `dummy_blk`, `map_file` ... and 3 others
+
+error[E0609]: no field `page_size` on type `&LjmState`
+  --> src/ljmm.rs:96:46
+   |
+96 |         (addr + self.page_size - 1) & !(self.page_size - 1)
+   |                                              ^^^^^^^^^ unknown field
+   |
+   = note: available fields are: `os_take_care_1g_2g`, `addr_lowbound`, `addr_upbound`, `dummy_blk`, `map_file` ... and 3 others
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:112:12
+    |
+112 |         Ok(addr)
+    |         -- ^^^^ expected `usize`, found `u32`
+    |         |
+    |         arguments to this enum variant are incorrect
+    |
+help: the type constructed contains `u32` due to the type of the argument passed
+   --> src/ljmm.rs:112:9
+    |
+112 |         Ok(addr)
+    |         ^^^----^
+    |            |
+    |            this argument influences the type of `Ok`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:562:5
+    |
+562 |     Ok(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+    |
+112 |         Ok(addr.try_into().unwrap())
+    |                ++++++++++++++++++++
+
+error[E0599]: no method named `as_slice` found for struct `Mapping` in the current scope
+   --> src/ljmm.rs:132:38
+    |
+132 |         let mut buffer = self.buffer.as_slice();
+    |                                      ^^^^^^^^ method not found in `Mapping`
+...
+176 | struct Mapping {
+    | -------------- method `as_slice` not found for this struct
+
+error[E0599]: no method named `parse_addr` found for reference `&LjmState` in the current scope
+   --> src/ljmm.rs:136:35
+    |
+136 |             let start_addr = self.parse_addr(&buffer[..buffer.iter().position(|&c| c == b'-').unwrap_or(buf_len)]).ok()?;
+    |                                   ^^^^^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `LjmState`
+   --> src/ljmm.rs:99:5
+    |
+ 99 |     fn parse_addr(addr_str: &str) -> Result<usize, &'static str> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+136 -             let start_addr = self.parse_addr(&buffer[..buffer.iter().position(|&c| c == b'-').unwrap_or(buf_len)]).ok()?;
+136 +             let start_addr = LjmState::parse_addr(&buffer[..buffer.iter().position(|&c| c == b'-').unwrap_or(buf_len)]).ok()?;
+    |
+
+error[E0599]: no method named `parse_addr` found for reference `&LjmState` in the current scope
+   --> src/ljmm.rs:137:33
+    |
+137 |             let end_addr = self.parse_addr(&buffer[buffer.iter().position(|&c| c == b' ').unwrap_or(buf_len)..]).ok()?;
+    |                                 ^^^^^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `LjmState`
+   --> src/ljmm.rs:99:5
+    |
+ 99 |     fn parse_addr(addr_str: &str) -> Result<usize, &'static str> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+137 -             let end_addr = self.parse_addr(&buffer[buffer.iter().position(|&c| c == b' ').unwrap_or(buf_len)..]).ok()?;
+137 +             let end_addr = LjmState::parse_addr(&buffer[buffer.iter().position(|&c| c == b' ').unwrap_or(buf_len)..]).ok()?;
+    |
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:196:30
+    |
+196 |             None => unsafe { libc::mmap(addr, len, prot, flags, fd, offset)? },
+    |                              ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:210:18
+    |
+210 |         unsafe { libc::munmap(self.ptr as *mut libc::c_void, self.len) };
+    |                  ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `is_power_of_two` found for type `i32` in the current scope
+   --> src/ljmm.rs:252:23
+    |
+252 |     assert!(page_size.is_power_of_two(), "Page size must be a power of two");
+    |                       ^^^^^^^^^^^^^^^ method not found in `i32`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:210:48
+    |
+210 |         unsafe { libc::munmap(self.ptr as *mut libc::c_void, self.len) };
+    |                                                ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:180:12
+    |
+180 |     flags: libc::c_int,
+    |            ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:179:11
+    |
+179 |     prot: libc::c_int,
+    |           ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:192:17
+    |
+192 |         offset: libc::off_t,
+    |                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:191:13
+    |
+191 |         fd: libc::c_int,
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:190:16
+    |
+190 |         flags: libc::c_int,
+    |                ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:189:15
+    |
+189 |         prot: libc::c_int,
+    |               ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:182:13
+    |
+182 |     offset: libc::off_t,
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:181:9
+    |
+181 |     fd: libc::c_int,
+    |         ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0433, E0599, E0609, E0658.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `ljmm` (lib) due to 47 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ljmm` (lib test) due to 47 previous errors

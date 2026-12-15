@@ -1,0 +1,183 @@
+   Compiling libvcd v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libvcd_s0_c0)
+error[E0308]: mismatched types
+    --> src/vcd.rs:54:34
+     |
+  54 |             if chars.starts_with('$') {
+     |                      ----------- ^^^ expected `&[char]`, found `char`
+     |                      |
+     |                      arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:2632:12
+     |
+2632 |     pub fn starts_with(&self, needle: &[T]) -> bool
+     |            ^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/vcd.rs:56:41
+     |
+  56 |             } else if chars.starts_with('#') {
+     |                             ----------- ^^^ expected `&[char]`, found `char`
+     |                             |
+     |                             arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:2632:12
+     |
+2632 |     pub fn starts_with(&self, needle: &[T]) -> bool
+     |            ^^^^^^^^^^^
+
+error[E0277]: can't compare `[u8; 32]` with `&str`
+  --> src/vcd.rs:66:51
+   |
+66 |         self.signals.iter().find(|&&ref s| s.name == signal_name)
+   |                                                   ^^ no implementation for `[u8; 32] == &str`
+   |
+   = help: the trait `PartialEq<&str>` is not implemented for `[u8; 32]`
+   = help: the following other types implement trait `PartialEq<Rhs>`:
+             `&[T]` implements `PartialEq<Cow<'_, [U]>>`
+             `&[T]` implements `PartialEq<Vec<U, A>>`
+             `&[T]` implements `PartialEq<[U; N]>`
+             `&[u8; N]` implements `PartialEq<ByteStr>`
+             `&[u8; N]` implements `PartialEq<ByteString>`
+             `&[u8]` implements `PartialEq<ByteStr>`
+             `&[u8]` implements `PartialEq<ByteString>`
+             `&mut [T]` implements `PartialEq<Cow<'_, [U]>>`
+           and 13 others
+help: convert the array to a `&[u8]` slice instead
+   |
+66 |         self.signals.iter().find(|&&ref s| s.name == &signal_name[..])
+   |                                                      +           ++++
+
+error[E0277]: the trait bound `Signal: Clone` is not satisfied
+    --> src/vcd.rs:72:27
+     |
+  72 |             signals: vec![Signal::default(); VCD_SIGNAL_COUNT],
+     |                      -----^^^^^^^^^^^^^^^^^-------------------
+     |                      |    |
+     |                      |    the trait `Clone` is not implemented for `Signal`
+     |                      required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `Signal` with `#[derive(Clone)]`
+     |
+  25 + #[derive(Clone)]
+  26 | pub struct Signal {
+     |
+
+error[E0599]: no method named `trim_start_matches` found for reference `&[char]` in the current scope
+   --> src/vcd.rs:126:41
+    |
+126 |         let _rest = chars.split_at(7).1.trim_start_matches(' ');
+    |                                         ^^^^^^^^^^^^^^^^^^ method not found in `&[char]`
+
+error[E0599]: no method named `trim_start_matches` found for reference `&[char]` in the current scope
+   --> src/vcd.rs:134:41
+    |
+134 |         let _rest = chars.split_at(7).1.trim_start_matches(' ');
+    |                                         ^^^^^^^^^^^^^^^^^^ method not found in `&[char]`
+
+error[E0599]: no method named `trim_start_matches` found for reference `&[char]` in the current scope
+   --> src/vcd.rs:140:45
+    |
+140 |             let _rest = chars.split_at(4).1.trim_start_matches(' ');
+    |                                             ^^^^^^^^^^^^^^^^^^ method not found in `&[char]`
+
+error[E0599]: no method named `split_whitespace` found for reference `&[char]` in the current scope
+    --> src/vcd.rs:144:44
+     |
+ 144 |         let mut iter = chars.split_at(4).1.split_whitespace();
+     |                                            ^^^^^^^^^^^^^^^^
+     |
+help: there is a method `split_at` with a similar name, but with different arguments
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:1963:5
+     |
+1963 |     pub const fn split_at(&self, mid: usize) -> (&[T], &[T]) {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`
+   --> src/vcd.rs:149:48
+    |
+109 | / fn parse_instruction(
+110 | |     chars: &[char],
+111 | |     vcd: &mut VCD,
+112 | |     state: &mut State,
+113 | | ) -> Result<(), std::io::Error> {
+    | |_______________________________- this function returns a `Result`
+...
+149 |           let index = get_signal_index(signal_id)?;
+    |                                                  ^ use `.ok_or(...)?` to provide an error compatible with `Result<(), std::io::Error>`
+
+error[E0599]: no method named `trim_start_matches` found for reference `&[char]` in the current scope
+   --> src/vcd.rs:165:40
+    |
+165 |         let rest = chars.split_at(5).1.trim_start_matches(' ');
+    |                                        ^^^^^^^^^^^^^^^^^^ method not found in `&[char]`
+
+error[E0599]: no method named `trim_start_matches` found for reference `&[char]` in the current scope
+   --> src/vcd.rs:171:40
+    |
+171 |         let rest = chars.split_at(8).1.trim_start_matches(' ');
+    |                                        ^^^^^^^^^^^^^^^^^^ method not found in `&[char]`
+
+error[E0599]: no method named `trim_start_matches` found for reference `&[char]` in the current scope
+   --> src/vcd.rs:177:40
+    |
+177 |         let rest = chars.split_at(9).1.trim_start_matches('\t').trim_start_matches(' ');
+    |                                        ^^^^^^^^^^^^^^^^^^ method not found in `&[char]`
+
+error[E0599]: no method named `trim_start_matches` found for reference `&[char]` in the current scope
+   --> src/vcd.rs:188:36
+    |
+188 |     let rest = chars.split_at(1).1.trim_start_matches(' ');
+    |                                    ^^^^^^^^^^^^^^^^^^ method not found in `&[char]`
+
+error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`
+   --> src/vcd.rs:208:44
+    |
+192 | / fn parse_assignment(
+193 | |     chars: &[char],
+194 | |     vcd: &mut VCD,
+195 | |     timestamp: &Timestamp,
+196 | | ) -> Result<(), std::io::Error> {
+    | |_______________________________- this function returns a `Result`
+...
+208 |       let index = get_signal_index(signal_id)?;
+    |                                              ^ use `.ok_or(...)?` to provide an error compatible with `Result<(), std::io::Error>`
+
+error[E0599]: no method named `is_none` found for type `usize` in the current scope
+   --> src/vcd.rs:210:14
+    |
+210 |     if index.is_none() || index.unwrap() >= vcd.signals.len() {
+    |              ^^^^^^^ method not found in `usize`
+
+error[E0599]: no method named `unwrap` found for type `usize` in the current scope
+   --> src/vcd.rs:210:33
+    |
+210 |     if index.is_none() || index.unwrap() >= vcd.signals.len() {
+    |                                 ^^^^^^ method not found in `usize`
+
+error[E0599]: no method named `unwrap` found for type `usize` in the current scope
+   --> src/vcd.rs:214:23
+    |
+214 |     let index = index.unwrap();
+    |                       ^^^^^^ method not found in `usize`
+
+error[E0515]: cannot return value referencing local data `change.value`
+  --> src/vcd.rs:86:17
+   |
+86 |                 Some(&change.value)
+   |                 ^^^^^-------------^
+   |                 |    |
+   |                 |    `change.value` is borrowed here
+   |                 returns a value referencing data owned by the current function
+
+Some errors have detailed explanations: E0277, E0308, E0515, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libvcd` (lib) due to 18 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libvcd` (lib test) due to 18 previous errors

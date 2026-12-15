@@ -1,0 +1,113 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s0_c2)
+error[E0599]: no method named `as_ptr` found for raw pointer `*mut c_void` in the current scope
+  --> src/coroutine.rs:37:80
+   |
+37 |         let stack = unsafe { Box::from_raw(ptr::slice_from_raw_parts_mut(stack.as_ptr(), stack_size)) };
+   |                                                                                ^^^^^^ method not found in `*mut c_void`
+
+error[E0599]: no method named `as_ptr` found for raw pointer `*mut c_void` in the current scope
+   --> src/coroutine.rs:102:80
+    |
+102 |         let stack = unsafe { Box::from_raw(ptr::slice_from_raw_parts_mut(stack.as_ptr(), STACK_SIZE)) };
+    |                                                                                ^^^^^^ method not found in `*mut c_void`
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:108:22
+     |
+ 108 |             co: vec![None; DEFAULT_COROUTINE],
+     |                 -----^^^^--------------------
+     |                 |    |
+     |                 |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |                 required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+ 108 |             co: vec![&None; DEFAULT_COROUTINE],
+     |                      +
+
+error[E0599]: no method named `is_none` found for mutable reference `&mut Box<coroutine::Coroutine>` in the current scope
+   --> src/coroutine.rs:127:26
+    |
+127 |             if coroutine.is_none() {
+    |                          ^^^^^^^ method not found in `&mut Box<coroutine::Coroutine>`
+    |
+help: some of the expressions' fields have a method of the same name
+    |
+127 |             if coroutine.context.func.is_none() {
+    |                          +++++++++++++
+127 |             if coroutine.stack.is_none() {
+    |                          ++++++
+
+error[E0599]: no method named `unwrap` found for mutable reference `&mut coroutine::Coroutine` in the current scope
+   --> src/coroutine.rs:130:48
+    |
+130 |             let coroutine = coroutine.as_mut().unwrap();
+    |                                                ^^^^^^ method not found in `&mut coroutine::Coroutine`
+    |
+help: some of the expressions' fields have a method of the same name
+    |
+130 |             let coroutine = coroutine.as_mut().context.func.unwrap();
+    |                                                +++++++++++++
+130 |             let coroutine = coroutine.as_mut().stack.unwrap();
+    |                                                ++++++
+
+error[E0596]: cannot borrow `self.context` as mutable, as `self` is not declared as mutable
+  --> src/coroutine.rs:77:9
+   |
+77 |         self.context.destroy();
+   |         ^^^^^^^^^^^^ cannot borrow as mutable
+   |
+help: consider changing this to be mutable
+   |
+76 |     fn delete(mut self) {
+   |               +++
+
+error[E0596]: cannot borrow `data` as mutable, as it is not declared as mutable
+   --> src/coroutine.rs:158:40
+    |
+158 |         let data: &mut dyn Any = &mut *data;
+    |                                        ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+157 |         let mut data = context.data.as_ref().unwrap().borrow_mut();
+    |             +++
+
+error[E0594]: cannot assign to `context.func`, which is behind a `&` reference
+   --> src/coroutine.rs:162:9
+    |
+162 |         context.func = None;
+    |         ^^^^^^^^^^^^^^^^^^^ `context` is a `&` reference, so it cannot be written to
+    |
+help: consider changing this to be a mutable reference
+    |
+155 |     fn run_coroutine(&mut self, context: &mut CoroutineContext) {
+    |                                           +++
+
+error[E0594]: cannot assign to `context.data`, which is behind a `&` reference
+   --> src/coroutine.rs:163:9
+    |
+163 |         context.data = None;
+    |         ^^^^^^^^^^^^ `context` is a `&` reference, so it cannot be written to
+    |
+help: consider changing this to be a mutable reference
+    |
+155 |     fn run_coroutine(&mut self, context: &mut CoroutineContext) {
+    |                                           +++
+
+Some errors have detailed explanations: E0277, E0594, E0596, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `coroutine` (lib) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...

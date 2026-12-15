@@ -1,0 +1,11 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s1_r3)
+error[E0308]: mismatched types
+   --> src/utf8.rs:362:19
+    |
+362 |         byte_len: char_validity.next_offset - pos as usize,
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `usize`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `utf8` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 1 previous error

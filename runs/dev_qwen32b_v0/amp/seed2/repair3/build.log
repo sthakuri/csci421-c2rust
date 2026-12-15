@@ -1,0 +1,55 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen32b_v0/proj/amp_s2_r3/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/amp_s2_r3)
+error: cannot construct `amp::amp::Amp` with struct literal syntax due to private fields
+  --> src/bin/test.rs:9:19
+   |
+ 9 |     let mut msg = Amp {
+   |                   ^^^
+   |
+   = note: ...and other private field `current_pos` that was not provided
+help: you might have meant to use the `new` associated function
+   |
+ 9 -     let mut msg = Amp {
+10 -         version: 0,
+11 -         argc: 0,
+12 -         buf: String::new(),
+13 -     };
+ 9 +     let mut msg = Amp::new();
+   |
+
+error[E0308]: mismatched types
+  --> src/bin/test.rs:15:16
+   |
+15 |     msg.decode(&buf);
+   |         ------ ^^^^ expected `&[u8]`, found `&String`
+   |         |
+   |         arguments to this method are incorrect
+   |
+   = note: expected reference `&[u8]`
+              found reference `&String`
+note: method defined here
+  --> src/amp.rs:33:12
+   |
+33 |     pub fn decode(&mut self, buf: &[u8]) {
+   |            ^^^^^^
+
+error[E0308]: mismatched types
+  --> src/bin/test.rs:12:14
+   |
+12 |         buf: String::new(),
+   |              ^^^^^^^^^^^^^ expected `Vec<u8>`, found `String`
+   |
+   = note: expected struct `Vec<u8>`
+              found struct `String`
+help: call `Into::into` on this expression to convert `String` into `Vec<u8>`
+   |
+12 |         buf: String::new().into(),
+   |                           +++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `amp` (test "test") due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (bin "test" test) due to 3 previous errors

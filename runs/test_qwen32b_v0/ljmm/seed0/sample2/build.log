@@ -1,0 +1,146 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s0_c2/src/bin/test_002.rs` found to be present in multiple build targets:
+  * `bin` target `test_002`
+  * `integration-test` target `test_002`
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s0_c2/src/bin/test_001.rs` found to be present in multiple build targets:
+  * `bin` target `test_001`
+  * `integration-test` target `test_001`
+warning: `ljmm` (manifest) generated 2 warnings
+   Compiling ljmm v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s0_c2)
+error: expected one of `.`, `;`, `?`, or `}`, found `write`
+  --> src/ljmm.rs:91:56
+   |
+91 |             LJMM.buffer.offset(len as isize) as *mut _ write(b"\n");
+   |                                                        ^^^^^ expected one of `.`, `;`, `?`, or `}`
+
+error[E0432]: unresolved import `libc`
+ --> src/ljmm.rs:5:5
+  |
+5 | use libc::{MAP_FAILED, MAP_PRIVATE, MAP_ANONYMOUS, PROT_READ, PROT_WRITE, off_t, c_int, c_void, open, read, close};
+  |     ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0015]: cannot call non-const associated function `<Ljmm as Default>::default` in statics
+  --> src/ljmm.rs:11:25
+   |
+11 | static mut LJMM: Ljmm = Ljmm::default();
+   |                         ^^^^^^^^^^^^^^^
+   |
+   = note: calls in statics are limited to constant functions, tuple structs and tuple variants
+   = note: consider wrapping this expression in `std::sync::LazyLock::new(|| ...)`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:51:9
+   |
+51 |         libc::mmap(addr, length, prot, flags, fd, offset)
+   |         ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:57:9
+   |
+57 |         libc::munmap(addr, length)
+   |         ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:80:52
+   |
+80 |     let fd = unsafe { open(LJMM.map_file.as_ptr(), libc::O_RDONLY) };
+   |                                                    ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0608]: cannot index into a value of type `u8`
+  --> src/ljmm.rs:90:84
+   |
+90 |         if len > 0 && LJMM.buffer.offset((len - 1) as isize) as *const u8 != &b'\n'[0] {
+   |                                                                                    ^^^
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:183:30
+    |
+183 |         LJMM.addr_lowbound = libc::_sbrk(0) as usize;
+    |                              ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:186:26
+    |
+186 |         LJMM.page_size = libc::sysconf(libc::_SC_PAGESIZE) as usize;
+    |                          ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:186:40
+    |
+186 |         LJMM.page_size = libc::sysconf(libc::_SC_PAGESIZE) as usize;
+    |                                        ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/ljmm.rs:107:42
+    |
+107 |     let length = page_align_addr(length, LJMM.page_mask);
+    |                                          ^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/ljmm.rs:109:40
+    |
+109 |     let mut best_fit = MemBlk { start: LJMM.addr_upbound, size: usize::MAX };
+    |                                        ^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/ljmm.rs:113:19
+    |
+113 |     let upbound = LJMM.addr_upbound;
+    |                   ^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/ljmm.rs:114:20
+    |
+114 |     let lowbound = LJMM.addr_lowbound;
+    |                    ^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/ljmm.rs:116:18
+    |
+116 |     while ofst < LJMM.buf_len as usize {
+    |                  ^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/ljmm.rs:138:50
+    |
+138 |         let end_addr = page_align_addr(end_addr, LJMM.page_mask);
+    |                                                  ^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/ljmm.rs:152:42
+    |
+152 |         if start_addr >= 0x40000000 && (!LJMM.OS_take_care_1G_2G || start_addr >= upbound) {
+    |                                          ^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+Some errors have detailed explanations: E0015, E0133, E0432, E0433, E0608.
+For more information about an error, try `rustc --explain E0015`.
+error: could not compile `ljmm` (lib) due to 17 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ljmm` (lib test) due to 17 previous errors

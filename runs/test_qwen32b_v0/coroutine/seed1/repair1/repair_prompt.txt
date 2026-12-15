@@ -1,0 +1,81 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `nix::sys::ucontext`
+ --> src/coroutine.rs:4:15
+  |
+4 | use nix::sys::ucontext::{getcontext, makecontext, swapcontext, UContext, Stack};
+  |               ^^^^^^^^ could not find `ucontext` in `sys`
+
+
+error[E0599]: the method `clone` exists for struct `Box<(dyn Any + 'static)>`, but its trait bounds were not satisfied
+   --> src/coroutine.rs:39:35
+    |
+ 39 |       let mut data = coroutine.data.clone();
+    |                                     ^^^^^ method cannot be called on `Box<(dyn Any + 'static)>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/any.rs:116:1
+    |
+116 |   pub trait Any: 'static {
+    |   ---------------------- doesn't satisfy `dyn Any: Clone` or `dyn Any: Sized`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<dyn Any>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `dyn Any: Sized`
+            which is required by `Box<dyn Any>: Clone`
+            `dyn Any: Clone`
+            which is required by `Box<dyn Any>: Clone`
+
+
+error[E0605]: non-primitive cast: `fn(*mut Schedule) {mainfunc}` as `extern "C" fn(*mut Schedule)`
+   --> src/coroutine.rs:119:21
+    |
+119 |                     mainfunc as extern "C" fn(*mut Schedule),
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:149:51
+    |
+149 |             std::ptr::copy_nonoverlapping(&dummy, stack.as_ptr(), size as usize);
+    |             -----------------------------         ^^^^^^^^^^^^^^ types differ in mutability
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut u8`
+               found raw pointer `*const u8`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:553:21
+    |
+553 | pub const unsafe fn copy_nonoverlapping<T>(src: *const T, dst: *mut T, count: usize) {
+    |                     ^^^^^^^^^^^^^^^^^^^
+
+
+error[E0594]: cannot assign to data in an `Rc`
+  --> src/coroutine.rs:65:13
+   |
+65 |             coroutine.status = COROUTINE_DEAD;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Rc<coroutine::Coroutine>`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:116:63
+    |
+116 |                 let schedule_ptr = schedule as *mut _ as *mut libc::c_void;
+    |                                                               ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0308, E0432, E0433, E0594, E0599, E0605.
+For more information about an error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

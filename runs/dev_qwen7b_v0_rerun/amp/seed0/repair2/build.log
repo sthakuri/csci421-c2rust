@@ -1,0 +1,15 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s0_r2/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s0_r2)
+error[E0515]: cannot return reference to local variable `arg`
+  --> src/amp.rs:34:9
+   |
+34 |         &arg
+   |         ^^^^ returns a reference to data owned by the current function
+
+For more information about this error, try `rustc --explain E0515`.
+error: could not compile `amp` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (lib test) due to 1 previous error

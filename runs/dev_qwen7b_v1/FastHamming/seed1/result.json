@@ -1,0 +1,52 @@
+{
+ "project": "FastHamming",
+ "seed": 1,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v1",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 2105,
+  "completion_tokens": 1378,
+  "llm_s": 22.6,
+  "build_s": 0.1
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 16251,
+  "completion_tokens": 5182,
+  "llm_s": 86.6,
+  "build_s": 0.4,
+  "rounds_used": 3,
+  "errors_per_round": [
+   20,
+   8,
+   4,
+   3
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 8420,
+  "completion_tokens": 4999,
+  "llm_s": 82.3,
+  "build_s": 0.4,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

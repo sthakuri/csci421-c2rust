@@ -1,0 +1,134 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+   --> src/btree.rs:62:30
+    |
+ 62 |             self.node = Some(Node::delete_node(self.node.as_mut().unwrap(), key_hash, key.clone(), key_len));
+    |                         ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arc<Node>`, found `Option<Arc<Node>>`
+    |                         |
+    |                         arguments to this enum variant are incorrect
+    |
+    = note: expected struct `Arc<_>`
+                 found enum `Option<Arc<_>>`
+help: the type constructed contains `Option<Arc<Node>>` due to the type of the argument passed
+   --> src/btree.rs:62:25
+    |
+ 62 |             self.node = Some(Node::delete_node(self.node.as_mut().unwrap(), key_hash, key.clone(), key_len));
+    |                         ^^^^^------------------------------------------------------------------------------^
+    |                              |
+    |                              this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider using `Option::expect` to unwrap the `Option<Arc<Node>>` value, panicking if the value is an `Option::None`
+    |
+ 62 |             self.node = Some(Node::delete_node(self.node.as_mut().unwrap(), key_hash, key.clone(), key_len).expect("REASON"));
+    |                                                                                                            +++++++++++++++++
+
+
+error[E0308]: mismatched types
+    --> src/btree.rs:128:30
+     |
+ 128 |         drop(Arc::try_unwrap(self).expect("Failed to unwrap Arc"));
+     |              --------------- ^^^^ expected `Arc<_, _>`, found `&mut Node`
+     |              |
+     |              arguments to this function are incorrect
+     |
+     = note:         expected struct `Arc<_, _>`
+             found mutable reference `&mut Node`
+note: associated function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:1058:12
+     |
+1058 |     pub fn try_unwrap(this: Self) -> Result<T, Self> {
+     |            ^^^^^^^^^^
+help: call `Into::into` on this expression to convert `&mut Node` into `Arc<_, _>`
+     |
+ 128 |         drop(Arc::try_unwrap(self.into()).expect("Failed to unwrap Arc"));
+     |                                  +++++++
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:215:35
+    |
+215 |         key_sum += (byte_key[i] * ((i + 1) as u32)) % u32::MAX;
+    |                                   ^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+
+
+error[E0277]: cannot multiply `u8` by `u32`
+   --> src/btree.rs:215:33
+    |
+215 |         key_sum += (byte_key[i] * ((i + 1) as u32)) % u32::MAX;
+    |                                 ^ no implementation for `u8 * u32`
+    |
+    = help: the trait `Mul<u32>` is not implemented for `u8`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Mul<u8>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Mul<&u8>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:215:55
+    |
+215 |         key_sum += (byte_key[i] * ((i + 1) as u32)) % u32::MAX;
+    |                                                       ^^^^^^^^ expected `u8`, found `u32`
+
+
+error[E0277]: cannot calculate the remainder of `u8` divided by `u32`
+   --> src/btree.rs:215:53
+    |
+215 |         key_sum += (byte_key[i] * ((i + 1) as u32)) % u32::MAX;
+    |                                                     ^ no implementation for `u8 % u32`
+    |
+    = help: the trait `Rem<u32>` is not implemented for `u8`
+    = help: the following other types implement trait `Rem<Rhs>`:
+              `&u8` implements `Rem<u8>`
+              `&u8` implements `Rem`
+              `u8` implements `Rem<&u8>`
+              `u8` implements `Rem<NonZero<u8>>`
+              `u8` implements `Rem`
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:215:20
+    |
+215 |         key_sum += (byte_key[i] * ((i + 1) as u32)) % u32::MAX;
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `u8`
+
+
+error[E0277]: cannot add-assign `u8` to `u32`
+   --> src/btree.rs:215:17
+    |
+215 |         key_sum += (byte_key[i] * ((i + 1) as u32)) % u32::MAX;
+    |                 ^^ no implementation for `u32 += u8`
+    |
+    = help: the trait `AddAssign<u8>` is not implemented for `u32`
+help: `u32` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&u32>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

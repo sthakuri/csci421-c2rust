@@ -1,0 +1,86 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/totp_s2_r1)
+error[E0432]: unresolved import `std::mem`
+ --> src/totp.rs:3:5
+  |
+3 | use std::mem; // Import mem for set_zeroes
+  |     ^^^^^---
+  |          |
+  |          no `mem` in `std`
+  |
+help: consider importing one of these modules instead
+  |
+3 - use std::mem; // Import mem for set_zeroes
+3 + use core::mem; // Import mem for set_zeroes
+  |
+3 | use ::std::mem; // Import mem for set_zeroes
+  |     ++
+
+error[E0432]: unresolved import `std::slice`
+ --> src/totp.rs:4:5
+  |
+4 | use std::slice; // Import slice for from_raw_parts_mut
+  |     ^^^^^-----
+  |          |
+  |          no `slice` in `std`
+  |
+help: consider importing one of these modules instead
+  |
+4 - use std::slice; // Import slice for from_raw_parts_mut
+4 + use core::slice; // Import slice for from_raw_parts_mut
+  |
+4 | use ::std::slice; // Import slice for from_raw_parts_mut
+  |     ++
+
+error[E0308]: mismatched types
+   --> src/totp.rs:37:32
+    |
+ 37 |     unpack64((len * 8) as u64, &mut buf[new_len - 8..new_len - 8 + 8]);
+    |     --------                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut [u8; 8]`, found `&mut [u8]`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 8]`
+               found mutable reference `&mut [u8]`
+note: function defined here
+   --> src/totp.rs:134:8
+    |
+134 | pub fn unpack64(x: u64, a: &mut [u8; 8]) {
+    |        ^^^^^^^^         ---------------
+
+error[E0308]: mismatched types
+   --> src/totp.rs:137:18
+    |
+137 |     unpack32(hi, &mut a[..4]);
+    |     --------     ^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 4]`
+               found mutable reference `&mut [u8]`
+note: function defined here
+   --> src/totp.rs:145:8
+    |
+145 | pub fn unpack32(x: u32, a: &mut [u8; 4]) {
+    |        ^^^^^^^^         ---------------
+
+error[E0308]: mismatched types
+   --> src/totp.rs:138:18
+    |
+138 |     unpack32(lo, &mut a[4..]);
+    |     --------     ^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 4]`
+               found mutable reference `&mut [u8]`
+note: function defined here
+   --> src/totp.rs:145:8
+    |
+145 | pub fn unpack32(x: u32, a: &mut [u8; 4]) {
+    |        ^^^^^^^^         ---------------
+
+Some errors have detailed explanations: E0308, E0432.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `totp` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 5 previous errors

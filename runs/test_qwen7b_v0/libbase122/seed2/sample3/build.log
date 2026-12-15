@@ -1,0 +1,115 @@
+   Compiling libbase122 v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libbase122_s2_c3)
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:208:18
+    |
+208 |     let mask = !(0xFFu << (7 - nbits));
+    |                  ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:261:41
+    |
+261 |             let illegal_index = (byte & 0x1Cu) >> 2;
+    |                                         ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error[E0308]: mismatched types
+   --> src/base122.rs:120:25
+    |
+120 |         self.cur_bit += nbits;
+    |                         ^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot add-assign `u8` to `usize`
+   --> src/base122.rs:120:22
+    |
+120 |         self.cur_bit += nbits;
+    |                      ^^ no implementation for `usize += u8`
+    |
+    = help: the trait `AddAssign<u8>` is not implemented for `usize`
+help: `usize` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&usize>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/base122.rs:168:44
+    |
+168 |         let (nbits, bits) = BitReader::new(byte).read(7);
+    |                             -------------- ^^^^ expected `&[u8]`, found `&u8`
+    |                             |
+    |                             arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&u8`
+note: associated function defined here
+   --> src/base122.rs:39:12
+    |
+ 39 |     pub fn new(input: &'a [u8]) -> Self {
+    |            ^^^ ---------------
+
+error[E0308]: mismatched types
+   --> src/base122.rs:173:57
+    |
+173 |                 let mut next_byte_bits = BitReader::new(byte).read(7).1;
+    |                                          -------------- ^^^^ expected `&[u8]`, found `&u8`
+    |                                          |
+    |                                          arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&u8`
+note: associated function defined here
+   --> src/base122.rs:39:12
+    |
+ 39 |     pub fn new(input: &'a [u8]) -> Self {
+    |            ^^^ ---------------
+
+error[E0614]: type `Option<&mut [u8]>` cannot be dereferenced
+   --> src/base122.rs:194:5
+    |
+194 |     *output = Some(writer.output.unwrap());
+    |     ^^^^^^^ can't be dereferenced
+    |
+help: parentheses are required to parse this as an expression
+    |
+167 ~     (for byte in input {
+168 |         let (nbits, bits) = BitReader::new(byte).read(7);
+...
+191 |         }
+192 ~     })
+    |
+
+error[E0308]: mismatched types
+   --> src/base122.rs:215:18
+    |
+215 |     writer.write(nbits, byte_val)?;
+    |            ----- ^^^^^ expected `u8`, found `usize`
+    |            |
+    |            arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/base122.rs:92:12
+    |
+ 92 |     pub fn write(&mut self, nbits: u8, value: u8) -> Result<usize, Base122Error> {
+    |            ^^^^^            ---------
+help: you can convert a `usize` to a `u8` and panic if the converted value doesn't fit
+    |
+215 |     writer.write(nbits.try_into().unwrap(), byte_val)?;
+    |                       ++++++++++++++++++++
+
+Some errors have detailed explanations: E0277, E0308, E0614.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libbase122` (lib test) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libbase122` (lib) due to 8 previous errors

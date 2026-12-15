@@ -1,0 +1,74 @@
+   Compiling NandC v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/NandC_s1_c2)
+error[E0425]: cannot find value `carry_result` in this scope
+  --> src/nand.rs:95:64
+   |
+95 |     let (result, mut carry_result) = add_bit(a, b, carry, &mut carry_result);
+   |                                                                ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find type `u4` in this scope
+   --> src/nand.rs:107:27
+    |
+107 |         result |= (bit as u4) << i;
+    |                           ^^ not found in this scope
+    |
+note: similarly named type alias `U4` defined here
+   --> src/nand.rs:4:1
+    |
+  4 | pub type U4 = u8;
+    | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+    |
+107 -         result |= (bit as u4) << i;
+107 +         result |= (bit as U4) << i;
+    |
+
+error[E0425]: cannot find type `u4` in this scope
+   --> src/nand.rs:111:24
+    |
+111 |     result | (carry as u4) << 4
+    |                        ^^ not found in this scope
+    |
+note: similarly named type alias `U4` defined here
+   --> src/nand.rs:4:1
+    |
+  4 | pub type U4 = u8;
+    | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+    |
+111 -     result | (carry as u4) << 4
+111 +     result | (carry as U4) << 4
+    |
+
+error[E0425]: cannot find type `u4` in this scope
+   --> src/nand.rs:120:27
+    |
+120 |         result |= (bit as u4) << i;
+    |                           ^^ not found in this scope
+    |
+note: similarly named type alias `U4` defined here
+   --> src/nand.rs:4:1
+    |
+  4 | pub type U4 = u8;
+    | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+    |
+120 -         result |= (bit as u4) << i;
+120 +         result |= (bit as U4) << i;
+    |
+
+error[E0308]: mismatched types
+  --> src/nand.rs:95:9
+   |
+95 |     let (result, mut carry_result) = add_bit(a, b, carry, &mut carry_result);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^   --------------------------------------- this expression has type `bool`
+   |         |
+   |         expected `bool`, found `(_, _)`
+   |
+   = note: expected type `bool`
+             found tuple `(_, _)`
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `NandC` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `NandC` (lib test) due to 5 previous errors

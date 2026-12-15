@@ -1,0 +1,173 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/rect_pack_h_s1_c1)
+error[E0308]: arguments to this function are incorrect
+   --> src/rect_pack.rs:166:30
+    |
+166 |         new_root.down = Some(std::mem::replace(&mut self.down, None));
+    |                              ^^^^^^^^^^^^^^^^^
+    |
+note: expected `&mut Box<BinNode>`, found `&mut Option<Box<BinNode>>`
+   --> src/rect_pack.rs:166:48
+    |
+166 |         new_root.down = Some(std::mem::replace(&mut self.down, None));
+    |                                                ^^^^^^^^^^^^^^
+    = note: expected mutable reference `&mut Box<_>`
+               found mutable reference `&mut Option<Box<_>>`
+note: expected `Box<BinNode>`, found `Option<_>`
+   --> src/rect_pack.rs:166:64
+    |
+166 |         new_root.down = Some(std::mem::replace(&mut self.down, None));
+    |                                                                ^^^^
+    = note: expected struct `Box<BinNode>`
+                 found enum `Option<_>`
+help: the return type of this call is `Option<_>` due to the type of the argument passed
+   --> src/rect_pack.rs:166:30
+    |
+166 |         new_root.down = Some(std::mem::replace(&mut self.down, None));
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^----^
+    |                                                                |
+    |                                                                this argument influences the return type of `replace`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:963:14
+    |
+963 | pub const fn replace<T>(dest: &mut T, src: T) -> T {
+    |              ^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:167:31
+    |
+167 |         new_root.right = Some(Some(std::mem::replace(self, BinNode::new(self.x, self.y, rect.w, self.h))));
+    |                          ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Box<BinNode>`, found `Option<BinNode>`
+    |                          |
+    |                          arguments to this enum variant are incorrect
+    |
+    = note: expected struct `Box<BinNode>`
+                 found enum `Option<BinNode>`
+help: the type constructed contains `Option<BinNode>` due to the type of the argument passed
+   --> src/rect_pack.rs:167:26
+    |
+167 |         new_root.right = Some(Some(std::mem::replace(self, BinNode::new(self.x, self.y, rect.w, self.h))));
+    |                          ^^^^^---------------------------------------------------------------------------^
+    |                               |
+    |                               this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0308]: arguments to this function are incorrect
+   --> src/rect_pack.rs:178:31
+    |
+178 |         new_root.right = Some(std::mem::replace(&mut self.right, None));
+    |                               ^^^^^^^^^^^^^^^^^
+    |
+note: expected `&mut Box<BinNode>`, found `&mut Option<Box<BinNode>>`
+   --> src/rect_pack.rs:178:49
+    |
+178 |         new_root.right = Some(std::mem::replace(&mut self.right, None));
+    |                                                 ^^^^^^^^^^^^^^^
+    = note: expected mutable reference `&mut Box<_>`
+               found mutable reference `&mut Option<Box<_>>`
+note: expected `Box<BinNode>`, found `Option<_>`
+   --> src/rect_pack.rs:178:66
+    |
+178 |         new_root.right = Some(std::mem::replace(&mut self.right, None));
+    |                                                                  ^^^^
+    = note: expected struct `Box<BinNode>`
+                 found enum `Option<_>`
+help: the return type of this call is `Option<_>` due to the type of the argument passed
+   --> src/rect_pack.rs:178:31
+    |
+178 |         new_root.right = Some(std::mem::replace(&mut self.right, None));
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^----^
+    |                                                                  |
+    |                                                                  this argument influences the return type of `replace`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:963:14
+    |
+963 | pub const fn replace<T>(dest: &mut T, src: T) -> T {
+    |              ^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:179:30
+    |
+179 |         new_root.down = Some(Some(std::mem::replace(self, BinNode::new(self.x, self.y, self.w, rect.h))));
+    |                         ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Box<BinNode>`, found `Option<BinNode>`
+    |                         |
+    |                         arguments to this enum variant are incorrect
+    |
+    = note: expected struct `Box<BinNode>`
+                 found enum `Option<BinNode>`
+help: the type constructed contains `Option<BinNode>` due to the type of the argument passed
+   --> src/rect_pack.rs:179:25
+    |
+179 |         new_root.down = Some(Some(std::mem::replace(self, BinNode::new(self.x, self.y, self.w, rect.h))));
+    |                         ^^^^^---------------------------------------------------------------------------^
+    |                              |
+    |                              this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0507]: cannot move out of a shared reference
+  --> src/rect_pack.rs:73:30
+   |
+73 |         for &(w, h, rect) in sorted_rects.iter() {
+   |                     ----     ^^^^^^^^^^^^^^^^^^^
+   |                     |
+   |                     data moved here because `rect` has type `&mut Rect`, which does not implement the `Copy` trait
+   |
+help: consider borrowing the pattern binding
+   |
+73 |         for &(w, h, ref rect) in sorted_rects.iter() {
+   |                     +++
+
+error[E0507]: cannot move out of `*new_node` which is behind a shared reference
+   --> src/rect_pack.rs:85:24
+    |
+ 85 |                 root = *new_node;
+    |                        ^^^^^^^^^ move occurs because `*new_node` has type `BinNode`, which does not implement the `Copy` trait
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:115:1
+    |
+ 85 |                 root = *new_node;
+    |                        --------- you could clone this value
+...
+115 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+
+error[E0507]: cannot move out of `*new_node` which is behind a shared reference
+   --> src/rect_pack.rs:103:28
+    |
+103 |                     root = *new_node;
+    |                            ^^^^^^^^^ move occurs because `*new_node` has type `BinNode`, which does not implement the `Copy` trait
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:115:1
+    |
+103 |                     root = *new_node;
+    |                            --------- you could clone this value
+...
+115 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+   --> src/rect_pack.rs:187:37
+    |
+184 |     fn grow(&mut self, rect: &Rect, max_w: i32, max_h: i32) -> Option<&BinNode> {
+    |             - let's call the lifetime of this reference `'1`
+185 |         if let Some(grown) = self.grow_right(rect, max_w, max_h) {
+    |                              ---- first mutable borrow occurs here
+186 |             Some(grown)
+    |             ----------- returning this value requires that `*self` is borrowed for `'1`
+187 |         } else if let Some(grown) = self.grow_down(rect, max_w, max_h) {
+    |                                     ^^^^ second mutable borrow occurs here
+
+Some errors have detailed explanations: E0308, E0499, E0507.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rect_pack_h` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib test) due to 8 previous errors

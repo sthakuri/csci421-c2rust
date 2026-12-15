@@ -1,0 +1,16 @@
+   Compiling gfc v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/gfc_s1_r1)
+error[E0499]: cannot borrow `ct[_]` as mutable more than once at a time
+   --> src/gfc.rs:145:27
+    |
+145 |         round(&mut ct[1], &mut ct[0], key[i]);
+    |         ----- ----------  ^^^^^^^^^^ second mutable borrow occurs here
+    |         |     |
+    |         |     first mutable borrow occurs here
+    |         first borrow later used by call
+    |
+    = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices
+
+For more information about this error, try `rustc --explain E0499`.
+error: could not compile `gfc` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `gfc` (lib test) due to 1 previous error

@@ -1,0 +1,35 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/bhshell_s2_c1)
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/input.rs:14:5
+   |
+14 |     io::stdin().read_line(&mut line).expect("Failed to read line");
+   |     ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+14 -     io::stdin().read_line(&mut line).expect("Failed to read line");
+14 +     i8::stdin().read_line(&mut line).expect("Failed to read line");
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0599]: no method named `lock` found for struct `ChildStdout` in the current scope
+  --> src/bhshell.rs:67:42
+   |
+67 |             let _ = io::copy(&mut stdout.lock(), &mut stdin.lock());
+   |                                          ^^^^ method not found in `ChildStdout`
+
+error[E0599]: no method named `lock` found for struct `ChildStdin` in the current scope
+  --> src/bhshell.rs:67:61
+   |
+67 |             let _ = io::copy(&mut stdout.lock(), &mut stdin.lock());
+   |                                                             ^^^^ method not found in `ChildStdin`
+
+Some errors have detailed explanations: E0433, E0599.
+For more information about an error, try `rustc --explain E0433`.
+error: could not compile `bhshell` (lib test) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib) due to 3 previous errors

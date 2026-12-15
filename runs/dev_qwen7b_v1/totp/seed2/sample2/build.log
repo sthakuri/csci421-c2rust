@@ -1,0 +1,124 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s2_c2)
+error[E0425]: cannot find value `TOTP_OK` in this scope
+  --> src/totp.rs:10:47
+   |
+10 |     if hmac_sha1(key, &data, 8, &mut hash) != TOTP_OK {
+   |                                               ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `TOTP_EBOUNDS` in this scope
+  --> src/totp.rs:20:16
+   |
+20 |         return TOTP_EBOUNDS;
+   |                ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `K` in this scope
+  --> src/totp.rs:54:46
+   |
+54 |             let t_val = rotl(a, 5) + f + e + K[t / 20] + w[t];
+   |                                              ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+54 -             let t_val = rotl(a, 5) + f + e + K[t / 20] + w[t];
+54 +             let t_val = rotl(a, 5) + f + e + a[t / 20] + w[t];
+   |
+help: you might be missing a const parameter
+   |
+16 | pub fn sha1<const K: /* Type */>(buf: &mut [u8], len: usize, cap: usize, hash: &mut [u8; 20]) -> i32 {
+   |            +++++++++++++++++++++
+
+error[E0425]: cannot find value `TOTP_OK` in this scope
+  --> src/totp.rs:70:5
+   |
+70 |     TOTP_OK
+   |     ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `TOTP_OK` in this scope
+   --> src/totp.rs:146:47
+    |
+146 |     if sha1(&mut buf, 64 + len, 196, hash) != TOTP_OK {
+    |                                               ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `TOTP_EBOUNDS` in this scope
+   --> src/totp.rs:147:16
+    |
+147 |         return TOTP_EBOUNDS;
+    |                ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `TOTP_OK` in this scope
+   --> src/totp.rs:157:5
+    |
+157 |     TOTP_OK
+    |     ^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+   --> src/totp.rs:13:24
+    |
+ 13 |     let trunc = pack32(&hash[hash[19] as usize & 0xf]) & 0x7fffffffu32;
+    |                 ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 4]`, found `&u8`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8; 4]`
+               found reference `&u8`
+note: function defined here
+   --> src/totp.rs:126:8
+    |
+126 | pub fn pack32(a: &[u8; 4]) -> u32 {
+    |        ^^^^^^ -----------
+
+error[E0308]: mismatched types
+  --> src/totp.rs:14:14
+   |
+14 |     (trunc % 1_000_000i32).into()
+   |              ^^^^^^^^^^^^ expected `u32`, found `i32`
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `i32`
+  --> src/totp.rs:14:12
+   |
+14 |     (trunc % 1_000_000i32).into()
+   |            ^ no implementation for `u32 % i32`
+   |
+   = help: the trait `Rem<i32>` is not implemented for `u32`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u32` implements `Rem<u32>`
+             `&u32` implements `Rem`
+             `u32` implements `Rem<&u32>`
+             `u32` implements `Rem<NonZero<u32>>`
+             `u32` implements `Rem`
+
+error[E0277]: the trait bound `i32: From<u32>` is not satisfied
+  --> src/totp.rs:14:28
+   |
+14 |     (trunc % 1_000_000i32).into()
+   |                            ^^^^ the trait `From<u32>` is not implemented for `i32`
+   |
+   = help: `i32` implements trait `From<T>`:
+             From<bool>
+             From<i16>
+             From<i8>
+             From<u16>
+             From<u8>
+   = note: required for `u32` to implement `Into<i32>`
+
+error[E0308]: mismatched types
+   --> src/totp.rs:23:30
+    |
+ 23 |     unpack64(len as u64 * 8, &mut buf[new_len - 8..new_len]);
+    |     --------                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut [u8; 8]`, found `&mut [u8]`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 8]`
+               found mutable reference `&mut [u8]`
+note: function defined here
+   --> src/totp.rs:116:8
+    |
+116 | pub fn unpack64(x: u64, a: &mut [u8; 8]) {
+    |        ^^^^^^^^         ---------------
+
+Some errors have detailed explanations: E0277, E0308, E0425.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `totp` (lib) due to 12 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 12 previous errors

@@ -1,0 +1,307 @@
+   Compiling btree_map v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/btree_map_s1_c1)
+error[E0308]: mismatched types
+   --> src/btree.rs:74:132
+    |
+ 74 | ...p_or_else(|| Arc::new(Node::new_node(vec![0; BTREE_KEY_SIZE], 0, vec![0; 0], 0))));
+    |                 -------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Node`, found `Arc<Node>`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected struct `Node`
+               found struct `Arc<Node>`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:444:12
+    |
+444 |     pub fn new(data: T) -> Arc<T> {
+    |            ^^^
+
+error[E0308]: mismatched types
+   --> src/btree.rs:242:30
+    |
+242 |         key_sum += (key[i] * (i as u32 + 1)) % u32::MAX;
+    |                              ^^^^^^^^^^^^^^ expected `u8`, found `u32`
+
+error[E0277]: cannot multiply `u8` by `u32`
+   --> src/btree.rs:242:28
+    |
+242 |         key_sum += (key[i] * (i as u32 + 1)) % u32::MAX;
+    |                            ^ no implementation for `u8 * u32`
+    |
+    = help: the trait `Mul<u32>` is not implemented for `u8`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Mul<u8>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Mul<&u8>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/btree.rs:242:48
+    |
+242 |         key_sum += (key[i] * (i as u32 + 1)) % u32::MAX;
+    |                                                ^^^^^^^^ expected `u8`, found `u32`
+
+error[E0277]: cannot calculate the remainder of `u8` divided by `u32`
+   --> src/btree.rs:242:46
+    |
+242 |         key_sum += (key[i] * (i as u32 + 1)) % u32::MAX;
+    |                                              ^ no implementation for `u8 % u32`
+    |
+    = help: the trait `Rem<u32>` is not implemented for `u8`
+    = help: the following other types implement trait `Rem<Rhs>`:
+              `&u8` implements `Rem<u8>`
+              `&u8` implements `Rem`
+              `u8` implements `Rem<&u8>`
+              `u8` implements `Rem<NonZero<u8>>`
+              `u8` implements `Rem`
+
+error[E0308]: mismatched types
+   --> src/btree.rs:242:20
+    |
+242 |         key_sum += (key[i] * (i as u32 + 1)) % u32::MAX;
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `u8`
+
+error[E0277]: cannot add-assign `u8` to `u32`
+   --> src/btree.rs:242:17
+    |
+242 |         key_sum += (key[i] * (i as u32 + 1)) % u32::MAX;
+    |                 ^^ no implementation for `u32 += u8`
+    |
+    = help: the trait `AddAssign<u8>` is not implemented for `u32`
+help: `u32` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&u32>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:52:13
+   |
+52 |             node.add_node(n_node);
+   |             ^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:96:13
+   |
+96 |             node.free_node();
+   |             ^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:128:17
+    |
+128 |                 self.child_right.as_mut().unwrap().add_node(n_node);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:139:17
+    |
+139 |                 self.child_left.as_mut().unwrap().add_node(n_node);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:146:13
+    |
+146 |             child_left.free_node();
+    |             ^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:149:13
+    |
+149 |             child_right.free_node();
+    |             ^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:157:24
+    |
+157 |                 return root.child_right.take();
+    |                        ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:159:24
+    |
+159 |                 return root.child_left.take();
+    |                        ^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:166:17
+    |
+166 |                 root.key_hash = successor.key_hash;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:168:21
+    |
+168 |                     root.p_key[i] = successor.p_key[i];
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:170:17
+    |
+170 |                 root.key_len = successor.key_len;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:171:17
+    |
+171 |                 root.value = successor.value.clone();
+    |                 ^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:173:17
+    |
+173 | ...   root.child_right = Node::delete_node(&mut root.child_right.unwrap(), successor.key_hash, successor.p_key.to_vec(), successor....
+    |       ^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0507]: cannot move out of an `Arc`
+   --> src/btree.rs:173:59
+    |
+173 | ...e(&mut root.child_right.unwrap(), successor.key_hash, successor.p_key.to_vec(), successor.key_len);
+    |           ^^^^^^^^^^^^^^^^ -------- value moved due to this method call
+    |           |
+    |           move occurs because value has type `Option<Arc<Node>>`, which does not implement the `Copy` trait
+    |
+help: consider calling `.as_ref()` to borrow the value's contents
+    |
+173 |                 root.child_right = Node::delete_node(&mut root.child_right.as_ref().unwrap(), successor.key_hash, successor.p_key.to_vec(), successor.key_len);
+    |                                                                           +++++++++
+help: consider calling `.as_mut()` to mutably borrow the value's contents
+    |
+173 |                 root.child_right = Node::delete_node(&mut root.child_right.as_mut().unwrap(), successor.key_hash, successor.p_key.to_vec(), successor.key_len);
+    |                                                                           +++++++++
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+173 |                 root.child_right = Node::delete_node(&mut <Option<Arc<Node>> as Clone>::clone(&root.child_right).unwrap(), successor.key_hash, successor.p_key.to_vec(), successor.key_len);
+    |                                                           +++++++++++++++++++++++++++++++++++++                +
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:176:13
+    |
+176 |             root.child_right = Node::delete_node(&mut root.child_right.unwrap(), key_hash, key.clone(), key_len);
+    |             ^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0507]: cannot move out of an `Arc`
+   --> src/btree.rs:176:55
+    |
+176 |             root.child_right = Node::delete_node(&mut root.child_right.unwrap(), key_hash, key.clone(), key_len);
+    |                                                       ^^^^^^^^^^^^^^^^ -------- value moved due to this method call
+    |                                                       |
+    |                                                       move occurs because value has type `Option<Arc<Node>>`, which does not implement the `Copy` trait
+    |
+help: consider calling `.as_ref()` to borrow the value's contents
+    |
+176 |             root.child_right = Node::delete_node(&mut root.child_right.as_ref().unwrap(), key_hash, key.clone(), key_len);
+    |                                                                       +++++++++
+help: consider calling `.as_mut()` to mutably borrow the value's contents
+    |
+176 |             root.child_right = Node::delete_node(&mut root.child_right.as_mut().unwrap(), key_hash, key.clone(), key_len);
+    |                                                                       +++++++++
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+176 |             root.child_right = Node::delete_node(&mut <Option<Arc<Node>> as Clone>::clone(&root.child_right).unwrap(), key_hash, key.clone(), key_len);
+    |                                                       +++++++++++++++++++++++++++++++++++++                +
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:178:13
+    |
+178 |             root.child_left = Node::delete_node(&mut root.child_left.unwrap(), key_hash, key.clone(), key_len);
+    |             ^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0507]: cannot move out of an `Arc`
+    --> src/btree.rs:178:54
+     |
+ 178 |             root.child_left = Node::delete_node(&mut root.child_left.unwrap(), key_hash, key.clone(), key_len);
+     |                                                      ^^^^^^^^^^^^^^^ -------- value moved due to this method call
+     |                                                      |
+     |                                                      move occurs because value has type `Option<Arc<Node>>`, which does not implement the `Copy` trait
+     |
+note: `std::option::Option::<T>::unwrap` takes ownership of the receiver `self`, which moves value
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1013:25
+     |
+1013 |     pub const fn unwrap(self) -> T {
+     |                         ^^^^
+help: consider calling `.as_ref()` to borrow the value's contents
+     |
+ 178 |             root.child_left = Node::delete_node(&mut root.child_left.as_ref().unwrap(), key_hash, key.clone(), key_len);
+     |                                                                     +++++++++
+help: consider calling `.as_mut()` to mutably borrow the value's contents
+     |
+ 178 |             root.child_left = Node::delete_node(&mut root.child_left.as_mut().unwrap(), key_hash, key.clone(), key_len);
+     |                                                                     +++++++++
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+     |
+ 178 |             root.child_left = Node::delete_node(&mut <Option<Arc<Node>> as Clone>::clone(&root.child_left).unwrap(), key_hash, key.clone(), key_len);
+     |                                                      +++++++++++++++++++++++++++++++++++++               +
+
+error[E0507]: cannot move out of a raw pointer
+   --> src/btree.rs:249:14
+    |
+249 |     unsafe { *(ptr as *mut T) }
+    |              ^^^^^^^^^^^^^^^^ move occurs because value has type `T`, which does not implement the `Copy` trait
+    |
+help: if `T` implemented `Clone`, you could clone the value
+   --> src/btree.rs:247:21
+    |
+247 | pub fn btree_malloc<T: Any>(size: usize) -> T {
+    |                     ^ consider constraining this type parameter with `Clone`
+248 |     let ptr = Box::into_raw(Box::new(0u8));
+249 |     unsafe { *(ptr as *mut T) }
+    |              ---------------- you could clone this value
+
+Some errors have detailed explanations: E0277, E0308, E0507, E0594, E0596.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `btree_map` (lib) due to 26 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `btree_map` (lib test) due to 26 previous errors

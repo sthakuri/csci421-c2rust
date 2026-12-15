@@ -1,0 +1,178 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hamta_s2_c0)
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+  --> src/hamta.rs:56:42
+   |
+56 |                     let conflict_kv = kv.clone();
+   |                                          ^^^^^ method not found in `&mut KeyValue<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+  --> src/hamta.rs:63:72
+   |
+63 |                     let mut new_children = vec![HamtNode::Leaf(Some(kv.clone()))];
+   |                                                                        ^^^^^ method not found in `&mut KeyValue<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+  --> src/hamta.rs:97:41
+   |
+97 |                     let removed_kv = kv.clone();
+   |                                         ^^^^^ method not found in `&mut KeyValue<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:194:22
+    |
+176 | impl<T, U> Hamt<T, U> {
+    |      - expected this type parameter
+...
+194 |                 key: key.clone(),
+    |                      ^^^^^^^^^^^ expected type parameter `T`, found `&T`
+    |
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `T` does not implement `Clone`, so `&T` was cloned instead
+   --> src/hamta.rs:194:22
+    |
+194 |                 key: key.clone(),
+    |                      ^^^
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:195:24
+    |
+176 | impl<T, U> Hamt<T, U> {
+    |         - expected this type parameter
+...
+195 |                 value: value.clone(),
+    |                        ^^^^^^^^^^^^^ expected type parameter `U`, found `&U`
+    |
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `U` does not implement `Clone`, so `&U` was cloned instead
+   --> src/hamta.rs:195:24
+    |
+195 |                 value: value.clone(),
+    |                        ^^^^^
+
+error[E0308]: arguments to this method are incorrect
+   --> src/hamta.rs:201:64
+    |
+176 | impl<T, U> Hamt<T, U> {
+    |      -  - expected this type parameter
+    |      |
+    |      expected this type parameter
+...
+201 |         let (inserted, conflict) = self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, ...
+    |                                                                ^^^^^^^^^^^^^^^^
+    |
+note: expected type parameter `T`, found `&T`
+   --> src/hamta.rs:201:90
+    |
+201 | ...   let (inserted, conflict) = self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, se...
+    |                                                                                        ^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `T` does not implement `Clone`, so `&T` was cloned instead
+   --> src/hamta.rs:201:90
+    |
+201 | ...   let (inserted, conflict) = self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, se...
+    |                                                                                        ^^^
+help: the return type of this call is `&T` due to the type of the argument passed
+   --> src/hamta.rs:201:36
+    |
+201 | ...ict) = self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn);
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-----------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                                                 |
+    |                                                                 this argument influences the return type of `hamt_node_insert`
+note: expected type parameter `U`, found `&U`
+   --> src/hamta.rs:201:103
+    |
+201 | ...   let (inserted, conflict) = self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, se...
+    |                                                                                                     ^^^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `U` does not implement `Clone`, so `&U` was cloned instead
+   --> src/hamta.rs:201:103
+    |
+201 | ...   let (inserted, conflict) = self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, se...
+    |                                                                                                     ^^^^^
+help: the return type of this call is `&U` due to the type of the argument passed
+   --> src/hamta.rs:201:36
+    |
+201 | ...ict) = self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn);
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-------------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                                                              |
+    |                                                                              this argument influences the return type of `hamt_node_insert`
+note: method defined here
+   --> src/hamta.rs:52:12
+    |
+ 52 |     pub fn hamt_node_insert(&mut self, hash: u32, lvl: i32, key: T, value: U, hash_fn: HashFn<T>, equals_fn: EqualsFn<T>) -> (bool,...
+    |            ^^^^^^^^^^^^^^^^                                 ------  --------
+
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+   --> src/hamta.rs:225:46
+    |
+176 | impl<T, U> Hamt<T, U> {
+    |      - method `clone` not found for this type parameter
+...
+225 |                 removed_kv.key = &mut kv.key.clone();
+    |                                              ^^^^^ method not found in `T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+176 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+   --> src/hamta.rs:226:50
+    |
+176 | impl<T, U> Hamt<T, U> {
+    |         - method `clone` not found for this type parameter
+...
+226 |                 removed_kv.value = &mut kv.value.clone();
+    |                                                  ^^^^^ method not found in `U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+176 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0282]: type annotations needed
+   --> src/hamta.rs:264:25
+    |
+264 |     hamt_fnv1_hash(&key.into().to_le_bytes())
+    |                         ^^^^
+    |
+help: try using a fully qualified path to specify the expected types
+    |
+264 -     hamt_fnv1_hash(&key.into().to_le_bytes())
+264 +     hamt_fnv1_hash(&<&T as Into<T>>::into(key).to_le_bytes())
+    |
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:300:5
+    |
+289 | pub fn hamt_get_symbol(hash: u32, lvl: i32) -> i32 {
+    |                                                --- expected `i32` because of return type
+...
+300 |     symbol
+    |     ^^^^^^ expected `i32`, found `u32`
+    |
+help: you can convert a `u32` to an `i32` and panic if the converted value doesn't fit
+    |
+300 |     symbol.try_into().unwrap()
+    |           ++++++++++++++++++++
+
+Some errors have detailed explanations: E0282, E0308, E0599.
+For more information about an error, try `rustc --explain E0282`.
+error: could not compile `hamta` (lib test) due to 10 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib) due to 10 previous errors

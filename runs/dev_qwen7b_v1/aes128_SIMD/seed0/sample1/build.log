@@ -1,0 +1,4 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/aes128_SIMD_s0_c1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/aes128_SIMD_s0_c1/debug/build/aes128_SIMD/503d870d8fb53aac/out/aes128_SIMD-503d870d8fb53aac)
+  Executable unittests src/bin/tests.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/aes128_SIMD_s0_c1/debug/build/aes128_SIMD/1c6b183188820ce9/out/tests-1c6b183188820ce9)

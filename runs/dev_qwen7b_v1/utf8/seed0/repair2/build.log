@@ -1,0 +1,287 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s0_r2)
+error[E0425]: cannot find type `CString` in this scope
+   --> src/utf8.rs:14:14
+    |
+ 14 |     pub str: CString,
+    |              ^^^^^^^ not found in this scope
+    |
+note: similarly named struct `String` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:353:1
+    |
+353 | pub struct String {
+    | ^^^^^^^^^^^^^^^^^
+help: a struct with a similar name exists
+    |
+ 14 -     pub str: CString,
+ 14 +     pub str: String,
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0425]: cannot find type `CString` in this scope
+   --> src/utf8.rs:20:14
+    |
+ 20 |     pub str: CString,
+    |              ^^^^^^^ not found in this scope
+    |
+note: similarly named struct `String` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:353:1
+    |
+353 | pub struct String {
+    | ^^^^^^^^^^^^^^^^^
+help: a struct with a similar name exists
+    |
+ 20 -     pub str: CString,
+ 20 +     pub str: String,
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0425]: cannot find type `CString` in this scope
+   --> src/utf8.rs:32:14
+    |
+ 32 |     pub str: CString,
+    |              ^^^^^^^ not found in this scope
+    |
+note: similarly named struct `String` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:353:1
+    |
+353 | pub struct String {
+    | ^^^^^^^^^^^^^^^^^
+help: a struct with a similar name exists
+    |
+ 32 -     pub str: CString,
+ 32 +     pub str: String,
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0433]: cannot find type `CString` in this scope
+  --> src/utf8.rs:96:18
+   |
+96 |             str: CString::new(bytes)?,
+   |                  ^^^^^^^ use of undeclared type `CString`
+   |
+help: a struct with a similar name exists
+   |
+96 -             str: CString::new(bytes)?,
+96 +             str: String::new(bytes)?,
+   |
+help: consider importing this struct
+   |
+ 1 + use std::ffi::CString;
+   |
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:118:18
+    |
+118 |             str: CString::new(s).expect("Failed to create CString"),
+    |                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+118 -             str: CString::new(s).expect("Failed to create CString"),
+118 +             str: String::new(s).expect("Failed to create CString"),
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0425]: cannot find type `CString` in this scope
+   --> src/utf8.rs:155:39
+    |
+155 |     pub fn get_mut(&mut self) -> &mut CString {
+    |                                       ^^^^^^^ not found in this scope
+    |
+note: similarly named struct `String` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:353:1
+    |
+353 | pub struct String {
+    | ^^^^^^^^^^^^^^^^^
+help: a struct with a similar name exists
+    |
+155 -     pub fn get_mut(&mut self) -> &mut CString {
+155 +     pub fn get_mut(&mut self) -> &mut String {
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:186:26
+    |
+186 |         Utf8String::from(CString::new(bytes).expect("Failed to create CString"))
+    |                          ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+186 -         Utf8String::from(CString::new(bytes).expect("Failed to create CString"))
+186 +         Utf8String::from(String::new(bytes).expect("Failed to create CString"))
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:189:18
+    |
+189 |             str: CString::default(),
+    |                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+189 -             str: CString::default(),
+189 +             str: String::default(),
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:198:18
+    |
+198 |             str: CString::default(),
+    |                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+198 -             str: CString::default(),
+198 +             str: String::default(),
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:282:18
+    |
+282 |             str: CString::from_raw(curr_boundary),
+    |                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+282 -             str: CString::from_raw(curr_boundary),
+282 +             str: String::from_raw(curr_boundary),
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:309:18
+    |
+309 |             str: CString::default(),
+    |                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+309 -             str: CString::default(),
+309 +             str: String::default(),
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:322:18
+    |
+322 |             str: CString::default(),
+    |                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+322 -             str: CString::default(),
+322 +             str: String::default(),
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:331:18
+    |
+331 |             str: CString::default(),
+    |                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+331 -             str: CString::default(),
+331 +             str: String::default(),
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:339:13
+    |
+339 |             CString::from_raw(ustr.str.as_ptr().add(start_byte_index))
+    |             ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+339 -             CString::from_raw(ustr.str.as_ptr().add(start_byte_index))
+339 +             String::from_raw(ustr.str.as_ptr().add(start_byte_index))
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:347:18
+    |
+347 |             str: CString::default(),
+    |                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+347 -             str: CString::default(),
+347 +             str: String::default(),
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0277]: the trait bound `Utf8Char: Default` is not satisfied
+    --> src/utf8.rs:316:31
+     |
+ 316 |     utf8_char_iter_next(iter).unwrap_or_default()
+     |                               ^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+     |
+help: the trait `Default` is not implemented for `Utf8Char`
+    --> src/utf8.rs:19:1
+     |
+  19 | pub struct Utf8Char {
+     | ^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `Option::<T>::unwrap_or_default`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1095:12
+     |
+ 613 | impl<T> Option<T> {
+...
+1093 |     pub const fn unwrap_or_default(self) -> T
+1094 |     where
+1095 |         T: [const] Default,
+     |            ^^^^^^^^^^^^^^^ required by this bound in `Option::<T>::unwrap_or_default`
+
+Some errors have detailed explanations: E0277, E0425, E0433.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `utf8` (lib test) due to 16 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib) due to 16 previous errors

@@ -1,0 +1,263 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/bhshell_s0_c2)
+error[E0435]: attempt to use a non-constant value in a constant
+  --> src/xalloc.rs:23:76
+   |
+21 | fn xmalloc(size: usize) -> Vec<u8> {
+   |            ---- this would need to be a `const`
+22 |     let layout = Layout::array::<u8>(size).unwrap();
+23 |     unsafe { Box::from_raw(GlobalAlloc::alloc(XAlloc, layout) as *mut [u8; size]).to_vec() }
+   |                                                                            ^^^^
+
+error[E0435]: attempt to use a non-constant value in a constant
+  --> src/xalloc.rs:34:45
+   |
+26 | fn xrealloc(data: Vec<u8>, new_size: usize) -> Vec<u8> {
+   |                            -------- this would need to be a `const`
+...
+34 |     unsafe { Box::from_raw(ptr as *mut [u8; new_size]).to_vec() }
+   |                                             ^^^^^^^^
+
+error[E0425]: cannot find value `BUF_SIZE` in this scope
+  --> src/input.rs:13:44
+   |
+13 |     let mut buffer = String::with_capacity(BUF_SIZE);
+   |                                            ^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `bhshell_read_line` in this scope
+  --> src/bhshell.rs:22:15
+   |
+22 |         match bhshell_read_line() {
+   |               ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_read_line;
+   |
+
+error[E0425]: cannot find function `bhshell_parse` in this scope
+  --> src/bhshell.rs:23:33
+   |
+23 |             Some(line) => match bhshell_parse(&line) {
+   |                                 ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_parse;
+   |
+
+error[E0433]: cannot find module or crate `os` in this scope
+  --> src/bhshell.rs:60:36
+   |
+60 |         let (mut reader, writer) = os::unix::net::UnixStream::pair().unwrap();
+   |                                    ^^ use of unresolved module or unlinked crate `os`
+   |
+   = help: if you wanted to use a crate named `os`, use `cargo add os` to add it to your `Cargo.toml`
+help: consider importing this struct
+   |
+ 1 + use std::os::unix::net::UnixStream;
+   |
+help: if you import `UnixStream`, refer to it directly
+   |
+60 -         let (mut reader, writer) = os::unix::net::UnixStream::pair().unwrap();
+60 +         let (mut reader, writer) = UnixStream::pair().unwrap();
+   |
+
+error[E0603]: function `xmalloc` is private
+  --> src/dynamicarr.rs:1:21
+   |
+ 1 | use crate::xalloc::{xmalloc, xrealloc};
+   |                     ^^^^^^^ private function
+   |
+note: the function `xmalloc` is defined here
+  --> src/xalloc.rs:21:1
+   |
+21 | fn xmalloc(size: usize) -> Vec<u8> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `xrealloc` is private
+  --> src/dynamicarr.rs:1:30
+   |
+ 1 | use crate::xalloc::{xmalloc, xrealloc};
+   |                              ^^^^^^^^ private function
+   |
+note: the function `xrealloc` is defined here
+  --> src/xalloc.rs:26:1
+   |
+26 | fn xrealloc(data: Vec<u8>, new_size: usize) -> Vec<u8> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0277]: the `?` operator can only be used on `Option`s, not `Result`s, in a function that returns `Option`
+  --> src/input.rs:14:39
+   |
+12 | pub fn bhshell_read_line() -> Option<String> {
+   | -------------------------------------------- this function returns an `Option`
+13 |     let mut buffer = String::with_capacity(BUF_SIZE);
+14 |     io::stdin().read_line(&mut buffer)?;
+   |                                       ^ use `.ok()?` if you want to discard the `Result<!, std::io::Error>` error information
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:59:12
+   |
+59 |     if let Some(pipe_args) = &cmd.pipe_args {
+   |            ^^^^^^^^^^^^^^^   -------------- this expression has type `&Vec<String>`
+   |            |
+   |            expected `Vec<String>`, found `Option<_>`
+   |
+   = note: expected struct `Vec<String>`
+                found enum `Option<_>`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:71:38
+   |
+71 |         let mut child_pid = unsafe { libc::fork() };
+   |                                      ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:74:35
+   |
+74 |             parent_pid = unsafe { libc::getppid() };
+   |                                   ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:75:34
+   |
+75 |             child_pid = unsafe { libc::fork() };
+   |                                  ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `wait` found for struct `std::process::Command` in the current scope
+   --> src/bhshell.rs:119:46
+    |
+119 |             if let Err(e) = pipe_cmd_process.wait().unwrap_err() {
+    |                                              ^^^^ method not found in `std::process::Command`
+
+error[E0599]: no method named `wait` found for struct `std::process::Command` in the current scope
+   --> src/bhshell.rs:124:41
+    |
+124 |             if let Err(e) = cmd_process.wait().unwrap_err() {
+    |                                         ^^^^ method not found in `std::process::Command`
+
+error[E0599]: no method named `wait` found for struct `std::process::Command` in the current scope
+   --> src/bhshell.rs:139:46
+    |
+139 |             if let Err(e) = pipe_cmd_process.wait().unwrap_err() {
+    |                                              ^^^^ method not found in `std::process::Command`
+
+error[E0599]: no method named `wait` found for struct `std::process::Command` in the current scope
+   --> src/bhshell.rs:144:41
+    |
+144 |             if let Err(e) = cmd_process.wait().unwrap_err() {
+    |                                         ^^^^ method not found in `std::process::Command`
+
+error[E0308]: mismatched types
+   --> src/xalloc.rs:23:47
+    |
+ 23 |     unsafe { Box::from_raw(GlobalAlloc::alloc(XAlloc, layout) as *mut [u8; size]).to_vec() }
+    |                            ------------------ ^^^^^^ expected `&_`, found `XAlloc`
+    |                            |
+    |                            arguments to this function are incorrect
+    |
+    = note: expected reference `&_`
+                  found struct `XAlloc`
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/global.rs:223:15
+    |
+223 |     unsafe fn alloc(&self, layout: Layout) -> *mut u8;
+    |               ^^^^^
+help: consider borrowing here
+    |
+ 23 |     unsafe { Box::from_raw(GlobalAlloc::alloc(&XAlloc, layout) as *mut [u8; size]).to_vec() }
+    |                                               +
+
+error[E0599]: no method named `into_raw` found for struct `Box<[u8]>` in the current scope
+  --> src/xalloc.rs:29:77
+   |
+29 |     let ptr = unsafe { GlobalAlloc::realloc(XAlloc, data.into_boxed_slice().into_raw(), new_layout) };
+   |                                                                             ^^^^^^^^ this is an associated function, not a method
+   |
+   = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+   = note: the candidate is defined in an impl for the type `Box<T>`
+help: use associated function syntax instead
+   |
+29 -     let ptr = unsafe { GlobalAlloc::realloc(XAlloc, data.into_boxed_slice().into_raw(), new_layout) };
+29 +     let ptr = unsafe { GlobalAlloc::realloc(XAlloc, Box::<[u8]>::into_raw(data.into_boxed_slice()), new_layout) };
+   |
+help: there is a method `into` with a similar name
+   |
+29 -     let ptr = unsafe { GlobalAlloc::realloc(XAlloc, data.into_boxed_slice().into_raw(), new_layout) };
+29 +     let ptr = unsafe { GlobalAlloc::realloc(XAlloc, data.into_boxed_slice().into(), new_layout) };
+   |
+
+error[E0061]: this function takes 4 arguments but 3 arguments were supplied
+   --> src/xalloc.rs:29:24
+    |
+ 29 |     let ptr = unsafe { GlobalAlloc::realloc(XAlloc, data.into_boxed_slice().into_raw(), new_layout) };
+    |                        ^^^^^^^^^^^^^^^^^^^^-------------------------------------------------------- argument #4 of type `usize` is missing
+    |
+note: expected `&_`, found `XAlloc`
+   --> src/xalloc.rs:29:45
+    |
+ 29 |     let ptr = unsafe { GlobalAlloc::realloc(XAlloc, data.into_boxed_slice().into_raw(), new_layout) };
+    |                                             ^^^^^^
+    = note: expected reference `&_`
+                  found struct `XAlloc`
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/alloc/global.rs:331:15
+    |
+331 |     unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, new_size: usize) -> *mut u8 {
+    |               ^^^^^^^
+help: consider borrowing here
+    |
+ 29 |     let ptr = unsafe { GlobalAlloc::realloc(&XAlloc, data.into_boxed_slice().into_raw(), new_layout) };
+    |                                             +
+help: provide the argument
+    |
+ 29 -     let ptr = unsafe { GlobalAlloc::realloc(XAlloc, data.into_boxed_slice().into_raw(), new_layout) };
+ 29 +     let ptr = unsafe { GlobalAlloc::realloc(/* value */, data.into_boxed_slice().into_raw(), new_layout, /* usize */) };
+    |
+
+error[E0507]: cannot move out of index of `Vec<String>`
+   --> src/bhshell.rs:193:45
+    |
+193 |     let output = std::process::Command::new(cmd.args[0])
+    |                                             ^^^^^^^^^^^ move occurs because value has type `String`, which does not implement the `Copy` trait
+    |
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+193 |     let output = std::process::Command::new(<String as Clone>::clone(&cmd.args[0]))
+    |                                             ++++++++++++++++++++++++++           +
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:70:52
+   |
+70 |         let mut parent_pid = std::process::id() as libc::pid_t;
+   |                                                    ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:138:48
+    |
+138 |         if parent_pid == std::process::id() as libc::pid_t {
+    |                                                ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:84:52
+   |
+84 |             if parent_pid == std::process::id() as libc::pid_t {
+   |                                                    ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0061, E0277, E0308, E0425, E0433, E0435, E0507, E0599, E0603.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `bhshell` (lib test) due to 24 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib) due to 24 previous errors

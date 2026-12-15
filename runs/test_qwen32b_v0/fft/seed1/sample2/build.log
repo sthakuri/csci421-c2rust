@@ -1,0 +1,18 @@
+   Compiling fft v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/fft_s1_c2)
+error[E0599]: no associated function or constant named `default` found for struct `FftComplex` in the current scope
+   --> src/fft.rs:105:40
+    |
+  6 | pub struct FftComplex {
+    | --------------------- associated function or constant `default` not found for this struct
+...
+105 |             let mut unit = FftComplex::default();
+    |                                        ^^^^^^^ associated function or constant not found in `FftComplex`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `default`, perhaps you need to implement it:
+            candidate #1: `Default`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `fft` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fft` (lib test) due to 1 previous error

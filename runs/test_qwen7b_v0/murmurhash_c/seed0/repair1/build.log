@@ -1,0 +1,16 @@
+   Compiling murmurhash-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/murmurhash_c_s0_r1)
+error[E0603]: function `murmurhash` is private
+  --> src/bin/test_murmurhash.rs:1:31
+   |
+ 1 | use murmurhash_c::murmurhash::murmurhash;
+   |                               ^^^^^^^^^^ private function
+   |
+note: the function `murmurhash` is defined here
+  --> src/murmurhash.rs:18:1
+   |
+18 | fn murmurhash(key: &[u8], seed: u32) -> u32 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0603`.
+error: could not compile `murmurhash-c` (bin "test_murmurhash" test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

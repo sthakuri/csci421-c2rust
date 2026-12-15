@@ -1,0 +1,151 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/utf8_s1_c2)
+error[E0308]: mismatched types
+   --> src/utf8.rs:44:81
+    |
+ 44 |     let remaining_bytes: String = utf8_chars.iter().flat_map(|&c| c.encode_utf8(Vec::new())).collect();
+    |                                                                     ----------- ^^^^^^^^^^ expected `&mut [u8]`, found `Vec<_>`
+    |                                                                     |
+    |                                                                     arguments to this method are incorrect
+    |
+    = note: expected mutable reference `&mut [u8]`
+                          found struct `Vec<_>`
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/char/methods.rs:734:18
+    |
+734 |     pub const fn encode_utf8(self, dst: &mut [u8]) -> &mut str {
+    |                  ^^^^^^^^^^^
+help: consider mutably borrowing here
+    |
+ 44 |     let remaining_bytes: String = utf8_chars.iter().flat_map(|&c| c.encode_utf8(&mut Vec::new())).collect();
+    |                                                                                 ++++
+
+error[E0277]: `&mut str` is not an iterator
+    --> src/utf8.rs:44:53
+     |
+  44 |     let remaining_bytes: String = utf8_chars.iter().flat_map(|&c| c.encode_utf8(Vec::new())).collect();
+     |                                                     ^^^^^^^^ `&mut str` is not an iterator
+     |
+     = help: the trait `Iterator` is not implemented for `str`
+     = note: required for `&mut str` to implement `Iterator`
+     = note: required for `&mut str` to implement `IntoIterator`
+note: required by a bound in `flat_map`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:1550:12
+     |
+  42 | pub const trait Iterator {
+...
+1547 |     fn flat_map<U, F>(self, f: F) -> FlatMap<Self, U, F>
+...
+1550 |         U: IntoIterator,
+     |            ^^^^^^^^^^^^ required by this bound in `Iterator::flat_map`
+
+error[E0599]: the method `collect` exists for struct `FlatMap<Iter<'_, char>, &mut str, {closure@utf8.rs:44:62}>`, but its trait bounds were not satisfied
+  --> src/utf8.rs:44:94
+   |
+44 |     let remaining_bytes: String = utf8_chars.iter().flat_map(|&c| c.encode_utf8(Vec::new())).collect();
+   |                                                                                              ^^^^^^^ method cannot be called due to unsatisfied trait bounds
+   |
+  ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/flatten.rs:17:1
+   |
+17 | pub struct FlatMap<I, U: IntoIterator, F> {
+   | ----------------------------------------- doesn't satisfy `_: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `&mut str: IntoIterator`
+           which is required by `FlatMap<std::collections::vec_deque::Iter<'_, char>, &mut str, {closure@src/utf8.rs:44:62: 44:66}>: Iterator`
+           `FlatMap<std::collections::vec_deque::Iter<'_, char>, &mut str, {closure@src/utf8.rs:44:62: 44:66}>: Iterator`
+           which is required by `&mut FlatMap<std::collections::vec_deque::Iter<'_, char>, &mut str, {closure@src/utf8.rs:44:62: 44:66}>: Iterator`
+   = note: the full name for the type has been written to '/tmp/suvash.shah/work/dev_qwen7b_v0/target/utf8_s1_c2/debug/build/utf8/80b799d1f15b9484/out/utf8-80b799d1f15b9484.long-type-9659330086372250977.txt'
+   = note: consider using `--verbose` to print the full type name to the console
+
+error[E0599]: the method `collect` exists for struct `FlatMap<Iter<'_, char>, &mut str, {closure@utf8.rs:44:62}>`, but its trait bounds were not satisfied
+  --> src/utf8.rs:44:94
+   |
+44 |     let remaining_bytes: String = utf8_chars.iter().flat_map(|&c| c.encode_utf8(Vec::new())).collect();
+   |                                                                                              ^^^^^^^ method cannot be called due to unsatisfied trait bounds
+   |
+  ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/flatten.rs:17:1
+   |
+17 | pub struct FlatMap<I, U: IntoIterator, F> {
+   | ----------------------------------------- doesn't satisfy `_: Iterator`
+   |
+   = note: the following trait bounds were not satisfied:
+           `&mut str: IntoIterator`
+           which is required by `FlatMap<std::collections::vec_deque::Iter<'_, char>, &mut str, {closure@src/utf8.rs:44:62: 44:66}>: Iterator`
+           `FlatMap<std::collections::vec_deque::Iter<'_, char>, &mut str, {closure@src/utf8.rs:44:62: 44:66}>: Iterator`
+           which is required by `&mut FlatMap<std::collections::vec_deque::Iter<'_, char>, &mut str, {closure@src/utf8.rs:44:62: 44:66}>: Iterator`
+   = note: the full name for the type has been written to '/tmp/suvash.shah/work/dev_qwen7b_v0/target/utf8_s1_c2/debug/build/utf8/f41ac8417ac2f80d/out/utf8-f41ac8417ac2f80d.long-type-15260107440470989128.txt'
+   = note: consider using `--verbose` to print the full type name to the console
+
+error[E0599]: no method named `encode_utf32` found for type `char` in the current scope
+   --> src/utf8.rs:53:46
+    |
+ 53 |     uchar.str.chars().next().unwrap_or('\0').encode_utf32().next().unwrap()
+    |                                              ^^^^^^^^^^^^
+    |
+help: there is a method `encode_utf16` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/char/methods.rs:770:5
+    |
+770 |     pub const fn encode_utf16(self, dst: &mut [u16]) -> &mut [u16] {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:148:35
+    |
+148 |     let byte_len = ch.encode_utf8(Vec::new()).len() as u8;
+    |                       ----------- ^^^^^^^^^^ expected `&mut [u8]`, found `Vec<_>`
+    |                       |
+    |                       arguments to this method are incorrect
+    |
+    = note: expected mutable reference `&mut [u8]`
+                          found struct `Vec<_>`
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/char/methods.rs:734:18
+    |
+734 |     pub const fn encode_utf8(self, dst: &mut [u8]) -> &mut str {
+    |                  ^^^^^^^^^^^
+help: consider mutably borrowing here
+    |
+148 |     let byte_len = ch.encode_utf8(&mut Vec::new()).len() as u8;
+    |                                   ++++
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:179:35
+    |
+179 |     let byte_len = ch.encode_utf8(Vec::new()).len() as u8;
+    |                       ----------- ^^^^^^^^^^ expected `&mut [u8]`, found `Vec<_>`
+    |                       |
+    |                       arguments to this method are incorrect
+    |
+    = note: expected mutable reference `&mut [u8]`
+                          found struct `Vec<_>`
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/char/methods.rs:734:18
+    |
+734 |     pub const fn encode_utf8(self, dst: &mut [u8]) -> &mut str {
+    |                  ^^^^^^^^^^^
+help: consider mutably borrowing here
+    |
+179 |     let byte_len = ch.encode_utf8(&mut Vec::new()).len() as u8;
+    |                                   ++++
+
+error[E0382]: borrow of moved value: `str`
+   --> src/utf8.rs:169:19
+    |
+153 |     let mut str = String::new();
+    |         ------- move occurs because `str` has type `String`, which does not implement the `Copy` trait
+...
+168 |         str,
+    |         --- value moved here
+169 |         byte_len: str.len(),
+    |                   ^^^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+168 |         str: str.clone(),
+    |            +++++++++++++
+
+Some errors have detailed explanations: E0277, E0308, E0382, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `utf8` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 7 previous errors

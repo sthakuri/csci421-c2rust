@@ -1,0 +1,630 @@
+rix.rs:16:27
+   |
+16 |                           g_mult(0x02, state[2][c]) ^
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:17:27
+   |
+17 |                           g_mult(0x03, state[3][c]);
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:18:28
+   |
+18 |         temp_state[3][c] = g_mult(0x03, state[0][c]) ^
+   |                            ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:21:27
+   |
+21 |                           g_mult(0x02, state[3][c]);
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:29:28
+   |
+29 |         temp_state[0][c] = g_mult(0x0e, state[0][c]) ^
+   |                            ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:30:27
+   |
+30 |                           g_mult(0x0b, state[1][c]) ^
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:31:27
+   |
+31 |                           g_mult(0x0d, state[2][c]) ^
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:32:27
+   |
+32 |                           g_mult(0x09, state[3][c]);
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:33:28
+   |
+33 |         temp_state[1][c] = g_mult(0x09, state[0][c]) ^
+   |                            ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:34:27
+   |
+34 |                           g_mult(0x0e, state[1][c]) ^
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:35:27
+   |
+35 |                           g_mult(0x0b, state[2][c]) ^
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:36:27
+   |
+36 |                           g_mult(0x0d, state[3][c]);
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:37:28
+   |
+37 |         temp_state[2][c] = g_mult(0x0d, state[0][c]) ^
+   |                            ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:38:27
+   |
+38 |                           g_mult(0x09, state[1][c]) ^
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:39:27
+   |
+39 |                           g_mult(0x0e, state[2][c]) ^
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:40:27
+   |
+40 |                           g_mult(0x0b, state[3][c]);
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:41:28
+   |
+41 |         temp_state[3][c] = g_mult(0x0b, state[0][c]) ^
+   |                            ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:42:27
+   |
+42 |                           g_mult(0x0d, state[1][c]) ^
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:43:27
+   |
+43 |                           g_mult(0x09, state[2][c]) ^
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:44:27
+   |
+44 |                           g_mult(0x0e, state[3][c]);
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+ --> src/cipher.rs:8:5
+  |
+8 |     add(&mut state, &w[0..4 * NB]);
+  |     ^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::keys::add;
+  |
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:10:9
+   |
+10 |         sub(&mut state);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:11:9
+   |
+11 |         shift(&mut state);
+   |         ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `columns` in this scope
+  --> src/cipher.rs:12:9
+   |
+12 |         columns(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::matrix::columns;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:13:9
+   |
+13 |         add(&mut state, &w[round * 4 * NB..(round + 1) * 4 * NB]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:15:5
+   |
+15 |     sub(&mut state);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:16:5
+   |
+16 |     shift(&mut state);
+   |     ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:17:5
+   |
+17 |     add(&mut state, &w[NR * 4 * NB..(NR + 1) * 4 * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:28:5
+   |
+28 |     add(&mut state, &w[NR * 4 * NB..(NR + 1) * 4 * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:30:9
+   |
+30 |         inv_shift(&mut state);
+   |         ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:31:9
+   |
+31 |         inv_sub(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:32:9
+   |
+32 |         add(&mut state, &w[(round - 1) * 4 * NB..round * 4 * NB]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_columns` in this scope
+  --> src/cipher.rs:33:9
+   |
+33 |         inv_columns(&mut state);
+   |         ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::matrix::inv_columns;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:35:5
+   |
+35 |     inv_shift(&mut state);
+   |     ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:36:5
+   |
+36 |     inv_sub(&mut state);
+   |     ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:37:5
+   |
+37 |     add(&mut state, &w[0..4 * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error: in expressions, `_` can only be used on the left-hand side of an assignment
+  --> src/keys.rs:42:73
+   |
+42 |         result |= (SUB_BOX[(bits & 0xFF) as usize] as u32) << (24 - 8 * _);
+   |                                                                         ^ `_` not allowed here
+
+error[E0308]: mismatched types
+  --> src/keys.rs:21:39
+   |
+21 |             let t = sub_word(rot_word(temp));
+   |                              -------- ^^^^ expected `u32`, found `u8`
+   |                              |
+   |                              arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/keys.rs:34:4
+   |
+34 | fn rot_word(word: u32) -> u32 {
+   |    ^^^^^^^^ ---------
+help: you can convert a `u8` to a `u32`
+   |
+21 |             let t = sub_word(rot_word(temp.into()));
+   |                                           +++++++
+
+error[E0308]: mismatched types
+  --> src/keys.rs:22:32
+   |
+22 |             w[i] = w[i - NK] ^ t;
+   |                                ^ expected `u8`, found `u32`
+
+error[E0277]: no implementation for `u8 ^ u32`
+   --> src/keys.rs:22:30
+    |
+ 22 |             w[i] = w[i - NK] ^ t;
+    |                              ^ no implementation for `u8 ^ u32`
+    |
+    = help: the trait `BitXor<u32>` is not implemented for `u8`
+help: the following other types implement trait `BitXor<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `BitXor<u8>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `BitXor<&u8>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `BitXor`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:382:9
+    |
+382 |         const impl BitXor for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `BitXor`
+...
+395 | bitxor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitxor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/keys.rs:23:21
+   |
+23 |             w[i] ^= RCON[i / NK];
+   |                     ^^^^^^^^^^^^ expected `u8`, found `u32`
+
+error[E0277]: no implementation for `u8 ^= u32`
+   --> src/keys.rs:23:18
+    |
+ 23 |             w[i] ^= RCON[i / NK];
+    |                  ^^ no implementation for `u8 ^= u32`
+    |
+    = help: the trait `BitXorAssign<u32>` is not implemented for `u8`
+help: `u8` implements trait `BitXorAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitXorAssign<&u8>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:896:9
+    |
+896 |         const impl BitXorAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitXorAssign`
+...
+907 | bitxor_assign_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | -------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `bitxor_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/keys.rs:25:48
+   |
+25 |             let t = sub_word(sub_word(sub_word(temp)));
+   |                                       -------- ^^^^ expected `u32`, found `u8`
+   |                                       |
+   |                                       arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/keys.rs:38:4
+   |
+38 | fn sub_word(word: u32) -> u32 {
+   |    ^^^^^^^^ ---------
+help: you can convert a `u8` to a `u32`
+   |
+25 |             let t = sub_word(sub_word(sub_word(temp.into())));
+   |                                                    +++++++
+
+error[E0308]: mismatched types
+  --> src/keys.rs:26:32
+   |
+26 |             w[i] = w[i - NK] ^ t;
+   |                                ^ expected `u8`, found `u32`
+
+error[E0277]: no implementation for `u8 ^ u32`
+   --> src/keys.rs:26:30
+    |
+ 26 |             w[i] = w[i - NK] ^ t;
+    |                              ^ no implementation for `u8 ^ u32`
+    |
+    = help: the trait `BitXor<u32>` is not implemented for `u8`
+help: the following other types implement trait `BitXor<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `BitXor<u8>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `BitXor<&u8>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `BitXor`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:382:9
+    |
+382 |         const impl BitXor for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `BitXor`
+...
+395 | bitxor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitxor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/keys.rs:48:28
+   |
+48 |   const SUB_BOX: [u8; 256] = [
+   |  ________________---------___^
+   | |                |
+   | |                expected because of the type of the constant
+49 | |     // ... (the same as in the original C code)
+50 | | ];
+   | |_^ expected an array with a size of 256, found one with a size of 0
+   |
+   = note: expected array `[u8; 256]`
+              found array `[_; 0]`
+help: consider specifying the actual array length
+   |
+48 - const SUB_BOX: [u8; 256] = [
+48 + const SUB_BOX: [u8; 0] = [
+   |
+
+error[E0277]: a value of type `&[u8]` cannot be built from an iterator over elements of type `&u8`
+    --> src/base64.rs:19:84
+     |
+  19 |     let base64_table_bytes: &[u8] = BASE64_TABLE.iter().flat_map(|s| s.as_bytes()).collect();
+     |                                                                                    ^^^^^^^ value of type `&[u8]` cannot be built from `std::iter::Iterator<Item=&u8>`
+     |
+     = help: the trait `FromIterator<&u8>` is not implemented for `&[u8]`
+note: the method call chain might not have had the expected associated types
+    --> src/base64.rs:19:57
+     |
+  19 |     let base64_table_bytes: &[u8] = BASE64_TABLE.iter().flat_map(|s| s.as_bytes()).collect();
+     |                                     ------------ ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^ `Iterator::Item` changed to `&u8` here
+     |                                     |            |
+     |                                     |            `Iterator::Item` is `&&str` here
+     |                                     this expression has type `[&str; 64]`
+note: required by a bound in `collect`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:2073:19
+     |
+  42 | pub const trait Iterator {
+...
+2073 |     fn collect<B: FromIterator<Self::Item>>(self) -> B
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::collect`
+
+error[E0308]: mismatched types
+  --> src/base64.rs:56:12
+   |
+56 |         if hi_bit_set {
+   |            ^^^^^^^^^^ expected `bool`, found `u8`
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:13:12
+   |
+13 |         if hi_bit_set {
+   |            ^^^^^^^^^^ expected `bool`, found `u8`
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:37:28
+   |
+37 |   const SUB_BOX: [u8; 256] = [
+   |  ________________---------___^
+   | |                |
+   | |                expected because of the type of the constant
+38 | |     // ... (the same as in the original C code)
+39 | | ];
+   | |_^ expected an array with a size of 256, found one with a size of 0
+   |
+   = note: expected array `[u8; 256]`
+              found array `[_; 0]`
+help: consider specifying the actual array length
+   |
+37 - const SUB_BOX: [u8; 256] = [
+37 + const SUB_BOX: [u8; 0] = [
+   |
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:40:32
+   |
+40 |   const INV_SUB_BOX: [u8; 256] = [
+   |  ____________________---------___^
+   | |                    |
+   | |                    expected because of the type of the constant
+41 | |     // ... (the same as in the original C code)
+42 | | ];
+   | |_^ expected an array with a size of 256, found one with a size of 0
+   |
+   = note: expected array `[u8; 256]`
+              found array `[_; 0]`
+help: consider specifying the actual array length
+   |
+40 - const INV_SUB_BOX: [u8; 256] = [
+40 + const INV_SUB_BOX: [u8; 0] = [
+   |
+
+Some errors have detailed explanations: E0277, E0308, E0425.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `aes128_SIMD` (lib test) due to 69 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib) due to 69 previous errors

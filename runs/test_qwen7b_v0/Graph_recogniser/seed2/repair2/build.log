@@ -1,0 +1,407 @@
+kooEntry {
+     |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:36:30
+     |
+  36 |             second_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; initial_size],
+     |                         -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                         |    |
+     |                         |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                         required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:42:51
+   |
+42 |         logger.insert_log(LogType::CuckooHash, 4, format!("Inserting key = {}, data = {}", key, data));
+   |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:45:55
+   |
+45 |             logger.insert_log(LogType::CuckooHash, 4, "Table fillness is above the load factor and it needs to be resized.");
+   |                    ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                    |
+   |                    arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.rs:36:12
+   |
+36 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments<'_>) {
+   |            ^^^^^^^^^^                                         --------------------------
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:47:55
+   |
+47 | ...2, format!("Finished with resizing, continuing with key = {}, data = {}", key, data));
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:67:59
+   |
+67 |                 logger.insert_log(LogType::CuckooHash, 5, "A cycle has been detected and the table needs to be recreated.");
+   |                        ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                        |
+   |                        arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.rs:36:12
+   |
+36 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments<'_>) {
+   |            ^^^^^^^^^^                                         --------------------------
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:82:59
+   |
+82 |                 logger.insert_log(LogType::CuckooHash, 5, "A cycle has been detected and the table needs to be recreated.");
+   |                        ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                        |
+   |                        arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.rs:36:12
+   |
+36 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments<'_>) {
+   |            ^^^^^^^^^^                                         --------------------------
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:96:51
+   |
+96 |         logger.insert_log(LogType::CuckooHash, 3, format!("Looking for key = {}", key));
+   |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:101:59
+    |
+101 |                 logger.insert_log(LogType::CuckooHash, 2, format!("The key is found in the first array. Returning data = {}", entry));
+    |                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:106:51
+    |
+106 |         logger.insert_log(LogType::CuckooHash, 2, "The key is not found in the first array.");
+    |                ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+    |                |
+    |                arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/log.rs:36:12
+    |
+ 36 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments<'_>) {
+    |            ^^^^^^^^^^                                         --------------------------
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:110:59
+    |
+110 | ...h, 2, format!("The key is found in the second array. Returning data = {}", entry));
+    |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:120:51
+    |
+120 |         logger.insert_log(LogType::CuckooHash, 4, format!("Resizing the table with new max size = {}", self.max_size * 2));
+    |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:126:51
+    |
+126 |         logger.insert_log(LogType::CuckooHash, 4, format!("Refilling the table with new max size = {}", self.max_size + 1));
+    |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:132:51
+    |
+132 |         logger.insert_log(LogType::CuckooHash, 4, format!("Recreating the table with new max size = {}", new_size));
+    |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0599]: the method `clone` exists for struct `Vec<CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:136:40
+    |
+  9 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+136 |           let old_first = self.first_arr.clone();
+    |                                          ^^^^^ method cannot be called on `Vec<CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `Vec<CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+  9 + #[derive(Clone)]
+ 10 | pub struct CuckooEntry {
+    |
+
+error[E0599]: the method `clone` exists for struct `Vec<CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:137:42
+    |
+  9 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+137 |           let old_second = self.second_arr.clone();
+    |                                            ^^^^^ method cannot be called on `Vec<CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `Vec<CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+  9 + #[derive(Clone)]
+ 10 | pub struct CuckooEntry {
+    |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:139:31
+     |
+ 139 |         self.first_arr = vec![CuckooEntry { key: None, data: None, marker: 0 }; new_size as usize];
+     |                          -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |                          |    |
+     |                          |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                          required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:140:32
+     |
+ 140 |         self.second_arr = vec![CuckooEntry { key: None, data: None, marker: 0 }; new_size as usize];
+     |                           -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------
+     |                           |    |
+     |                           |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                           required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:159:51
+    |
+159 |         logger.insert_log(LogType::CuckooHash, 1, format!("Looking for key = {} with hash = {}({}) in the first array.", key, hh, h));
+    |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:167:51
+    |
+167 | ...::CuckooHash, 1, format!("Looking for key = {} with hash = {}({}) in the second array.", key, hh, h));
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:173:51
+    |
+173 |         logger.insert_log(LogType::CuckooHash, 0, format!("Trying to store key = {}, data = {}...", key, data));
+    |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:175:55
+    |
+175 |             logger.insert_log(LogType::CuckooHash, 0, "...success.");
+    |                    ----------                         ^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+    |                    |
+    |                    arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/log.rs:36:12
+    |
+ 36 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments<'_>) {
+    |            ^^^^^^^^^^                                         --------------------------
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:180:55
+    |
+180 |             logger.insert_log(LogType::CuckooHash, 0, "...failure.");
+    |                    ----------                         ^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+    |                    |
+    |                    arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/log.rs:36:12
+    |
+ 36 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments<'_>) {
+    |            ^^^^^^^^^^                                         --------------------------
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:188:51
+    |
+188 | ...2, format!("Swapping key = {}, data = {} with key = {}, data = {}.", key, data, entry.key.as_ref().unwrap(), entry.data.as_ref().unwrap()));
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:23:49
+   |
+23 |         logger.insert_log(LogType::OpenHash, 5, format!("Creating a new table with max size = {}", initial_size));
+   |                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:31:23
+     |
+  31 |             arr: vec![OpenEntry { key: None, data: None }; initial_size],
+     |                  -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                  |    |
+     |                  |    the trait `Clone` is not implemented for `OpenEntry`
+     |                  required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct OpenEntry {
+     |
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:39:49
+   |
+39 |         logger.insert_log(LogType::OpenHash, 1, format!("Query in an with key = {}. Trying a cell with hash = {}({}).", key, hh, h));
+   |                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:45:49
+   |
+45 | ...4, format!("Trying to insert a key = {}, data = {}. Current size = {}, maximum size = {}", key, data, self.cur_size, self.max_size));
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0061]: this method takes 3 arguments but 4 arguments were supplied
+  --> src/openhash.rs:48:20
+   |
+48 |             logger.insert_log(LogType::OpenHash, 4, "Table's density is above the load factor. New max size is {}", self.max_size * 2);
+   |                    ^^^^^^^^^^                       --------------------------------------------------------------  ----------------- unexpected argument #4 of type `usize`
+   |                                                     |
+   |                                                     expected `Arguments<'_>`, found `&str`
+   |
+note: method defined here
+  --> src/log.rs:36:12
+   |
+36 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments<'_>) {
+   |            ^^^^^^^^^^                                         --------------------------
+help: remove the extra argument
+   |
+48 -             logger.insert_log(LogType::OpenHash, 4, "Table's density is above the load factor. New max size is {}", self.max_size * 2);
+48 +             logger.insert_log(LogType::OpenHash, 4, /* Arguments<'_> */);
+   |
+
+error[E0599]: the method `clone` exists for struct `Vec<OpenEntry>`, but its trait bounds were not satisfied
+   --> src/openhash.rs:50:36
+    |
+  9 |   pub struct OpenEntry {
+    |   -------------------- doesn't satisfy `OpenEntry: Clone`
+...
+ 50 |               let old_arr = self.arr.clone();
+    |                                      ^^^^^ method cannot be called on `Vec<OpenEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<OpenEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `OpenEntry: Clone`
+            which is required by `Vec<OpenEntry>: Clone`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+    |
+  9 + #[derive(Clone)]
+ 10 | pub struct OpenEntry {
+    |
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:51:29
+     |
+  51 |             self.arr = vec![OpenEntry { key: None, data: None }; self.max_size];
+     |                        -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^----------------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `OpenEntry`
+     |                        required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct OpenEntry {
+     |
+
+error[E0277]: the size for values of type `str` cannot be known at compilation time
+   --> src/openhash.rs:54:24
+    |
+ 54 |                 if let Some(cur_key) = old_arr[h].key {
+    |                        ^^^^^^^^^^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `str`
+note: required by a bound in `Some`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:17
+    |
+598 | pub enum Option<T> {
+    |                 ^ required by this bound in `Some`
+...
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:74:49
+   |
+74 |         logger.insert_log(LogType::OpenHash, 2, format!("Looking for a key = {}.", key));
+   |                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:79:57
+   |
+79 |                 logger.insert_log(LogType::OpenHash, 2, format!("Returning data = {}.", entry));
+   |                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+Some errors have detailed explanations: E0061, E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `Graph_recogniser` (lib) due to 44 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib test) due to 44 previous errors

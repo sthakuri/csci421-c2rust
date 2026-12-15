@@ -1,0 +1,164 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: arguments to this function are incorrect
+  --> src/input.rs:39:21
+   |
+39 |                     da_append(&mut args, get_string(&s));
+   |                     ^^^^^^^^^ ---------  -------------- expected `char`, found `String`
+   |                               |
+   |                               expected `&mut Str`, found `&mut ArgList`
+   |
+   = note: expected mutable reference `&mut dynamicarr::Str`
+              found mutable reference `&mut ArgList`
+note: function defined here
+  --> src/input.rs:98:4
+   |
+98 | fn da_append(s: &mut Str, c: char) {
+   |    ^^^^^^^^^ -----------  -------
+
+
+error[E0308]: arguments to this function are incorrect
+  --> src/input.rs:41:21
+   |
+41 |                     da_append(&mut pipe_args, get_string(&s));
+   |                     ^^^^^^^^^ --------------  -------------- expected `char`, found `String`
+   |                               |
+   |                               expected `&mut Str`, found `&mut ArgList`
+   |
+   = note: expected mutable reference `&mut dynamicarr::Str`
+              found mutable reference `&mut ArgList`
+note: function defined here
+  --> src/input.rs:98:4
+   |
+98 | fn da_append(s: &mut Str, c: char) {
+   |    ^^^^^^^^^ -----------  -------
+
+
+error[E0308]: mismatched types
+  --> src/input.rs:43:46
+   |
+43 |                     da_append(&mut redirect, get_string(&s));
+   |                     ---------                ^^^^^^^^^^^^^^ expected `char`, found `String`
+   |                     |
+   |                     arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/input.rs:98:4
+   |
+98 | fn da_append(s: &mut Str, c: char) {
+   |    ^^^^^^^^^              -------
+
+
+error[E0308]: arguments to this function are incorrect
+  --> src/input.rs:49:17
+   |
+49 |                 da_append(&mut args, get_string(&s));
+   |                 ^^^^^^^^^ ---------  -------------- expected `char`, found `String`
+   |                           |
+   |                           expected `&mut Str`, found `&mut ArgList`
+   |
+   = note: expected mutable reference `&mut dynamicarr::Str`
+              found mutable reference `&mut ArgList`
+note: function defined here
+  --> src/input.rs:98:4
+   |
+98 | fn da_append(s: &mut Str, c: char) {
+   |    ^^^^^^^^^ -----------  -------
+
+
+error[E0308]: arguments to this function are incorrect
+  --> src/input.rs:56:21
+   |
+56 |                     da_append(&mut args, get_string(&s));
+   |                     ^^^^^^^^^ ---------  -------------- expected `char`, found `String`
+   |                               |
+   |                               expected `&mut Str`, found `&mut ArgList`
+   |
+   = note: expected mutable reference `&mut dynamicarr::Str`
+              found mutable reference `&mut ArgList`
+note: function defined here
+  --> src/input.rs:98:4
+   |
+98 | fn da_append(s: &mut Str, c: char) {
+   |    ^^^^^^^^^ -----------  -------
+
+
+error[E0308]: arguments to this function are incorrect
+  --> src/input.rs:58:21
+   |
+58 |                     da_append(&mut pipe_args, get_string(&s));
+   |                     ^^^^^^^^^ --------------  -------------- expected `char`, found `String`
+   |                               |
+   |                               expected `&mut Str`, found `&mut ArgList`
+   |
+   = note: expected mutable reference `&mut dynamicarr::Str`
+              found mutable reference `&mut ArgList`
+note: function defined here
+  --> src/input.rs:98:4
+   |
+98 | fn da_append(s: &mut Str, c: char) {
+   |    ^^^^^^^^^ -----------  -------
+
+
+error[E0308]: arguments to this function are incorrect
+  --> src/input.rs:70:13
+   |
+70 |             da_append(&mut args, get_string(&s));
+   |             ^^^^^^^^^ ---------  -------------- expected `char`, found `String`
+   |                       |
+   |                       expected `&mut Str`, found `&mut ArgList`
+   |
+   = note: expected mutable reference `&mut dynamicarr::Str`
+              found mutable reference `&mut ArgList`
+note: function defined here
+  --> src/input.rs:98:4
+   |
+98 | fn da_append(s: &mut Str, c: char) {
+   |    ^^^^^^^^^ -----------  -------
+
+
+error[E0308]: arguments to this function are incorrect
+  --> src/input.rs:72:13
+   |
+72 |             da_append(&mut pipe_args, get_string(&s));
+   |             ^^^^^^^^^ --------------  -------------- expected `char`, found `String`
+   |                       |
+   |                       expected `&mut Str`, found `&mut ArgList`
+   |
+   = note: expected mutable reference `&mut dynamicarr::Str`
+              found mutable reference `&mut ArgList`
+note: function defined here
+  --> src/input.rs:98:4
+   |
+98 | fn da_append(s: &mut Str, c: char) {
+   |    ^^^^^^^^^ -----------  -------
+
+
+error[E0308]: mismatched types
+  --> src/input.rs:74:38
+   |
+74 |             da_append(&mut redirect, get_string(&s));
+   |             ---------                ^^^^^^^^^^^^^^ expected `char`, found `String`
+   |             |
+   |             arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/input.rs:98:4
+   |
+98 | fn da_append(s: &mut Str, c: char) {
+   |    ^^^^^^^^^              -------
+
+
+error[E0433]: cannot find module or crate `os` in this scope
+  --> src/bhshell.rs:67:40
+   |
+67 |         let (mut reader, mut writer) = os::pipe().expect("Failed to create pipe");
+   |                                        ^^ use of unresolved module or unlinked crate `os`
+   |
+   = help: if you wanted to use a crate named `os`, use `cargo add os` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0308, E0433.
+For more information about an error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,171 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/fs_c_s2_c1)
+error[E0432]: unresolved import `libc`
+  --> src/fs.rs:65:13
+   |
+65 |         use libc::{chown, uid_t, gid_t};
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `libc`
+  --> src/fs.rs:86:13
+   |
+86 |         use libc::{fchown, uid_t, gid_t};
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `libc`
+   --> src/fs.rs:107:13
+    |
+107 |         use libc::{lchown, uid_t, gid_t};
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find type `File` in this scope
+  --> src/fs.rs:26:22
+   |
+26 |     let file = match File::open(path).map_err(|_| fs_error(path)) {
+   |                      ^^^^ use of undeclared type `File`
+   |
+help: consider importing one of these structs
+   |
+ 1 + use crate::fs::fs::File;
+   |
+ 1 + use std::fs::File;
+   |
+
+error[E0425]: cannot find function `set_file_size` in module `fs`
+  --> src/fs.rs:59:9
+   |
+59 |     fs::set_file_size(path, length)
+   |         ^^^^^^^^^^^^^ not found in `fs`
+
+error[E0433]: cannot find type `File` in this scope
+   --> src/fs.rs:136:20
+    |
+136 |     let mut file = File::open(path)?;
+    |                    ^^^^ use of undeclared type `File`
+    |
+help: consider importing one of these structs
+    |
+  1 + use crate::fs::fs::File;
+    |
+  1 + use std::fs::File;
+    |
+
+error[E0433]: cannot find type `File` in this scope
+   --> src/fs.rs:143:20
+    |
+143 |     let mut file = File::open(path)?;
+    |                    ^^^^ use of undeclared type `File`
+    |
+help: consider importing one of these structs
+    |
+  1 + use crate::fs::fs::File;
+    |
+  1 + use std::fs::File;
+    |
+
+error[E0433]: cannot find type `File` in this scope
+   --> src/fs.rs:150:29
+    |
+150 |     let mut file = unsafe { File::from_raw_fd(fd.as_raw_fd()) };
+    |                             ^^^^ use of undeclared type `File`
+    |
+help: consider importing one of these structs
+    |
+  1 + use crate::fs::fs::File;
+    |
+  1 + use std::fs::File;
+    |
+
+error[E0433]: cannot find type `File` in this scope
+   --> src/fs.rs:157:29
+    |
+157 |     let mut file = unsafe { File::from_raw_fd(fd.as_raw_fd()) };
+    |                             ^^^^ use of undeclared type `File`
+    |
+help: consider importing one of these structs
+    |
+  1 + use crate::fs::fs::File;
+    |
+  1 + use std::fs::File;
+    |
+
+error[E0433]: cannot find type `File` in this scope
+   --> src/fs.rs:164:20
+    |
+164 |     let mut file = File::create(path)?;
+    |                    ^^^^ use of undeclared type `File`
+    |
+help: consider importing one of these structs
+    |
+  1 + use crate::fs::fs::File;
+    |
+  1 + use std::fs::File;
+    |
+
+error[E0433]: cannot find type `File` in this scope
+   --> src/fs.rs:170:20
+    |
+170 |     let mut file = File::create(path)?;
+    |                    ^^^^ use of undeclared type `File`
+    |
+help: consider importing one of these structs
+    |
+  1 + use crate::fs::fs::File;
+    |
+  1 + use std::fs::File;
+    |
+
+error[E0433]: cannot find type `File` in this scope
+   --> src/fs.rs:176:29
+    |
+176 |     let mut file = unsafe { File::from_raw_fd(fd.as_raw_fd()) };
+    |                             ^^^^ use of undeclared type `File`
+    |
+help: consider importing one of these structs
+    |
+  1 + use crate::fs::fs::File;
+    |
+  1 + use std::fs::File;
+    |
+
+error[E0433]: cannot find type `File` in this scope
+   --> src/fs.rs:182:29
+    |
+182 |     let mut file = unsafe { File::from_raw_fd(fd.as_raw_fd()) };
+    |                             ^^^^ use of undeclared type `File`
+    |
+help: consider importing one of these structs
+    |
+  1 + use crate::fs::fs::File;
+    |
+  1 + use std::fs::File;
+    |
+
+error[E0599]: no method named `into_fd` found for type `!` in the current scope
+  --> src/fs.rs:30:15
+   |
+30 |     Some(file.into_fd())
+   |               ^^^^^^^
+   |
+help: there is a method `into` with a similar name
+   |
+30 -     Some(file.into_fd())
+30 +     Some(file.into())
+   |
+
+error[E0599]: no method named `set_len` found for reference `&OwnedFd` in the current scope
+  --> src/fs.rs:55:8
+   |
+55 |     fd.set_len(length)
+   |        ^^^^^^^ method not found in `&OwnedFd`
+
+Some errors have detailed explanations: E0425, E0432, E0433, E0599.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `fs-c` (lib) due to 15 previous errors; 1 warning emitted
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib test) due to 15 previous errors; 1 warning emitted

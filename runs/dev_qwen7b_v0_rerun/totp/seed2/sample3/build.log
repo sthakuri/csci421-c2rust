@@ -1,0 +1,198 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s2_c3)
+error[E0433]: cannot find `mem` in `std`
+  --> src/totp.rs:10:10
+   |
+10 |     std::mem::transmute::<_, u64>(&counter).to_be_bytes().copy_to_slice(&mut data);
+   |          ^^^ could not find `mem` in `std`
+   |
+help: consider importing one of these modules
+   |
+ 2 + use core::mem;
+   |
+ 2 + use ::std::mem;
+   |
+help: if you import `mem`, refer to it directly
+   |
+10 -     std::mem::transmute::<_, u64>(&counter).to_be_bytes().copy_to_slice(&mut data);
+10 +     mem::transmute::<_, u64>(&counter).to_be_bytes().copy_to_slice(&mut data);
+   |
+
+error[E0433]: cannot find `mem` in `std`
+  --> src/totp.rs:16:10
+   |
+16 |     std::mem::transmute::<_, u32>(truncated).to_be_bytes().copy_to_slice(&mut trunc);
+   |          ^^^ could not find `mem` in `std`
+   |
+help: consider importing one of these modules
+   |
+ 2 + use core::mem;
+   |
+ 2 + use ::std::mem;
+   |
+help: if you import `mem`, refer to it directly
+   |
+16 -     std::mem::transmute::<_, u32>(truncated).to_be_bytes().copy_to_slice(&mut trunc);
+16 +     mem::transmute::<_, u32>(truncated).to_be_bytes().copy_to_slice(&mut trunc);
+   |
+
+error[E0433]: cannot find `slice` in `std`
+  --> src/totp.rs:31:10
+   |
+31 |     std::slice::from_raw_parts_mut(buf.as_mut_ptr().add(len + 1), new_len - len - 1)
+   |          ^^^^^ could not find `slice` in `std`
+   |
+help: consider importing this module
+   |
+ 2 + use std::slice;
+   |
+help: if you import `slice`, refer to it directly
+   |
+31 -     std::slice::from_raw_parts_mut(buf.as_mut_ptr().add(len + 1), new_len - len - 1)
+31 +     slice::from_raw_parts_mut(buf.as_mut_ptr().add(len + 1), new_len - len - 1)
+   |
+
+error[E0433]: cannot find `slice` in `std`
+  --> src/totp.rs:33:10
+   |
+33 |     std::slice::from_raw_parts_mut(buf.as_mut_ptr().add(new_len - 8), 8)
+   |          ^^^^^ could not find `slice` in `std`
+   |
+help: consider importing this module
+   |
+ 2 + use std::slice;
+   |
+help: if you import `slice`, refer to it directly
+   |
+33 -     std::slice::from_raw_parts_mut(buf.as_mut_ptr().add(new_len - 8), 8)
+33 +     slice::from_raw_parts_mut(buf.as_mut_ptr().add(new_len - 8), 8)
+   |
+
+error[E0433]: cannot find `slice` in `std`
+  --> src/totp.rs:40:25
+   |
+40 |             w[i] = std::slice::from_raw_parts(chunk.as_ptr().add(i * 4), 4)
+   |                         ^^^^^ could not find `slice` in `std`
+   |
+help: consider importing this module
+   |
+ 2 + use std::slice;
+   |
+help: if you import `slice`, refer to it directly
+   |
+40 -             w[i] = std::slice::from_raw_parts(chunk.as_ptr().add(i * 4), 4)
+40 +             w[i] = slice::from_raw_parts(chunk.as_ptr().add(i * 4), 4)
+   |
+
+error[E0277]: the type `[u8]` cannot be indexed by `std::ops::Range<u8>`
+   --> src/totp.rs:15:27
+    |
+ 15 |     let truncated = &hash[offset..offset + 4];
+    |                           ^^^^^^^^^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `std::ops::Range<u8>`
+help: `std::ops::Range<usize>` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:234:9
+    |
+234 |         unsafe impl SliceIndex<ByteStr> for $index {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+...
+267 | impl_slice_index!(ops::Range<usize>);
+    | ------------------------------------ in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:331:1
+    |
+331 | const unsafe impl<T> SliceIndex<[T]> for ops::Range<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/traits.rs:189:1
+    |
+189 | const unsafe impl SliceIndex<str> for ops::Range<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<str>`
+    = note: required for `[u8]` to implement `Index<std::ops::Range<u8>>`
+    = note: this error originates in the macro `impl_slice_index` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/totp.rs:17:5
+   |
+ 8 | pub fn hotp(key: &[u8; 64], counter: u64) -> i32 {
+   |                                              --- expected `i32` because of return type
+...
+17 |     (trunc & 0x7fffffff) % 1_000_000
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `i32`, found `u32`
+   |
+help: you can convert a `u32` to an `i32` and panic if the converted value doesn't fit
+   |
+17 |     ((trunc & 0x7fffffff) % 1_000_000).try_into().unwrap()
+   |     +                                +++++++++++++++++++++
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:64:23
+   |
+64 |             let t = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(K[i / 20]).wrapping_add(w[i]);
+   |                       ^^^^^^^^^^^
+   |
+help: you must specify a type for this binding, like `i32`
+   |
+48 |         let mut a: i32 = h[0];
+   |                  +++++
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:67:19
+   |
+67 |             c = b.rotate_left(30);
+   |                   ^^^^^^^^^^^
+   |
+help: you must specify a type for this binding, like `i32`
+   |
+49 |         let mut b: i32 = h[1];
+   |                  +++++
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:72:21
+   |
+72 |         h[0] = h[0].wrapping_add(a);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:73:21
+   |
+73 |         h[1] = h[1].wrapping_add(b);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:74:21
+   |
+74 |         h[2] = h[2].wrapping_add(c);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:75:21
+   |
+75 |         h[3] = h[3].wrapping_add(d);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:76:21
+   |
+76 |         h[4] = h[4].wrapping_add(e);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `to_be_bytes` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:81:35
+   |
+79 |     for (i, &h_i) in h.iter().enumerate() {
+   |              --- you must specify a type for this binding
+80 |         hash[i * 4..i * 4 + 4]
+81 |             .copy_from_slice(&h_i.to_be_bytes());
+   |                                   ^^^^^^^^^^^
+   |
+help: specify the type in the closure argument list
+   |
+79 |     for (i, &h_i: &i32) in h.iter().enumerate() {
+   |                 ++++++
+
+Some errors have detailed explanations: E0277, E0308, E0433, E0689.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `totp` (lib) due to 15 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 15 previous errors

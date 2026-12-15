@@ -1,0 +1,38 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v0/proj/avalanche_s0_c2/src/bin/matrix_test.rs` found to be present in multiple build targets:
+  * `bin` target `matrix_test`
+  * `integration-test` target `matrix_test`
+warning: `avalanche` (manifest) generated 1 warning
+   Compiling avalanche v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/avalanche_s0_c2)
+error: format argument must be a string literal
+  --> src/avalanche.rs:39:30
+   |
+39 |                 write!(fout, format, self.matrix_get(row, col)).unwrap();
+   |                              ^^^^^^
+   |
+help: you might be missing a string literal to format with
+   |
+39 |                 write!(fout, "{} {}", format, self.matrix_get(row, col)).unwrap();
+   |                              ++++++++
+
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+  --> src/avalanche.rs:64:65
+   |
+54 | pub fn avalanche(hash: HashFn, ins: &mut dyn Read, max_iter: u64, results: &mut Matrix) {
+   | --------------------------------------------------------------------------------------- this function should return `Result` or `Option` to accept `?`
+...
+64 |         let n_in = ins.read_exact(&mut key).map_err(|_| ()).ok()?;
+   |                                                                 ^ cannot use the `?` operator in a function that returns `()`
+
+error[E0308]: mismatched types
+  --> src/avalanche.rs:65:19
+   |
+65 |         if n_in < key_size {
+   |            ----   ^^^^^^^^ expected `()`, found `usize`
+   |            |
+   |            expected because this is `()`
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `avalanche` (lib test) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `avalanche` (lib) due to 3 previous errors

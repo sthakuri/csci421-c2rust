@@ -1,0 +1,613 @@
+:_mm_loadu_si128;
+   |
+
+error[E0425]: cannot find value `AES_SBOX` in the crate root
+  --> src/cipher_utils.rs:35:47
+   |
+35 |         let sbox_vec = _mm_loadu_si128(crate::AES_SBOX.as_ptr());
+   |                                               ^^^^^^^^ not found in the crate root
+
+error[E0425]: cannot find function `_mm_shuffle_epi8` in this scope
+  --> src/cipher_utils.rs:36:15
+   |
+36 |         vec = _mm_shuffle_epi8(sbox_vec, vec);
+   |               ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_shuffle_epi8;
+   |
+
+error[E0425]: cannot find function `_mm_storeu_si128` in this scope
+  --> src/cipher_utils.rs:37:9
+   |
+37 |         _mm_storeu_si128(state[i].as_mut_ptr().cast(), vec);
+   |         ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_storeu_si128;
+   |
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/cipher_utils.rs:43:23
+   |
+43 |         let mut vec = _mm_loadu_si128(state[i].as_ptr().cast());
+   |                       ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/cipher_utils.rs:44:25
+   |
+44 |         let rsbox_vec = _mm_loadu_si128(crate::AES_RSBOX.as_ptr());
+   |                         ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+error[E0425]: cannot find value `AES_RSBOX` in the crate root
+  --> src/cipher_utils.rs:44:48
+   |
+44 |         let rsbox_vec = _mm_loadu_si128(crate::AES_RSBOX.as_ptr());
+   |                                                ^^^^^^^^^ not found in the crate root
+
+error[E0425]: cannot find function `_mm_shuffle_epi8` in this scope
+  --> src/cipher_utils.rs:45:15
+   |
+45 |         vec = _mm_shuffle_epi8(rsbox_vec, vec);
+   |               ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_shuffle_epi8;
+   |
+
+error[E0425]: cannot find function `_mm_storeu_si128` in this scope
+  --> src/cipher_utils.rs:46:9
+   |
+46 |         _mm_storeu_si128(state[i].as_mut_ptr().cast(), vec);
+   |         ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_storeu_si128;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:6:28
+  |
+6 |         temp_state[0][c] = g_mult(0x02, state[0][c]) ^ g_mult(0x03, state[1][c]) ^ state[2][c] ^ state[3][c];
+  |                            ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:6:56
+  |
+6 |         temp_state[0][c] = g_mult(0x02, state[0][c]) ^ g_mult(0x03, state[1][c]) ^ state[2][c] ^ state[3][c];
+  |                                                        ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:7:42
+  |
+7 |         temp_state[1][c] = state[0][c] ^ g_mult(0x02, state[1][c]) ^ g_mult(0x03, state[2][c]) ^ state[3][c];
+  |                                          ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:7:70
+  |
+7 |         temp_state[1][c] = state[0][c] ^ g_mult(0x02, state[1][c]) ^ g_mult(0x03, state[2][c]) ^ state[3][c];
+  |                                                                      ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:8:56
+  |
+8 |         temp_state[2][c] = state[0][c] ^ state[1][c] ^ g_mult(0x02, state[2][c]) ^ g_mult(0x03, state[3][c]);
+  |                                                        ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:8:84
+  |
+8 |         temp_state[2][c] = state[0][c] ^ state[1][c] ^ g_mult(0x02, state[2][c]) ^ g_mult(0x03, state[3][c]);
+  |                                                                                    ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:9:28
+  |
+9 |         temp_state[3][c] = g_mult(0x03, state[0][c]) ^ state[1][c] ^ state[2][c] ^ g_mult(0x02, state[3][c]);
+  |                            ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:9:84
+  |
+9 |         temp_state[3][c] = g_mult(0x03, state[0][c]) ^ state[1][c] ^ state[2][c] ^ g_mult(0x02, state[3][c]);
+  |                                                                                    ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:17:28
+   |
+17 | ...   temp_state[0][c] = g_mult(0x0e, state[0][c]) ^ g_mult(0x0b, state[1][c]) ^ g_mult(0x0d, state[2][c]) ^ g_mult(0x09, state[3][c]);
+   |                          ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:17:56
+   |
+17 | ...   temp_state[0][c] = g_mult(0x0e, state[0][c]) ^ g_mult(0x0b, state[1][c]) ^ g_mult(0x0d, state[2][c]) ^ g_mult(0x09, state[3][c]);
+   |                                                      ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:17:84
+   |
+17 | ...   temp_state[0][c] = g_mult(0x0e, state[0][c]) ^ g_mult(0x0b, state[1][c]) ^ g_mult(0x0d, state[2][c]) ^ g_mult(0x09, state[3][c]);
+   |                                                                                  ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:17:112
+   |
+17 | ...0x0b, state[1][c]) ^ g_mult(0x0d, state[2][c]) ^ g_mult(0x09, state[3][c]);
+   |                                                     ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:18:28
+   |
+18 | ...   temp_state[1][c] = g_mult(0x09, state[0][c]) ^ g_mult(0x0e, state[1][c]) ^ g_mult(0x0b, state[2][c]) ^ g_mult(0x0d, state[3][c]);
+   |                          ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:18:56
+   |
+18 | ...   temp_state[1][c] = g_mult(0x09, state[0][c]) ^ g_mult(0x0e, state[1][c]) ^ g_mult(0x0b, state[2][c]) ^ g_mult(0x0d, state[3][c]);
+   |                                                      ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:18:84
+   |
+18 | ...   temp_state[1][c] = g_mult(0x09, state[0][c]) ^ g_mult(0x0e, state[1][c]) ^ g_mult(0x0b, state[2][c]) ^ g_mult(0x0d, state[3][c]);
+   |                                                                                  ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:18:112
+   |
+18 | ...0x0e, state[1][c]) ^ g_mult(0x0b, state[2][c]) ^ g_mult(0x0d, state[3][c]);
+   |                                                     ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:19:28
+   |
+19 | ...   temp_state[2][c] = g_mult(0x0d, state[0][c]) ^ g_mult(0x09, state[1][c]) ^ g_mult(0x0e, state[2][c]) ^ g_mult(0x0b, state[3][c]);
+   |                          ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:19:56
+   |
+19 | ...   temp_state[2][c] = g_mult(0x0d, state[0][c]) ^ g_mult(0x09, state[1][c]) ^ g_mult(0x0e, state[2][c]) ^ g_mult(0x0b, state[3][c]);
+   |                                                      ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:19:84
+   |
+19 | ...   temp_state[2][c] = g_mult(0x0d, state[0][c]) ^ g_mult(0x09, state[1][c]) ^ g_mult(0x0e, state[2][c]) ^ g_mult(0x0b, state[3][c]);
+   |                                                                                  ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:19:112
+   |
+19 | ...0x09, state[1][c]) ^ g_mult(0x0e, state[2][c]) ^ g_mult(0x0b, state[3][c]);
+   |                                                     ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:20:28
+   |
+20 | ...   temp_state[3][c] = g_mult(0x0b, state[0][c]) ^ g_mult(0x0d, state[1][c]) ^ g_mult(0x09, state[2][c]) ^ g_mult(0x0e, state[3][c]);
+   |                          ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:20:56
+   |
+20 | ...   temp_state[3][c] = g_mult(0x0b, state[0][c]) ^ g_mult(0x0d, state[1][c]) ^ g_mult(0x09, state[2][c]) ^ g_mult(0x0e, state[3][c]);
+   |                                                      ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:20:84
+   |
+20 | ...   temp_state[3][c] = g_mult(0x0b, state[0][c]) ^ g_mult(0x0d, state[1][c]) ^ g_mult(0x09, state[2][c]) ^ g_mult(0x0e, state[3][c]);
+   |                                                                                  ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:20:112
+   |
+20 | ...0x0d, state[1][c]) ^ g_mult(0x09, state[2][c]) ^ g_mult(0x0e, state[3][c]);
+   |                                                     ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:11:5
+   |
+11 |     add(&mut state, &w[0..4 * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:14:9
+   |
+14 |         sub(&mut state);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:15:9
+   |
+15 |         shift(&mut state);
+   |         ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `columns` in this scope
+  --> src/cipher.rs:16:9
+   |
+16 |         columns(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::matrix::columns;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:17:9
+   |
+17 |         add(&mut state, &w[round * 4 * NB..(round + 1) * 4 * NB]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:20:5
+   |
+20 |     sub(&mut state);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:21:5
+   |
+21 |     shift(&mut state);
+   |     ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:22:5
+   |
+22 |     add(&mut state, &w[NR * 4 * NB..]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:37:5
+   |
+37 |     add(&mut state, &w[NR * 4 * NB..]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:40:9
+   |
+40 |         inv_shift(&mut state);
+   |         ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:41:9
+   |
+41 |         inv_sub(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:42:9
+   |
+42 |         add(&mut state, &w[round * 4 * NB..(round + 1) * 4 * NB]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_columns` in this scope
+  --> src/cipher.rs:43:9
+   |
+43 |         inv_columns(&mut state);
+   |         ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::matrix::inv_columns;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:46:5
+   |
+46 |     inv_shift(&mut state);
+   |     ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:47:5
+   |
+47 |     inv_sub(&mut state);
+   |     ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:48:5
+   |
+48 |     add(&mut state, &w[0..4 * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `_MM_SHUFFLE` in this scope
+  --> src/keys.rs:28:59
+   |
+28 |             let rotated_vec = _mm_shuffle_epi32(temp_vec, _MM_SHUFFLE(3, 0, 1, 2));
+   |                                                           ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `_mm_slli_epi8` in this scope
+  --> src/base64.rs:72:21
+   |
+72 |         vec_first = _mm_slli_epi8(vec_first, 1);
+   |                     ^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `_mm_srli_epi8` in this scope
+  --> src/base64.rs:77:18
+   |
+77 |         second = _mm_srli_epi8(second, 1);
+   |                  ^^^^^^^^^^^^^ not found in this scope
+
+error[E0599]: no associated function or constant named `uninitialized` found for union `MaybeUninit<T>` in the current scope
+   --> src/base64.rs:85:70
+    |
+ 85 |         let mut temp_state = std::mem::MaybeUninit::<[[u8; NB]; 4]>::uninitialized();
+    |                                                                      ^^^^^^^^^^^^^ associated function or constant not found in `MaybeUninit<[[u8; 4]; 4]>`
+    |
+note: if you're trying to build a new `MaybeUninit<[[u8; 4]; 4]>` consider using one of the following associated functions:
+      MaybeUninit::<T>::new
+      MaybeUninit::<T>::uninit
+      MaybeUninit::<T>::zeroed
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/maybe_uninit.rs:406:5
+    |
+406 |     pub const fn new(val: T) -> MaybeUninit<T> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+429 |     pub const fn uninit() -> MaybeUninit<T> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+480 |     pub const fn zeroed() -> MaybeUninit<T> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+  --> src/base64.rs:93:21
+   |
+93 |         let temp0 = _mm_mullo_epi8(column0, _mm_set1_epi8(0x02));
+   |                     ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+  --> src/base64.rs:94:21
+   |
+94 |         let temp1 = _mm_mullo_epi8(column1, _mm_set1_epi8(0x03));
+   |                     ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+  --> src/base64.rs:98:21
+   |
+98 |         let temp4 = _mm_mullo_epi8(column0, _mm_set1_epi8(0x03));
+   |                     ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+  --> src/base64.rs:99:21
+   |
+99 |         let temp5 = _mm_mullo_epi8(column1, _mm_set1_epi8(0x02));
+   |                     ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+   --> src/base64.rs:103:21
+    |
+103 |         let temp8 = _mm_mullo_epi8(column0, _mm_set1_epi8(0x01));
+    |                     ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+   --> src/base64.rs:104:21
+    |
+104 |         let temp9 = _mm_mullo_epi8(column1, _mm_set1_epi8(0x01));
+    |                     ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+   --> src/base64.rs:105:22
+    |
+105 |         let temp10 = _mm_mullo_epi8(column2, _mm_set1_epi8(0x01));
+    |                      ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+   --> src/base64.rs:106:22
+    |
+106 |         let temp11 = _mm_mullo_epi8(column3, _mm_set1_epi8(0x01));
+    |                      ^^^^^^^^^^^^^^ not found in this scope
+
+Some errors have detailed explanations: E0425, E0599.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `aes128_SIMD` (lib) due to 155 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 155 previous errors

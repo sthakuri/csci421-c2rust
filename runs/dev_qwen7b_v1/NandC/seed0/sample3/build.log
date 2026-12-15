@@ -1,0 +1,81 @@
+   Compiling NandC v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/NandC_s0_c3)
+error[E0308]: mismatched types
+  --> src/nand.rs:65:43
+   |
+65 |         let bit_result = add_bit(bit_a == true, bit_b == true, carry, &mut carry);
+   |                                  -----    ^^^^ expected `u8`, found `bool`
+   |                                  |
+   |                                  expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:65:58
+   |
+65 |         let bit_result = add_bit(bit_a == true, bit_b == true, carry, &mut carry);
+   |                                                 -----    ^^^^ expected `u8`, found `bool`
+   |                                                 |
+   |                                                 expected because this is `u8`
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:66:30
+   |
+66 |         result |= bit_result << i;
+   |                   ---------- ^^ - {integer}
+   |                   |
+   |                   bool
+
+error[E0308]: mismatched types
+  --> src/nand.rs:77:43
+   |
+77 |         let bit_result = sub_bit(bit_a == true, bit_b == true, carry, &mut carry);
+   |                                  -----    ^^^^ expected `u8`, found `bool`
+   |                                  |
+   |                                  expected because this is `u8`
+
+error[E0308]: mismatched types
+  --> src/nand.rs:77:58
+   |
+77 |         let bit_result = sub_bit(bit_a == true, bit_b == true, carry, &mut carry);
+   |                                                 -----    ^^^^ expected `u8`, found `bool`
+   |                                                 |
+   |                                                 expected because this is `u8`
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:78:30
+   |
+78 |         result |= bit_result << i;
+   |                   ---------- ^^ - {integer}
+   |                   |
+   |                   bool
+
+error[E0381]: used binding `b1` isn't initialized
+  --> src/nand.rs:40:42
+   |
+38 |     let mut b1;
+   |         ------ binding declared here but left uninitialized
+39 |     let mut b2;
+40 |     let result = half_sub(half_sub(a, b, &mut b1), carry, &mut b2);
+   |                                          ^^^^^^^ `b1` used here but it isn't initialized
+   |
+help: consider assigning a value
+   |
+38 |     let mut b1 = false;
+   |                +++++++
+
+error[E0381]: used binding `b2` isn't initialized
+  --> src/nand.rs:40:59
+   |
+39 |     let mut b2;
+   |         ------ binding declared here but left uninitialized
+40 |     let result = half_sub(half_sub(a, b, &mut b1), carry, &mut b2);
+   |                                                           ^^^^^^^ `b2` used here but it isn't initialized
+   |
+help: consider assigning a value
+   |
+39 |     let mut b2 = false;
+   |                +++++++
+
+Some errors have detailed explanations: E0308, E0369, E0381.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `NandC` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `NandC` (lib test) due to 8 previous errors

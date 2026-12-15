@@ -1,0 +1,50 @@
+{
+ "project": "libqueue",
+ "seed": 0,
+ "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 3,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 1459,
+  "completion_tokens": 671,
+  "llm_s": 24.8,
+  "build_s": 0.1
+ },
+ "B": {
+  "build_ok": true,
+  "test_pass": true,
+  "unsafe": 3,
+  "tests_passed": 1,
+  "tests_failed": 0,
+  "calls": 2,
+  "prompt_tokens": 3778,
+  "completion_tokens": 1351,
+  "llm_s": 45.1,
+  "build_s": 0.2,
+  "rounds_used": 1,
+  "errors_per_round": [
+   3,
+   0
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 3,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 5836,
+  "completion_tokens": 2505,
+  "llm_s": 94.0,
+  "build_s": 0.2,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

@@ -1,0 +1,137 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: no associated function or constant named `new` found for struct `VCD` in the current scope
+  --> src/vcd.rs:45:28
+   |
+34 | pub struct VCD {
+   | -------------- associated function or constant `new` not found for this struct
+...
+45 |         let mut vcd = VCD::new();
+   |                            ^^^ associated function or constant not found in `VCD`
+   |
+note: if you're trying to build a new `VCD`, consider using `VCD::read_from_path` which returns `Result<VCD, std::io::Error>`
+  --> src/vcd.rs:42:5
+   |
+42 |     pub fn read_from_path(path: &str) -> Result<Self, std::io::Error> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+error[E0425]: cannot find function `isexpression` in this scope
+  --> src/vcd.rs:57:23
+   |
+57 |             } else if isexpression(chars.clone().next().unwrap_or(' ')) {
+   |                       ^^^^^^^^^^^^ not found in this scope
+
+
+error[E0599]: no method named `rewind` found for struct `BufReader<R>` in the current scope
+   --> src/vcd.rs:58:24
+    |
+ 58 |                 reader.rewind()?;
+    |                        ^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/seek.rs:77:8
+    |
+ 77 |     fn rewind(&mut self) -> Result<()> {
+    |        ------ the method is available for `BufReader<File>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `read` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:167:5
+    |
+167 |     fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Seek` which provides `rewind` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Seek;
+    |
+
+
+error[E0277]: can't compare `[u8; 32]` with `str`
+  --> src/vcd.rs:76:45
+   |
+76 |         self.signals.iter().find(|s| s.name == *signal_name)
+   |                                             ^^ no implementation for `[u8; 32] == str`
+   |
+   = help: the trait `PartialEq<str>` is not implemented for `[u8; 32]`
+   = help: the following other types implement trait `PartialEq<Rhs>`:
+             `&[T]` implements `PartialEq<Cow<'_, [U]>>`
+             `&[T]` implements `PartialEq<Vec<U, A>>`
+             `&[T]` implements `PartialEq<[U; N]>`
+             `&[u8; N]` implements `PartialEq<ByteStr>`
+             `&[u8; N]` implements `PartialEq<ByteString>`
+             `&[u8]` implements `PartialEq<ByteStr>`
+             `&[u8]` implements `PartialEq<ByteString>`
+             `&mut [T]` implements `PartialEq<Cow<'_, [U]>>`
+           and 13 others
+help: convert the array to a `&[u8]` slice instead
+   |
+76 |         self.signals.iter().find(|s| s.name == &*signal_name[..])
+   |                                                +            ++++
+
+
+error[E0658]: use of unstable library feature `u8_split_ascii_whitespace`
+   --> src/vcd.rs:100:33
+    |
+100 |     let parts: Vec<&str> = line.split_ascii_whitespace().collect();
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #147878 <https://github.com/rust-lang/rust/issues/147878> for more information
+
+
+error[E0277]: a value of type `Vec<&str>` cannot be built from an iterator over elements of type `&[u8]`
+    --> src/vcd.rs:100:58
+     |
+ 100 |     let parts: Vec<&str> = line.split_ascii_whitespace().collect();
+     |                                                          ^^^^^^^ value of type `Vec<&str>` cannot be built from `std::iter::Iterator<Item=&[u8]>`
+     |
+help: the trait `FromIterator<&[u8]>` is not implemented for `Vec<&str>`
+      but trait `FromIterator<&str>` is implemented for it
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3955:1
+     |
+3955 | impl<T> FromIterator<T> for Vec<T> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = help: for that trait implementation, expected `str`, found `[u8]`
+note: the method call chain might not have had the expected associated types
+    --> src/vcd.rs:100:33
+     |
+ 100 |     let parts: Vec<&str> = line.split_ascii_whitespace().collect();
+     |                            ---- ^^^^^^^^^^^^^^^^^^^^^^^^ `Iterator::Item` is `&[u8]` here
+     |                            |
+     |                            this expression has type `&[u8]`
+note: required by a bound in `collect`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:2073:19
+     |
+  42 | pub const trait Iterator {
+...
+2073 |     fn collect<B: FromIterator<Self::Item>>(self) -> B
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::collect`
+
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:158:42
+    |
+158 |             let index = get_signal_index(signal.name)?;
+    |                         ---------------- ^^^^^^^^^^^ expected `&str`, found `[u8; 32]`
+    |                         |
+    |                         arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/vcd.rs:282:4
+    |
+282 | fn get_signal_index(s: &str) -> Result<usize, std::io::Error> {
+    |    ^^^^^^^^^^^^^^^^ -------
+
+
+error[E0277]: `?` couldn't convert the error to `std::io::Error`
+   --> src/vcd.rs:236:45
+    |
+235 | fn parse_timestamp(line: &[u8]) -> Result<Timestamp, std::io::Error> {
+    |                                    --------------------------------- expected `std::io::Error` because of this
+236 |     let line_str = std::str::from_utf8(line)?;
+    |                    -------------------------^ the trait `From<Utf8Error>` is not implemented for `std::io::Error`
+    |                    |
+    |                    this can't be annotated with `?` because it has type `Result<_, Utf8Error>
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

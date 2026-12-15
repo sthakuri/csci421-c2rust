@@ -1,0 +1,13 @@
+   Compiling Math_Library_in_C v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Math_Library_in_C_s2_r2)
+error[E0432]: unresolved import `num_traits`
+ --> src/castom_math.rs:1:5
+  |
+1 | use num_traits::One;
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `num_traits`
+  |
+  = help: if you wanted to use a crate named `num_traits`, use `cargo add num_traits` to add it to your `Cargo.toml`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `Math_Library_in_C` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Math_Library_in_C` (lib test) due to 1 previous error

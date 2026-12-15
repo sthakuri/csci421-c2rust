@@ -1,0 +1,55 @@
+   Compiling c_string v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/c_string_s2_c3)
+error[E0106]: missing lifetime specifier
+  --> src/string_t.rs:25:55
+   |
+25 | fn c_char_to_slice(ptr: *const c_char, len: usize) -> &[u8] {
+   |                                                       ^ expected named lifetime parameter
+   |
+   = help: this function's return type contains a borrowed value, but there is no value for it to be borrowed from
+help: consider using the `'static` lifetime, but this is uncommon unless you're returning a borrowed value from a `const` or a `static`
+   |
+25 | fn c_char_to_slice(ptr: *const c_char, len: usize) -> &'static [u8] {
+   |                                                        +++++++
+help: instead, you are more likely to want to change one of the arguments to be borrowed...
+   |
+25 | fn c_char_to_slice(ptr: &*const c_char, len: &usize) -> &[u8] {
+   |                         +                    +
+help: ...or alternatively, you might want to return an owned value
+   |
+25 - fn c_char_to_slice(ptr: *const c_char, len: usize) -> &[u8] {
+25 + fn c_char_to_slice(ptr: *const c_char, len: usize) -> Vec<u8> {
+   |
+
+error[E0308]: mismatched types
+   --> src/string_t.rs:26:41
+    |
+ 26 |     unsafe { std::slice::from_raw_parts(ptr, len) }
+    |              -------------------------- ^^^ expected `*const u8`, found `*const i8`
+    |              |
+    |              arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const u8`
+               found raw pointer `*const i8`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/raw.rs:124:21
+    |
+124 | pub const unsafe fn from_raw_parts<'a, T>(data: *const T, len: usize) -> &'a [T] {
+    |                     ^^^^^^^^^^^^^^
+
+error[E0599]: no method named `trim_matches` found for struct `Vec<u8>` in the current scope
+   --> src/string_t.rs:105:35
+    |
+105 |     let trimmed_bytes = str.bytes.trim_matches(|byte| STRING_T_SPACE_CHARS_ARR.contains(byte as char));
+    |                                   ^^^^^^^^^^^^
+    |
+help: there is a method `trim_ascii` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/ascii.rs:320:5
+    |
+320 |     pub const fn trim_ascii(&self) -> &[u8] {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0106, E0308, E0599.
+For more information about an error, try `rustc --explain E0106`.
+error: could not compile `c_string` (lib test) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `c_string` (lib) due to 3 previous errors

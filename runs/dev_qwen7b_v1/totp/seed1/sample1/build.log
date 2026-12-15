@@ -1,0 +1,24 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s1_c1)
+error[E0425]: cannot find value `TOTP_OK` in this scope
+  --> src/totp.rs:29:8
+   |
+29 |     Ok(TOTP_OK)
+   |        ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `TOTP_OK` in this scope
+  --> src/totp.rs:85:8
+   |
+85 |     Ok(TOTP_OK)
+   |        ^^^^^^^ not found in this scope
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+ --> src/totp.rs:9:10
+  |
+9 |     sha1(&mut data.as_ref(), 8, 12, &mut hash);
+  |          ^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+Some errors have detailed explanations: E0425, E0596.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `totp` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 3 previous errors

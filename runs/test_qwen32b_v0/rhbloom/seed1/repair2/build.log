@@ -1,0 +1,223 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/rhbloom_s1_r2)
+error: cannot find macro `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:67:19
+    |
+ 67 |         let key = RHBLOOM_KEY!(key);
+    |                   ^^^^^^^^^^^ consider moving the definition of `RHBLOOM_KEY` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:204:14
+    |
+204 | macro_rules! RHBLOOM_KEY {
+    |              ^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:117:20
+    |
+117 |                 if RHBLOOM_DIB!(bucket) != 0 {
+    |                    ^^^^^^^^^^^ consider moving the definition of `RHBLOOM_DIB` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:210:14
+    |
+210 | macro_rules! RHBLOOM_DIB {
+    |              ^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:118:34
+    |
+118 |                     self.testadd(RHBLOOM_KEY!(bucket), true);
+    |                                  ^^^^^^^^^^^ consider moving the definition of `RHBLOOM_KEY` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:204:14
+    |
+204 | macro_rules! RHBLOOM_KEY {
+    |              ^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:126:20
+    |
+126 |                 if RHBLOOM_DIB!(bucket) != 0 {
+    |                    ^^^^^^^^^^^ consider moving the definition of `RHBLOOM_DIB` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:210:14
+    |
+210 | macro_rules! RHBLOOM_DIB {
+    |              ^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:127:33
+    |
+127 |                     self.addkey(RHBLOOM_KEY!(bucket));
+    |                                 ^^^^^^^^^^^ consider moving the definition of `RHBLOOM_KEY` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:204:14
+    |
+204 | macro_rules! RHBLOOM_KEY {
+    |              ^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:154:19
+    |
+154 |         let key = RHBLOOM_KEY!(key);
+    |                   ^^^^^^^^^^^ consider moving the definition of `RHBLOOM_KEY` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:204:14
+    |
+204 | macro_rules! RHBLOOM_KEY {
+    |              ^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:158:16
+    |
+158 |             if RHBLOOM_DIB!(self.buckets[i as usize]) == 0 {
+    |                ^^^^^^^^^^^ consider moving the definition of `RHBLOOM_DIB` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:210:14
+    |
+210 | macro_rules! RHBLOOM_DIB {
+    |              ^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_SETKEYDIB` in this scope
+   --> src/rhbloom.rs:159:35
+    |
+159 |                 self.buckets.push(RHBLOOM_SETKEYDIB!(key, dib));
+    |                                   ^^^^^^^^^^^^^^^^^ consider moving the definition of `RHBLOOM_SETKEYDIB` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:216:14
+    |
+216 | macro_rules! RHBLOOM_SETKEYDIB {
+    |              ^^^^^^^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:163:16
+    |
+163 |             if RHBLOOM_KEY!(self.buckets[i as usize]) == key {
+    |                ^^^^^^^^^^^ consider moving the definition of `RHBLOOM_KEY` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:204:14
+    |
+204 | macro_rules! RHBLOOM_KEY {
+    |              ^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:166:16
+    |
+166 |             if RHBLOOM_DIB!(self.buckets[i as usize]) < dib {
+    |                ^^^^^^^^^^^ consider moving the definition of `RHBLOOM_DIB` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:210:14
+    |
+210 | macro_rules! RHBLOOM_DIB {
+    |              ^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_SETKEYDIB` in this scope
+   --> src/rhbloom.rs:168:44
+    |
+168 |                 self.buckets[i as usize] = RHBLOOM_SETKEYDIB!(key, dib);
+    |                                            ^^^^^^^^^^^^^^^^^ consider moving the definition of `RHBLOOM_SETKEYDIB` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:216:14
+    |
+216 | macro_rules! RHBLOOM_SETKEYDIB {
+    |              ^^^^^^^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:169:27
+    |
+169 |                 let key = RHBLOOM_KEY!(tmp);
+    |                           ^^^^^^^^^^^ consider moving the definition of `RHBLOOM_KEY` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:204:14
+    |
+204 | macro_rules! RHBLOOM_KEY {
+    |              ^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:170:23
+    |
+170 |                 dib = RHBLOOM_DIB!(tmp);
+    |                       ^^^^^^^^^^^ consider moving the definition of `RHBLOOM_DIB` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:210:14
+    |
+210 | macro_rules! RHBLOOM_DIB {
+    |              ^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:187:19
+    |
+187 |         let key = RHBLOOM_KEY!(key);
+    |                   ^^^^^^^^^^^ consider moving the definition of `RHBLOOM_KEY` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:204:14
+    |
+204 | macro_rules! RHBLOOM_KEY {
+    |              ^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_KEY` in this scope
+   --> src/rhbloom.rs:191:30
+    |
+191 |             let bucket_key = RHBLOOM_KEY!(self.buckets[i as usize]);
+    |                              ^^^^^^^^^^^ consider moving the definition of `RHBLOOM_KEY` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:204:14
+    |
+204 | macro_rules! RHBLOOM_KEY {
+    |              ^^^^^^^^^^^
+
+error: cannot find macro `RHBLOOM_DIB` in this scope
+   --> src/rhbloom.rs:195:16
+    |
+195 |             if RHBLOOM_DIB!(self.buckets[i as usize]) < dib {
+    |                ^^^^^^^^^^^ consider moving the definition of `RHBLOOM_DIB` before this call
+    |
+note: a macro with the same name exists, but it appears later
+   --> src/rhbloom.rs:210:14
+    |
+210 | macro_rules! RHBLOOM_DIB {
+    |              ^^^^^^^^^^^
+
+error[E0308]: arguments to this function are incorrect
+  --> src/rhbloom.rs:17:9
+   |
+17 | ...   Self::new_with_allocator(n, p, Box::leak(Box::new(|size| vec![0u8; size].into_boxed_slice())), Box::leak(Box::new(|slice: Box<...
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+note: expected fn pointer, found `&mut {closure@rhbloom.rs:17:59}`
+  --> src/rhbloom.rs:17:40
+   |
+17 | ...   Self::new_with_allocator(n, p, Box::leak(Box::new(|size| vec![0u8; size].into_boxed_slice())), Box::leak(Box::new(|slice: Box<...
+   |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note:     expected fn pointer `fn(usize) -> Box<[u8]>`
+           found mutable reference `&mut {closure@src/rhbloom.rs:17:59: 17:65}`
+note: expected fn pointer, found `&mut {closure@rhbloom.rs:17:123}`
+  --> src/rhbloom.rs:17:104
+   |
+17 | ... vec![0u8; size].into_boxed_slice())), Box::leak(Box::new(|slice: Box<[u8]>| drop(slice))))
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note:     expected fn pointer `fn(Box<[u8]>)`
+           found mutable reference `&mut {closure@src/rhbloom.rs:17:123: 17:141}`
+note: associated function defined here
+  --> src/rhbloom.rs:20:12
+   |
+20 |     pub fn new_with_allocator(n: usize, p: f64, malloc: fn(usize) -> Box<[u8]>, free: fn(Box<[u8]>) -> ()) -> Self {
+   |            ^^^^^^^^^^^^^^^^^^                   ------------------------------  -------------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rhbloom` (lib) due to 17 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib test) due to 17 previous errors

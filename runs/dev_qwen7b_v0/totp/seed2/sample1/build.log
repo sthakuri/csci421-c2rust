@@ -1,0 +1,223 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/totp_s2_c1)
+error[E0425]: cannot find function `unpack64` in module `std`
+ --> src/totp.rs:8:10
+  |
+8 |     std::unpack64(counter, &mut data);
+  |          ^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `hmac_sha1` in module `std`
+  --> src/totp.rs:10:16
+   |
+10 |     match std::hmac_sha1(key, &data, 8, &mut hash) {
+   |                ^^^^^^^^^ not found in `std`
+
+error[E0531]: cannot find unit struct, unit variant or constant `TOTP_OK` in module `std`
+  --> src/totp.rs:11:14
+   |
+11 |         std::TOTP_OK => {}
+   |              ^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `pack32` in module `std`
+  --> src/totp.rs:14:26
+   |
+14 |     let mut trunc = std::pack32(&hash[hash[19] & 0xf]) & 0x7fffffff;
+   |                          ^^^^^^ not found in `std`
+
+error[E0425]: cannot find value `TOTP_EBOUNDS` in module `std`
+  --> src/totp.rs:21:21
+   |
+21 |         return std::TOTP_EBOUNDS;
+   |                     ^^^^^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `unpack64` in module `std`
+  --> src/totp.rs:25:10
+   |
+25 |     std::unpack64(len as u64 * 8, &mut buf[len + 1..len + 9]);
+   |          ^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `pack32` in module `std`
+  --> src/totp.rs:31:25
+   |
+31 |             w[t] = std::pack32(&buf[i * 64 + t * 4]);
+   |                         ^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:34:25
+   |
+34 |             w[t] = std::rotl(w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16], 1);
+   |                         ^^^^ not found in `std`
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:49:26
+   |
+49 |             let T = std::rotl(a, 5) + f + e + std::k[t / 20] + w[t];
+   |                          ^^^^ not found in `std`
+
+error[E0425]: cannot find value `k` in module `std`
+  --> src/totp.rs:49:52
+   |
+49 |             let T = std::rotl(a, 5) + f + e + std::k[t / 20] + w[t];
+   |                                                    ^ not found in `std`
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:52:22
+   |
+52 |             c = std::rotl(b, 30);
+   |                      ^^^^ not found in `std`
+
+error[E0425]: cannot find function `unpack32` in module `std`
+  --> src/totp.rs:65:14
+   |
+65 |         std::unpack32(h[i], &mut hash[i * 4]);
+   |              ^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find value `TOTP_OK` in module `std`
+  --> src/totp.rs:68:10
+   |
+68 |     std::TOTP_OK
+   |          ^^^^^^^ not found in `std`
+
+error[E0425]: cannot find value `j` in this scope
+  --> src/totp.rs:96:12
+   |
+96 |         if j >= 2 {
+   |            ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+96 -         if j >= 2 {
+96 +         if i >= 2 {
+   |
+
+error[E0425]: cannot find value `j` in this scope
+  --> src/totp.rs:98:16
+   |
+98 |             if j >= 4 {
+   |                ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+98 -             if j >= 4 {
+98 +             if i >= 4 {
+   |
+
+error[E0425]: cannot find value `j` in this scope
+   --> src/totp.rs:100:20
+    |
+100 |                 if j >= 6 {
+    |                    ^ not found in this scope
+    |
+help: a local variable with a similar name exists
+    |
+100 -                 if j >= 6 {
+100 +                 if i >= 6 {
+    |
+
+error[E0425]: cannot find value `j` in this scope
+   --> src/totp.rs:102:24
+    |
+102 |                     if j == 7 {
+    |                        ^ not found in this scope
+    |
+help: a local variable with a similar name exists
+    |
+102 -                     if j == 7 {
+102 +                     if i == 7 {
+    |
+
+error[E0425]: cannot find value `j` in this scope
+   --> src/totp.rs:108:18
+    |
+108 |         index += j / 8;
+    |                  ^ not found in this scope
+    |
+help: a local variable with a similar name exists
+    |
+108 -         index += j / 8;
+108 +         index += i / 8;
+    |
+
+error[E0425]: cannot find value `j` in this scope
+   --> src/totp.rs:109:12
+    |
+109 |         if j < 2 || s.chars().nth(i * 8 + 2).unwrap_or('=') == '=' {
+    |            ^ not found in this scope
+    |
+help: a local variable with a similar name exists
+    |
+109 -         if j < 2 || s.chars().nth(i * 8 + 2).unwrap_or('=') == '=' {
+109 +         if i < 2 || s.chars().nth(i * 8 + 2).unwrap_or('=') == '=' {
+    |
+
+error[E0425]: cannot find value `TOTP_EBOUNDS` in module `std`
+   --> src/totp.rs:148:21
+    |
+148 |         return std::TOTP_EBOUNDS;
+    |                     ^^^^^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `sha1` in module `std`
+   --> src/totp.rs:156:16
+    |
+156 |     match std::sha1(&mut buf, len, 196, hash) {
+    |                ^^^^ not found in `std`
+
+error[E0531]: cannot find unit struct, unit variant or constant `TOTP_OK` in module `std`
+   --> src/totp.rs:157:14
+    |
+157 |         std::TOTP_OK => {}
+    |              ^^^^^^^ not found in `std`
+
+error[E0425]: cannot find value `TOTP_EBOUNDS` in module `std`
+   --> src/totp.rs:158:26
+    |
+158 |         _ => return std::TOTP_EBOUNDS,
+    |                          ^^^^^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `sha1` in module `std`
+   --> src/totp.rs:166:16
+    |
+166 |     match std::sha1(&mut buf, 196, 196, hash) {
+    |                ^^^^ not found in `std`
+
+error[E0531]: cannot find unit struct, unit variant or constant `TOTP_OK` in module `std`
+   --> src/totp.rs:167:14
+    |
+167 |         std::TOTP_OK => {}
+    |              ^^^^^^^ not found in `std`
+
+error[E0425]: cannot find value `TOTP_EBOUNDS` in module `std`
+   --> src/totp.rs:168:26
+    |
+168 |         _ => return std::TOTP_EBOUNDS,
+    |                          ^^^^^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find value `TOTP_OK` in module `std`
+   --> src/totp.rs:171:10
+    |
+171 |     std::TOTP_OK
+    |          ^^^^^^^ not found in `std`
+
+error[E0277]: the type `[u8]` cannot be indexed by `u8`
+   --> src/totp.rs:14:39
+    |
+ 14 |     let mut trunc = std::pack32(&hash[hash[19] & 0xf]) & 0x7fffffff;
+    |                                       ^^^^^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `[u8]` to implement `Index<u8>`
+
+Some errors have detailed explanations: E0277, E0425, E0531.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `totp` (lib) due to 28 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 28 previous errors

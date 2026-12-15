@@ -1,0 +1,78 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s0_c3)
+error[E0425]: cannot find value `SIZE_MAX` in this scope
+  --> src/totp.rs:39:14
+   |
+39 |     if len > SIZE_MAX - 9 - 63 || cap < (len + 9 + 63) / 64 * 64 {
+   |              ^^^^^^^^ not found in this scope
+   |
+help: consider importing this constant
+   |
+ 2 + use crate::std::SIZE_MAX;
+   |
+
+error[E0308]: mismatched types
+  --> src/totp.rs:45:30
+   |
+45 |     unpack64(len as u64 * 8, &mut buf[new_len - 8]);
+   |     --------                 ^^^^^^^^^^^^^^^^^^^^^ expected `&mut [u8; 8]`, found `&mut u8`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 8]`
+              found mutable reference `&mut u8`
+note: function defined here
+  --> src/totp.rs:12:4
+   |
+12 | fn unpack64(x: u64, a: &mut [u8; 8]) {
+   |    ^^^^^^^^         ---------------
+
+error[E0308]: mismatched types
+  --> src/totp.rs:52:31
+   |
+52 |             words[i] = pack32(&chunk[i * 4..i * 4 + 4]);
+   |                        ------ ^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 4]`, found `&[u8]`
+   |                        |
+   |                        arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/totp.rs:16:4
+   |
+16 | fn pack32(a: &[u8; 4]) -> u32 {
+   |    ^^^^^^ -----------
+
+error[E0308]: mismatched types
+  --> src/totp.rs:82:51
+   |
+82 |         state.iter_mut().zip(state).for_each(|(s, &a)| *s += a);
+   |                                               ----^^-
+   |                                               |   |
+   |                                               |   expected `u32`, found `&_`
+   |                                               expected due to this
+   |
+   = note:   expected type `u32`
+           found reference `&_`
+help: consider removing `&` from the pattern
+   |
+82 -         state.iter_mut().zip(state).for_each(|(s, &a)| *s += a);
+82 +         state.iter_mut().zip(state).for_each(|(s, a)| *s += a);
+   |
+
+error[E0599]: no method named `extend_from_slice` found for array `[u8; 20]` in the current scope
+   --> src/totp.rs:150:16
+    |
+150 |     inner_hash.extend_from_slice(data);
+    |                ^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `clone_from_slice` with a similar name
+    |
+150 -     inner_hash.extend_from_slice(data);
+150 +     inner_hash.clone_from_slice(data);
+    |
+
+Some errors have detailed explanations: E0308, E0425, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `totp` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 5 previous errors

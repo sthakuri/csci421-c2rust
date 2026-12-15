@@ -1,0 +1,5 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/FastHamming_s1_r3)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/FastHamming_s1_r3/debug/build/FastHamming/1520304a66f4d7a2/out/FastHamming-1520304a66f4d7a2)
+  Executable unittests src/bin/test_coding.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/FastHamming_s1_r3/debug/build/FastHamming/4aba28dc11825158/out/test_coding-4aba28dc11825158)
+  Executable unittests src/bin/tests_log.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/FastHamming_s1_r3/debug/build/FastHamming/1c78b033535a128c/out/tests_log-1c78b033535a128c)

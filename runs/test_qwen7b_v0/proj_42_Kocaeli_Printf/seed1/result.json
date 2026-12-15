@@ -1,0 +1,52 @@
+{
+ "project": "proj_42_Kocaeli_Printf",
+ "seed": 1,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 2133,
+  "completion_tokens": 1482,
+  "llm_s": 26.2,
+  "build_s": 0.1
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 18463,
+  "completion_tokens": 5799,
+  "llm_s": 96.8,
+  "build_s": 0.4,
+  "rounds_used": 3,
+  "errors_per_round": [
+   14,
+   14,
+   14,
+   8
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 8532,
+  "completion_tokens": 6434,
+  "llm_s": 112.0,
+  "build_s": 0.4,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

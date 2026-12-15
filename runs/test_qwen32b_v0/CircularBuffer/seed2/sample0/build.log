@@ -1,0 +1,65 @@
+   Compiling CircularBuffer v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/CircularBuffer_s2_c0)
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:97:53
+   |
+97 |         if self.tail_offset + writable_len as isize < self.size as isize {
+   |                                                     ^ ----- interpreted as generic arguments
+   |                                                     |
+   |                                                     not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+97 |         if self.tail_offset + (writable_len as isize) < self.size as isize {
+   |                               +                     +
+
+error[E0599]: no method named `copy_to_slice` found for slice `[u8]` in the current scope
+  --> src/circular_buffer.rs:86:33
+   |
+86 |             src[overflow_len..].copy_to_slice(&mut self.buffer);
+   |                                 ^^^^^^^^^^^^^
+   |
+help: there is a method `copy_from_slice` with a similar name
+   |
+86 -             src[overflow_len..].copy_to_slice(&mut self.buffer);
+86 +             src[overflow_len..].copy_from_slice(&mut self.buffer);
+   |
+
+error[E0599]: no method named `copy_to_slice` found for slice `[u8]` in the current scope
+  --> src/circular_buffer.rs:88:33
+   |
+88 |             src[..writable_len].copy_to_slice(&mut self.buffer);
+   |                                 ^^^^^^^^^^^^^
+   |
+help: there is a method `copy_from_slice` with a similar name
+   |
+88 -             src[..writable_len].copy_to_slice(&mut self.buffer);
+88 +             src[..writable_len].copy_from_slice(&mut self.buffer);
+   |
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+  --> src/circular_buffer.rs:27:9
+   |
+27 |         self.inter_read(length, data_out, false)
+   |         ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+26 |     pub fn read(&mut self, length: usize, data_out: &mut [u8]) -> usize {
+   |                  +++
+
+error[E0596]: cannot borrow `self` as mutable, as it is not declared as mutable
+  --> src/circular_buffer.rs:64:9
+   |
+64 |         self.reset();
+   |         ^^^^ cannot borrow as mutable
+   |
+help: consider changing this to be mutable
+   |
+61 |     pub fn free(mut self) {
+   |                 +++
+
+Some errors have detailed explanations: E0596, E0599.
+For more information about an error, try `rustc --explain E0596`.
+error: could not compile `CircularBuffer` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `CircularBuffer` (lib test) due to 5 previous errors

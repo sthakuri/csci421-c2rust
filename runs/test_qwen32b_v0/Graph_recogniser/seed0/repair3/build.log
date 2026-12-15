@@ -1,0 +1,123 @@
+   Compiling Graph_recogniser v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/Graph_recogniser_s0_r3)
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:112:9
+    |
+112 |         check!(entry.key.is_some() && entry.key.unwrap() == key);
+    |         ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:3:5
+    |
+  3 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:162:13
+    |
+162 |             check!(entry.key.unwrap() != key);
+    |             ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:3:5
+    |
+  3 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:38:9
+   |
+38 |         check!(key != crate::hash::EMPTY_KEY.unwrap());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:62:9
+   |
+62 |         check!((self.cur_size as f32 / self.max_size as f32) < LOAD_FACTOR + EPS);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:78:9
+   |
+78 |         check!(entry.key.is_none());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:89:9
+   |
+89 |         check!(entry.key.is_some());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:169:29
+    |
+169 |         std::mem::swap(key, &mut entry.key);
+    |         --------------      ^^^^^^^^^^^^^^ expected `&mut &str`, found `&mut Option<&str>`
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut &'static str`
+               found mutable reference `&mut Option<&'static str>`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:832:14
+    |
+832 | pub const fn swap<T>(x: &mut T, y: &mut T) {
+    |              ^^^^
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:170:30
+    |
+170 |         std::mem::swap(data, &mut entry.data);
+    |         --------------       ^^^^^^^^^^^^^^^ expected `&mut &str`, found `&mut Option<&str>`
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut &'static str`
+               found mutable reference `&mut Option<&'static str>`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:832:14
+    |
+832 | pub const fn swap<T>(x: &mut T, y: &mut T) {
+    |              ^^^^
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:147:17
+    |
+146 |     fn get_index(&self, key: &str, arr: &Vec<CuckooEntry>) -> usize {
+    |                         ---  - let's call the lifetime of this reference `'1`
+    |                         |
+    |                         `key` is only valid in the method body
+147 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+Some errors have detailed explanations: E0308, E0521.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `Graph_recogniser` (lib test) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib) due to 9 previous errors

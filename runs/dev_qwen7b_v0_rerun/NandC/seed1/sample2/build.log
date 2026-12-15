@@ -1,0 +1,318 @@
+   Compiling NandC v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/NandC_s1_c2)
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:64:86
+   |
+64 |     result |= ((add_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0) as u4;
+   |                                                                                      ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+64 -     result |= ((add_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0) as u4;
+64 +     result |= ((add_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0) as U4;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:65:86
+   |
+65 |     result |= ((add_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1) as u4;
+   |                                                                                      ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+65 -     result |= ((add_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1) as u4;
+65 +     result |= ((add_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1) as U4;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:66:86
+   |
+66 |     result |= ((add_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2) as u4;
+   |                                                                                      ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+66 -     result |= ((add_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2) as u4;
+66 +     result |= ((add_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2) as U4;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:67:86
+   |
+67 |     result |= ((add_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3) as u4;
+   |                                                                                      ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+67 -     result |= ((add_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3) as u4;
+67 +     result |= ((add_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3) as U4;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:74:86
+   |
+74 |     result |= ((sub_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0) as u4;
+   |                                                                                      ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+74 -     result |= ((sub_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0) as u4;
+74 +     result |= ((sub_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0) as U4;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:75:86
+   |
+75 |     result |= ((sub_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1) as u4;
+   |                                                                                      ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+75 -     result |= ((sub_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1) as u4;
+75 +     result |= ((sub_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1) as U4;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:76:86
+   |
+76 |     result |= ((sub_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2) as u4;
+   |                                                                                      ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+76 -     result |= ((sub_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2) as u4;
+76 +     result |= ((sub_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2) as U4;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:77:86
+   |
+77 |     result |= ((sub_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3) as u4;
+   |                                                                                      ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+77 -     result |= ((sub_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3) as u4;
+77 +     result |= ((sub_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3) as U4;
+   |
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:64:17
+   |
+64 |     result |= ((add_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0) as u4;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:8
+   |
+27 | pub fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |        ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:64:77
+   |
+64 |     result |= ((add_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0) as u4;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:65:17
+   |
+65 |     result |= ((add_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1) as u4;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:8
+   |
+27 | pub fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |        ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:65:77
+   |
+65 |     result |= ((add_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1) as u4;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:66:17
+   |
+66 |     result |= ((add_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2) as u4;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:8
+   |
+27 | pub fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |        ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:66:77
+   |
+66 |     result |= ((add_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2) as u4;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:67:17
+   |
+67 |     result |= ((add_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3) as u4;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:8
+   |
+27 | pub fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |        ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:67:77
+   |
+67 |     result |= ((add_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3) as u4;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:74:17
+   |
+74 |     result |= ((sub_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0) as u4;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:8
+   |
+39 | pub fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |        ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:74:77
+   |
+74 |     result |= ((sub_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0) as u4;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:75:17
+   |
+75 |     result |= ((sub_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1) as u4;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:8
+   |
+39 | pub fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |        ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:75:77
+   |
+75 |     result |= ((sub_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1) as u4;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:76:17
+   |
+76 |     result |= ((sub_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2) as u4;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:8
+   |
+39 | pub fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |        ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:76:77
+   |
+76 |     result |= ((sub_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2) as u4;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:77:17
+   |
+77 |     result |= ((sub_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3) as u4;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:8
+   |
+39 | pub fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |        ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:77:77
+   |
+77 |     result |= ((sub_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3) as u4;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+Some errors have detailed explanations: E0308, E0369, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `NandC` (lib) due to 24 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `NandC` (lib test) due to 24 previous errors

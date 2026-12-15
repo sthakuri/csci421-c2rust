@@ -1,0 +1,140 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0277]: the trait bound `Box<ChtrieEdge>: Clone` is not satisfied
+    --> src/chtrie.rs:32:29
+     |
+  32 |             etab: vec![vec![None; ecap]; n],
+     |                        -----^^^^-------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `Box<ChtrieEdge>`
+     |                        required by a bound introduced by this call
+     |
+     = note: required for `Box<ChtrieEdge>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<ChtrieEdge>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  32 |             etab: vec![vec![&None; ecap]; n],
+     |                             +
+
+
+error[E0277]: the trait bound `ChtrieEdge: Clone` is not satisfied
+    --> src/chtrie.rs:32:24
+     |
+  32 |             etab: vec![vec![None; ecap]; n],
+     |                   -----^^^^^^^^^^^^^^^^----
+     |                   |    |
+     |                   |    unsatisfied trait bound
+     |                   required by a bound introduced by this call
+     |
+help: the trait `Clone` is not implemented for `ChtrieEdge`
+    --> src/chtrie.rs:5:1
+     |
+   5 | pub struct ChtrieEdge {
+     | ^^^^^^^^^^^^^^^^^^^^^
+     = note: required for `Box<ChtrieEdge>` to implement `Clone`
+     = note: 2 redundant requirements hidden
+     = note: required for `Vec<Option<Box<ChtrieEdge>>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+
+
+error[E0599]: no method named `pop` found for enum `Option<T>` in the current scope
+  --> src/chtrie.rs:70:55
+   |
+70 |         p.next = self.etab[from as usize][h as usize].pop();
+   |                                                       ^^^ method not found in `Option<Box<ChtrieEdge>>`
+
+
+error[E0599]: no method named `push` found for enum `Option<T>` in the current scope
+  --> src/chtrie.rs:71:46
+   |
+71 |         self.etab[from as usize][h as usize].push(Some(p));
+   |                                              ^^^^ method not found in `Option<Box<ChtrieEdge>>`
+
+
+error[E0599]: no method named `last` found for enum `Option<Box<ChtrieEdge>>` in the current scope
+  --> src/chtrie.rs:72:46
+   |
+72 |         self.etab[from as usize][h as usize].last().unwrap().to
+   |                                              ^^^^ `Option<Box<ChtrieEdge>>` is not an iterator
+   |
+help: call `.iter()` first
+   |
+72 |         self.etab[from as usize][h as usize].iter().last().unwrap().to
+   |                                              +++++++
+
+
+error[E0599]: no method named `unwrap` found for reference `&ChtrieEdge` in the current scope
+  --> src/chtrie.rs:77:27
+   |
+77 |             if p.as_ref().unwrap().from == from && p.as_ref().unwrap().sym == sym {
+   |                           ^^^^^^ method not found in `&ChtrieEdge`
+   |
+help: one of the expressions' fields has a method of the same name
+   |
+77 |             if p.as_ref().next.unwrap().from == from && p.as_ref().unwrap().sym == sym {
+   |                           +++++
+
+
+error[E0599]: no method named `unwrap` found for reference `&ChtrieEdge` in the current scope
+  --> src/chtrie.rs:77:63
+   |
+77 |             if p.as_ref().unwrap().from == from && p.as_ref().unwrap().sym == sym {
+   |                                                               ^^^^^^ method not found in `&ChtrieEdge`
+   |
+help: one of the expressions' fields has a method of the same name
+   |
+77 |             if p.as_ref().unwrap().from == from && p.as_ref().next.unwrap().sym == sym {
+   |                                                               +++++
+
+
+error[E0599]: `&mut Box<ChtrieEdge>` is not an iterator
+   --> src/chtrie.rs:78:28
+    |
+  5 |   pub struct ChtrieEdge {
+    |   --------------------- doesn't satisfy `ChtrieEdge: Iterator`
+...
+ 78 |                   let to = p.take().unwrap().to;
+    |                              ^^^^
+    |                              |
+    |                              this is an associated function, not a method
+    |                              `&mut Box<ChtrieEdge>` is not an iterator
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<ChtrieEdge>: Iterator`
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+    = note: the following trait bounds were not satisfied:
+            `Box<ChtrieEdge>: Iterator`
+            which is required by `&mut Box<ChtrieEdge>: Iterator`
+            `&mut Box<ChtrieEdge>: Iterator`
+            which is required by `&mut &mut Box<ChtrieEdge>: Iterator`
+            `ChtrieEdge: Iterator`
+            which is required by `Box<ChtrieEdge>: Iterator`
+            `ChtrieEdge: Iterator`
+            which is required by `&mut ChtrieEdge: Iterator`
+note: the trait `Iterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

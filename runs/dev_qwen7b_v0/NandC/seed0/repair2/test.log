@@ -1,0 +1,87 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test tests::test_add_u4 ... FAILED
+test tests::test_add_bit ... FAILED
+test tests::test_and ... ok
+test tests::test_bll ... ok
+test tests::test_nand ... ok
+test tests::test_not ... ok
+test tests::test_print_add_bit ... ok
+test tests::test_or ... FAILED
+test tests::test_sub_bit ... FAILED
+test tests::test_sub_u4 ... FAILED
+test tests::test_xor ... FAILED
+
+failures:
+
+---- tests::test_add_u4 stdout ----
+
+thread 'tests::test_add_u4' (844998) panicked at src/bin/tests.rs:79:9:
+assertion `left == right` failed
+  left: 14
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::test_add_bit stdout ----
+
+thread 'tests::test_add_bit' (844997) panicked at src/bin/tests.rs:49:9:
+assertion `left == right` failed
+  left: true
+ right: false
+
+---- tests::test_or stdout ----
+
+thread 'tests::test_or' (845003) panicked at src/bin/tests.rs:23:9:
+assertion `left == right` failed
+  left: false
+ right: true
+
+---- tests::test_sub_bit stdout ----
+
+thread 'tests::test_sub_bit' (845005) panicked at src/bin/tests.rs:64:9:
+assertion `left == right` failed
+  left: true
+ right: false
+
+---- tests::test_sub_u4 stdout ----
+
+thread 'tests::test_sub_u4' (845006) panicked at src/bin/tests.rs:86:9:
+assertion `left == right` failed
+  left: 5
+ right: 0
+
+---- tests::test_xor stdout ----
+
+thread 'tests::test_xor' (845007) panicked at src/bin/tests.rs:39:9:
+assertion `left == right` failed
+  left: true
+ right: false
+
+
+failures:
+    tests::test_add_bit
+    tests::test_add_u4
+    tests::test_or
+    tests::test_sub_bit
+    tests::test_sub_u4
+    tests::test_xor
+
+test result: FAILED. 5 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen7b_v0/target/NandC_s0_r2/debug/build/NandC/779b78b1fbe74c4c/out/NandC-779b78b1fbe74c4c)
+     Running unittests src/bin/tests.rs (/tmp/suvash.shah/work/dev_qwen7b_v0/target/NandC_s0_r2/debug/build/NandC/22669100c6f79d13/out/tests-22669100c6f79d13)
+error: test failed, to rerun pass `--bin tests`
+   Doc-tests NandC
+error: 1 target failed:
+    `--bin tests`

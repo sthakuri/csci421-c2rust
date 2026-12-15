@@ -1,0 +1,50 @@
+{
+ "project": "c_string",
+ "seed": 0,
+ "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 3434,
+  "completion_tokens": 1504,
+  "llm_s": 58.5,
+  "build_s": 0.0
+ },
+ "B": {
+  "build_ok": true,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 12,
+  "tests_failed": 3,
+  "calls": 2,
+  "prompt_tokens": 8528,
+  "completion_tokens": 2993,
+  "llm_s": 110.8,
+  "build_s": 0.2,
+  "rounds_used": 1,
+  "errors_per_round": [
+   1,
+   0
+  ]
+ },
+ "C": {
+  "build_ok": true,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 12,
+  "tests_failed": 3,
+  "calls": 4,
+  "prompt_tokens": 13736,
+  "completion_tokens": 5506,
+  "llm_s": 215.6,
+  "build_s": 0.6,
+  "selected_sample": 1
+ },
+ "pass_at_4": false,
+ "build_at_4": 3
+}

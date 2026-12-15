@@ -1,0 +1,99 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+   --> src/btree.rs:134:83
+    |
+134 | ...ke().map(|left| Node::delete_node(Arc::get_mut(&mut left).unwrap(), key_hash, key.clone(), key_len));
+    |                    ----------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut Arc<Node>`, found `&mut Node`
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Arc<Node>`
+               found mutable reference `&mut Node`
+note: associated function defined here
+   --> src/btree.rs:131:12
+    |
+131 |     pub fn delete_node(root: &mut Arc<Node>, key_hash: u32, key: Vec<u8>, key_len: usize) -> Option<Arc<Node>> {
+    |            ^^^^^^^^^^^ --------------------
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:134:31
+    |
+134 | ...   root.child_left = root.child_left.take().map(|left| Node::delete_node(Arc::get_mut(&mut left).unwrap(), key_hash, key.clone(), key_len));
+    |       ---------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<Arc<Node>>`, found `Option<Option<Arc<Node>>>`
+    |       |
+    |       expected due to the type of this binding
+    |
+    = note: expected enum `Option<Arc<_>>`
+               found enum `Option<Option<Arc<_>>>`
+help: use the `?` operator to extract the `Option<Option<Arc<Node>>>` value, propagating an `Option::None` value to the caller
+    |
+134 |             root.child_left = root.child_left.take().map(|left| Node::delete_node(Arc::get_mut(&mut left).unwrap(), key_hash, key.clone(), key_len))?;
+    |                                                                                                                                                     +
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:136:86
+    |
+136 | ...e().map(|right| Node::delete_node(Arc::get_mut(&mut right).unwrap(), key_hash, key.clone(), key_len));
+    |                    ----------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut Arc<Node>`, found `&mut Node`
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Arc<Node>`
+               found mutable reference `&mut Node`
+note: associated function defined here
+   --> src/btree.rs:131:12
+    |
+131 |     pub fn delete_node(root: &mut Arc<Node>, key_hash: u32, key: Vec<u8>, key_len: usize) -> Option<Arc<Node>> {
+    |            ^^^^^^^^^^^ --------------------
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:136:32
+    |
+136 | ...   root.child_right = root.child_right.take().map(|right| Node::delete_node(Arc::get_mut(&mut right).unwrap(), key_hash, key.clone(), key_len));
+    |       ----------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<Arc<Node>>`, found `Option<Option<Arc<Node>>>`
+    |       |
+    |       expected due to the type of this binding
+    |
+    = note: expected enum `Option<Arc<_>>`
+               found enum `Option<Option<Arc<_>>>`
+help: use the `?` operator to extract the `Option<Option<Arc<Node>>>` value, propagating an `Option::None` value to the caller
+    |
+136 |             root.child_right = root.child_right.take().map(|right| Node::delete_node(Arc::get_mut(&mut right).unwrap(), key_hash, key.clone(), key_len))?;
+    |                                                                                                                                                         +
+
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:49:27
+   |
+49 |             Some(node) => node.add_node(n_node),
+   |                           ^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:112:17
+    |
+112 |                 self.child_right.as_mut().unwrap().add_node(n_node);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:122:17
+    |
+122 |                 self.child_left.as_mut().unwrap().add_node(n_node);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+Some errors have detailed explanations: E0308, E0596.
+For more information about an error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,47 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s2_c1)
+error[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::offset` is unsafe and requires unsafe function or block
+   --> src/coroutine.rs:134:43
+    |
+134 |                     save_stack(coroutine, stack.as_ptr().offset(coroutine.size), stack);
+    |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0499]: cannot borrow `*schedule` as mutable more than once at a time
+   --> src/coroutine.rs:127:34
+    |
+121 |     if let Some(ref mut coroutine) = schedule.co[id as usize] {
+    |                                      ----------- first mutable borrow occurs here
+...
+127 |                 (coroutine.func)(schedule, &mut coroutine.data);
+    |                                  ^^^^^^^^  ------------------- first borrow later used here
+    |                                  |
+    |                                  second mutable borrow occurs here
+
+error[E0499]: cannot borrow `*schedule` as mutable more than once at a time
+   --> src/coroutine.rs:139:34
+    |
+121 |     if let Some(ref mut coroutine) = schedule.co[id as usize] {
+    |                                      ----------- first mutable borrow occurs here
+...
+139 |                 (coroutine.func)(schedule, &mut coroutine.data);
+    |                                  ^^^^^^^^  ------------------- first borrow later used here
+    |                                  |
+    |                                  second mutable borrow occurs here
+
+error[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::offset` is unsafe and requires unsafe function or block
+   --> src/coroutine.rs:153:35
+    |
+153 |             save_stack(coroutine, stack.as_ptr().offset(coroutine.size), stack);
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+Some errors have detailed explanations: E0133, E0499.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `coroutine` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...

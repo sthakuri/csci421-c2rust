@@ -1,0 +1,90 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s1_c2)
+error[E0425]: cannot find value `first` in this scope
+   --> src/utf8.rs:118:29
+    |
+118 |                         || *first & 0b00001111 == 0b00000000
+    |                             ^^^^^ not found in this scope
+
+error[E0425]: cannot find value `first` in this scope
+   --> src/utf8.rs:125:25
+    |
+125 |                     if *first == 0b11101101 && (*second & 0b00111111 >= 0b10100000 && *second & 0b00111111 <= 0b10111111) {
+    |                         ^^^^^ not found in this scope
+
+error[E0425]: cannot find value `first` in this scope
+   --> src/utf8.rs:147:29
+    |
+147 |                         || *first & 0b00000111 == 0b00000000
+    |                             ^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:90:13
+    |
+ 89 | /          if first_byte & 0b10000000 == 0 {
+ 90 | |/             Utf8CharValidity {
+ 91 | ||                 valid: true,
+ 92 | ||                 next_offset: offset + 1,
+ 93 | ||             }
+    | ||_____________^ expected `()`, found `Utf8CharValidity`
+...   |
+160 | |          }
+    | |__________- expected this to be `()`
+    |
+help: you might have meant to return this value
+    |
+ 90 ~             return Utf8CharValidity {
+ 91 |                 valid: true,
+ 92 |                 next_offset: offset + 1,
+ 93 ~             };
+    |
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:141:25
+    |
+141 |             if let Some((second, third, fourth)) = second_byte.zip(third_byte).zip(fourth_byte) {
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^    -------------------------------------------- this expression has type `Option<((&u8, &u8), &u8)>`
+    |                         |
+    |                         expected a tuple with 2 elements, found one with 3 elements
+    |
+    = note: expected tuple `((&u8, &u8), &u8)`
+               found tuple `(_, _, _)`
+
+error[E0223]: ambiguous associated type
+   --> src/utf8.rs:170:20
+    |
+170 |     let mut iter = str::Chars::new(&ustr.str);
+    |                    ^^^^^^^^^^
+    |
+help: you are looking for the module in `std`, not the primitive type
+    |
+170 |     let mut iter = std::str::Chars::new(&ustr.str);
+    |                    +++++
+
+error[E0223]: ambiguous associated type
+   --> src/utf8.rs:198:5
+    |
+198 |     str::Chars::new(&ustr.str).count()
+    |     ^^^^^^^^^^
+    |
+help: you are looking for the module in `std`, not the primitive type
+    |
+198 |     std::str::Chars::new(&ustr.str).count()
+    |     +++++
+
+error[E0599]: no method named `encode_utf8` found for enum `Cow<'_, str>` in the current scope
+    --> src/utf8.rs:270:22
+     |
+ 270 |     let byte_len = s.encode_utf8(&mut [0; 4]).len();
+     |                      ^^^^^^^^^^^
+     |
+help: there is a method `encode_utf16` with a similar name, but with different arguments
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/mod.rs:1356:5
+     |
+1356 |     pub fn encode_utf16(&self) -> EncodeUtf16<'_> {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0223, E0308, E0425, E0599.
+For more information about an error, try `rustc --explain E0223`.
+error: could not compile `utf8` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 8 previous errors

@@ -1,0 +1,20 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0506]: cannot assign to `self.buf` because it is borrowed
+  --> src/amp.rs:37:9
+   |
+30 |     pub fn decode_arg(&mut self) -> &str {
+   |                       - let's call the lifetime of this reference `'1`
+...
+36 |         let arg_bytes = &self.buf[4..(4 + len as usize)];
+   |                          -------- `self.buf` is borrowed here
+37 |         self.buf = self.buf[(4 + len as usize)..].to_vec();
+   |         ^^^^^^^^ `self.buf` is assigned to here but it was already borrowed
+38 |
+39 |         std::str::from_utf8(arg_bytes).unwrap_or("")
+   |         -------------------------------------------- returning this value requires that `self.buf` is borrowed for `'1`
+
+For more information about this error, try `rustc --explain E0506`.
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

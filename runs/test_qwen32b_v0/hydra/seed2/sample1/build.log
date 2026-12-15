@@ -1,0 +1,166 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hydra_s2_c1)
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:148:9
+    |
+148 |     use termion::raw::{IntoRawMode, RawTerminal};
+    |         ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:149:9
+    |
+149 |     use termion::input::TermRead;
+    |         ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `termion`
+   --> src/hydra.rs:168:9
+    |
+168 |     use termion::终端_size;
+    |         ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:153:26
+    |
+153 |     write!(stdout, "{}", termion::cursor::Hide).unwrap();
+    |                          ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:157:9
+    |
+157 |         termion::event::Key::Char(c) => c,
+    |         ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:161:26
+    |
+161 |     write!(stdout, "{}", termion::cursor::Show).unwrap();
+    |                          ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find value `EXIT_FAILURE` in this scope
+  --> src/hydra.rs:44:28
+   |
+44 |         std::process::exit(EXIT_FAILURE);
+   |                            ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `EXIT_FAILURE` in this scope
+  --> src/hydra.rs:50:28
+   |
+50 |         std::process::exit(EXIT_FAILURE);
+   |                            ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `EXIT_FAILURE` in this scope
+   --> src/hydra.rs:271:28
+    |
+271 |         std::process::exit(EXIT_FAILURE);
+    |                            ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `EXIT_FAILURE` in this scope
+   --> src/hydra.rs:279:28
+    |
+279 |         std::process::exit(EXIT_FAILURE);
+    |                            ^^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:34:15
+   |
+34 |     while let Some((i, &byte)) = file.iter().enumerate() {
+   |               ^^^^^^^^^^^^^^^^   ----------------------- this expression has type `Enumerate<std::slice::Iter<'_, u8>>`
+   |               |
+   |               expected `Enumerate<Iter<'_, u8>>`, found `Option<_>`
+   |
+   = note: expected struct `Enumerate<std::slice::Iter<'_, u8>>`
+                found enum `Option<_>`
+
+error[E0599]: no method named `into_raw_mode` found for struct `Stdout` in the current scope
+   --> src/hydra.rs:152:35
+    |
+152 |     let mut stdout = io::stdout().into_raw_mode().unwrap();
+    |                                   ^^^^^^^^^^^^^ method not found in `Stdout`
+
+error[E0599]: no method named `keys` found for struct `Stdin` in the current scope
+   --> src/hydra.rs:156:23
+    |
+156 |     let input = stdin.keys().next().and_then(|result| result.ok()).map(|key| match key {
+    |                       ^^^^ method not found in `Stdin`
+
+error[E0425]: cannot find function `terminal_size` in this scope
+   --> src/hydra.rs:170:22
+    |
+170 |     let (width, _) = terminal_size().unwrap_or((80, 24));
+    |                      ^^^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:257:15
+    |
+257 |     while let Some((i, &byte)) = file.iter().enumerate() {
+    |               ^^^^^^^^^^^^^^^^   ----------------------- this expression has type `Enumerate<std::slice::Iter<'_, u8>>`
+    |               |
+    |               expected `Enumerate<Iter<'_, u8>>`, found `Option<_>`
+    |
+    = note: expected struct `Enumerate<std::slice::Iter<'_, u8>>`
+                 found enum `Option<_>`
+
+error[E0499]: cannot borrow `*current` as mutable more than once at a time
+   --> src/hydra.rs:101:31
+    |
+ 89 |     while let Some(next) = &mut current.children {
+    |                            --------------------- first mutable borrow occurs here
+...
+101 |             command_add_child(current, new_cmd);
+    |                               ^^^^^^^
+    |                               |
+    |                               second mutable borrow occurs here
+    |                               first borrow later used here
+
+error[E0499]: cannot borrow `*current` as mutable more than once at a time
+   --> src/hydra.rs:110:23
+    |
+ 89 |     while let Some(next) = &mut current.children {
+    |                            --------------------- first mutable borrow occurs here
+...
+110 |     command_add_child(current, new_cmd);
+    |                       ^^^^^^^
+    |                       |
+    |                       second mutable borrow occurs here
+    |                       first borrow later used here
+
+error[E0499]: cannot borrow `last_child.next` as mutable more than once at a time
+   --> src/hydra.rs:134:42
+    |
+131 |                 while let Some(ref mut next_child) = last_child.next {
+    |                                ------------------ first mutable borrow occurs here
+...
+134 |                         new_child.next = last_child.next.take();
+    |                                          ^^^^^^^^^^^^^^^
+    |                                          |
+    |                                          second mutable borrow occurs here
+    |                                          first borrow later used here
+
+error[E0506]: cannot assign to `last_child.next` because it is borrowed
+   --> src/hydra.rs:135:25
+    |
+131 |                 while let Some(ref mut next_child) = last_child.next {
+    |                                ------------------ `last_child.next` is borrowed here
+...
+135 |                         last_child.next = Some(new_child);
+    |                         ^^^^^^^^^^^^^^^
+    |                         |
+    |                         `last_child.next` is assigned to here but it was already borrowed
+    |                         borrow later used here
+
+Some errors have detailed explanations: E0308, E0425, E0432, E0433, E0499, E0506, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `hydra` (lib) due to 19 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 19 previous errors

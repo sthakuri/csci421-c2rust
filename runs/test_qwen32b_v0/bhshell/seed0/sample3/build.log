@@ -1,0 +1,50 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/bhshell_s0_c3)
+error[E0603]: function `bhshell_read_line` is private
+   --> src/input.rs:1:22
+    |
+  1 | use super::bhshell::{bhshell_read_line, bhshell_parse};
+    |                      ^^^^^^^^^^^^^^^^^ private function
+    |
+note: the function `bhshell_read_line` is defined here
+   --> src/bhshell.rs:144:1
+    |
+144 | fn bhshell_read_line() -> String {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `bhshell_parse` is private
+   --> src/input.rs:1:41
+    |
+  1 | use super::bhshell::{bhshell_read_line, bhshell_parse};
+    |                                         ^^^^^^^^^^^^^ private function
+    |
+note: the function `bhshell_parse` is defined here
+   --> src/bhshell.rs:150:1
+    |
+150 | fn bhshell_parse(line: &str) -> Command {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: `if` and `else` have incompatible types
+  --> src/bhshell.rs:57:13
+   |
+50 |             let output = if let Some(ref file) = cmd.redirect_file_name {
+   |  ________________________-
+51 | | /             ProcessCommand::new(&cmd.args[0])
+52 | | |                 .args(&cmd.args[1..])
+53 | | |                 .stdout(Stdio::piped())
+54 | | |                 .output()
+55 | | |                 .expect("Failed to execute command")
+   | | |____________________________________________________- expected because of this
+56 | |           } else {
+57 | | /             ProcessCommand::new(&cmd.args[0])
+58 | | |                 .args(&cmd.args[1..])
+59 | | |                 .status()
+60 | | |                 .expect("Failed to execute command")
+   | | |____________________________________________________^ expected `Output`, found `ExitStatus`
+61 | |           };
+   | |___________- `if` and `else` have incompatible types
+
+Some errors have detailed explanations: E0308, E0603.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `bhshell` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib test) due to 3 previous errors

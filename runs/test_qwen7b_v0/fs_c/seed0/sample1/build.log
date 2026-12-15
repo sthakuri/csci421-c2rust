@@ -1,0 +1,79 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/fs_c_s0_c1)
+error[E0252]: the name `FromRawFd` is defined multiple times
+ --> src/fs.rs:7:5
+  |
+4 | use std::os::unix::io::{AsRawFd, FromRawFd, RawFd};
+  |                                  --------- previous import of the trait `FromRawFd` here
+...
+7 | use std::os::fd::FromRawFd;
+  |     ^^^^^^^^^^^^^^^^^^^^^^ `FromRawFd` reimported here
+  |
+  = note: `FromRawFd` must be defined only once in the type namespace of this module
+
+error[E0433]: cannot find `windows` in `os`
+  --> src/fs.rs:5:14
+   |
+ 5 | use std::os::windows::fs::MetadataExt;
+   |              ^^^^^^^ could not find `windows` in `os`
+   |
+note: found an item that was configured out
+  --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/mod.rs:63:17
+   |
+62 |     target_family = "windows" => {
+   |     ------------------------- the item is gated behind the `windows` feature
+63 |         pub mod windows;
+   |                 ^^^^^^^
+
+error[E0433]: cannot find `windows` in `os`
+  --> src/fs.rs:6:14
+   |
+ 6 | use std::os::windows::io::{AsRawHandle, FromRawHandle, RawHandle};
+   |              ^^^^^^^ could not find `windows` in `os`
+   |
+note: found an item that was configured out
+  --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/mod.rs:63:17
+   |
+62 |     target_family = "windows" => {
+   |     ------------------------- the item is gated behind the `windows` feature
+63 |         pub mod windows;
+   |                 ^^^^^^^
+
+error[E0432]: unresolved import `libc`
+  --> src/fs.rs:68:13
+   |
+68 |         use libc::fchown;
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `libc`
+   --> src/fs.rs:176:13
+    |
+176 |         use libc::fchownat;
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find function `set_file_size` in module `fs`
+  --> src/fs.rs:61:9
+   |
+61 |     fs::set_file_size(std::path::Path::new(path), length)
+   |         ^^^^^^^^^^^^^ not found in `fs`
+
+error[E0425]: cannot find value `AT_SYMLINK_NOFOLLOW` in this scope
+   --> src/fs.rs:180:60
+    |
+180 |             fchownat(dir_fd, path_cstr.as_ptr(), uid, gid, AT_SYMLINK_NOFOLLOW)?;
+    |                                                            ^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0433]: cannot find type `AtDir` in this scope
+   --> src/fs.rs:178:26
+    |
+178 |             let dir_fd = AtDir::AT_FDCWD;
+    |                          ^^^^^ use of undeclared type `AtDir`
+
+Some errors have detailed explanations: E0252, E0425, E0432, E0433.
+For more information about an error, try `rustc --explain E0252`.
+error: could not compile `fs-c` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib test) due to 8 previous errors

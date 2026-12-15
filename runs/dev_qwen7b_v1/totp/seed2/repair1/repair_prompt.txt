@@ -1,0 +1,113 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0106]: missing lifetime specifier
+ --> src/std.rs:8:56
+  |
+8 | pub fn memcpy(dst: &mut [u8], src: &[u8], n: usize) -> &mut [u8] {
+  |                    ---------       -----               ^ expected named lifetime parameter
+  |
+  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `dst` or `src`
+help: consider introducing a named lifetime parameter
+  |
+8 | pub fn memcpy<'a>(dst: &'a mut [u8], src: &'a [u8], n: usize) -> &'a mut [u8] {
+  |              ++++       ++                 ++                     ++
+
+
+error[E0425]: cannot find function `unpack64` in module `std`
+ --> src/totp.rs:8:10
+  |
+8 |     std::unpack64(counter, &mut data);
+  |          ^^^^^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `hmac_sha1` in module `std`
+  --> src/totp.rs:10:10
+   |
+10 |     std::hmac_sha1(key, &data, 8, &mut hash);
+   |          ^^^^^^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `pack32` in module `std`
+  --> src/totp.rs:11:22
+   |
+11 |     let trunc = std::pack32(&hash[hash[19] as usize & 0xF]) & 0x7FFFFFFF;
+   |                      ^^^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `unpack64` in module `std`
+  --> src/totp.rs:21:10
+   |
+21 |     std::unpack64(len as u64 * 8, &mut message[len + 9..]);
+   |          ^^^^^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `pack32` in module `std`
+  --> src/totp.rs:28:25
+   |
+28 |             w[i] = std::pack32(&chunk[i * 4..]);
+   |                         ^^^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:31:25
+   |
+31 |             w[i] = std::rotl(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
+   |                         ^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:42:26
+   |
+42 |             let T = std::rotl(a, 5) + f + e + K[i / 20] + w[i];
+   |                          ^^^^ not found in `std`
+
+
+error[E0425]: cannot find value `K` in this scope
+  --> src/totp.rs:42:47
+   |
+42 |             let T = std::rotl(a, 5) + f + e + K[i / 20] + w[i];
+   |                                               ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+42 -             let T = std::rotl(a, 5) + f + e + K[i / 20] + w[i];
+42 +             let T = std::rotl(a, 5) + f + e + a[i / 20] + w[i];
+   |
+help: you might be missing a const parameter
+   |
+14 | pub fn sha1<const K: /* Type */>(buf: &mut [u8], len: usize, cap: usize, hash: &mut [u8; 20]) -> i32 {
+   |            +++++++++++++++++++++
+
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:45:22
+   |
+45 |             c = std::rotl(b, 30);
+   |                      ^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `unpack32` in module `std`
+  --> src/totp.rs:54:14
+   |
+54 |         std::unpack32(h[i], &mut hash[i * 4]);
+   |              ^^^^^^^^ not found in `std`
+
+
+error[E0425]: cannot find value `TOTP_OK` in this scope
+  --> src/totp.rs:56:5
+   |
+56 |     TOTP_OK
+   |     ^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `TOTP_OK` in this scope
+   --> src/totp.rs:141:5
+    |
+141 |     TOTP_OK
+    |     ^^^^^^^ not found in this scope
+
+Some errors have detailed explanations: E0106, E0425.
+For more information about an error, try `rustc --explain E0106`.
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

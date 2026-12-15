@@ -1,0 +1,248 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hamta_s0_c3)
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+  --> src/hamta.rs:54:51
+   |
+54 |                     let conflict_kv = existing_kv.clone();
+   |                                                   ^^^^^ method not found in `&mut KeyValue<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+  --> src/hamta.rs:60:77
+   |
+60 |                     let mut children = vec![HamtNode::Leaf(Some(existing_kv.clone()))];
+   |                                                                             ^^^^^ method not found in `&mut KeyValue<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0308]: mismatched types
+  --> src/hamta.rs:77:25
+   |
+63 | /                     if original_next_symbol != symbol {
+64 | |                         children.push(HamtNode::Leaf(Some(KeyValue { key, value })));
+65 | |                         *self = HamtNode::Sub(SubNode {
+66 | |                             bitmap: 1 << original_next_symbol | 1 << symbol,
+...  |
+77 | |                         (inserted, conflict_kv)
+   | |                         ^^^^^^^^^^^^^^^^^^^^^^^ expected `()`, found `(bool, Option<KeyValue<T, U>>)`
+78 | |                     }
+   | |_____________________- expected this to be `()`
+   |
+   = note: expected unit type `()`
+                  found tuple `(bool, Option<KeyValue<T, U>>)`
+help: you might have meant to return this value
+   |
+77 |                         return (inserted, conflict_kv);
+   |                         ++++++                        +
+
+error[E0599]: the method `clone` exists for struct `Vec<HamtNode<T, U>>`, but its trait bounds were not satisfied
+   --> src/hamta.rs:96:58
+    |
+ 20 |   pub enum HamtNode<T, U> {
+    |   ----------------------- doesn't satisfy `HamtNode<T, U>: Clone`
+...
+ 96 |                       let mut children = sub_node.children.clone();
+    |                                                            ^^^^^ method cannot be called on `Vec<HamtNode<T, U>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<HamtNode<T, U>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `HamtNode<T, U>: Clone`
+            which is required by `Vec<HamtNode<T, U>>: Clone`
+help: consider annotating `HamtNode<T, U>` with `#[derive(Clone)]`
+    |
+ 20 + #[derive(Clone)]
+ 21 | pub enum HamtNode<T, U> {
+    |
+
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+   --> src/hamta.rs:115:29
+    |
+115 |                     Some(kv.clone())
+    |                             ^^^^^ method not found in `&mut KeyValue<T, U>`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0599]: no method named `clone` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:210:26
+    |
+210 |                 key: key.clone(),
+    |                          ^^^^^ method not found in `&mut T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+192 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:211:30
+    |
+211 |                 value: value.clone(),
+    |                              ^^^^^ method not found in `&mut U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+192 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:216:98
+    |
+216 | ...   let (inserted, conflict) = self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, se...
+    |                                                                                            ^^^^^ method not found in `&mut T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+192 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:216:113
+    |
+216 | ...).hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn);
+    |                                                   ^^^^^ method not found in `&mut U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+192 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0282]: type annotations needed
+   --> src/hamta.rs:286:25
+    |
+286 |     hamt_fnv1_hash(&key.into().to_le_bytes())
+    |                         ^^^^
+    |
+help: try using a fully qualified path to specify the expected types
+    |
+286 -     hamt_fnv1_hash(&key.into().to_le_bytes())
+286 +     hamt_fnv1_hash(&<&T as Into<T>>::into(key).to_le_bytes())
+    |
+
+error[E0004]: non-exhaustive patterns: `&HamtNode::Leaf(None)` not covered
+  --> src/hamta.rs:27:15
+   |
+27 |         match self {
+   |               ^^^^ pattern `&HamtNode::Leaf(None)` not covered
+   |
+note: `HamtNode<T, U>` defined here
+  --> src/hamta.rs:20:10
+   |
+20 | pub enum HamtNode<T, U> {
+   |          ^^^^^^^^
+21 |     Leaf(Option<KeyValue<T, U>>),
+   |     ---- not covered
+   = note: the matched value is of type `&HamtNode<T, U>`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+   |
+46 ~             },
+47 +             &HamtNode::Leaf(None) => todo!()
+   |
+
+error[E0596]: cannot borrow `kv.key` as mutable, as `kv` is not declared as mutable
+   --> src/hamta.rs:246:17
+    |
+246 |             let kv = self.root.take().unwrap().into_leaf().expect("Expected a leaf node");
+    |                 ^^ not mutable
+247 |             removed_kv.key = &mut kv.key;
+    |                              ----------- cannot borrow as mutable
+248 |             removed_kv.value = &mut kv.value;
+    |                                ------------- cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+246 |             let mut kv = self.root.take().unwrap().into_leaf().expect("Expected a leaf node");
+    |                 +++
+
+error[E0597]: `kv.key` does not live long enough
+   --> src/hamta.rs:247:30
+    |
+239 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<&mut T, &mut U>) -> bool {
+    |                                                                      - let's call the lifetime of this reference `'1`
+...
+246 |             let kv = self.root.take().unwrap().into_leaf().expect("Expected a leaf node");
+    |                 -- binding `kv` declared here
+247 |             removed_kv.key = &mut kv.key;
+    |             -----------------^^^^^^^^^^^
+    |             |                |
+    |             |                borrowed value does not live long enough
+    |             assignment requires that `kv.key` is borrowed for `'1`
+...
+250 |         } else {
+    |         - `kv.key` dropped here while still borrowed
+
+error[E0597]: `kv.value` does not live long enough
+   --> src/hamta.rs:248:32
+    |
+239 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<&mut T, &mut U>) -> bool {
+    |                                                                              - let's call the lifetime of this reference `'2`
+...
+246 |             let kv = self.root.take().unwrap().into_leaf().expect("Expected a leaf node");
+    |                 -- binding `kv` declared here
+247 |             removed_kv.key = &mut kv.key;
+248 |             removed_kv.value = &mut kv.value;
+    |             -------------------^^^^^^^^^^^^^
+    |             |                  |
+    |             |                  borrowed value does not live long enough
+    |             assignment requires that `kv.value` is borrowed for `'2`
+...
+263 |     }
+    |     - `kv.value` dropped here while still borrowed
+
+error[E0596]: cannot borrow `kv.key` as mutable, as `kv` is not declared as mutable
+   --> src/hamta.rs:251:103
+    |
+251 |             self.root.as_mut().unwrap().hamt_node_remove(hash, 0, key, self.equals_fn).map_or(false, |kv| {
+    |                                                                                                       ^^ not mutable
+252 |                 removed_kv.key = &mut kv.key;
+    |                                  ----------- cannot borrow as mutable
+253 |                 removed_kv.value = &mut kv.value;
+    |                                    ------------- cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+251 |             self.root.as_mut().unwrap().hamt_node_remove(hash, 0, key, self.equals_fn).map_or(false, |mut kv| {
+    |                                                                                                       +++
+
+error[E0521]: borrowed data escapes outside of closure
+   --> src/hamta.rs:252:17
+    |
+239 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<&mut T, &mut U>) -> bool {
+    |                                            ---------- `removed_kv` declared here, outside of the closure body
+...
+252 |                 removed_kv.key = &mut kv.key;
+    |                 ^^^^^^^^^^^^^^^^^-----------
+    |                 |                |
+    |                 |                borrow is only valid in the closure body
+    |                 reference to `kv.key` escapes the closure body here
+
+error[E0521]: borrowed data escapes outside of closure
+   --> src/hamta.rs:253:17
+    |
+239 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<&mut T, &mut U>) -> bool {
+    |                                            ---------- `removed_kv` declared here, outside of the closure body
+...
+253 |                 removed_kv.value = &mut kv.value;
+    |                 ^^^^^^^^^^^^^^^^^^^-------------
+    |                 |                  |
+    |                 |                  borrow is only valid in the closure body
+    |                 reference to `kv.value` escapes the closure body here
+
+Some errors have detailed explanations: E0004, E0282, E0308, E0521, E0596, E0597, E0599.
+For more information about an error, try `rustc --explain E0004`.
+error: could not compile `hamta` (lib test) due to 17 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib) due to 17 previous errors

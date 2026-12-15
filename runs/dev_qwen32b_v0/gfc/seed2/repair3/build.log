@@ -1,0 +1,5 @@
+   Compiling gfc v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/gfc_s2_r3)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen32b_v0/target/gfc_s2_r3/debug/build/gfc/ca7a2b5725dc3624/out/gfc-ca7a2b5725dc3624)
+  Executable unittests src/bin/bench.rs (/tmp/suvash.shah/work/dev_qwen32b_v0/target/gfc_s2_r3/debug/build/gfc/dfb14fded2e8bcf0/out/bench-dfb14fded2e8bcf0)
+  Executable unittests src/bin/test.rs (/tmp/suvash.shah/work/dev_qwen32b_v0/target/gfc_s2_r3/debug/build/gfc/d813dba0952f3bdd/out/test-d813dba0952f3bdd)

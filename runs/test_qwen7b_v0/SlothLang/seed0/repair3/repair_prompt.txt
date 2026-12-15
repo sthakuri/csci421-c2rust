@@ -1,0 +1,182 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0583]: file not found for module `parser`
+ --> src/slothvm.rs:1:1
+  |
+1 | mod parser;
+  | ^^^^^^^^^^^
+  |
+  = help: to create the module `parser`, create file "src/slothvm/parser.rs" or "src/slothvm/parser/mod.rs"
+  = note: if there is a `mod parser` elsewhere in the crate already, import it with `use crate::...` instead
+
+
+error[E0583]: file not found for module `stack`
+ --> src/slothvm.rs:2:1
+  |
+2 | mod stack;
+  | ^^^^^^^^^^
+  |
+  = help: to create the module `stack`, create file "src/slothvm/stack.rs" or "src/slothvm/stack/mod.rs"
+  = note: if there is a `mod stack` elsewhere in the crate already, import it with `use crate::...` instead
+
+
+error[E0583]: file not found for module `throw`
+ --> src/slothvm.rs:3:1
+  |
+3 | mod throw;
+  | ^^^^^^^^^^
+  |
+  = help: to create the module `throw`, create file "src/slothvm/throw.rs" or "src/slothvm/throw/mod.rs"
+  = note: if there is a `mod throw` elsewhere in the crate already, import it with `use crate::...` instead
+
+
+error[E0255]: the name `parser` is defined multiple times
+ --> src/slothvm.rs:5:13
+  |
+1 | mod parser;
+  | ----------- previous definition of the module `parser` here
+...
+5 | use crate::{parser, stack, throw};
+  |             ^^^^^^ `parser` reimported here
+  |
+  = note: `parser` must be defined only once in the type namespace of this module
+help: you can use `as` to change the binding name of the import
+  |
+5 | use crate::{parser as other_parser, stack, throw};
+  |                    +++++++++++++++
+
+
+error[E0255]: the name `stack` is defined multiple times
+ --> src/slothvm.rs:5:21
+  |
+2 | mod stack;
+  | ---------- previous definition of the module `stack` here
+...
+5 | use crate::{parser, stack, throw};
+  |                     ^^^^^ `stack` reimported here
+  |
+  = note: `stack` must be defined only once in the type namespace of this module
+help: you can use `as` to change the binding name of the import
+  |
+5 | use crate::{parser, stack as other_stack, throw};
+  |                           ++++++++++++++
+
+
+error[E0255]: the name `throw` is defined multiple times
+ --> src/slothvm.rs:5:28
+  |
+3 | mod throw;
+  | ---------- previous definition of the module `throw` here
+4 |
+5 | use crate::{parser, stack, throw};
+  |                            ^^^^^ `throw` reimported here
+  |
+  = note: `throw` must be defined only once in the type namespace of this module
+help: you can use `as` to change the binding name of the import
+  |
+5 | use crate::{parser, stack, throw as other_throw};
+  |                                  ++++++++++++++
+
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:117:29
+    |
+117 | ...                   io::stdout().flush().unwrap();
+    |                       ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+117 -                             io::stdout().flush().unwrap();
+117 +                             i8::stdout().flush().unwrap();
+    |
+help: consider importing this module
+    |
+  5 + use std::io;
+    |
+
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:118:41
+    |
+118 | ...                   let input = io::stdin().bytes().next().unwrap().unwrap() as i32;
+    |                                   ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+118 -                             let input = io::stdin().bytes().next().unwrap().unwrap() as i32;
+118 +                             let input = i8::stdin().bytes().next().unwrap().unwrap() as i32;
+    |
+help: consider importing this module
+    |
+  5 + use std::io;
+    |
+
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:123:29
+    |
+123 | ...                   io::stdout().flush().unwrap();
+    |                       ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+123 -                             io::stdout().flush().unwrap();
+123 +                             i8::stdout().flush().unwrap();
+    |
+help: consider importing this module
+    |
+  5 + use std::io;
+    |
+
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:124:41
+    |
+124 | ...                   let input = io::stdin().bytes().next().unwrap().unwrap() as i32;
+    |                                   ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+124 -                             let input = io::stdin().bytes().next().unwrap().unwrap() as i32;
+124 +                             let input = i8::stdin().bytes().next().unwrap().unwrap() as i32;
+    |
+help: consider importing this module
+    |
+  5 + use std::io;
+    |
+
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+ --> src/parser.rs:4:40
+  |
+4 | pub fn parse(filename: &str) -> Option<slothvm::SlothProgram> {
+  |                                        ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+  |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+ --> src/lib.rs:1:1
+  |
+1 + mod slothvm;
+  |
+help: consider importing this module
+  |
+1 + use crate::slothvm;
+  |
+
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+  --> src/parser.rs:46:10
+   |
+46 |     Some(slothvm::SlothProgram {
+   |          ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+   |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+  --> src/lib.rs:1:1
+  
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

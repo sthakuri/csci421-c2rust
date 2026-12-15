@@ -1,0 +1,157 @@
+   Compiling quadtree v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/quadtree_s1_r3)
+error[E0308]: mismatched types
+   --> src/quadtree.rs:126:43
+    |
+ 61 |     impl<T: PartialEq> QuadtreeNode<T> {
+    |          - expected this type parameter
+...
+126 |                         if current_key == key {
+    |                            -----------    ^^^ expected type parameter `T`, found `Option<T>`
+    |                            |
+    |                            expected because this is `T`
+    |
+    = note: expected type parameter `T`
+                         found enum `Option<T>`
+help: consider using `Option::expect` to unwrap the `Option<T>` value, panicking if the value is an `Option::None`
+    |
+126 |                         if current_key == key.expect("REASON") {
+    |                                              +++++++++++++++++
+
+error[E0599]: no method named `clone` found for struct `Ref<'_, QuadtreeBounds>` in the current scope
+   --> src/quadtree.rs:147:65
+    |
+147 |             let bounds = self.bounds.as_ref().unwrap().borrow().clone();
+    |                                                                 ^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Ref<'b, T>`
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+help: use associated function syntax instead
+    |
+147 -             let bounds = self.bounds.as_ref().unwrap().borrow().clone();
+147 +             let bounds = Ref::<'_, QuadtreeBounds>::clone(&self.bounds.as_ref().unwrap().borrow());
+    |
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:157:34
+    |
+157 |                 self.insert(Some(&point), self.key.take())
+    |                             ---- ^^^^^^ expected `&QuadtreePoint`, found `&Rc<RefCell<QuadtreePoint>>`
+    |                             |
+    |                             arguments to this enum variant are incorrect
+    |
+    = note: expected reference `&QuadtreePoint`
+               found reference `&Rc<RefCell<QuadtreePoint>>`
+help: the type constructed contains `&Rc<RefCell<QuadtreePoint>>` due to the type of the argument passed
+   --> src/quadtree.rs:157:29
+    |
+157 |                 self.insert(Some(&point), self.key.take())
+    |                             ^^^^^------^
+    |                                  |
+    |                                  this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:157:17
+    |
+156 | /             if let Some(point) = self.point.take() {
+157 | |                 self.insert(Some(&point), self.key.take())
+    | |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^- help: consider using a semicolon here: `;`
+    | |                 |
+    | |                 expected `()`, found `bool`
+158 | |             }
+    | |_____________- `if` expressions without `else` arms expect their inner expression to be `()`
+
+error[E0599]: no method named `search` found for struct `Rc<RefCell<QuadtreeNode<T>>>` in the current scope
+   --> src/quadtree.rs:221:37
+    |
+221 |                     return quadrant.search(x, y);
+    |                                     ^^^^^^ method not found in `Rc<RefCell<QuadtreeNode<T>>>`
+
+error[E0596]: cannot borrow data in dereference of `Ref<'_, QuadtreeNode<T>>` as mutable
+  --> src/quadtree.rs:98:28
+   |
+98 |                         if ne.borrow().contains(Some(point)) {
+   |                            ^^^^^^^^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Ref<'_, QuadtreeNode<T>>`
+
+error[E0596]: cannot borrow data in dereference of `Ref<'_, QuadtreeNode<T>>` as mutable
+   --> src/quadtree.rs:103:28
+    |
+103 |                         if ne.borrow().contains(Some(point)) {
+    |                            ^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Ref<'_, QuadtreeNode<T>>`
+
+error[E0596]: cannot borrow data in dereference of `Ref<'_, QuadtreeNode<T>>` as mutable
+   --> src/quadtree.rs:108:28
+    |
+108 |                         if sw.borrow().contains(Some(point)) {
+    |                            ^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Ref<'_, QuadtreeNode<T>>`
+
+error[E0596]: cannot borrow data in dereference of `Ref<'_, QuadtreeNode<T>>` as mutable
+   --> src/quadtree.rs:113:28
+    |
+113 |                         if se.borrow().contains(Some(point)) {
+    |                            ^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Ref<'_, QuadtreeNode<T>>`
+
+error[E0507]: cannot move out of dereference of `RefMut<'_, QuadtreePoint>`
+   --> src/quadtree.rs:168:17
+    |
+168 |                 point.borrow_mut().free();
+    |                 ^^^^^^^^^^^^^^^^^^ ------ value moved due to this method call
+    |                 |
+    |                 move occurs because value has type `QuadtreePoint`, which does not implement the `Copy` trait
+    |
+note: `quadtree::quadtree::QuadtreePoint::free` takes ownership of the receiver `self`, which moves value
+   --> src/quadtree.rs:16:21
+    |
+ 16 |         pub fn free(self) {}
+    |                     ^^^^
+note: if `QuadtreePoint` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:6:5
+    |
+  6 |     pub struct QuadtreePoint {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+168 |                 point.borrow_mut().free();
+    |                 ------------------ you could clone this value
+
+error[E0507]: cannot move out of dereference of `RefMut<'_, QuadtreeBounds>`
+   --> src/quadtree.rs:183:17
+    |
+183 |                 bounds.borrow_mut().free();
+    |                 ^^^^^^^^^^^^^^^^^^^ ------ value moved due to this method call
+    |                 |
+    |                 move occurs because value has type `QuadtreeBounds`, which does not implement the `Copy` trait
+    |
+note: `quadtree::quadtree::QuadtreeBounds::free` takes ownership of the receiver `self`, which moves value
+   --> src/quadtree.rs:47:21
+    |
+ 47 |         pub fn free(self) {}
+    |                     ^^^^
+note: if `QuadtreeBounds` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:20:5
+    |
+ 20 |     pub struct QuadtreeBounds {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+183 |                 bounds.borrow_mut().free();
+    |                 ------------------- you could clone this value
+
+Some errors have detailed explanations: E0308, E0507, E0596, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `quadtree` (lib test) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `quadtree` (lib) due to 11 previous errors

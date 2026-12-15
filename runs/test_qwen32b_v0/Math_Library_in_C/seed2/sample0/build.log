@@ -1,0 +1,56 @@
+   Compiling Math_Library_in_C v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/Math_Library_in_C_s2_c0)
+error[E0689]: can't call method `abs` on ambiguous numeric type `{float}`
+  --> src/castom_math.rs:67:15
+   |
+67 |     while cur.abs() > EPS_10 {
+   |               ^^^
+   |
+help: you must specify a type for this binding, like `f32`
+   |
+65 |     let mut cur: f32 = 1.0;
+   |                +++++
+
+error[E0277]: cannot multiply `f64` by `{integer}`
+   --> src/castom_math.rs:89:27
+    |
+ 89 |         term *= x.powi(2) * (k - 1) / (k as f64);
+    |                           ^ no implementation for `f64 * {integer}`
+    |
+    = help: the trait `Mul<{integer}>` is not implemented for `f64`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Mul<f64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Mul<&f64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Mul`
+    = note: this error originates in the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0689]: can't call method `abs` on ambiguous numeric type `{float}`
+   --> src/castom_math.rs:180:16
+    |
+180 |     while last.abs() > EPS_10 {
+    |                ^^^
+    |
+help: you must specify a type for this binding, like `f32`
+    |
+178 |     let mut last: f32 = 1.0;
+    |                 +++++
+
+Some errors have detailed explanations: E0277, E0689.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Math_Library_in_C` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Math_Library_in_C` (lib test) due to 3 previous errors

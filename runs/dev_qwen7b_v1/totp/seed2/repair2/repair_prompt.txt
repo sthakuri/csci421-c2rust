@@ -1,0 +1,68 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find function `unpack64` in module `std`
+  --> src/totp.rs:11:10
+   |
+11 |     std::unpack64(counter, &mut data);
+   |          ^^^^^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `hmac_sha1` in module `std`
+  --> src/totp.rs:13:10
+   |
+13 |     std::hmac_sha1(key, &data, 8, &mut hash);
+   |          ^^^^^^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `pack32` in module `std`
+  --> src/totp.rs:14:22
+   |
+14 |     let trunc = std::pack32(&hash[hash[19] as usize & 0xF]) & 0x7FFFFFFF;
+   |                      ^^^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `unpack64` in module `std`
+  --> src/totp.rs:24:10
+   |
+24 |     std::unpack64(len as u64 * 8, &mut message[len + 9..]);
+   |          ^^^^^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `pack32` in module `std`
+  --> src/totp.rs:31:25
+   |
+31 |             w[i] = std::pack32(&chunk[i * 4..]);
+   |                         ^^^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:34:25
+   |
+34 |             w[i] = std::rotl(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
+   |                         ^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:45:26
+   |
+45 |             let T = std::rotl(a, 5) + f + e + K[i / 20] + w[i];
+   |                          ^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `rotl` in module `std`
+  --> src/totp.rs:48:22
+   |
+48 |             c = std::rotl(b, 30);
+   |                      ^^^^ not found in `std`
+
+
+error[E0425]: cannot find function `unpack32` in module `std`
+  --> src/totp.rs:57:14
+   |
+57 |         std::unpack32(h[i], &mut hash[i * 4]);
+   |              ^^^^^^^^ not found in `std`
+
+For more information about this error, try `rustc --explain E0425`.
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

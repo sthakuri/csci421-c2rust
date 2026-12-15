@@ -1,0 +1,167 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: no method named `hamt_node_search` found for reference `&SubNode<T, U>` in the current scope
+  --> src/hamta.rs:40:39
+   |
+40 |             HamtNode::Sub(sub) => sub.hamt_node_search(hash, lvl, key, equals_fn),
+   |                                       ^^^^^^^^^^^^^^^^ method not found in `&SubNode<T, U>`
+
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:64:22
+   |
+64 |                 self.sub.bitmap = 1 << original_next_symbol;
+   |                      ^^^ unknown field
+
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:65:22
+   |
+65 |                 self.sub.children = new_children;
+   |                      ^^^ unknown field
+
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+   --> src/hamta.rs:104:22
+    |
+104 |                 self.sub.bitmap = 0;
+    |                      ^^^ unknown field
+
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+   --> src/hamta.rs:105:22
+    |
+105 |                 self.sub.children.clear();
+    |                      ^^^ unknown field
+
+
+error[E0599]: `&mut HamtNode<T, U>` is not an iterator
+   --> src/hamta.rs:117:43
+    |
+ 30 | pub enum HamtNode<T, U> {
+    | ----------------------- doesn't satisfy `HamtNode<T, U>: Iterator`
+...
+117 |                             *self = child.take().unwrap();
+    |                                           ^^^^ `&mut HamtNode<T, U>` is not an iterator
+    |
+    = note: the following trait bounds were not satisfied:
+            `HamtNode<T, U>: Iterator`
+            which is required by `&mut HamtNode<T, U>: Iterator`
+            `&mut HamtNode<T, U>: Iterator`
+            which is required by `&mut &mut HamtNode<T, U>: Iterator`
+note: the trait `Iterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `take`, perhaps you need to implement one of them:
+            candidate #1: `std::io::Read`
+    = note: the trait `Iterator` defines an item `take`, but is explicitly unimplemented
+
+
+error[E0277]: `HamtNode<T, U>` doesn't implement `Debug`
+    --> src/hamta.rs:162:5
+     |
+ 159 | #[derive(Debug, Clone)]
+     |          ----- in this derive macro expansion
+...
+ 162 |     pub children: Vec<HamtNode<T, U>>,
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `HamtNode<T, U>`
+     |
+help: the trait `Debug` is implemented for `Vec<T, A>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:4344:1
+     |
+4344 | impl<T: fmt::Debug, A: Allocator> fmt::Debug for Vec<T, A> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider annotating `HamtNode<T, U>` with `#[derive(Debug)]`
+     |
+  30 + #[derive(Debug)]
+  31 | pub enum HamtNode<T, U> {
+     |
+
+
+error[E0277]: the trait bound `HamtNode<T, U>: Clone` is not satisfied
+   --> src/hamta.rs:162:5
+    |
+159 | #[derive(Debug, Clone)]
+    |                 ----- in this derive macro expansion
+...
+162 |     pub children: Vec<HamtNode<T, U>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Clone` is not implemented for `HamtNode<T, U>`
+    |
+    = note: required for `Vec<HamtNode<T, U>>` to implement `Clone`
+help: consider annotating `HamtNode<T, U>` with `#[derive(Clone)]`
+    |
+ 30 + #[derive(Clone)]
+ 31 | pub enum HamtNode<T, U> {
+    |
+
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:244:30
+    |
+181 | impl<T: Debug + PartialEq + Clone, U: Debug + PartialEq + Clone> Hamt<T, U> {
+    |      - found this type parameter
+...
+244 |             removed_kv.key = kv.key;
+    |             --------------   ^^^^^^ expected `&mut T`, found type parameter `T`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected mutable reference `&mut _`
+                  found type parameter `_`
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+244 |             *removed_kv.key = kv.key;
+    |             +
+
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:245:32
+    |
+181 | impl<T: Debug + PartialEq + Clone, U: Debug + PartialEq + Clone> Hamt<T, U> {
+    |                                    - found this type parameter
+...
+245 |             removed_kv.value = kv.value;
+    |             ----------------   ^^^^^^^^ expected `&mut U`, found type parameter `U`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected mutable reference `&mut _`
+                  found type parameter `_`
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+245 |             *removed_kv.value = kv.value;
+    |             +
+
+
+error[E0596]: cannot borrow `sub.children` as mutable, as `sub` is not declared as mutable
+   --> src/hamta.rs:131:26
+    |
+131 |             for child in sub.children.iter_mut() {
+    |                          ^^^^^^^^^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+130 |         if let HamtNode::Sub(mut sub) = self {
+    |                              +++
+
+
+error[E0507]: cannot move out of `*child` which is behind a mutable reference
+   --> src/hamta.rs:132:17
+    |
+132 |                 child.hamt_node_destroy();
+    |                 ^^^^^ ------------------- `*child` moved due to this method call
+    |                 |
+    |                 move occurs because `*child` has type `HamtNode<T, U>`, which does not implement the `Copy` trait
+    |
+note: `hamta::HamtNode::<T, U>::hamt_node_destroy` takes ownership of the receiver `self`, which moves `*child`
+   --> src/hamta.rs:129:34
+    |
+129 |     pub fn hamt_node_destroy(mut self) {
+    |                       
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

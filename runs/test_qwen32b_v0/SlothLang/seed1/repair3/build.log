@@ -1,0 +1,4 @@
+   Compiling SlothLang v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/SlothLang_s1_r3)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/SlothLang_s1_r3/debug/build/SlothLang/a082d181a7af1fe0/out/SlothLang-a082d181a7af1fe0)
+  Executable unittests src/bin/tests.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/SlothLang_s1_r3/debug/build/SlothLang/a555881726d7a595/out/tests-a555881726d7a595)

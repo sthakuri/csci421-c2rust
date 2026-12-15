@@ -1,0 +1,160 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/aes128_SIMD_s0_c0)
+error[E0255]: the name `g_mult` is defined multiple times
+ --> src/cipher_utils.rs:4:1
+  |
+2 | use crate::cipher_utils::g_mult;
+  |     --------------------------- previous import of the value `g_mult` here
+3 |
+4 | pub fn g_mult(first: u8, second: u8) -> u8 {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `g_mult` redefined here
+  |
+  = note: `g_mult` must be defined only once in the value namespace of this module
+help: you can use `as` to change the binding name of the import
+  |
+2 | use crate::cipher_utils::g_mult as other_g_mult;
+  |                                 +++++++++++++++
+
+error[E0432]: unresolved imports `crate::aes::sbox`, `crate::aes::RCON`
+ --> src/keys.rs:3:18
+  |
+3 | use crate::aes::{sbox, RCON};
+  |                  ^^^^  ^^^^ no `RCON` in `aes`
+  |                  |
+  |                  no `sbox` in `aes`
+
+error[E0432]: unresolved import `crate::aes::sbox`
+  --> src/cipher_utils.rs:28:9
+   |
+28 |     use crate::aes::sbox;
+   |         ^^^^^^^^^^^^----
+   |                     |
+   |                     no `sbox` in `aes`
+
+error[E0432]: unresolved import `crate::aes::rsbox`
+  --> src/cipher_utils.rs:37:9
+   |
+37 |     use crate::aes::rsbox;
+   |         ^^^^^^^^^^^^-----
+   |                     |
+   |                     no `rsbox` in `aes`
+
+error[E0432]: unresolved import `crate::cipher_utils::add`
+ --> src/cipher.rs:2:27
+  |
+2 | use crate::cipher_utils::{add, inv_sub, sub};
+  |                           ^^^ no `add` in `cipher_utils`
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:40:27
+   |
+40 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                           ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:40:45
+   |
+40 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                                             ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:40:57
+   |
+40 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                                                         ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/base64.rs:20:34
+    |
+ 20 |         output.push(BASE64_TABLE[((triple >> 18) & 0x3F) as usize]);
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/base64.rs:21:34
+    |
+ 21 |         output.push(BASE64_TABLE[((triple >> 12) & 0x3F) as usize]);
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/base64.rs:22:34
+    |
+ 22 |         output.push(BASE64_TABLE[((triple >> 6) & 0x3F) as usize]);
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/base64.rs:23:34
+    |
+ 23 |         output.push(BASE64_TABLE[(triple & 0x3F) as usize]);
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+Some errors have detailed explanations: E0255, E0277, E0425, E0432.
+For more information about an error, try `rustc --explain E0255`.
+error: could not compile `aes128_SIMD` (lib) due to 12 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 12 previous errors

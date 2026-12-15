@@ -1,0 +1,50 @@
+{
+ "project": "FastHamming",
+ "seed": 2,
+ "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 2064,
+  "completion_tokens": 1335,
+  "llm_s": 46.9,
+  "build_s": 0.1
+ },
+ "B": {
+  "build_ok": true,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 1,
+  "tests_failed": 6,
+  "calls": 2,
+  "prompt_tokens": 5992,
+  "completion_tokens": 2592,
+  "llm_s": 92.0,
+  "build_s": 0.2,
+  "rounds_used": 1,
+  "errors_per_round": [
+   2,
+   0
+  ]
+ },
+ "C": {
+  "build_ok": true,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 2,
+  "tests_failed": 5,
+  "calls": 4,
+  "prompt_tokens": 8256,
+  "completion_tokens": 5311,
+  "llm_s": 186.5,
+  "build_s": 0.4,
+  "selected_sample": 2
+ },
+ "pass_at_4": false,
+ "build_at_4": 2
+}

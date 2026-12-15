@@ -1,0 +1,116 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s1_c3)
+error[E0432]: unresolved import `nix::unistd::munmap`
+ --> src/coroutine.rs:2:5
+  |
+2 | use nix::unistd::munmap;
+  |     ^^^^^^^^^^^^^------
+  |                  |
+  |                  no `munmap` in `unistd`
+
+error[E0599]: no associated function or constant named `default` found for struct `ucontext_t` in the current scope
+  --> src/coroutine.rs:35:57
+   |
+35 |             ctx: UnsafeCell::new(nix::libc::ucontext_t::default()),
+   |                                                         ^^^^^^^ associated function or constant not found in `ucontext_t`
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:57:51
+    |
+ 57 |         unsafe { ptr::copy_nonoverlapping(&dummy, self.stack.as_deref().unwrap().as_ptr(), size as usize); }
+    |                  ------------------------         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut u8`
+               found raw pointer `*const u8`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:553:21
+    |
+553 | pub const unsafe fn copy_nonoverlapping<T>(src: *const T, dst: *mut T, count: usize) {
+    |                     ^^^^^^^^^^^^^^^^^^^
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:78:22
+     |
+  78 |             co: vec![None; DEFAULT_COROUTINE],
+     |                 -----^^^^--------------------
+     |                 |    |
+     |                 |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |                 required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  78 |             co: vec![&None; DEFAULT_COROUTINE],
+     |                      +
+
+error[E0599]: no associated function or constant named `default` found for struct `ucontext_t` in the current scope
+  --> src/coroutine.rs:79:62
+   |
+79 |             main_ctx: UnsafeCell::new(nix::libc::ucontext_t::default()),
+   |                                                              ^^^^^^^ associated function or constant not found in `ucontext_t`
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:129:58
+    |
+129 |                     nix::libc::makecontext(co.ctx.get(), mainfunc, 2, ptr as u32, (ptr >> 32) as u32);
+    |                     ----------------------               ^^^^^^^^ incorrect number of function parameters
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected fn pointer `extern "C" fn()`
+                  found fn item `extern "C" fn(u32, u32) {mainfunc}`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.171/src/unix/linux_like/linux/gnu/b64/x86_64/mod.rs:826:12
+    |
+826 |     pub fn makecontext(ucp: *mut ucontext_t, func: extern "C" fn(), argc: c_int, ...);
+    |            ^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:136:85
+    |
+136 |                     ptr::copy_nonoverlapping(co.stack.as_deref().unwrap().as_ptr(), top, co.size as usize);
+    |                     ------------------------                                        ^^^ types differ in mutability
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut u8`
+               found raw pointer `*const u8`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:553:21
+    |
+553 | pub const unsafe fn copy_nonoverlapping<T>(src: *const T, dst: *mut T, count: usize) {
+    |                     ^^^^^^^^^^^^^^^^^^^
+
+error[E0277]: the size for values of type `(dyn Any + 'static)` cannot be known at compilation time
+   --> src/coroutine.rs:178:54
+    |
+178 |     (co.func)(schedule, &mut *co.data.downcast_mut::<dyn Any>().unwrap());
+    |                                       ------------   ^^^^^^^ doesn't have a size known at compile-time
+    |                                       |
+    |                                       required by a bound introduced by this call
+    |
+    = help: the trait `Sized` is not implemented for `(dyn Any + 'static)`
+note: required by an implicit `Sized` bound in `<(dyn Any + 'static)>::downcast_mut`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/any.rs:264:25
+    |
+175 | impl dyn Any {
+...
+264 |     pub fn downcast_mut<T: Any>(&mut self) -> Option<&mut T> {
+    |                         ^ required by the implicit `Sized` requirement on this type parameter in `<dyn Any>::downcast_mut`
+
+Some errors have detailed explanations: E0277, E0308, E0432, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `coroutine` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...

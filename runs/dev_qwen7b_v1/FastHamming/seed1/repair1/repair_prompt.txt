@@ -1,0 +1,125 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+    --> src/fast_hamming.rs:26:64
+     |
+  26 |         let chunk_size = cmp::min(15, input.len() - inbuf_iter.position());
+     |                                                                ^^^^^^^^-- argument #1 is missing
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:3132:8
+     |
+3132 |     fn position<P>(&mut self, predicate: P) -> Option<usize>
+     |        ^^^^^^^^
+help: provide the argument
+     |
+  26 |         let chunk_size = cmp::min(15, input.len() - inbuf_iter.position(/* predicate */));
+     |                                                                         +++++++++++++++
+
+
+error[E0277]: cannot subtract `Option<usize>` from `usize`
+   --> src/fast_hamming.rs:26:51
+    |
+ 26 |         let chunk_size = cmp::min(15, input.len() - inbuf_iter.position());
+    |                                                   ^ no implementation for `usize - Option<usize>`
+    |
+    = help: the trait `Sub<Option<usize>>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    = note: this error originates in the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+    --> src/fast_hamming.rs:27:39
+     |
+  27 |         let chunk = &input[inbuf_iter.position()..inbuf_iter.position() + chunk_size];
+     |                                       ^^^^^^^^-- argument #1 is missing
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:3132:8
+     |
+3132 |     fn position<P>(&mut self, predicate: P) -> Option<usize>
+     |        ^^^^^^^^
+help: provide the argument
+     |
+  27 |         let chunk = &input[inbuf_iter.position(/* predicate */)..inbuf_iter.position() + chunk_size];
+     |                                                +++++++++++++++
+
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+    --> src/fast_hamming.rs:27:62
+     |
+  27 |         let chunk = &input[inbuf_iter.position()..inbuf_iter.position() + chunk_size];
+     |                                                              ^^^^^^^^-- argument #1 is missing
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:3132:8
+     |
+3132 |     fn position<P>(&mut self, predicate: P) -> Option<usize>
+     |        ^^^^^^^^
+help: provide the argument
+     |
+  27 |         let chunk = &input[inbuf_iter.position()..inbuf_iter.position(/* predicate */) + chunk_size];
+     |                                                                       +++++++++++++++
+
+
+error[E0369]: cannot add `{integer}` to `Option<usize>`
+   --> src/fast_hamming.rs:27:73
+    |
+ 27 |         let chunk = &input[inbuf_iter.position()..inbuf_iter.position() + chunk_size];
+    |                                                   --------------------- ^ ---------- {integer}
+    |                                                   |
+    |                                                   Option<usize>
+    |
+note: `Option<usize>` does not implement `Add<{integer}>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 | pub enum Option<T> {
+    | ^^^^^^^^^^^^^^^^^^ `Option<usize>` is defined in another crate
+
+
+error[E0277]: the type `[u8]` cannot be indexed by `std::ops::Range<Option<usize>>`
+   --> src/fast_hamming.rs:27:28
+    |
+ 27 |         let chunk = &input[inbuf_iter.position()..inbuf_iter.position() + chunk_size];
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `std::ops::Range<Option<usize>>`
+help: `std::ops::Range<usize>` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:331:1
+    |
+331 | const unsafe impl<T> SliceIndex<[T]> for ops::Range<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:234:9
+    |
+234 |         unsafe impl SliceIndex<ByteStr> for $index {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+...
+267 | impl_slice_index!(ops::Range<usize>);
+    | ------------------------------------ in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/traits.rs:189:1
+    |
+189 | const unsafe impl 
+... (more errors truncated)
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

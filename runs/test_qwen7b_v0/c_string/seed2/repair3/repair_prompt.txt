@@ -1,0 +1,18 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0433]: cannot find module or crate `mem` in this scope
+  --> src/string_t.rs:35:9
+   |
+35 |         mem::drop(self.bytes);
+   |         ^^^ use of unresolved module or unlinked crate `mem`
+   |
+   = help: if you wanted to use a crate named `mem`, use `cargo add mem` to add it to your `Cargo.toml`
+help: consider importing this module
+   |
+ 2 + use std::mem;
+   |
+
+For more information about this error, try `rustc --explain E0433`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

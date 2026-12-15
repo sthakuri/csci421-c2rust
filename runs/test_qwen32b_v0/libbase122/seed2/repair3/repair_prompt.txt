@@ -1,0 +1,125 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+    --> src/base122.rs:48:59
+     |
+  48 |             let bits_to_read = remaining_bits_in_byte.min(nbits - bits_read);
+     |                                                       --- ^^^^^^^^^^^^^^^^^ expected `usize`, found `u8`
+     |                                                       |
+     |                                                       arguments to this method are incorrect
+     |
+help: the return type of this call is `u8` due to the type of the argument passed
+    --> src/base122.rs:48:32
+     |
+  48 |             let bits_to_read = remaining_bits_in_byte.min(nbits - bits_read);
+     |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^-----------------^
+     |                                                           |
+     |                                                           this argument influences the return type of `min`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1136:8
+     |
+1136 |     fn min(self, other: Self) -> Self
+     |        ^^^
+help: you can convert a `u8` to a `usize`
+     |
+  48 |             let bits_to_read = remaining_bits_in_byte.min((nbits - bits_read).into());
+     |                                                           +                 ++++++++
+
+
+error[E0308]: mismatched types
+  --> src/base122.rs:59:26
+   |
+59 |             bits_read += bits_to_read;
+   |                          ^^^^^^^^^^^^ expected `u8`, found `usize`
+
+
+error[E0277]: cannot add-assign `usize` to `u8`
+   --> src/base122.rs:59:23
+    |
+ 59 |             bits_read += bits_to_read;
+    |                       ^^ no implementation for `u8 += usize`
+    |
+    = help: the trait `AddAssign<usize>` is not implemented for `u8`
+help: `u8` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&u8>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+    --> src/base122.rs:96:52
+     |
+  96 |             let bits_to_write = remaining_bits.min(remaining_bits_in_byte);
+     |                                                --- ^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `usize`
+     |                                                |
+     |                                                arguments to this method are incorrect
+     |
+help: the return type of this call is `usize` due to the type of the argument passed
+    --> src/base122.rs:96:33
+     |
+  96 |             let bits_to_write = remaining_bits.min(remaining_bits_in_byte);
+     |                                 ^^^^^^^^^^^^^^^^^^^----------------------^
+     |                                                    |
+     |                                                    this argument influences the return type of `min`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1136:8
+     |
+1136 |     fn min(self, other: Self) -> Self
+     |        ^^^
+help: you can convert a `usize` to a `u8` and panic if the converted value doesn't fit
+     |
+  96 |             let bits_to_write = remaining_bits.min(remaining_bits_in_byte.try_into().unwrap());
+     |                                                                          ++++++++++++++++++++
+
+
+error[E0308]: mismatched types
+   --> src/base122.rs:104:75
+    |
+104 |             let mask = ((1 << bits_to_write) - 1) << (8 - bits_to_write - (self.cur_bit % 8));
+    |                                                                           ^^^^^^^^^^^^^^^^^^ expected `u8`, found `usize`
+
+
+error[E0277]: cannot subtract `usize` from `u8`
+   --> src/base122.rs:104:73
+    |
+104 |             let mask = ((1 << bits_to_write) - 1) << (8 - bits_to_write - (self.cur_bit % 8));
+    |                                                                         ^ no implementation for `u8 - usize`
+    |
+    = help: the trait `Sub<usize>` is not implemented for `u8`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Sub<u8>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Sub<&u8>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

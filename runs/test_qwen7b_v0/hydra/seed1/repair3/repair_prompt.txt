@@ -1,0 +1,107 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0252]: the name `Write` is defined multiple times
+ --> src/hydra.rs:3:21
+  |
+2 | use std::fmt::Write;
+  |     --------------- previous import of the trait `Write` here
+3 | use std::io::{self, Write};
+  |                     ^^^^^ `Write` reimported here
+  |
+  = note: `Write` must be defined only once in the type namespace of this module
+help: you can use `as` to change the binding name of the import
+  |
+3 | use std::io::{self, Write as OtherWrite};
+  |                           +++++++++++++
+
+
+error[E0433]: cannot find module or crate `termion` in this scope
+ --> src/hydra.rs:7:5
+  |
+7 | use termion::color::*;
+  |     ^^^^^^^ use of unresolved module or unlinked crate `termion`
+  |
+  = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `termion` in this scope
+ --> src/hydra.rs:8:5
+  |
+8 | use termion::cursor::*;
+  |     ^^^^^^^ use of unresolved module or unlinked crate `termion`
+  |
+  = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `termion` in this scope
+ --> src/hydra.rs:9:5
+  |
+9 | use termion::event::Key;
+  |     ^^^^^^^ use of unresolved module or unlinked crate `termion`
+  |
+  = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `termion` in this scope
+  --> src/hydra.rs:10:5
+   |
+10 | use termion::input::TermRead;
+   |     ^^^^^^^ use of unresolved module or unlinked crate `termion`
+   |
+   = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `termion` in this scope
+  --> src/hydra.rs:11:5
+   |
+11 | use termion::raw::IntoRawMode;
+   |     ^^^^^^^ use of unresolved module or unlinked crate `termion`
+   |
+   = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+
+error[E0432]: unresolved imports `termion::color::*`, `termion::cursor::*`, `termion::event::Key`, `termion::input::TermRead`, `termion::raw::IntoRawMode`
+  --> src/hydra.rs:7:5
+   |
+ 7 | use termion::color::*;
+   |     ^^^^^^^^^^^^^^^^^
+ 8 | use termion::cursor::*;
+   |     ^^^^^^^^^^^^^^^^^^
+ 9 | use termion::event::Key;
+   |     ^^^^^^^^^^^^^^^^^^^
+10 | use termion::input::TermRead;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+11 | use termion::raw::IntoRawMode;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+error[E0425]: cannot find function `repeat` in this scope
+  --> src/hydra.rs:63:44
+   |
+63 |         write!(&mut result, "{}{}:{}{}\n", repeat(' ').take(depth), BLUE, self.name, COLOR_OFF).unwrap();
+   |                                            ^^^^^^ not found in this scope
+   |
+help: consider importing one of these functions
+   |
+ 1 + use crate::hydra::io::repeat;
+   |
+ 1 + use std::array::repeat;
+   |
+ 1 + use std::io::repeat;
+   |
+ 1 + use std::iter::repeat;
+   |
+   = and 2 other candidates
+
+
+error[E0425]: cannot find function, tuple struct or tuple variant `MoveUp` in this scope
+  --> src/hydra.rs:72:33
+   |
+72 |             eprint!("{}\x1B[K", MoveUp(1));
+   |                                 ^^^^^^ not found in this scope
+
+Some errors have detailed explanations: E0252, E0425, E0432, E0433.
+For more information about an error, try `rustc --explain E0252`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,19 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s1_r2)
+error[E0432]: unresolved import `libc`
+ --> src/coroutine.rs:4:5
+  |
+4 | use libc::{getcontext, makecontext, swapcontext, ucontext_t, c_void};
+  |     ^^^^
+  |
+help: a similar path exists
+  |
+4 | use nix::libc::{getcontext, makecontext, swapcontext, ucontext_t, c_void};
+  |     +++++
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `coroutine` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

@@ -1,0 +1,166 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0106]: missing lifetime specifier
+   --> src/ljmm.rs:202:43
+    |
+202 | fn addr_str(offset: usize, len: usize) -> &str {
+    |                                           ^ expected named lifetime parameter
+    |
+    = help: this function's return type contains a borrowed value, but there is no value for it to be borrowed from
+help: consider using the `'static` lifetime, but this is uncommon unless you're returning a borrowed value from a `const` or a `static`
+    |
+202 | fn addr_str(offset: usize, len: usize) -> &'static str {
+    |                                            +++++++
+help: instead, you are more likely to want to change one of the arguments to be borrowed...
+    |
+202 | fn addr_str(offset: &usize, len: &usize) -> &str {
+    |                     +            +
+help: ...or alternatively, you might want to return an owned value
+    |
+202 - fn addr_str(offset: usize, len: usize) -> &str {
+202 + fn addr_str(offset: usize, len: usize) -> String {
+    |
+
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/ljmm.rs:47:17
+   |
+47 |                 ptr::null_mut(),
+   |                 ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+47 -                 ptr::null_mut(),
+47 +                 str::null_mut(),
+   |
+help: consider importing this module
+   |
+ 1 + use std::ptr;
+   |
+
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/ljmm.rs:63:17
+   |
+63 |                 ptr::null_mut(),
+   |                 ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+63 -                 ptr::null_mut(),
+63 +                 str::null_mut(),
+   |
+help: consider importing this module
+   |
+ 1 + use std::ptr;
+   |
+
+
+error[E0425]: cannot find value `buffer` in this scope
+   --> src/ljmm.rs:203:64
+    |
+203 |     &std::str::from_utf8(&unsafe { core::slice::from_raw_parts(buffer.as_ptr().add(offset), len - offset) }).unwrap()
+    |                                                                ^^^^^^ not found in this scope
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:38:39
+   |
+38 |         self.addr_lowbound = unsafe { libc::sbrk(0) as usize };
+   |                                       ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:41:35
+   |
+41 |         self.page_size = unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize };
+   |                                   ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:41:49
+   |
+41 |         self.page_size = unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize };
+   |                                                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `mmap` in this scope
+  --> src/ljmm.rs:46:13
+   |
+46 |             mmap::mmap_mut(
+   |             ^^^^ use of unresolved module or unlinked crate `mmap`
+   |
+   = help: if you wanted to use a crate named `mmap`, use `cargo add mmap` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:49:17
+   |
+49 |                 libc::PROT_READ | libc::PROT_WRITE,
+   |                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:49:35
+   |
+49 |                 libc::PROT_READ | libc::PROT_WRITE,
+   |                                   ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:50:17
+   |
+50 |                 libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+   |                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:50:37
+   |
+50 |                 libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+   |                                     ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `mmap` in this scope
+  --> src/ljmm.rs:62:13
+   |
+62 |             mmap::mmap_mut(
+   |             ^^^^ use of unresolved module or unlinked crate `mmap`
+   |
+   = help: if you wanted to use a crate named `mmap`, use `cargo add mmap` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:65:17
+   |
+65 |                 libc::PROT_READ | libc::PROT_WRITE,
+   |                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:65:35
+   |
+65 |                 libc::PROT_READ | libc::PROT_WRITE,
+   |         
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

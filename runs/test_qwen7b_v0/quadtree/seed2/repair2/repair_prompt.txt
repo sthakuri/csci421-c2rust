@@ -1,0 +1,122 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/quadtree.rs:73:65
+   |
+73 |                 self.nw.as_mut().filter(|_| self.node_contains_(Some(p)))
+   |                                                  -------------- ^^^^^^^ expected `&Option<Box<QuadtreePoint>>`, found `Option<&Box<QuadtreePoint>>`
+   |                                                  |
+   |                                                  arguments to this method are incorrect
+   |
+   = note: expected reference `&Option<Box<_>>`
+                   found enum `Option<&Box<_>>`
+note: method defined here
+  --> src/quadtree.rs:60:16
+   |
+60 |         pub fn node_contains_(&self, point: &Option<Box<QuadtreePoint>>) -> bool {
+   |                ^^^^^^^^^^^^^^        ----------------------------------
+
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:74:81
+   |
+74 |                     .or_else(|| self.ne.as_mut().filter(|_| self.node_contains_(Some(p))))
+   |                                                                  -------------- ^^^^^^^ expected `&Option<Box<QuadtreePoint>>`, found `Option<&Box<QuadtreePoint>>`
+   |                                                                  |
+   |                                                                  arguments to this method are incorrect
+   |
+   = note: expected reference `&Option<Box<_>>`
+                   found enum `Option<&Box<_>>`
+note: method defined here
+  --> src/quadtree.rs:60:16
+   |
+60 |         pub fn node_contains_(&self, point: &Option<Box<QuadtreePoint>>) -> bool {
+   |                ^^^^^^^^^^^^^^        ----------------------------------
+
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:75:81
+   |
+75 |                     .or_else(|| self.sw.as_mut().filter(|_| self.node_contains_(Some(p))))
+   |                                                                  -------------- ^^^^^^^ expected `&Option<Box<QuadtreePoint>>`, found `Option<&Box<QuadtreePoint>>`
+   |                                                                  |
+   |                                                                  arguments to this method are incorrect
+   |
+   = note: expected reference `&Option<Box<_>>`
+                   found enum `Option<&Box<_>>`
+note: method defined here
+  --> src/quadtree.rs:60:16
+   |
+60 |         pub fn node_contains_(&self, point: &Option<Box<QuadtreePoint>>) -> bool {
+   |                ^^^^^^^^^^^^^^        ----------------------------------
+
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:76:81
+   |
+76 |                     .or_else(|| self.se.as_mut().filter(|_| self.node_contains_(Some(p))))
+   |                                                                  -------------- ^^^^^^^ expected `&Option<Box<QuadtreePoint>>`, found `Option<&Box<QuadtreePoint>>`
+   |                                                                  |
+   |                                                                  arguments to this method are incorrect
+   |
+   = note: expected reference `&Option<Box<_>>`
+                   found enum `Option<&Box<_>>`
+note: method defined here
+  --> src/quadtree.rs:60:16
+   |
+60 |         pub fn node_contains_(&self, point: &Option<Box<QuadtreePoint>>) -> bool {
+   |                ^^^^^^^^^^^^^^        ----------------------------------
+
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:72:13
+   |
+71 |           pub fn get_quadrant_(&mut self, point: &Option<Box<QuadtreePoint>>) -> Option<&mut Option<Box<QuadtreeNode<T>>>> {
+   |                                                                                  ----------------------------------------- expected `Option<&mut Option<Box<QuadtreeNode<T>>>>` because of return type
+72 | /             point.as_ref().and_then(|p| {
+73 | |                 self.nw.as_mut().filter(|_| self.node_contains_(Some(p)))
+74 | |                     .or_else(|| self.ne.as_mut().filter(|_| self.node_contains_(Some(p))))
+75 | |                     .or_else(|| self.sw.as_mut().filter(|_| self.node_contains_(Some(p))))
+76 | |                     .or_else(|| self.se.as_mut().filter(|_| self.node_contains_(Some(p))))
+77 | |             })
+   | |______________^ expected `Option<&mut Option<Box<_>>>`, found `Option<&mut Box<QuadtreeNode<T>>>`
+   |
+   = note: expected enum `Option<&mut Option<Box<_>>>`
+              found enum `Option<&mut Box<_>>`
+
+
+error[E0599]: no method named `find_` found for mutable reference `&mut Option<Box<QuadtreeNode<T>>>` in the current scope
+  --> src/quadtree.rs:82:104
+   |
+82 |                 .or_else(|| self.get_quadrant_(&Some(Box::new(QuadtreePoint { x, y }))).and_then(|q| q.find_(x, y)))
+   |                                                                                                        ^^^^^ method not found in `&mut Option<Box<QuadtreeNode<T>>>`
+
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:81:13
+   |
+80 |           pub fn find_(&mut self, x: f64, y: f64) -> Option<&mut Option<Box<QuadtreePoint>>> {
+   |                                                      --------------------------------------- expected `Option<&mut Option<Box<QuadtreePoint>>>` because of return type
+81 | /             self.point.as_mut().filter(|p| p.x == x && p.y == y)
+82 | |                 .or_else(|| self.get_quadrant_(&Some(Box::new(QuadtreePoint { x, y }))).and_then(|q| q.find_(x, y)))
+   | |____________________________________________________________________________________________________________________^ expected `Option<&mut Option<Box<QuadtreePoint>>>`, found `Option<&mut Box<QuadtreePoint>>`
+   |
+   = note: expected enum `Option<&mut Option<Box<_>>>`
+              found enum `Option<&mut Box<_>>`
+
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+  --> src/quadtree.rs:86:13
+   |
+86 |             QuadtreeNode::default()
+   |             ^^^^^^^^^^^^ the trait `Default` is not implemented for `T`
+   |
+note: required for `QuadtreeNode<T>` to implement `Default`
+  --> src/quadtree.rs:49:16
+   |
+48 |     #[derive(Default)]
+   |           
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

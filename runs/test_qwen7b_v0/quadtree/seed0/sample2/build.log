@@ -1,0 +1,369 @@
+le borrow occurs here
+    |                          |    |
+    |                          |    first borrow later used by call
+    |                          first mutable borrow occurs here
+    |
+help: try adding a local storing this argument...
+   --> src/quadtree.rs:182:43
+    |
+182 |             let result = self.insert_node(self.root.as_mut().unwrap(), &point, key);
+    |                                           ^^^^^^^^^^^^^^^^^^
+help: ...and then using that local as the argument to this call
+   --> src/quadtree.rs:182:26
+    |
+182 |             let result = self.insert_node(self.root.as_mut().unwrap(), &point, key);
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0596]: cannot borrow `descent` as mutable, as it is not declared as mutable
+   --> src/quadtree.rs:301:13
+    |
+301 |             descent(node);
+    |             ^^^^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, mut descent: F, ascent: F)
+    |                                                             +++
+
+error[E0382]: use of moved value: `descent`
+   --> src/quadtree.rs:306:36
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                                                             ------- move occurs because `descent` has type `F`, which does not implement the `Copy` trait
+...
+303 |                 self.walk_node(ne, descent, ascent);
+    |                                    ------- value moved here
+...
+306 |                 self.walk_node(nw, descent, ascent);
+    |                                    ^^^^^^^ value used here after move
+    |
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:70
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                  ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+303 |                 self.walk_node(ne, descent, ascent);
+    |                                    ------- you could clone this value
+
+error[E0382]: use of moved value: `ascent`
+   --> src/quadtree.rs:306:45
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                                                                         ------ move occurs because `ascent` has type `F`, which does not implement the `Copy` trait
+...
+303 |                 self.walk_node(ne, descent, ascent);
+    |                                             ------ value moved here
+...
+306 |                 self.walk_node(nw, descent, ascent);
+    |                                             ^^^^^^ value used here after move
+    |
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:81
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                             ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+303 |                 self.walk_node(ne, descent, ascent);
+    |                                             ------ you could clone this value
+
+error[E0382]: use of moved value: `descent`
+   --> src/quadtree.rs:309:36
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                                                             ------- move occurs because `descent` has type `F`, which does not implement the `Copy` trait
+...
+303 |                 self.walk_node(ne, descent, ascent);
+    |                                    ------- value moved here
+...
+306 |                 self.walk_node(nw, descent, ascent);
+    |                                    ------- value moved here
+...
+309 |                 self.walk_node(se, descent, ascent);
+    |                                    ^^^^^^^ value used here after move
+    |
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:70
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                  ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+303 |                 self.walk_node(ne, descent, ascent);
+    |                                    ------- you could clone this value
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:70
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                  ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+306 |                 self.walk_node(nw, descent, ascent);
+    |                                    ------- you could clone this value
+
+error[E0382]: use of moved value: `ascent`
+   --> src/quadtree.rs:309:45
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                                                                         ------ move occurs because `ascent` has type `F`, which does not implement the `Copy` trait
+...
+303 |                 self.walk_node(ne, descent, ascent);
+    |                                             ------ value moved here
+...
+306 |                 self.walk_node(nw, descent, ascent);
+    |                                             ------ value moved here
+...
+309 |                 self.walk_node(se, descent, ascent);
+    |                                             ^^^^^^ value used here after move
+    |
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:81
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                             ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+303 |                 self.walk_node(ne, descent, ascent);
+    |                                             ------ you could clone this value
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:81
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                             ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+306 |                 self.walk_node(nw, descent, ascent);
+    |                                             ------ you could clone this value
+
+error[E0382]: use of moved value: `descent`
+   --> src/quadtree.rs:312:36
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                                                             ------- move occurs because `descent` has type `F`, which does not implement the `Copy` trait
+...
+303 |                 self.walk_node(ne, descent, ascent);
+    |                                    ------- value moved here
+...
+306 |                 self.walk_node(nw, descent, ascent);
+    |                                    ------- value moved here
+...
+309 |                 self.walk_node(se, descent, ascent);
+    |                                    ------- value moved here
+...
+312 |                 self.walk_node(sw, descent, ascent);
+    |                                    ^^^^^^^ value used here after move
+    |
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:70
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                  ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+303 |                 self.walk_node(ne, descent, ascent);
+    |                                    ------- you could clone this value
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:70
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                  ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+306 |                 self.walk_node(nw, descent, ascent);
+    |                                    ------- you could clone this value
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:70
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                  ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+309 |                 self.walk_node(se, descent, ascent);
+    |                                    ------- you could clone this value
+
+error[E0382]: use of moved value: `ascent`
+   --> src/quadtree.rs:312:45
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                                                                         ------ move occurs because `ascent` has type `F`, which does not implement the `Copy` trait
+...
+303 |                 self.walk_node(ne, descent, ascent);
+    |                                             ------ value moved here
+...
+306 |                 self.walk_node(nw, descent, ascent);
+    |                                             ------ value moved here
+...
+309 |                 self.walk_node(se, descent, ascent);
+    |                                             ------ value moved here
+...
+312 |                 self.walk_node(sw, descent, ascent);
+    |                                             ^^^^^^ value used here after move
+    |
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:81
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                             ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+303 |                 self.walk_node(ne, descent, ascent);
+    |                                             ------ you could clone this value
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:81
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                             ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+306 |                 self.walk_node(nw, descent, ascent);
+    |                                             ------ you could clone this value
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:81
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                             ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+309 |                 self.walk_node(se, descent, ascent);
+    |                                             ------ you could clone this value
+
+error[E0382]: borrow of moved value: `ascent`
+   --> src/quadtree.rs:314:13
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                                                                         ------ move occurs because `ascent` has type `F`, which does not implement the `Copy` trait
+...
+303 |                 self.walk_node(ne, descent, ascent);
+    |                                             ------ value moved here
+...
+306 |                 self.walk_node(nw, descent, ascent);
+    |                                             ------ value moved here
+...
+309 |                 self.walk_node(se, descent, ascent);
+    |                                             ------ value moved here
+...
+312 |                 self.walk_node(sw, descent, ascent);
+    |                                             ------ value moved here
+313 |             }
+314 |             ascent(node);
+    |             ^^^^^^ value borrowed here after move
+    |
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:81
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                             ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+303 |                 self.walk_node(ne, descent, ascent);
+    |                                             ------ you could clone this value
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:81
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                             ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+306 |                 self.walk_node(nw, descent, ascent);
+    |                                             ------ you could clone this value
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:81
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                             ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+309 |                 self.walk_node(se, descent, ascent);
+    |                                             ------ you could clone this value
+note: consider changing this parameter type in method `walk_node` to borrow instead if owning the value isn't necessary
+   --> src/quadtree.rs:297:81
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |            --------- in this method                                             ^ this parameter takes ownership of the value
+help: if `F` implemented `Clone`, you could clone the value
+   --> src/quadtree.rs:297:22
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, ascent: F)
+    |                      ^ consider constraining this type parameter with `Clone`
+...
+312 |                 self.walk_node(sw, descent, ascent);
+    |                                             ------ you could clone this value
+
+error[E0596]: cannot borrow `ascent` as mutable, as it is not declared as mutable
+   --> src/quadtree.rs:314:13
+    |
+314 |             ascent(node);
+    |             ^^^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+297 |         fn walk_node<F>(&self, node: &Box<QuadtreeNode<T>>, descent: F, mut ascent: F)
+    |                                                                         +++
+
+Some errors have detailed explanations: E0308, E0382, E0499, E0596, E0599, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `quadtree` (lib) due to 21 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `quadtree` (lib test) due to 21 previous errors

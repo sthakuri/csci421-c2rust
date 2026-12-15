@@ -1,0 +1,35 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0384]: cannot assign twice to immutable variable `p1`
+   --> src/fast_hamming.rs:135:17
+    |
+115 |     let p1 = input[0];
+    |         -- first assignment to `p1`
+...
+135 |                 p1 = p1 ^ (3 + j * 8 + k) as u8;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+115 |     let mut p1 = input[0];
+    |         +++
+
+
+error[E0384]: cannot assign twice to immutable variable `p1`
+   --> src/fast_hamming.rs:141:5
+    |
+115 |     let p1 = input[0];
+    |         -- first assignment to `p1`
+...
+141 |     p1 ^= input[0] & 0x7f;
+    |     ^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+115 |     let mut p1 = input[0];
+    |         +++
+
+For more information about this error, try `rustc --explain E0384`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

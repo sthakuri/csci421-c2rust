@@ -1,0 +1,433 @@
+   Compiling Graph_recogniser v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Graph_recogniser_s0_c3)
+error: cannot find macro `debugin` in this scope
+  --> src/cuckoohash.rs:35:9
+   |
+35 |         debugin!(insert_log!(CUCKOO_HASH_LOG, 1, "Allocating new arrays for a table with size = {}.", self.max_size));
+   |         ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+  --> src/cuckoohash.rs:52:9
+   |
+52 |         debugin!(insert_log!(CUCKOO_HASH_LOG, 4, "Trying to insert a key = {} and data = {}.", key, data));
+   |         ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+  --> src/cuckoohash.rs:54:9
+   |
+54 |         debugin!(insert_log!(CUCKOO_HASH_LOG, 4, "Current size = {}, maximum size = {}.", self.cur_size, self.max_size));
+   |         ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+  --> src/cuckoohash.rs:56:9
+   |
+56 |         check!(((self.cur_size as f32 / self.max_size as f32) < LOAD_FACTOR + EPS));
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/cuckoohash.rs:4:5
+   |
+ 4 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `debugin` in this scope
+  --> src/cuckoohash.rs:62:13
+   |
+62 |             debugin!(insert_log!(CUCKOO_HASH_LOG, 4, "Table's density is above the load factor. New max size is {}.", self.max_size));
+   |             ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+  --> src/cuckoohash.rs:69:17
+   |
+69 | ...   debugin!(insert_log!(CUCKOO_HASH_LOG, 4, "Inserting key = {}, data = {}. Current size = {}, maximum size = {}", key, data, sel...
+   |       ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+  --> src/cuckoohash.rs:73:17
+   |
+73 |                 debugin!(insert_log!(CUCKOO_HASH_LOG, 4, "Key collision occurred. Resolving..."));
+   |                 ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+  --> src/cuckoohash.rs:95:17
+   |
+95 |                 debugin!(insert_log!(CUCKOO_HASH_LOG, 5, "A cycle has been detected and the table needs to be recreated."));
+   |                 ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+   --> src/cuckoohash.rs:109:17
+    |
+109 |                 debugin!(insert_log!(CUCKOO_HASH_LOG, 5, "A cycle has been detected and the table needs to be recreated."));
+    |                 ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+   --> src/cuckoohash.rs:126:9
+    |
+126 |         debugin!(insert_log!(CUCKOO_HASH_LOG, 2, "Looking for a key = {}.", key));
+    |         ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+   --> src/cuckoohash.rs:131:21
+    |
+131 |                     debugin!(insert_log!(CUCKOO_HASH_LOG, 2, "Returning data = {}.", entry.data.as_ref().unwrap()));
+    |                     ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+   --> src/cuckoohash.rs:140:21
+    |
+140 |                     debugin!(insert_log!(CUCKOO_HASH_LOG, 2, "Returning data = {}.", entry.data.as_ref().unwrap()));
+    |                     ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+   --> src/cuckoohash.rs:151:9
+    |
+151 |         debugin!(insert_log!(CUCKOO_HASH_LOG, 4, "Resizing the table with new max size = {}.", new_size));
+    |         ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+   --> src/cuckoohash.rs:158:9
+    |
+158 |         debugin!(insert_log!(CUCKOO_HASH_LOG, 4, "Refilling the table with new max size = {}.", new_size));
+    |         ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+   --> src/cuckoohash.rs:164:9
+    |
+164 |         debugin!(insert_log!(CUCKOO_HASH_LOG, 4, "Recreating the table with new max size = {}.", new_size));
+    |         ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:166:9
+    |
+166 |         check!(new_size > 0);
+    |         ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:4:5
+    |
+  4 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:167:9
+    |
+167 |         check!((new_size as f32 * LOAD_FACTOR + EPS) > self.cur_size as f32);
+    |         ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:4:5
+    |
+  4 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error: cannot find macro `debugin` in this scope
+   --> src/cuckoohash.rs:191:9
+    |
+191 |         debugin!(insert_log!(CUCKOO_HASH_LOG, 1, "Looking for key = {} with hash = {}({}) in the first array.", key, hh, h));
+    |         ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+   --> src/cuckoohash.rs:199:9
+    |
+199 |         debugin!(insert_log!(CUCKOO_HASH_LOG, 1, "Looking for key = {} with hash = {}({}) in the second array.", key, hh, h));
+    |         ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+   --> src/cuckoohash.rs:205:9
+    |
+205 |         debugin!(insert_log!(CUCKOO_HASH_LOG, 0, "Trying to store key = {} and data = ...", key));
+    |         ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+   --> src/cuckoohash.rs:208:13
+    |
+208 |             debugin!(insert_log!(CUCKOO_HASH_LOG, 0, "...success."));
+    |             ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+   --> src/cuckoohash.rs:214:13
+    |
+214 |             debugin!(insert_log!(CUCKOO_HASH_LOG, 0, "...failure."));
+    |             ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:216:13
+    |
+216 |             check!(compare_keys(entry.key.as_ref().unwrap(), key) != 0);
+    |             ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:4:5
+    |
+  4 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error: cannot find macro `debugin` in this scope
+   --> src/cuckoohash.rs:222:9
+    |
+222 |         debugin!(insert_log!(CUCKOO_HASH_LOG, 2, "Swapping key = {} and data = {} with key = {} and data = {}.",
+    |         ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:225:9
+    |
+225 |         check!(key != &mut "" && data != &mut "");
+    |         ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:4:5
+    |
+  4 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error: cannot find macro `debugin` in this scope
+  --> src/openhash.rs:30:9
+   |
+30 |         debugin!(insert_log!(OPEN_HASH_LOG, 1, "Allocating new arrays for a table with size = {}.", self.max_size));
+   |         ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+  --> src/openhash.rs:43:9
+   |
+43 |         debugin!(insert_log!(OPEN_HASH_LOG, 4, "Trying to insert a key = {} and data = {}.", key, data));
+   |         ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+  --> src/openhash.rs:45:9
+   |
+45 |         debugin!(insert_log!(OPEN_HASH_LOG, 4, "Current size = {}, maximum size = {}.", self.cur_size, self.max_size));
+   |         ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:47:9
+   |
+47 |         check!(((self.cur_size as f32 / self.max_size as f32) < LOAD_FACTOR + EPS));
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:4:5
+   |
+ 4 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `debugin` in this scope
+  --> src/openhash.rs:53:13
+   |
+53 |             debugin!(insert_log!(OPEN_HASH_LOG, 4, "Table's density is above the load factor. New max size is {}.", self.max_size));
+   |             ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+  --> src/openhash.rs:62:17
+   |
+62 | ...   debugin!(insert_log!(OPEN_HASH_LOG, 4, "Inserting key = {}, data = {}. Current size = {}, maximum size = {}", key, data, self....
+   |       ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+  --> src/openhash.rs:73:9
+   |
+73 |         debugin!(insert_log!(OPEN_HASH_LOG, 2, "Looking for a key = {}.", key));
+   |         ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+  --> src/openhash.rs:80:21
+   |
+80 |                     debugin!(insert_log!(OPEN_HASH_LOG, 2, "Returning data = {}.", entry.data.as_ref().unwrap()));
+   |                     ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+  --> src/openhash.rs:90:9
+   |
+90 | ...   debugin!(insert_log!(OPEN_HASH_LOG, 3, "Deleting a table with current size = {} and maximum size = {}.", self.cur_size, self.m...
+   |       ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+  --> src/openhash.rs:95:9
+   |
+95 |         debugin!(insert_log!(OPEN_HASH_LOG, 4, "Resizing the table with new max size = {}.", new_size));
+   |         ^^^^^^^
+   |
+   = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `debugin` in this scope
+   --> src/openhash.rs:101:9
+    |
+101 |         debugin!(insert_log!(OPEN_HASH_LOG, 4, "Recreating the table with new max size = {}.", new_size));
+    |         ^^^^^^^
+    |
+    = help: have you added the `#[macro_use]` on the module/import?
+
+error: cannot find macro `check` in this scope
+   --> src/openhash.rs:103:9
+    |
+103 |         check!(new_size > 0);
+    |         ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/openhash.rs:4:5
+    |
+  4 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+   --> src/openhash.rs:104:9
+    |
+104 |         check!((new_size as f32 * LOAD_FACTOR + EPS) > self.cur_size as f32);
+    |         ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/openhash.rs:4:5
+    |
+  4 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:67:16
+   |
+67 |         if let Some(entry) = self.get_first_entry(&key) {
+   |                ^^^^^^^^^^^   -------------------------- this expression has type `&mut CuckooEntry`
+   |                |
+   |                expected `CuckooEntry`, found `Option<_>`
+   |
+   = note: expected struct `CuckooEntry`
+                found enum `Option<_>`
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:101:20
+    |
+101 |             if let Some(_) = self.try_to_store(&key, &data, second_entry) {
+    |                    ^^^^^^^   -------------------------------------------- this expression has type `bool`
+    |                    |
+    |                    expected `bool`, found `Option<_>`
+    |
+    = note: expected type `bool`
+               found enum `Option<_>`
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:115:20
+    |
+115 |             if let Some(_) = self.try_to_store(&key, &data, first_entry) {
+    |                    ^^^^^^^   ------------------------------------------- this expression has type `bool`
+    |                    |
+    |                    expected `bool`, found `Option<_>`
+    |
+    = note: expected type `bool`
+               found enum `Option<_>`
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:128:16
+    |
+128 |         if let Some(entry) = self.get_first_entry(key) {
+    |                ^^^^^^^^^^^   ------------------------- this expression has type `&mut CuckooEntry`
+    |                |
+    |                expected `CuckooEntry`, found `Option<_>`
+    |
+    = note: expected struct `CuckooEntry`
+                 found enum `Option<_>`
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:137:16
+    |
+137 |         if let Some(entry) = self.get_second_entry(key) {
+    |                ^^^^^^^^^^^   -------------------------- this expression has type `&mut CuckooEntry`
+    |                |
+    |                expected `CuckooEntry`, found `Option<_>`
+    |
+    = note: expected struct `CuckooEntry`
+                 found enum `Option<_>`
+
+error[E0277]: the trait bound `VecDeque<OpenEntry>: Clone` is not satisfied
+    --> src/openhash.rs:23:23
+     |
+  23 |             arr: vec![VecDeque::with_capacity(initial_size); initial_size],
+     |                  -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                  |    |
+     |                  |    the trait `Clone` is not implemented for `VecDeque<OpenEntry>`
+     |                  required by a bound introduced by this call
+     |
+     = note: required for `VecDeque<OpenEntry>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  23 |             arr: vec![&VecDeque::with_capacity(initial_size); initial_size],
+     |                       +
+
+error[E0716]: temporary value dropped while borrowed
+  --> src/log.rs:60:20
+   |
+60 |         let info = self.log_info_table.read().unwrap().get(&log_type);
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^               - temporary value is freed at the end of this statement
+   |                    |
+   |                    creates a temporary value which is freed while still in use
+61 |         if let Some(info) = info {
+   |                             ---- borrow later used here
+   |
+help: consider using a `let` binding to create a longer lived value
+   |
+60 ~         let binding = self.log_info_table.read().unwrap();
+61 ~         let info = binding.get(&log_type);
+   |
+
+Some errors have detailed explanations: E0277, E0308, E0716.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Graph_recogniser` (lib test) due to 45 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib) due to 45 previous errors

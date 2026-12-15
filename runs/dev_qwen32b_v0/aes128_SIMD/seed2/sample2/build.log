@@ -1,0 +1,214 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/aes128_SIMD_s2_c2)
+error: expected one of `,`, `.`, `;`, `?`, `]`, or an operator, found keyword `for`
+  --> src/cipher.rs:11:29
+   |
+11 |     add(&mut state, &[[w[i] for i in 0..NB]; 4]);
+   |                             ^^^ expected one of `,`, `.`, `;`, `?`, `]`, or an operator
+
+error: expected one of `,`, `.`, `;`, `?`, `]`, or an operator, found keyword `for`
+  --> src/cipher.rs:16:50
+   |
+16 |         add(&mut state, &[[w[round * 4 * NB + i] for i in 0..NB]; 4]);
+   |                                                  ^^^ expected one of `,`, `.`, `;`, `?`, `]`, or an operator
+
+error: expected one of `,`, `.`, `;`, `?`, `]`, or an operator, found keyword `for`
+  --> src/cipher.rs:20:43
+   |
+20 |     add(&mut state, &[[w[NR * 4 * NB + i] for i in 0..NB]; 4]);
+   |                                           ^^^ expected one of `,`, `.`, `;`, `?`, `]`, or an operator
+
+error: expected one of `,`, `.`, `;`, `?`, `]`, or an operator, found keyword `for`
+  --> src/cipher.rs:31:43
+   |
+31 |     add(&mut state, &[[w[NR * 4 * NB + i] for i in 0..NB]; 4]);
+   |                                           ^^^ expected one of `,`, `.`, `;`, `?`, `]`, or an operator
+
+error: expected one of `,`, `.`, `;`, `?`, `]`, or an operator, found keyword `for`
+  --> src/cipher.rs:35:50
+   |
+35 |         add(&mut state, &[[w[round * 4 * NB + i] for i in 0..NB]; 4]);
+   |                                                  ^^^ expected one of `,`, `.`, `;`, `?`, `]`, or an operator
+
+error: expected one of `,`, `.`, `;`, `?`, `]`, or an operator, found keyword `for`
+  --> src/cipher.rs:40:29
+   |
+40 |     add(&mut state, &[[w[i] for i in 0..NB]; 4]);
+   |                             ^^^ expected one of `,`, `.`, `;`, `?`, `]`, or an operator
+
+error[E0432]: unresolved imports `crate::aes::sbox`, `crate::aes::rsbox`
+ --> src/cipher_utils.rs:2:18
+  |
+2 | use crate::aes::{sbox, rsbox};
+  |                  ^^^^  ^^^^^ no `rsbox` in `aes`
+  |                  |
+  |                  no `sbox` in `aes`
+
+error[E0432]: unresolved import `crate::cipher_utils::add`
+ --> src/cipher.rs:2:27
+  |
+2 | use crate::cipher_utils::{add, sub};
+  |                           ^^^ no `add` in `cipher_utils`
+
+error[E0425]: cannot find value `sbox` in this scope
+  --> src/keys.rs:35:27
+   |
+35 |                 temp[j] = sbox[temp[j] as usize];
+   |                           ^^^^ not found in this scope
+
+error[E0425]: cannot find value `RCON` in module `crate::aes`
+  --> src/keys.rs:37:36
+   |
+37 |             temp[0] ^= crate::aes::RCON[i / NK];
+   |                                    ^^^^ not found in `crate::aes`
+
+error[E0425]: cannot find value `sbox` in this scope
+  --> src/keys.rs:40:27
+   |
+40 |                 temp[j] = sbox[temp[j] as usize];
+   |                           ^^^^ not found in this scope
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:35:27
+   |
+35 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                           ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:35:45
+   |
+35 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                                             ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:35:57
+   |
+35 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                                                         ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+error[E0425]: cannot find function `once` in this scope
+ --> src/padding.rs:7:19
+  |
+7 |     output.extend(once(pad_value).cycle().take(pad_value));
+  |                   ^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use std::iter::once;
+  |
+
+error[E0425]: cannot find function `shift` in module `super`
+  --> src/cipher.rs:14:16
+   |
+14 |         super::shift(&mut state);
+   |                ^^^^^ not found in `super`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+help: if you import `shift`, refer to it directly
+   |
+14 -         super::shift(&mut state);
+14 +         shift(&mut state);
+   |
+
+error[E0425]: cannot find function `shift` in module `super`
+  --> src/cipher.rs:19:12
+   |
+19 |     super::shift(&mut state);
+   |            ^^^^^ not found in `super`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+help: if you import `shift`, refer to it directly
+   |
+19 -     super::shift(&mut state);
+19 +     shift(&mut state);
+   |
+
+error[E0425]: cannot find function `inv_shift` in module `super`
+  --> src/cipher.rs:33:16
+   |
+33 |         super::inv_shift(&mut state);
+   |                ^^^^^^^^^ not found in `super`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+help: if you import `inv_shift`, refer to it directly
+   |
+33 -         super::inv_shift(&mut state);
+33 +         inv_shift(&mut state);
+   |
+
+error[E0425]: cannot find function `inv_sub` in module `super`
+  --> src/cipher.rs:34:16
+   |
+34 |         super::inv_sub(&mut state);
+   |                ^^^^^^^ not found in `super`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+help: if you import `inv_sub`, refer to it directly
+   |
+34 -         super::inv_sub(&mut state);
+34 +         inv_sub(&mut state);
+   |
+
+error[E0425]: cannot find function `inv_shift` in module `super`
+  --> src/cipher.rs:38:12
+   |
+38 |     super::inv_shift(&mut state);
+   |            ^^^^^^^^^ not found in `super`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+help: if you import `inv_shift`, refer to it directly
+   |
+38 -     super::inv_shift(&mut state);
+38 +     inv_shift(&mut state);
+   |
+
+error[E0425]: cannot find function `inv_sub` in module `super`
+  --> src/cipher.rs:39:12
+   |
+39 |     super::inv_sub(&mut state);
+   |            ^^^^^^^ not found in `super`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+help: if you import `inv_sub`, refer to it directly
+   |
+39 -     super::inv_sub(&mut state);
+39 +     inv_sub(&mut state);
+   |
+
+Some errors have detailed explanations: E0425, E0432.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `aes128_SIMD` (lib) due to 21 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 21 previous errors

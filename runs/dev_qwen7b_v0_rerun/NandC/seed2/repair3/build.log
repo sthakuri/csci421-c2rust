@@ -1,0 +1,117 @@
+   Compiling NandC v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/NandC_s2_r3)
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:64:17
+   |
+64 |     result |= ((add_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) as u8) << 0;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:65:17
+   |
+65 |     result |= ((add_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) as u8) << 1;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:66:17
+   |
+66 |     result |= ((add_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) as u8) << 2;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:67:17
+   |
+67 |     result |= ((add_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) as u8) << 3;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:74:17
+   |
+74 |     result |= ((sub_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) as u8) << 0;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:4
+   |
+39 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:75:17
+   |
+75 |     result |= ((sub_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) as u8) << 1;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:4
+   |
+39 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:76:17
+   |
+76 |     result |= ((sub_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) as u8) << 2;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:4
+   |
+39 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:77:17
+   |
+77 |     result |= ((sub_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) as u8) << 3;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:4
+   |
+39 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `NandC` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `NandC` (lib test) due to 8 previous errors

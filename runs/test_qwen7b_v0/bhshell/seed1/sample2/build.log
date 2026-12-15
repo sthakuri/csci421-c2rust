@@ -1,0 +1,5 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/bhshell_s1_c2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/bhshell_s1_c2/debug/build/bhshell/07cafbba0def1262/out/bhshell-07cafbba0def1262)
+  Executable unittests src/main.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/bhshell_s1_c2/debug/build/bhshell/89d5f63ae1371041/out/bhshell-89d5f63ae1371041)
+  Executable unittests src/bin/test.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/bhshell_s1_c2/debug/build/bhshell/43cfca5582a468c7/out/test-43cfca5582a468c7)

@@ -1,0 +1,66 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/aes128_SIMD_s2_c3)
+error[E0432]: unresolved import `crate::aes::g_mult`
+ --> src/cipher_utils.rs:2:18
+  |
+2 | use crate::aes::{g_mult};
+  |                  ^^^^^^ no `g_mult` in `aes`
+
+error[E0432]: unresolved import `crate::aes::sbox`
+  --> src/cipher_utils.rs:29:9
+   |
+29 |     use crate::aes::sbox;
+   |         ^^^^^^^^^^^^----
+   |                     |
+   |                     no `sbox` in `aes`
+
+error[E0432]: unresolved import `crate::aes::rsbox`
+  --> src/cipher_utils.rs:38:9
+   |
+38 |     use crate::aes::rsbox;
+   |         ^^^^^^^^^^^^-----
+   |                     |
+   |                     no `rsbox` in `aes`
+
+error[E0432]: unresolved imports `crate::cipher_utils::add`, `crate::cipher_utils::columns`
+ --> src/cipher.rs:2:27
+  |
+2 | use crate::cipher_utils::{add, sub, columns};
+  |                           ^^^       ^^^^^^^ no `columns` in `cipher_utils`
+  |                           |
+  |                           no `add` in `cipher_utils`
+
+error[E0432]: unresolved imports `crate::matrix::inv_shift`, `crate::matrix::shift`
+ --> src/cipher.rs:3:34
+  |
+3 | use crate::matrix::{inv_columns, inv_shift, shift};
+  |                                  ^^^^^^^^^  ^^^^^ no `shift` in `matrix`
+  |                                  |
+  |                                  no `inv_shift` in `matrix`
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:33:9
+   |
+33 |         inv_sub(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:38:5
+   |
+38 |     inv_sub(&mut state);
+   |     ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+Some errors have detailed explanations: E0425, E0432.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `aes128_SIMD` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 7 previous errors

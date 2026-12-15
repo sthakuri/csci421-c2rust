@@ -1,0 +1,238 @@
+   Compiling quadtree v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/quadtree_s2_r2)
+error[E0599]: no associated function or constant named `default` found for struct `QuadtreeBounds` in the current scope
+  --> src/quadtree.rs:28:29
+   |
+19 |     pub struct QuadtreeBounds {
+   |     ------------------------- associated function or constant `default` not found for this struct
+...
+28 |             QuadtreeBounds::default()
+   |                             ^^^^^^^ associated function or constant not found in `QuadtreeBounds`
+   |
+note: if you're trying to build a new `QuadtreeBounds`, consider using `QuadtreeBounds::new` which returns `QuadtreeBounds`
+  --> src/quadtree.rs:27:9
+   |
+27 |         pub fn new() -> QuadtreeBounds {
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following trait defines an item `default`, perhaps you need to implement it:
+           candidate #1: `Default`
+
+error[E0599]: no associated function or constant named `default` found for struct `QuadtreeNode<T>` in the current scope
+  --> src/quadtree.rs:63:27
+   |
+51 |     pub struct QuadtreeNode<T> {
+   |     -------------------------- associated function or constant `default` not found for this struct
+...
+63 |             QuadtreeNode::default()
+   |                           ^^^^^^^ associated function or constant not found in `QuadtreeNode<_>`
+   |
+note: if you're trying to build a new `QuadtreeNode<_>` consider using one of the following associated functions:
+      QuadtreeNode::<T>::new
+      QuadtreeNode::<T>::with_bounds
+  --> src/quadtree.rs:62:9
+   |
+62 |         pub fn new() -> QuadtreeNode<T> {
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+66 |         pub fn with_bounds(minx: f64, miny: f64, maxx: f64, maxy: f64) -> QuadtreeNode<T> {
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following trait defines an item `default`, perhaps you need to implement it:
+           candidate #1: `Default`
+
+error[E0277]: the trait bound `QuadtreeNode<T>: Default` is not satisfied
+  --> src/quadtree.rs:72:19
+   |
+72 |                 ..Default::default()
+   |                   ^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `QuadtreeNode<T>`
+   |
+help: consider annotating `QuadtreeNode<T>` with `#[derive(Default)]`
+   |
+51 +     #[derive(Default)]
+52 |     pub struct QuadtreeNode<T> {
+   |
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:89:59
+   |
+89 |                 self.nw.as_mut().filter(|_| self.contains(Some(p)))
+   |                                                  -------- ^^^^^^^ expected `&Option<Box<QuadtreePoint>>`, found `Option<&Box<QuadtreePoint>>`
+   |                                                  |
+   |                                                  arguments to this method are incorrect
+   |
+   = note: expected reference `&Option<Box<_>>`
+                   found enum `Option<&Box<_>>`
+note: method defined here
+  --> src/quadtree.rs:76:16
+   |
+76 |         pub fn contains(&self, point: &Option<Box<QuadtreePoint>>) -> bool {
+   |                ^^^^^^^^        ----------------------------------
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:90:75
+   |
+90 |                     .or_else(|| self.ne.as_mut().filter(|_| self.contains(Some(p))))
+   |                                                                  -------- ^^^^^^^ expected `&Option<Box<QuadtreePoint>>`, found `Option<&Box<QuadtreePoint>>`
+   |                                                                  |
+   |                                                                  arguments to this method are incorrect
+   |
+   = note: expected reference `&Option<Box<_>>`
+                   found enum `Option<&Box<_>>`
+note: method defined here
+  --> src/quadtree.rs:76:16
+   |
+76 |         pub fn contains(&self, point: &Option<Box<QuadtreePoint>>) -> bool {
+   |                ^^^^^^^^        ----------------------------------
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:91:75
+   |
+91 |                     .or_else(|| self.sw.as_mut().filter(|_| self.contains(Some(p))))
+   |                                                                  -------- ^^^^^^^ expected `&Option<Box<QuadtreePoint>>`, found `Option<&Box<QuadtreePoint>>`
+   |                                                                  |
+   |                                                                  arguments to this method are incorrect
+   |
+   = note: expected reference `&Option<Box<_>>`
+                   found enum `Option<&Box<_>>`
+note: method defined here
+  --> src/quadtree.rs:76:16
+   |
+76 |         pub fn contains(&self, point: &Option<Box<QuadtreePoint>>) -> bool {
+   |                ^^^^^^^^        ----------------------------------
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:92:75
+   |
+92 |                     .or_else(|| self.se.as_mut().filter(|_| self.contains(Some(p))))
+   |                                                                  -------- ^^^^^^^ expected `&Option<Box<QuadtreePoint>>`, found `Option<&Box<QuadtreePoint>>`
+   |                                                                  |
+   |                                                                  arguments to this method are incorrect
+   |
+   = note: expected reference `&Option<Box<_>>`
+                   found enum `Option<&Box<_>>`
+note: method defined here
+  --> src/quadtree.rs:76:16
+   |
+76 |         pub fn contains(&self, point: &Option<Box<QuadtreePoint>>) -> bool {
+   |                ^^^^^^^^        ----------------------------------
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:88:13
+   |
+87 |           pub fn get_quadrant(&mut self, point: &Option<Box<QuadtreePoint>>) -> Option<&mut Option<Box<QuadtreeNode<T>>>> {
+   |                                                                                 ----------------------------------------- expected `Option<&mut Option<Box<QuadtreeNode<T>>>>` because of return type
+88 | /             point.as_ref().and_then(|p| {
+89 | |                 self.nw.as_mut().filter(|_| self.contains(Some(p)))
+90 | |                     .or_else(|| self.ne.as_mut().filter(|_| self.contains(Some(p))))
+91 | |                     .or_else(|| self.sw.as_mut().filter(|_| self.contains(Some(p))))
+92 | |                     .or_else(|| self.se.as_mut().filter(|_| self.contains(Some(p))))
+93 | |             })
+   | |______________^ expected `Option<&mut Option<Box<_>>>`, found `Option<&mut Box<QuadtreeNode<T>>>`
+   |
+   = note: expected enum `Option<&mut Option<Box<_>>>`
+              found enum `Option<&mut Box<_>>`
+
+error[E0599]: the method `find` exists for mutable reference `&mut Option<Box<QuadtreeNode<T>>>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:98:105
+    |
+ 98 |                 .or_else(|| self.get_quadrant(&Some(Box::new(QuadtreePoint::new(x, y)))).and_then(|q| q.find(x, y)))
+    |                                                                                                         ^^^^ method cannot be called on `&mut Option<Box<QuadtreeNode<T>>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 | pub enum Option<T> {
+    | ------------------ doesn't satisfy `Option<Box<QuadtreeNode<T>>>: Iterator`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Option<Box<QuadtreeNode<T>>>: Iterator`
+            which is required by `&mut Option<Box<QuadtreeNode<T>>>: Iterator`
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:97:13
+   |
+96 |           pub fn find(&mut self, x: f64, y: f64) -> Option<&mut Option<Box<QuadtreePoint>>> {
+   |                                                     --------------------------------------- expected `Option<&mut Option<Box<QuadtreePoint>>>` because of return type
+97 | /             self.point.as_mut().filter(|p| p.x == x && p.y == y)
+98 | |                 .or_else(|| self.get_quadrant(&Some(Box::new(QuadtreePoint::new(x, y)))).and_then(|q| q.find(x, y)))
+   | |____________________________________________________________________________________________________________________^ expected `Option<&mut Option<Box<QuadtreePoint>>>`, found `Option<&mut Box<QuadtreePoint>>`
+   |
+   = note: expected enum `Option<&mut Option<Box<_>>>`
+              found enum `Option<&mut Box<_>>`
+
+error[E0599]: the method `clone` exists for enum `Option<Box<QuadtreeNode<T>>>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:175:40
+    |
+175 |               self.insert_node(self.root.clone(), point, key)
+    |                                          ^^^^^ method cannot be called on `Option<Box<QuadtreeNode<T>>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<QuadtreeNode<T>>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreeNode<T>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<QuadtreeNode<T>>: Clone`
+            which is required by `Option<Box<QuadtreeNode<T>>>: Clone`
+
+error[E0600]: cannot apply unary operator `!` to type `()`
+   --> src/quadtree.rs:220:20
+    |
+220 |                 if !self.split_node(Some(tree)) {
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot apply unary operator `!`
+
+error[E0599]: the method `clone` exists for enum `Option<Box<QuadtreeNode<T>>>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:223:48
+    |
+223 |                       self.insert_node(self.root.clone(), point, key)
+    |                                                  ^^^^^ method cannot be called on `Option<Box<QuadtreeNode<T>>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<QuadtreeNode<T>>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreeNode<T>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<QuadtreeNode<T>>: Clone`
+            which is required by `Option<Box<QuadtreeNode<T>>>: Clone`
+
+error[E0596]: cannot borrow `*root` as mutable, as `root` is not declared as mutable
+   --> src/quadtree.rs:160:17
+    |
+160 |                 root.find(x, y)
+    |                 ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+159 |             if let Some(mut root) = take(&mut self.root) {
+    |                         +++
+
+error[E0515]: cannot return value referencing local data `*root`
+   --> src/quadtree.rs:160:17
+    |
+160 |                 root.find(x, y)
+    |                 ----^^^^^^^^^^^
+    |                 |
+    |                 returns a value referencing data owned by the current function
+    |                 `*root` is borrowed here
+
+Some errors have detailed explanations: E0277, E0308, E0515, E0596, E0599, E0600.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `quadtree` (lib) due to 15 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `quadtree` (lib test) due to 15 previous errors

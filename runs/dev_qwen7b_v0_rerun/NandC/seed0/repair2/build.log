@@ -1,0 +1,4 @@
+   Compiling NandC v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/NandC_s0_r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/NandC_s0_r2/debug/build/NandC/e539e1f2091c7df7/out/NandC-e539e1f2091c7df7)
+  Executable unittests src/bin/tests.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/NandC_s0_r2/debug/build/NandC/07155e1c52d43632/out/tests-07155e1c52d43632)

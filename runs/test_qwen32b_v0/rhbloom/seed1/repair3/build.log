@@ -1,0 +1,71 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/rhbloom_s1_r3)
+error[E0308]: arguments to this function are incorrect
+  --> src/rhbloom.rs:36:9
+   |
+36 | ...   Self::new_with_allocator(n, p, Box::leak(Box::new(|size| vec![0u8; size].into_boxed_slice())), Box::leak(Box::new(|slice: Box<...
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+note: expected fn pointer, found `&mut {closure@rhbloom.rs:36:59}`
+  --> src/rhbloom.rs:36:40
+   |
+36 | ...   Self::new_with_allocator(n, p, Box::leak(Box::new(|size| vec![0u8; size].into_boxed_slice())), Box::leak(Box::new(|slice: Box<...
+   |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note:     expected fn pointer `fn(usize) -> Box<[u8]>`
+           found mutable reference `&mut {closure@src/rhbloom.rs:36:59: 36:65}`
+note: expected fn pointer, found `&mut {closure@rhbloom.rs:36:123}`
+  --> src/rhbloom.rs:36:104
+   |
+36 | ... vec![0u8; size].into_boxed_slice())), Box::leak(Box::new(|slice: Box<[u8]>| drop(slice))))
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note:     expected fn pointer `fn(Box<[u8]>)`
+           found mutable reference `&mut {closure@src/rhbloom.rs:36:123: 36:141}`
+note: associated function defined here
+  --> src/rhbloom.rs:39:12
+   |
+39 |     pub fn new_with_allocator(n: usize, p: f64, malloc: fn(usize) -> Box<[u8]>, free: fn(Box<[u8]>) -> ()) -> Self {
+   |            ^^^^^^^^^^^^^^^^^^                   ------------------------------  -------------------------
+
+error[E0384]: cannot assign twice to immutable variable `key`
+  --> src/rhbloom.rs:99:13
+   |
+86 |         let key = RHBLOOM_KEY!(key);
+   |             --- first assignment to `key`
+...
+99 |             key *= 0x94d049bb133111eb;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+86 |         let mut key = RHBLOOM_KEY!(key);
+   |             +++
+
+error[E0384]: cannot assign twice to immutable variable `key`
+   --> src/rhbloom.rs:100:13
+    |
+ 86 |         let key = RHBLOOM_KEY!(key);
+    |             --- first assignment to `key`
+...
+100 |             key ^= key >> 31;
+    |             ^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+ 86 |         let mut key = RHBLOOM_KEY!(key);
+    |             +++
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+   --> src/rhbloom.rs:201:20
+    |
+201 |             return self.testadd(key, false);
+    |                    ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+198 |     pub fn test(&mut self, key: u64) -> bool {
+    |                  +++
+
+Some errors have detailed explanations: E0308, E0384, E0596.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rhbloom` (lib test) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib) due to 4 previous errors

@@ -1,0 +1,45 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/rhbloom_s1_c3)
+error[E0384]: cannot assign twice to immutable variable `key`
+  --> src/rhbloom.rs:81:13
+   |
+67 |         let key = key & 0xFFFFFFFFFFFFFF;
+   |             --- first assignment to `key`
+...
+81 |             key *= 0x94D049BB133111EB;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+67 |         let mut key = key & 0xFFFFFFFFFFFFFF;
+   |             +++
+
+error[E0384]: cannot assign twice to immutable variable `key`
+  --> src/rhbloom.rs:82:13
+   |
+67 |         let key = key & 0xFFFFFFFFFFFFFF;
+   |             --- first assignment to `key`
+...
+82 |             key ^= key >> 31;
+   |             ^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+67 |         let mut key = key & 0xFFFFFFFFFFFFFF;
+   |             +++
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+   --> src/rhbloom.rs:174:20
+    |
+174 |             return self.testadd(key, false);
+    |                    ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+171 |     pub fn test(&mut self, key: u64) -> bool {
+    |                  +++
+
+Some errors have detailed explanations: E0384, E0596.
+For more information about an error, try `rustc --explain E0384`.
+error: could not compile `rhbloom` (lib test) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib) due to 3 previous errors

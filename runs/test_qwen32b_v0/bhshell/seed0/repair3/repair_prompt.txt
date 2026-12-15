@@ -1,0 +1,22 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/bin/test.rs:52:25
+   |
+52 | let string = get_string(&s);
+   |              ---------- ^^ types differ in mutability
+   |              |
+   |              arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut Str`
+                      found reference `&Str`
+note: function defined here
+  --> src/dynamicarr.rs:27:8
+   |
+27 | pub fn get_string(s: &mut Str) -> String {
+   |        ^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

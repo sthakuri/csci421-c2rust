@@ -1,0 +1,167 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/FastHamming_s0_c1)
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:23:26
+   |
+23 |         hecc_encode_impl(&input[input.len() - insize..input.len()], &mut output[output.len() - 16..]);
+   |         ---------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 15]`, found `&[u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 15]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/fast_hamming.rs:43:4
+   |
+43 | fn hecc_encode_impl(input: &[u8; 15], output: &mut [u8]) {
+   |    ^^^^^^^^^^^^^^^^ ----------------
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:35:26
+   |
+35 |         hecc_encode_impl(&buf, &mut output[output.len() - insize - 1..]);
+   |         ---------------- ^^^^ expected `&[u8; 15]`, found `&Vec<u8>`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 15]`
+              found reference `&Vec<u8>`
+note: function defined here
+  --> src/fast_hamming.rs:43:4
+   |
+43 | fn hecc_encode_impl(input: &[u8; 15], output: &mut [u8]) {
+   |    ^^^^^^^^^^^^^^^^ ----------------
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:59:23
+   |
+59 |             *output = byte;
+   |             -------   ^^^^ expected `[u8]`, found `u8`
+   |             |
+   |             expected due to the type of this binding
+
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+  --> src/fast_hamming.rs:59:13
+   |
+59 |             *output = byte;
+   |             ^^^^^^^ doesn't have a size known at compile-time
+   |
+   = help: the trait `Sized` is not implemented for `[u8]`
+   = note: the left-hand-side of an assignment must have a statically known size
+
+error[E0277]: cannot add-assign `bool` to `usize`
+   --> src/fast_hamming.rs:84:13
+    |
+ 84 |     reqsize += insize % 16 != 0; // Partial block
+    |             ^^ no implementation for `usize += bool`
+    |
+    = help: the trait `AddAssign<bool>` is not implemented for `usize`
+help: `usize` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&usize>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:94:30
+    |
+ 94 |         if !hecc_decode_impl(&input[input.len() - insize..input.len()], &mut output[output.len() - 15..]) {
+    |             ---------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 16]`, found `&[u8]`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8; 16]`
+               found reference `&[u8]`
+note: function defined here
+   --> src/fast_hamming.rs:117:4
+    |
+117 | fn hecc_decode_impl(input: &[u8; 16], output: &mut [u8]) -> bool {
+    |    ^^^^^^^^^^^^^^^^ ----------------
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:107:30
+    |
+107 |         if !hecc_decode_impl(&buf, &mut output[output.len() - insize..]) {
+    |             ---------------- ^^^^ expected `&[u8; 16]`, found `&Vec<u8>`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8; 16]`
+               found reference `&Vec<u8>`
+note: function defined here
+   --> src/fast_hamming.rs:117:4
+    |
+117 | fn hecc_decode_impl(input: &[u8; 16], output: &mut [u8]) -> bool {
+    |    ^^^^^^^^^^^^^^^^ ----------------
+
+error[E0599]: no method named `push` found for mutable reference `&mut [u8]` in the current scope
+   --> src/fast_hamming.rs:131:16
+    |
+131 |         output.push(byte);
+    |                ^^^^ method not found in `&mut [u8]`
+
+error[E0277]: the type `[u8]` cannot be indexed by `u8`
+   --> src/fast_hamming.rs:169:20
+    |
+169 |             output[pm] ^= 1 << p2;
+    |                    ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `[u8]` to implement `Index<u8>`
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:181:22
+    |
+181 |     x.count_ones() % 2 as u8
+    |                      ^^^^^^^ expected `u32`, found `u8`
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:181:5
+    |
+180 | fn parity(x: u8) -> u8 {
+    |                     -- expected `u8` because of return type
+181 |     x.count_ones() % 2 as u8
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+    |
+help: you can convert a `u32` to a `u8` and panic if the converted value doesn't fit
+    |
+181 |     (x.count_ones() % 2 as u8).try_into().unwrap()
+    |     +                        +++++++++++++++++++++
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `u8`
+   --> src/fast_hamming.rs:181:20
+    |
+181 |     x.count_ones() % 2 as u8
+    |                    ^ no implementation for `u32 % u8`
+    |
+    = help: the trait `Rem<u8>` is not implemented for `u32`
+    = help: the following other types implement trait `Rem<Rhs>`:
+              `&u32` implements `Rem<u32>`
+              `&u32` implements `Rem`
+              `u32` implements `Rem<&u32>`
+              `u32` implements `Rem<NonZero<u32>>`
+              `u32` implements `Rem`
+
+Some errors have detailed explanations: E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `FastHamming` (lib) due to 12 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib test) due to 12 previous errors

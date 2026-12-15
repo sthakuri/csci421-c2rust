@@ -1,0 +1,19 @@
+   Compiling c_string v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/c_string_s1_c2)
+error[E0384]: cannot assign twice to immutable variable `pos`
+   --> src/string_t.rs:100:17
+    |
+ 94 |     for (pos, &byte) in str.bytes.iter().enumerate() {
+    |          --- first assignment to `pos`
+...
+100 |                 pos += 1;
+    |                 ^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+ 94 |     for (mut pos, &byte) in str.bytes.iter().enumerate() {
+    |          +++
+
+For more information about this error, try `rustc --explain E0384`.
+error: could not compile `c_string` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `c_string` (lib test) due to 1 previous error

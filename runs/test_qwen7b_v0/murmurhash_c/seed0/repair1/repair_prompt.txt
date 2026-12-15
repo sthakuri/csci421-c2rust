@@ -1,0 +1,32 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: `<<` is interpreted as a start of generic arguments for `u32`, not a shift
+  --> src/murmurhash.rs:46:44
+   |
+46 |             k |= (d[key.len() - 3]) as u32 << 16;
+   |                                            ^^ -- interpreted as generic arguments
+   |                                            |
+   |                                            not interpreted as shift
+   |
+help: try shifting the cast value
+   |
+46 |             k |= ((d[key.len() - 3]) as u32) << 16;
+   |                  +                         +
+
+
+error: `<<` is interpreted as a start of generic arguments for `u32`, not a shift
+  --> src/murmurhash.rs:49:44
+   |
+49 |             k |= (d[key.len() - 2]) as u32 << 8;
+   |                                            ^^ - interpreted as generic arguments
+   |                                            |
+   |                                            not interpreted as shift
+   |
+help: try shifting the cast value
+   |
+49 |             k |= ((d[key.len() - 2]) as u32) << 8;
+   |                  +                         +
+
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

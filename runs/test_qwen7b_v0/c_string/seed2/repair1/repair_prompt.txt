@@ -1,0 +1,196 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find function `string_bytes` in this scope
+ --> src/bin/test_string_t.rs:5:34
+  |
+5 |     println!("{}: \"{}\"", info, string_bytes(str));
+  |                                  ^^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `new_string` in this scope
+  --> src/bin/test_string_t.rs:12:19
+   |
+12 |         let str = new_string(size);
+   |                   ^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `string_free` in this scope
+  --> src/bin/test_string_t.rs:14:9
+   |
+14 |         string_free(str);
+   |         ^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+  --> src/bin/test_string_t.rs:22:19
+   |
+22 |         let str = new_string_from_bytes(byte);
+   |                   ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `string_bytes` in this scope
+  --> src/bin/test_string_t.rs:24:20
+   |
+24 |         assert_eq!(string_bytes(&str), byte);
+   |                    ^^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `string_free` in this scope
+  --> src/bin/test_string_t.rs:25:9
+   |
+25 |         string_free(str);
+   |         ^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+  --> src/bin/test_string_t.rs:34:19
+   |
+34 |         let str = new_string_from_bytes(byte);
+   |                   ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+note: similarly named static `test_new_string_from_bytes` defined here
+  --> src/bin/test_string_t.rs:19:1
+   |
+18 | #[test]
+   | ------- in this attribute macro expansion
+19 | fn test_new_string_from_bytes() {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+   |
+34 |         let str = test_new_string_from_bytes(byte);
+   |                   +++++
+
+
+error[E0425]: cannot find function `string_len` in this scope
+  --> src/bin/test_string_t.rs:36:20
+   |
+36 |         assert_eq!(string_len(&str), len[idx]);
+   |                    ^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `string_free` in this scope
+  --> src/bin/test_string_t.rs:37:9
+   |
+37 |         string_free(str);
+   |         ^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+  --> src/bin/test_string_t.rs:45:19
+   |
+45 |         let str = new_string_from_bytes(byte);
+   |                   ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+note: similarly named static `test_new_string_from_bytes` defined here
+  --> src/bin/test_string_t.rs:19:1
+   |
+18 | #[test]
+   | ------- in this attribute macro expansion
+19 | fn test_new_string_from_bytes() {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+   |
+45 |         let str = test_new_string_from_bytes(byte);
+   |                   +++++
+
+
+error[E0425]: cannot find function `string_bytes` in this scope
+  --> src/bin/test_string_t.rs:46:25
+   |
+46 |         let str_bytes = string_bytes(&str);
+   |                         ^^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `string_free` in this scope
+  --> src/bin/test_string_t.rs:48:9
+   |
+48 |         string_free(str);
+   |         ^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+  --> src/bin/test_string_t.rs:57:24
+   |
+57 |         let left_str = new_string_from_bytes(left_byte);
+   |                        ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+note: similarly named static `test_new_string_from_bytes` defined here
+  --> src/bin/test_string_t.rs:19:1
+   |
+18 | #[test]
+   | ------- in this attribute macro expansion
+19 | fn test_new_string_from_bytes() {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+   |
+57 |         let left_str = test_new_string_from_bytes(left_byte);
+   |                        +++++
+
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+  --> src/bin/test_string_t.rs:58:25
+   |
+58 |         let right_str = new_string_from_bytes(right_bytes[idx]);
+   |                         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+note: similarly named static `test_new_string_from_bytes` defined here
+  --> src/bin/test_string_t.rs:19:1
+   |
+18 | #[test]
+   | ------- in this attribute macro expansion
+19 | fn test_new_string_from_bytes() {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+   |
+58 |         let right_str = test_new_string_from_bytes(right_bytes[idx]);
+   |                         +++++
+
+
+error[E0425]: cannot find function `string_eq` in this scope
+  --> src/bin/test_string_t.rs:60:17
+   |
+60 |         assert!(string_eq(&left_str, &right_str));
+   |                 ^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `string_free` in this scope
+  --> src/bin/test_string_t.rs:61:9
+   |
+61 |         string_free(left_str);
+   |         ^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `string_free` in this scope
+  --> src/bin/test_string_t.rs:62:9
+   |
+62 |         string_free(right_str);
+   |         ^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+  --> src/bin/test_string_t.rs:70:19
+   |
+70 |         let str = new_string_from_bytes(byte);
+   |                   ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+note: similarly named static `test_new_string_from_bytes` defined here
+  --> src/bin/test_string_t.rs:19:1
+   |
+18 | #[test]
+   | ------- in this attribute macro expansion
+19 | fn test_new_string_from_bytes() {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+   |
+70 |         let str = test_new_string_from_bytes(byte);
+   |                   +++++
+
+
+error[E0425]: cannot find function `string_copy` in this scope
+  --> src/bin/test_string_t.rs:71:24
+   |
+71 |         l
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

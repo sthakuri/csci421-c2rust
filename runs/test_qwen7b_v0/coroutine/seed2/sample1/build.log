@@ -1,0 +1,355 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/coroutine_s2_c1)
+error[E0432]: unresolved import `nix::unistd::getrlimit`
+ --> src/coroutine.rs:1:11
+  |
+1 | use nix::{unistd::getrlimit, sys::mman::{MapFlags, ProtFlags}};
+  |           ^^^^^^^^---------
+  |                   |
+  |                   no `getrlimit` in `unistd`
+
+error[E0433]: cannot find `Resource` in `nix`
+  --> src/coroutine.rs:39:39
+   |
+39 |         let mut rlim = getrlimit(nix::Resource::RLIMIT_STACK).unwrap();
+   |                                       ^^^^^^^^ could not find `Resource` in `nix`
+
+error[E0433]: cannot find `Resource` in `nix`
+  --> src/coroutine.rs:41:24
+   |
+41 |         setrlimit(nix::Resource::RLIMIT_STACK, &rlim).unwrap();
+   |                        ^^^^^^^^ could not find `Resource` in `nix`
+
+error[E0425]: cannot find function `setrlimit` in this scope
+  --> src/coroutine.rs:41:9
+   |
+41 |         setrlimit(nix::Resource::RLIMIT_STACK, &rlim).unwrap();
+   |         ^^^^^^^^^ not found in this scope
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/coroutine.rs:45:17
+   |
+45 | ...   libc::mmap(std::ptr::null_mut(), STACK_SIZE, ProtFlags::PROT_READ | ProtFlags::PROT_WRITE, MapFlags::MAP_PRIVATE | MapFlags::M...
+   |       ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+  --> src/coroutine.rs:44:29
+   |
+44 |   ...   stack: unsafe { Vec::from_raw_parts(
+   |  _______________________^
+45 | | ...       libc::mmap(std::ptr::null_mut(), STACK_SIZE, ProtFlags::PROT_READ | ProtFlags::PROT_WRITE, MapFlags::MAP_PRIVATE | MapFl...
+46 | | ...       STACK_SIZE,
+47 | | ...       STACK_SIZE
+48 | | ...   ) },
+   | |_______^ expected `Box<[u8]>`, found `Vec<_>`
+   |
+   = note: expected struct `Box<[u8]>`
+              found struct `Vec<_>`
+help: call `Into::into` on this expression to convert `Vec<_>` into `Box<[u8]>`
+   |
+48 |             ).into() },
+   |              +++++++
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:52:22
+     |
+  52 |             co: vec![None; DEFAULT_COROUTINE],
+     |                 -----^^^^--------------------
+     |                 |    |
+     |                 |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |                 required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  52 |             co: vec![&None; DEFAULT_COROUTINE],
+     |                      +
+
+error[E0599]: the method `resize` exists for struct `Vec<Option<Box<coroutine::Coroutine>>>`, but its trait bounds were not satisfied
+   --> src/coroutine.rs:57:17
+    |
+ 10 | pub struct Coroutine {
+    | -------------------- doesn't satisfy `coroutine::Coroutine: Clone`
+...
+ 57 |         self.co.resize(self.cap * 2, None);
+    |                 ^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 | pub enum Option<T> {
+    | ------------------ doesn't satisfy `Option<Box<coroutine::Coroutine>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `coroutine::Coroutine: Clone`
+            which is required by `Option<Box<coroutine::Coroutine>>: Clone`
+help: consider annotating `coroutine::Coroutine` with `#[derive(Clone)]`
+    |
+ 10 + #[derive(Clone)]
+ 11 | pub struct Coroutine {
+    |
+
+error[E0308]: mismatched types
+  --> src/coroutine.rs:67:50
+   |
+67 |         if coroutine.stack.is_none() || offset > coroutine.cap {
+   |                                         ------   ^^^^^^^^^^^^^ expected `usize`, found `isize`
+   |                                         |
+   |                                         expected because this is `usize`
+   |
+help: you can convert an `isize` to a `usize` and panic if the converted value doesn't fit
+   |
+67 |         if coroutine.stack.is_none() || offset > coroutine.cap.try_into().unwrap() {
+   |                                                               ++++++++++++++++++++
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/coroutine.rs:84:9
+   |
+84 |         libc::munmap(schedule.stack.as_mut_ptr() as *mut libc::c_void, schedule.stack.len());
+   |         ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `clone` found for struct `coroutine::Coroutine` in the current scope
+  --> src/coroutine.rs:95:55
+   |
+10 | pub struct Coroutine {
+   | -------------------- method `clone` not found for this struct
+...
+95 |             schedule.co[id] = Some(Box::new(coroutine.clone()));
+   |                                                       ^^^^^ method not found in `coroutine::Coroutine`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following trait defines an item `clone`, perhaps you need to implement it:
+           candidate #1: `Clone`
+
+error[E0599]: no method named `func` found for mutable reference `&mut Box<coroutine::Coroutine>` in the current scope
+   --> src/coroutine.rs:109:27
+    |
+109 |                 coroutine.func(schedule, &mut *(coroutine.data.as_mut_any()));
+    |                           ^^^^ field, not a method
+    |
+help: to call the function pointer stored in `func`, surround the field access with parentheses
+    |
+109 |                 (coroutine.func)(schedule, &mut *(coroutine.data.as_mut_any()));
+    |                 +              +
+
+error[E0599]: no method named `as_mut_any` found for struct `Box<(dyn Any + 'static)>` in the current scope
+   --> src/coroutine.rs:109:64
+    |
+109 |                 coroutine.func(schedule, &mut *(coroutine.data.as_mut_any()));
+    |                                                                ^^^^^^^^^^
+    |
+help: there is a method `as_mut` with a similar name
+    |
+109 -                 coroutine.func(schedule, &mut *(coroutine.data.as_mut_any()));
+109 +                 coroutine.func(schedule, &mut *(coroutine.data.as_mut()));
+    |
+
+error[E0369]: cannot add `usize` to `*const u8`
+   --> src/coroutine.rs:116:85
+    |
+116 |                 schedule.save_stack(coroutine, schedule.stack.as_ptr() as *const u8 + STACK_SIZE);
+    |                                                ------------------------------------ ^ ---------- usize
+    |                                                |
+    |                                                *const u8
+    |
+help: consider using `wrapping_add` or `add` for pointer + {integer}
+    |
+116 -                 schedule.save_stack(coroutine, schedule.stack.as_ptr() as *const u8 + STACK_SIZE);
+116 +                 schedule.save_stack(coroutine, schedule.stack.as_ptr() as *const u8.wrapping_add(STACK_SIZE));
+    |
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:119:44
+    |
+119 |                 swap_context(&mut schedule.main, &mut coroutine.ctx);
+    |                                            ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:119:65
+    |
+119 |                 swap_context(&mut schedule.main, &mut coroutine.ctx);
+    |                                                                 ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0369]: cannot add `usize` to `*const u8`
+   --> src/coroutine.rs:129:77
+    |
+129 |         schedule.save_stack(coroutine, schedule.stack.as_ptr() as *const u8 + STACK_SIZE);
+    |                                        ------------------------------------ ^ ---------- usize
+    |                                        |
+    |                                        *const u8
+    |
+help: consider using `wrapping_add` or `add` for pointer + {integer}
+    |
+129 -         schedule.save_stack(coroutine, schedule.stack.as_ptr() as *const u8 + STACK_SIZE);
+129 +         schedule.save_stack(coroutine, schedule.stack.as_ptr() as *const u8.wrapping_add(STACK_SIZE));
+    |
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:132:37
+    |
+132 |         swap_context(&mut coroutine.ctx, &mut schedule.main);
+    |                                     ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:132:56
+    |
+132 |         swap_context(&mut coroutine.ctx, &mut schedule.main);
+    |                                                        ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:167:37
+    |
+167 |         let context = &mut schedule.main;
+    |                                     ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0599]: no method named `as_mut_any` found for struct `Box<(dyn Any + 'static)>` in the current scope
+   --> src/coroutine.rs:173:95
+    |
+173 |         makecontext(context, coroutine_main, 2, schedule as *mut libc::c_void, coroutine.data.as_mut_any() as *mut libc::c_void);
+    |                                                                                               ^^^^^^^^^^
+    |
+help: there is a method `as_mut` with a similar name
+    |
+173 -         makecontext(context, coroutine_main, 2, schedule as *mut libc::c_void, coroutine.data.as_mut_any() as *mut libc::c_void);
+173 +         makecontext(context, coroutine_main, 2, schedule as *mut libc::c_void, coroutine.data.as_mut() as *mut libc::c_void);
+    |
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:173:30
+    |
+173 |         makecontext(context, coroutine_main, 2, schedule as *mut libc::c_void, coroutine.data.as_mut_any() as *mut libc::c_void);
+    |         -----------          ^^^^^^^^^^^^^^ incorrect number of function parameters
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected fn pointer `extern "C" fn()`
+                  found fn item `extern "C" fn(*mut {type error}, *mut {type error}) {coroutine_main}`
+note: function defined here
+   --> src/coroutine.rs:163:8
+    |
+163 |     fn makecontext(context: *mut libc::ucontext_t, func: extern "C" fn(), argc: libc::c_uint, ...);
+    |        ^^^^^^^^^^^                                 ----
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:173:116
+    |
+173 |         makecontext(context, coroutine_main, 2, schedule as *mut libc::c_void, coroutine.data.as_mut_any() as *mut libc::c_void);
+    |                                                                                                                    ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:173:66
+    |
+173 |         makecontext(context, coroutine_main, 2, schedule as *mut libc::c_void, coroutine.data.as_mut_any() as *mut libc::c_void);
+    |                                                                  ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/coroutine.rs:84:58
+   |
+84 |         libc::munmap(schedule.stack.as_mut_ptr() as *mut libc::c_void, schedule.stack.len());
+   |                                                          ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:146:45
+    |
+146 | extern "C" fn coroutine_main(schedule: *mut libc::c_void, user_data: *mut libc::c_void) {
+    |                                             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:146:75
+    |
+146 | extern "C" fn coroutine_main(schedule: *mut libc::c_void, user_data: *mut libc::c_void) {
+    |                                                                           ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:161:31
+    |
+161 |     fn swap_context(old: *mut libc::ucontext_t, new: *mut libc::ucontext_t);
+    |                               ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:161:59
+    |
+161 |     fn swap_context(old: *mut libc::ucontext_t, new: *mut libc::ucontext_t);
+    |                                                           ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:162:33
+    |
+162 |     fn getcontext(context: *mut libc::ucontext_t) -> libc::c_int;
+    |                                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:162:54
+    |
+162 |     fn getcontext(context: *mut libc::ucontext_t) -> libc::c_int;
+    |                                                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:163:34
+    |
+163 |     fn makecontext(context: *mut libc::ucontext_t, func: extern "C" fn(), argc: libc::c_uint, ...);
+    |                                  ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:163:81
+    |
+163 |     fn makecontext(context: *mut libc::ucontext_t, func: extern "C" fn(), argc: libc::c_uint, ...);
+    |                                                                                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:169:66
+    |
+169 |         context.uc_stack.ss_sp = schedule.stack.as_ptr() as *mut libc::c_char;
+    |                                                                  ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0277, E0308, E0369, E0425, E0432, E0433, E0599, E0609.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `coroutine` (lib) due to 34 previous errors
+warning: build failed, waiting for other jobs to finish...

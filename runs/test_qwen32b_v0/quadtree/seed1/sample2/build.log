@@ -1,0 +1,150 @@
+   Compiling quadtree v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/quadtree_s1_c2)
+error[E0308]: mismatched types
+   --> src/quadtree.rs:145:33
+    |
+ 62 |     impl<T> QuadtreeNode<T> {
+    |          - expected this type parameter
+...
+145 |                     f(&mut Some(key));
+    |                            ---- ^^^ expected type parameter `T`, found `&mut T`
+    |                            |
+    |                            arguments to this enum variant are incorrect
+    |
+    = note: expected type parameter `_`
+            found mutable reference `&mut _`
+help: the type constructed contains `&mut T` due to the type of the argument passed
+   --> src/quadtree.rs:145:28
+    |
+145 |                     f(&mut Some(key));
+    |                            ^^^^^---^
+    |                                 |
+    |                                 this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:175:33
+    |
+ 62 |     impl<T> QuadtreeNode<T> {
+    |          - expected this type parameter
+...
+175 |                     f(&mut Some(key));
+    |                            ---- ^^^ expected type parameter `T`, found `&mut T`
+    |                            |
+    |                            arguments to this enum variant are incorrect
+    |
+    = note: expected type parameter `_`
+            found mutable reference `&mut _`
+help: the type constructed contains `&mut T` due to the type of the argument passed
+   --> src/quadtree.rs:175:28
+    |
+175 |                     f(&mut Some(key));
+    |                            ^^^^^---^
+    |                                 |
+    |                                 this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:243:41
+    |
+243 |                     return self.insert_(quadrant.as_mut(), point, key);
+    |                                 ------- ^^^^^^^^^^^^^^^^^ expected `&mut Box<QuadtreeNode<T>>`, found `&mut QuadtreeNode<T>`
+    |                                 |
+    |                                 arguments to this method are incorrect
+    |
+    = note: expected mutable reference `&mut Box<QuadtreeNode<_>>`
+               found mutable reference `&mut QuadtreeNode<_>`
+note: method defined here
+   --> src/quadtree.rs:222:12
+    |
+222 |         fn insert_(&mut self, node: &mut Box<QuadtreeNode<T>>, point: Option<Box<QuadtreePoint>>, key: Option<T>) -> Option<bool> {
+    |            ^^^^^^^            -------------------------------
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+   --> src/quadtree.rs:256:24
+    |
+256 |                 return Quadtree::default();
+    |                        ^^^^^^^^ the trait `Default` is not implemented for `T`
+    |
+note: required for `Quadtree<T>` to implement `Default`
+   --> src/quadtree.rs:192:16
+    |
+191 |     #[derive(Debug, Default)]
+    |                     ------- in this derive macro expansion
+192 |     pub struct Quadtree<T> {
+    |                ^^^^^^^^ - type parameter would need to implement `Default`
+    = help: consider manually implementing `Default` to avoid undesired bounds caused by "imperfect derives"
+    = note: to learn more, visit <https://github.com/rust-lang/rust/issues/26925>
+help: consider restricting type parameter `T` with trait `Default`
+    |
+198 |     impl<T: std::default::Default> Quadtree<T> {
+    |           +++++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:314:33
+    |
+198 |     impl<T> Quadtree<T> {
+    |          - expected this type parameter
+...
+314 |                     f(&mut Some(key));
+    |                            ---- ^^^ expected type parameter `T`, found `&mut T`
+    |                            |
+    |                            arguments to this enum variant are incorrect
+    |
+    = note: expected type parameter `_`
+            found mutable reference `&mut _`
+help: the type constructed contains `&mut T` due to the type of the argument passed
+   --> src/quadtree.rs:314:28
+    |
+314 |                     f(&mut Some(key));
+    |                            ^^^^^---^
+    |                                 |
+    |                                 this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+   --> src/quadtree.rs:280:16
+    |
+280 |             if self.insert_(self.root.as_mut().unwrap(), Some(point), Some(key)).unwrap_or(false) {
+    |                ^^^^^-------^---------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                |    |       |
+    |                |    |       first mutable borrow occurs here
+    |                |    first borrow later used by call
+    |                second mutable borrow occurs here
+
+error[E0499]: cannot borrow `self.root` as mutable more than once at a time
+   --> src/quadtree.rs:280:29
+    |
+280 |             if self.insert_(self.root.as_mut().unwrap(), Some(point), Some(key)).unwrap_or(false) {
+    |                ---- ------- ^^^^^^^^^ second mutable borrow occurs here
+    |                |    |
+    |                |    first borrow later used by call
+    |                first mutable borrow occurs here
+    |
+help: try adding a local storing this argument...
+   --> src/quadtree.rs:280:29
+    |
+280 |             if self.insert_(self.root.as_mut().unwrap(), Some(point), Some(key)).unwrap_or(false) {
+    |                             ^^^^^^^^^^^^^^^^^^
+help: ...and then using that local as the argument to this call
+   --> src/quadtree.rs:280:16
+    |
+280 |             if self.insert_(self.root.as_mut().unwrap(), Some(point), Some(key)).unwrap_or(false) {
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0277, E0308, E0499.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `quadtree` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `quadtree` (lib) due to 7 previous errors

@@ -1,0 +1,20 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0277]: no implementation for `bool ^ u8`
+  --> src/bitset.rs:45:19
+   |
+45 |         self.flip ^ (self.array[idx >> 3] & (1 << (idx & 0x7))) != 0
+   |                   ^ no implementation for `bool ^ u8`
+   |
+   = help: the trait `BitXor<u8>` is not implemented for `bool`
+   = help: the following other types implement trait `BitXor<Rhs>`:
+             `&bool` implements `BitXor<bool>`
+             `&bool` implements `BitXor`
+             `bool` implements `BitXor<&bool>`
+             `bool` implements `BitXor<Mask<T, N>>`
+             `bool` implements `BitXor`
+
+For more information about this error, try `rustc --explain E0277`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

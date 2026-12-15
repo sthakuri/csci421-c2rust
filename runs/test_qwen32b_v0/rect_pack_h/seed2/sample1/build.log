@@ -1,0 +1,82 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/rect_pack_h_s2_c1)
+error[E0502]: cannot borrow `*rects` as immutable because it is also borrowed as mutable
+  --> src/rect_pack.rs:88:19
+   |
+82 |           let mut ctx = PackContext {
+   |  _______________________-
+83 | |             max_w,
+84 | |             max_h,
+85 | |             rects,
+   | |             ----- mutable borrow occurs here
+...  |
+88 | |             last: rects.len() - 1,
+   | |                   ^^^^^ immutable borrow occurs here
+89 | |         };
+   | |_________- mutable borrow later used here
+   |
+help: try adding a local storing this...
+  --> src/rect_pack.rs:88:19
+   |
+88 |             last: rects.len() - 1,
+   |                   ^^^^^^^^^^^
+help: ...and then using that local here
+  --> src/rect_pack.rs:82:23
+   |
+82 |           let mut ctx = PackContext {
+   |  _______________________^
+83 | |             max_w,
+84 | |             max_h,
+85 | |             rects,
+...  |
+88 | |             last: rects.len() - 1,
+89 | |         };
+   | |_________^
+
+error[E0499]: cannot borrow `*rects` as mutable more than once at a time
+  --> src/rect_pack.rs:94:21
+   |
+85 |             rects,
+   |             ----- first mutable borrow occurs here
+...
+94 |         for rect in rects.iter_mut() {
+   |                     ^^^^^ second mutable borrow occurs here
+...
+99 |             let res = pack_bin_tree(&mut ctx);
+   |                                     -------- first borrow later used here
+
+error[E0382]: use of moved value: `old`
+   --> src/rect_pack.rs:163:67
+    |
+156 |         let old = BinNode::new(self.x, self.y, self.w, self.h);
+    |             --- move occurs because `old` has type `BinNode`, which does not implement the `Copy` trait
+...
+162 |         self.down = Some(Box::new(old));
+    |                                   --- value moved here
+163 |         self.right = Some(Box::new(BinNode::new(old.w, 0, rect.w, old.h)));
+    |                                                                   ^^^^^ value used here after move
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:115:1
+    |
+115 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+162 |         self.down = Some(Box::new(old));
+    |                                   --- you could clone this value
+
+error[E0507]: cannot move out of `ctx.rects` which is behind a mutable reference
+   --> src/rect_pack.rs:233:13
+    |
+233 |     let r = ctx.rects;
+    |             ^^^^^^^^^ move occurs because `ctx.rects` has type `&mut [Rect]`, which does not implement the `Copy` trait
+    |
+help: consider borrowing here
+    |
+233 |     let r = &ctx.rects;
+    |             +
+
+Some errors have detailed explanations: E0382, E0499, E0502, E0507.
+For more information about an error, try `rustc --explain E0382`.
+error: could not compile `rect_pack_h` (lib test) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib) due to 4 previous errors

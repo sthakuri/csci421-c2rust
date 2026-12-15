@@ -1,0 +1,285 @@
+   Compiling libvcd v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libvcd_s1_r1)
+error[E0432]: unresolved import `sscanf`
+ --> src/vcd.rs:4:5
+  |
+4 | use sscanf::sscanf;
+  |     ^^^^^^ use of unresolved module or unlinked crate `sscanf`
+  |
+  = help: if you wanted to use a crate named `sscanf`, use `cargo add sscanf` to add it to your `Cargo.toml`
+
+error[E0061]: this function takes 2 arguments but 3 arguments were supplied
+   --> src/vcd.rs:68:21
+    |
+ 68 |                     replace(&mut chars, 0, ' ');
+    |                     ^^^^^^^                --- unexpected argument #3 of type `char`
+    |
+note: expected `Vec<char>`, found integer
+   --> src/vcd.rs:68:41
+    |
+ 68 |                     replace(&mut chars, 0, ' ');
+    |                                         ^
+    = note: expected struct `Vec<char>`
+                 found type `{integer}`
+help: the return type of this call is `{integer}` due to the type of the argument passed
+   --> src/vcd.rs:68:21
+    |
+ 68 |                     replace(&mut chars, 0, ' ');
+    |                     ^^^^^^^^^^^^^^^^^^^^-^^^^^^
+    |                                         |
+    |                                         this argument influences the return type of `replace`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:963:14
+    |
+963 | pub const fn replace<T>(dest: &mut T, src: T) -> T {
+    |              ^^^^^^^
+help: remove the extra argument
+    |
+ 68 -                     replace(&mut chars, 0, ' ');
+ 68 +                     replace(&mut chars, /* Vec<char> */);
+    |
+
+error[E0277]: the trait bound `Signal: Clone` is not satisfied
+    --> src/vcd.rs:90:27
+     |
+  90 |             signals: vec![Signal::default(); VCD_SIGNAL_COUNT],
+     |                      -----^^^^^^^^^^^^^^^^^-------------------
+     |                      |    |
+     |                      |    the trait `Clone` is not implemented for `Signal`
+     |                      required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `Signal` with `#[derive(Clone)]`
+     |
+  30 + #[derive(Clone)]
+  31 | pub struct Signal {
+     |
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:103:9
+    |
+102 |       pub fn get_value_at_timestamp(&self, timestamp: Timestamp) -> Option<&[u8; VCD_SIGNAL_SIZE]> {
+    |                                                                     ------------------------------ expected `Option<&[u8; 64]>` because of return type
+103 | /         self.value_changes
+104 | |             .iter()
+105 | |             .filter(|&&ValueChange { timestamp: tc, .. }| tc <= timestamp)
+106 | |             .last()
+107 | |             .map(|&ValueChange { value, .. }| value)
+    | |____________________________________________________^ expected `Option<&[u8; 64]>`, found `Option<[u8; 64]>`
+    |
+    = note: expected enum `Option<&_>`
+               found enum `Option<_>`
+help: try using `.as_ref()` to convert `Option<[u8; 64]>` to `Option<&[u8; 64]>`
+    |
+107 |             .map(|&ValueChange { value, .. }| value).as_ref()
+    |                                                     +++++++++
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:142:9
+    |
+141 |     match instruction {
+    |           ----------- this expression has type `&&str`
+142 |         "end" | "dumpvars" | "dumpall" => Ok(()),
+    |         ^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+141 |     match *instruction {
+    |           +
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:142:17
+    |
+141 |     match instruction {
+    |           ----------- this expression has type `&&str`
+142 |         "end" | "dumpvars" | "dumpall" => Ok(()),
+    |                 ^^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+141 |     match *instruction {
+    |           +
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:142:30
+    |
+141 |     match instruction {
+    |           ----------- this expression has type `&&str`
+142 |         "end" | "dumpvars" | "dumpall" => Ok(()),
+    |                              ^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+141 |     match *instruction {
+    |           +
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:143:9
+    |
+141 |     match instruction {
+    |           ----------- this expression has type `&&str`
+142 |         "end" | "dumpvars" | "dumpall" => Ok(()),
+143 |         "scope" => {
+    |         ^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+141 |     match *instruction {
+    |           +
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:155:9
+    |
+141 |     match instruction {
+    |           ----------- this expression has type `&&str`
+...
+155 |         "upscope" | "enddefinitions" | "comment" => Ok(()),
+    |         ^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+141 |     match *instruction {
+    |           +
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:155:21
+    |
+141 |     match instruction {
+    |           ----------- this expression has type `&&str`
+...
+155 |         "upscope" | "enddefinitions" | "comment" => Ok(()),
+    |                     ^^^^^^^^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+141 |     match *instruction {
+    |           +
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:155:40
+    |
+141 |     match instruction {
+    |           ----------- this expression has type `&&str`
+...
+155 |         "upscope" | "enddefinitions" | "comment" => Ok(()),
+    |                                        ^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+141 |     match *instruction {
+    |           +
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:156:9
+    |
+141 |     match instruction {
+    |           ----------- this expression has type `&&str`
+...
+156 |         "var" => {
+    |         ^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+141 |     match *instruction {
+    |           +
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:177:9
+    |
+141 |     match instruction {
+    |           ----------- this expression has type `&&str`
+...
+177 |         "date" => {
+    |         ^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+141 |     match *instruction {
+    |           +
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:184:9
+    |
+141 |     match instruction {
+    |           ----------- this expression has type `&&str`
+...
+184 |         "version" => {
+    |         ^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+141 |     match *instruction {
+    |           +
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:191:9
+    |
+141 |     match instruction {
+    |           ----------- this expression has type `&&str`
+...
+191 |         "timescale" => {
+    |         ^^^^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+141 |     match *instruction {
+    |           +
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:146:17
+    |
+145 |             match scope_type {
+    |                   ---------- this expression has type `&&str`
+146 |                 "module" => *state = match *state {
+    |                 ^^^^^^^^ expected `&&str`, found `&str`
+    |
+    = note: expected reference `&&_`
+               found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+145 |             match *scope_type {
+    |                   +
+
+error[E0600]: cannot apply unary operator `-` to type `usize`
+   --> src/vcd.rs:245:17
+    |
+245 |     if index == -1 || index >= vcd.signals.len() {
+    |                 ^^ cannot apply unary operator `-`
+    |
+    = note: unsigned values cannot be negated
+help: you may have meant the maximum value of `usize`
+    |
+245 -     if index == -1 || index >= vcd.signals.len() {
+245 +     if index == usize::MAX || index >= vcd.signals.len() {
+    |
+
+Some errors have detailed explanations: E0061, E0277, E0308, E0432, E0600.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `libvcd` (lib test) due to 17 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libvcd` (lib) due to 17 previous errors

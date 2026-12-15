@@ -1,0 +1,18 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find value `s_mer_pos` in this scope
+  --> src/closed_syncmers_naive.rs:51:32
+   |
+51 |                 smer_position: s_mer_pos,
+   |                                ^^^^^^^^^
+   |
+help: the binding `s_mer_pos` is available in a different scope in the same function
+  --> src/closed_syncmers_naive.rs:18:17
+   |
+18 |             let s_mer_pos = i + j;
+   |                 ^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0425`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

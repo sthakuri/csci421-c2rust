@@ -1,0 +1,47 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: no associated function or constant named `default` found for struct `FftComplex` in the current scope
+   --> src/fft.rs:106:37
+    |
+  6 | pub struct FftComplex {
+    | --------------------- associated function or constant `default` not found for this struct
+...
+106 |             let mut t = FftComplex::default();
+    |                                     ^^^^^^^ associated function or constant not found in `FftComplex`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `default`, perhaps you need to implement it:
+            candidate #1: `Default`
+
+
+error[E0599]: no associated function or constant named `default` found for struct `FftComplex` in the current scope
+   --> src/fft.rs:107:37
+    |
+  6 | pub struct FftComplex {
+    | --------------------- associated function or constant `default` not found for this struct
+...
+107 |             let mut u = FftComplex::default();
+    |                                     ^^^^^^^ associated function or constant not found in `FftComplex`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `default`, perhaps you need to implement it:
+            candidate #1: `Default`
+
+
+error[E0599]: no associated function or constant named `default` found for struct `FftComplex` in the current scope
+   --> src/fft.rs:115:48
+    |
+  6 | pub struct FftComplex {
+    | --------------------- associated function or constant `default` not found for this struct
+...
+115 |                     let mut root = FftComplex::default();
+    |                                                ^^^^^^^ associated function or constant not found in `FftComplex`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `default`, perhaps you need to implement it:
+            candidate #1: `Default`
+
+For more information about this error, try `rustc --explain E0599`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

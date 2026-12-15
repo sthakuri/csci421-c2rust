@@ -1,0 +1,143 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find value `all_fit` in this scope
+   --> src/rect_pack.rs:115:9
+    |
+115 |         all_fit
+    |         ^^^^^^^
+    |
+help: the binding `all_fit` is available in a different scope in the same function
+   --> src/rect_pack.rs:74:21
+    |
+ 74 |             let mut all_fit = true;
+    |                     ^^^^^^^
+
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:85:37
+    |
+ 85 |                         root = Some(node.split(rect.w, rect.h));
+    |                                ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `BinNode`, found `Box<BinNode>`
+    |                                |
+    |                                arguments to this enum variant are incorrect
+    |
+    = note: expected struct `BinNode`
+               found struct `Box<BinNode>`
+help: the type constructed contains `Box<BinNode>` due to the type of the argument passed
+   --> src/rect_pack.rs:85:32
+    |
+ 85 |                         root = Some(node.split(rect.w, rect.h));
+    |                                ^^^^^--------------------------^
+    |                                     |
+    |                                     this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider unboxing the value
+    |
+ 85 |                         root = Some(*node.split(rect.w, rect.h));
+    |                                     +
+
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:94:41
+    |
+ 94 | ...                   root = Some(expanded);
+    |                              ---- ^^^^^^^^ expected `BinNode`, found `Box<BinNode>`
+    |                              |
+    |                              arguments to this enum variant are incorrect
+    |
+    = note: expected struct `BinNode`
+               found struct `Box<BinNode>`
+help: the type constructed contains `Box<BinNode>` due to the type of the argument passed
+   --> src/rect_pack.rs:94:36
+    |
+ 94 | ...                   root = Some(expanded);
+    |                              ^^^^^--------^
+    |                                   |
+    |                                   this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider unboxing the value
+    |
+ 94 |                             root = Some(*expanded);
+    |                                         +
+
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:161:41
+    |
+161 |         std::mem::swap(&mut self.right, Some(&mut right));
+    |         --------------                  ^^^^^^^^^^^^^^^^ expected `&mut Option<Box<BinNode>>`, found `Option<&mut Box<BinNode>>`
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+                            found enum `Option<&mut Box<_>>`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:832:14
+    |
+832 | pub const fn swap<T>(x: &mut T, y: &mut T) {
+    |              ^^^^
+
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:162:40
+    |
+162 |         std::mem::swap(&mut self.down, Some(&mut down));
+    |         --------------                 ^^^^^^^^^^^^^^^ expected `&mut Option<Box<BinNode>>`, found `Option<&mut Box<BinNode>>`
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<_>>`
+                            found enum `Option<&mut Box<_>>`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:832:14
+    |
+832 | pub const fn swap<T>(x: &mut T, y: &mut T) {
+    |              ^^^^
+
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:172:48
+    |
+172 |             std::mem::swap(&mut new_root.down, Some(self));
+    |             --------------                     ^^^^^^^^^^ expected `&mut Option<Box<BinNode>>`, found `Option<&mut BinNode>`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<BinNode>>`
+                            found enum `Option<&mut BinNode>`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:832:14
+    |
+832 | pub const fn swap<T>(x: &mut T, y: &mut T) {
+    |              ^^^^
+
+
+error[E0308]: mismatched types
+   --> src/rect_pack.rs:191:49
+    |
+191 |             std::mem::swap(&mut new_root.right, Some(self));
+    |             --------------                      ^^^^^^^^^^ expected `&mut Option<Box<BinNode>>`, found `Option<&mut BinNode>`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<BinNode>>`
+                            found enum `Option<&mut BinNode>`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:832:14
+    |
+832 | pub const fn swap<T>(x: &mut T, y: &mut T) {
+    |              ^^^^
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,240 @@
+   Compiling quadtree v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/quadtree_s1_c0)
+error[E0308]: mismatched types
+  --> src/quadtree.rs:29:30
+   |
+29 |             QuadtreeBounds { nw, se, width: 0.0, height: 0.0 }
+   |                              ^^ expected `Option<Rc<RefCell<QuadtreePoint>>>`, found `Rc<RefCell<QuadtreePoint>>`
+   |
+   = note: expected enum `Option<Rc<_>>`
+            found struct `Rc<_>`
+help: try wrapping the expression in `Some`
+   |
+29 |             QuadtreeBounds { nw: Some(nw), se, width: 0.0, height: 0.0 }
+   |                              +++++++++  +
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:29:34
+   |
+29 |             QuadtreeBounds { nw, se, width: 0.0, height: 0.0 }
+   |                                  ^^ expected `Option<Rc<RefCell<QuadtreePoint>>>`, found `Rc<RefCell<QuadtreePoint>>`
+   |
+   = note: expected enum `Option<Rc<_>>`
+            found struct `Rc<_>`
+help: try wrapping the expression in `Some`
+   |
+29 |             QuadtreeBounds { nw, se: Some(se), width: 0.0, height: 0.0 }
+   |                                  +++++++++  +
+
+error[E0599]: no method named `contains` found for reference `&Rc<RefCell<QuadtreeNode<T>>>` in the current scope
+  --> src/quadtree.rs:92:31
+   |
+92 |                         if ne.contains(Some(point)) {
+   |                               ^^^^^^^^ method not found in `&Rc<RefCell<QuadtreeNode<T>>>`
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:93:41
+    |
+ 93 | ...                   return Some(ne.borrow_mut());
+    |                              ---- ^^^^^^^^^^^^^^^ expected `&mut QuadtreeNode<T>`, found `RefMut<'_, QuadtreeNode<T>>`
+    |                              |
+    |                              arguments to this enum variant are incorrect
+    |
+    = note: expected mutable reference `&mut QuadtreeNode<_>`
+                          found struct `RefMut<'_, QuadtreeNode<_>>`
+help: the type constructed contains `RefMut<'_, QuadtreeNode<T>>` due to the type of the argument passed
+   --> src/quadtree.rs:93:36
+    |
+ 93 | ...                   return Some(ne.borrow_mut());
+    |                              ^^^^^---------------^
+    |                                   |
+    |                                   this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider mutably borrowing here
+    |
+ 93 |                             return Some(&mut ne.borrow_mut());
+    |                                         ++++
+
+error[E0599]: no method named `contains` found for reference `&Rc<RefCell<QuadtreeNode<T>>>` in the current scope
+  --> src/quadtree.rs:97:31
+   |
+97 |                         if ne.contains(Some(point)) {
+   |                               ^^^^^^^^ method not found in `&Rc<RefCell<QuadtreeNode<T>>>`
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:98:41
+    |
+ 98 | ...                   return Some(ne.borrow_mut());
+    |                              ---- ^^^^^^^^^^^^^^^ expected `&mut QuadtreeNode<T>`, found `RefMut<'_, QuadtreeNode<T>>`
+    |                              |
+    |                              arguments to this enum variant are incorrect
+    |
+    = note: expected mutable reference `&mut QuadtreeNode<_>`
+                          found struct `RefMut<'_, QuadtreeNode<_>>`
+help: the type constructed contains `RefMut<'_, QuadtreeNode<T>>` due to the type of the argument passed
+   --> src/quadtree.rs:98:36
+    |
+ 98 | ...                   return Some(ne.borrow_mut());
+    |                              ^^^^^---------------^
+    |                                   |
+    |                                   this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider mutably borrowing here
+    |
+ 98 |                             return Some(&mut ne.borrow_mut());
+    |                                         ++++
+
+error[E0599]: no method named `contains` found for reference `&Rc<RefCell<QuadtreeNode<T>>>` in the current scope
+   --> src/quadtree.rs:102:31
+    |
+102 |                         if sw.contains(Some(point)) {
+    |                               ^^^^^^^^ method not found in `&Rc<RefCell<QuadtreeNode<T>>>`
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:103:41
+    |
+103 | ...                   return Some(sw.borrow_mut());
+    |                              ---- ^^^^^^^^^^^^^^^ expected `&mut QuadtreeNode<T>`, found `RefMut<'_, QuadtreeNode<T>>`
+    |                              |
+    |                              arguments to this enum variant are incorrect
+    |
+    = note: expected mutable reference `&mut QuadtreeNode<_>`
+                          found struct `RefMut<'_, QuadtreeNode<_>>`
+help: the type constructed contains `RefMut<'_, QuadtreeNode<T>>` due to the type of the argument passed
+   --> src/quadtree.rs:103:36
+    |
+103 | ...                   return Some(sw.borrow_mut());
+    |                              ^^^^^---------------^
+    |                                   |
+    |                                   this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider mutably borrowing here
+    |
+103 |                             return Some(&mut sw.borrow_mut());
+    |                                         ++++
+
+error[E0599]: no method named `contains` found for reference `&Rc<RefCell<QuadtreeNode<T>>>` in the current scope
+   --> src/quadtree.rs:107:31
+    |
+107 |                         if se.contains(Some(point)) {
+    |                               ^^^^^^^^ method not found in `&Rc<RefCell<QuadtreeNode<T>>>`
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:108:41
+    |
+108 | ...                   return Some(se.borrow_mut());
+    |                              ---- ^^^^^^^^^^^^^^^ expected `&mut QuadtreeNode<T>`, found `RefMut<'_, QuadtreeNode<T>>`
+    |                              |
+    |                              arguments to this enum variant are incorrect
+    |
+    = note: expected mutable reference `&mut QuadtreeNode<_>`
+                          found struct `RefMut<'_, QuadtreeNode<_>>`
+help: the type constructed contains `RefMut<'_, QuadtreeNode<T>>` due to the type of the argument passed
+   --> src/quadtree.rs:108:36
+    |
+108 | ...                   return Some(se.borrow_mut());
+    |                              ^^^^^---------------^
+    |                                   |
+    |                                   this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider mutably borrowing here
+    |
+108 |                             return Some(&mut se.borrow_mut());
+    |                                         ++++
+
+error[E0369]: binary operation `==` cannot be applied to type `T`
+   --> src/quadtree.rs:120:40
+    |
+120 |                         if current_key == key {
+    |                            ----------- ^^ --- Option<T>
+    |                            |
+    |                            T
+    |
+help: consider restricting type parameter `T` with trait `PartialEq`
+    |
+ 55 |     impl<T: std::cmp::PartialEq<std::option::Option<T>>> QuadtreeNode<T> {
+    |           +++++++++++++++++++++++++++++++++++++++++++++
+
+error[E0599]: no method named `clone` found for struct `Ref<'_, QuadtreeBounds>` in the current scope
+   --> src/quadtree.rs:141:65
+    |
+141 |             let bounds = self.bounds.as_ref().unwrap().borrow().clone();
+    |                                                                 ^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Ref<'b, T>`
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+help: use associated function syntax instead
+    |
+141 -             let bounds = self.bounds.as_ref().unwrap().borrow().clone();
+141 +             let bounds = Ref::<'_, QuadtreeBounds>::clone(&self.bounds.as_ref().unwrap().borrow());
+    |
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:151:34
+    |
+151 |                 self.insert(Some(&point), self.key.take())
+    |                             ---- ^^^^^^ expected `&QuadtreePoint`, found `&Rc<RefCell<QuadtreePoint>>`
+    |                             |
+    |                             arguments to this enum variant are incorrect
+    |
+    = note: expected reference `&QuadtreePoint`
+               found reference `&Rc<RefCell<QuadtreePoint>>`
+help: the type constructed contains `&Rc<RefCell<QuadtreePoint>>` due to the type of the argument passed
+   --> src/quadtree.rs:151:29
+    |
+151 |                 self.insert(Some(&point), self.key.take())
+    |                             ^^^^^------^
+    |                                  |
+    |                                  this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:151:17
+    |
+150 | /             if let Some(point) = self.point.take() {
+151 | |                 self.insert(Some(&point), self.key.take())
+    | |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^- help: consider using a semicolon here: `;`
+    | |                 |
+    | |                 expected `()`, found `bool`
+152 | |             }
+    | |_____________- `if` expressions without `else` arms expect their inner expression to be `()`
+
+error[E0599]: no method named `free` found for struct `RefMut<'_, QuadtreePoint>` in the current scope
+   --> src/quadtree.rs:162:36
+    |
+162 |                 point.borrow_mut().free();
+    |                                    ^^^^ method not found in `RefMut<'_, QuadtreePoint>`
+
+error[E0599]: no method named `search` found for mutable reference `&mut QuadtreeNode<T>` in the current scope
+   --> src/quadtree.rs:216:37
+    |
+216 |                     return quadrant.search(x, y);
+    |                                     ^^^^^^ method not found in `&mut QuadtreeNode<T>`
+
+Some errors have detailed explanations: E0308, E0369, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `quadtree` (lib test) due to 16 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `quadtree` (lib) due to 16 previous errors

@@ -1,0 +1,192 @@
+   Compiling CircularBuffer v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/CircularBuffer_s2_r1)
+error: expected identifier, found `'_'`
+  --> src/circular_buffer.rs:43:21
+   |
+42 |                 if i as isize > self.tail_offset && i as isize < self.head_offset {
+   |                                                                       ----------- while parsing this struct
+43 |                     '_'
+   |                     ^^^ expected identifier
+
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:42:64
+   |
+42 |                 if i as isize > self.tail_offset && i as isize < self.head_offset {
+   |                                                                ^ ----- interpreted as generic arguments
+   |                                                                |
+   |                                                                not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+42 |                 if i as isize > self.tail_offset && (i as isize) < self.head_offset {
+   |                                                     +          +
+
+error: expected identifier, found `'_'`
+  --> src/circular_buffer.rs:49:21
+   |
+48 |                 if i as isize > self.tail_offset || i as isize < self.head_offset {
+   |                                                                       ----------- while parsing this struct
+49 |                     '_'
+   |                     ^^^ expected identifier
+
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:48:64
+   |
+48 |                 if i as isize > self.tail_offset || i as isize < self.head_offset {
+   |                                                                ^ ----- interpreted as generic arguments
+   |                                                                |
+   |                                                                not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+48 |                 if i as isize > self.tail_offset || (i as isize) < self.head_offset {
+   |                                                     +          +
+
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/circular_buffer.rs:92:70
+   |
+92 |         let reset_head = if self.tail_offset + writable_len as isize < self.size as isize {
+   |                                                                      ^ ----- interpreted as generic arguments
+   |                                                                      |
+   |                                                                      not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+92 |         let reset_head = if self.tail_offset + (writable_len as isize) < self.size as isize {
+   |                                                +                     +
+
+error[E0308]: `if` and `else` have incompatible types
+  --> src/circular_buffer.rs:45:21
+   |
+42 | /                 if i as isize > self.tail_offset && i as isize < self.head_offset {
+43 | |                     '_'
+   | |                     --- expected because of this
+44 | |                 } else {
+45 | |                     self.buffer[i]
+   | |                     ^^^^^^^^^^^^^^ expected `char`, found `u8`
+46 | |                 }
+   | |_________________- `if` and `else` have incompatible types
+
+error[E0308]: `if` and `else` have incompatible types
+  --> src/circular_buffer.rs:51:21
+   |
+48 | /                 if i as isize > self.tail_offset || i as isize < self.head_offset {
+49 | |                     '_'
+   | |                     --- expected because of this
+50 | |                 } else {
+51 | |                     self.buffer[i]
+   | |                     ^^^^^^^^^^^^^^ expected `char`, found `u8`
+52 | |                 }
+   | |_________________- `if` and `else` have incompatible types
+
+error[E0308]: mismatched types
+  --> src/circular_buffer.rs:99:43
+   |
+99 |             let remain_size = self.size - self.tail_offset as isize - 1;
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `isize`
+
+error[E0277]: cannot subtract `isize` from `usize`
+   --> src/circular_buffer.rs:99:41
+    |
+ 99 |             let remain_size = self.size - self.tail_offset as isize - 1;
+    |                                         ^ no implementation for `usize - isize`
+    |
+    = help: the trait `Sub<isize>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    = note: this error originates in the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/circular_buffer.rs:100:33
+    |
+100 |             self.tail_offset += remain_size;
+    |                                 ^^^^^^^^^^^ expected `isize`, found `usize`
+
+error[E0277]: cannot add-assign `usize` to `isize`
+   --> src/circular_buffer.rs:100:30
+    |
+100 |             self.tail_offset += remain_size;
+    |                              ^^ no implementation for `isize += usize`
+    |
+    = help: the trait `AddAssign<usize>` is not implemented for `isize`
+help: `isize` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&isize>`
+    = note: this error originates in the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/circular_buffer.rs:124:43
+    |
+124 |             self.data_size = (self.size - (self.head_offset - self.tail_offset - 1)) as usize;
+    |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `isize`
+
+error[E0277]: cannot subtract `isize` from `usize`
+   --> src/circular_buffer.rs:124:41
+    |
+124 |             self.data_size = (self.size - (self.head_offset - self.tail_offset - 1)) as usize;
+    |                                         ^ no implementation for `usize - isize`
+    |
+    = help: the trait `Sub<isize>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    = note: this error originates in the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+  --> src/circular_buffer.rs:27:9
+   |
+27 |         self.inter_read(length, data_out, false)
+   |         ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+26 |     pub fn read(&mut self, length: usize, data_out: &mut [u8]) -> usize {
+   |                  +++
+
+Some errors have detailed explanations: E0277, E0308, E0596.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `CircularBuffer` (lib test) due to 14 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `CircularBuffer` (lib) due to 14 previous errors

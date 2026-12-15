@@ -1,0 +1,33 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0277]: can't compare `&Box<ListNode>` with `Box<ListNode>`
+  --> src/stack.rs:60:62
+   |
+60 |         while current.is_some() && current.as_ref().unwrap() != self.bottom.as_ref().unwrap() {
+   |                                                              ^^ no implementation for `&Box<ListNode> == Box<ListNode>`
+   |
+   = help: the trait `PartialEq<Box<ListNode>>` is not implemented for `&Box<ListNode>`
+   = note: required for `&&Box<ListNode>` to implement `PartialEq<&Box<ListNode>>`
+help: consider dereferencing here
+   |
+60 |         while current.is_some() && *current.as_ref().unwrap() != self.bottom.as_ref().unwrap() {
+   |                                    +
+
+
+error[E0599]: no method named `read` found for reference `&BufReader<File>` in the current scope
+   --> src/parser.rs:101:22
+    |
+101 |         match reader.read(&mut buffer) {
+    |                      ^^^^ method not found in `&BufReader<File>`
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,4 @@
+   Compiling libvcd v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/libvcd_s1_c0)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/libvcd_s1_c0/debug/build/libvcd/c791619850aceae1/out/libvcd-c791619850aceae1)
+  Executable unittests src/bin/test_vcd.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/libvcd_s1_c0/debug/build/libvcd/ed5bc5644d3d843e/out/test_vcd-ed5bc5644d3d843e)

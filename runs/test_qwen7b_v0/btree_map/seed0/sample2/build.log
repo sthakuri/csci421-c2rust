@@ -1,0 +1,175 @@
+   Compiling btree_map v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/btree_map_s0_c2)
+error[E0308]: mismatched types
+  --> src/btree.rs:69:21
+   |
+69 |             *root = Node::delete_node(root, calc_key_hash(key, key_len), key.clone(), key_len);
+   |             -----   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arc<Node>`, found `Option<Arc<Node>>`
+   |             |
+   |             expected due to the type of this binding
+   |
+   = note: expected struct `Arc<_>`
+                found enum `Option<Arc<_>>`
+help: consider using `Option::expect` to unwrap the `Option<Arc<Node>>` value, panicking if the value is an `Option::None`
+   |
+69 |             *root = Node::delete_node(root, calc_key_hash(key, key_len), key.clone(), key_len).expect("REASON");
+   |                                                                                               +++++++++++++++++
+
+error[E0277]: can't compare `[u8; 10]` with `Vec<u8>`
+   --> src/btree.rs:155:54
+    |
+155 |             if root.key_len == key_len && root.p_key == key {
+    |                                                      ^^ no implementation for `[u8; 10] == Vec<u8>`
+    |
+    = help: the trait `PartialEq<Vec<u8>>` is not implemented for `[u8; 10]`
+    = note: `Vec<u8>` implements `PartialEq<[u8; 10]>`
+help: consider dereferencing here
+    |
+155 |             if root.key_len == key_len && root.p_key == *key {
+    |                                                         +
+help: consider swapping the equality
+    |
+155 -             if root.key_len == key_len && root.p_key == key {
+155 +             if root.key_len == key_len && key == root.p_key {
+    |
+
+error[E0308]: mismatched types
+   --> src/btree.rs:169:47
+    |
+169 |                     *root = Node::delete_node(successor, successor_hash, p_key.to_vec(), BTREE_KEY_SIZE).unwrap();
+    |                             ----------------- ^^^^^^^^^ expected `&mut Arc<Node>`, found `Arc<Node>`
+    |                             |
+    |                             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Arc<_>`
+                          found struct `Arc<_>`
+note: associated function defined here
+   --> src/btree.rs:148:12
+    |
+148 |     pub fn delete_node(root: &mut Arc<Node>, key_hash: u32, key: Vec<u8>, key_len: usize) -> Option<Arc<Node>> {
+    |            ^^^^^^^^^^^ --------------------
+help: consider mutably borrowing here
+    |
+169 |                     *root = Node::delete_node(&mut successor, successor_hash, p_key.to_vec(), BTREE_KEY_SIZE).unwrap();
+    |                                               ++++
+
+error[E0277]: can't compare `[u8; 10]` with `Vec<u8>`
+   --> src/btree.rs:208:79
+    |
+208 |         if self.key_hash == key_hash && self.key_len == key_len && self.p_key == key {
+    |                                                                               ^^ no implementation for `[u8; 10] == Vec<u8>`
+    |
+    = help: the trait `PartialEq<Vec<u8>>` is not implemented for `[u8; 10]`
+    = note: `Vec<u8>` implements `PartialEq<[u8; 10]>`
+help: consider dereferencing here
+    |
+208 |         if self.key_hash == key_hash && self.key_len == key_len && self.p_key == *key {
+    |                                                                                  +
+help: consider swapping the equality
+    |
+208 -         if self.key_hash == key_hash && self.key_len == key_len && self.p_key == key {
+208 +         if self.key_hash == key_hash && self.key_len == key_len && key == self.p_key {
+    |
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+   --> src/btree.rs:229:27
+    |
+229 |         key_sum = key_sum.wrapping_add(byte as u32 * ((i + 1) as u32));
+    |                           ^^^^^^^^^^^^
+    |
+help: you must specify a type for this binding, like `i32`
+    |
+227 |     let mut key_sum: i32 = 0;
+    |                    +++++
+
+error[E0599]: no method named `wrapping_mod` found for type `{integer}` in the current scope
+   --> src/btree.rs:230:27
+    |
+230 |         key_sum = key_sum.wrapping_mod(u32::MAX);
+    |                           ^^^^^^^^^^^^ method not found in `{integer}`
+
+error[E0277]: the trait bound `T: TryFrom<Box<[u8]>>` is not satisfied
+   --> src/btree.rs:236:55
+    |
+236 |     std::vec::from_elem(0u8, size).into_boxed_slice().try_into().unwrap()
+    |                                                       ^^^^^^^^ the trait `From<Box<[u8]>>` is not implemented for `T`
+    |
+    = note: required for `Box<[u8]>` to implement `Into<T>`
+    = note: required for `T` to implement `TryFrom<Box<[u8]>>`
+    = note: required for `Box<[u8]>` to implement `TryInto<T>`
+help: consider further restricting type parameter `T` with trait `From`
+    |
+235 | pub fn btree_malloc<T: Any + std::convert::From<std::boxed::Box<[u8]>>>(size: usize) -> T {
+    |                            +++++++++++++++++++++++++++++++++++++++++++
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:50:27
+   |
+50 |             Some(root) => root.add_node(n_node),
+   |                           ^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:91:13
+   |
+91 |             node.free_node();
+   |             ^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:117:17
+    |
+117 |                 self.child_right.as_mut().unwrap().add_node(n_node);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0507]: cannot move out of an `Arc`
+   --> src/btree.rs:121:30
+    |
+121 |                 self.value = n_node.value;
+    |                              ^^^^^^^^^^^^ move occurs because value has type `Value`, which does not implement the `Copy` trait
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+121 |                 self.value = n_node.value.clone();
+    |                                          ++++++++
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:126:21
+    |
+126 |                     self.child_left.as_mut().unwrap().add_node(n_node);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:133:17
+    |
+133 |                 self.child_left.as_mut().unwrap().add_node(n_node);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:140:13
+    |
+140 |             left.free_node();
+    |             ^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:143:13
+    |
+143 |             right.free_node();
+    |             ^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+Some errors have detailed explanations: E0277, E0308, E0507, E0596, E0599, E0689.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `btree_map` (lib) due to 15 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `btree_map` (lib test) due to 15 previous errors

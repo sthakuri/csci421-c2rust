@@ -1,0 +1,112 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:247:45
+    |
+247 |             illegal_index = (cur_byte_val & 0x1Cu) >> 2;
+    |                                             ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+
+error[E0599]: no method named `clone` found for mutable reference `&mut BitWriter<'_>` in the current scope
+   --> src/base122.rs:223:33
+    |
+223 |     let mut bit_writer = writer.clone();
+    |                                 ^^^^^ method not found in `&mut BitWriter<'_>`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+
+error[E0384]: cannot assign to immutable argument `value`
+   --> src/base122.rs:111:13
+    |
+111 |             value <<= 1;
+    |             ^^^^^^^^^^^ cannot assign to immutable argument
+    |
+help: consider making this binding mutable
+    |
+ 91 |     pub fn write(&mut self, nbits: u8, mut value: u8) -> Result<usize, Base122Error> {
+    |                                        +++
+
+
+error[E0384]: cannot assign twice to immutable variable `bits`
+   --> src/base122.rs:161:13
+    |
+159 |     while let (nbits, bits) = bit_reader.read(7) {
+    |                       ---- first assignment to `bits`
+160 |         if nbits < 7 {
+161 |             bits <<= 7 - nbits;
+    |             ^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+159 |     while let (nbits, mut bits) = bit_reader.read(7) {
+    |                       +++
+help: to modify the original value, take a borrow instead
+    |
+159 |     while let (nbits, ref mut bits) = bit_reader.read(7) {
+    |                       +++++++
+
+
+error[E0384]: cannot assign twice to immutable variable `next_bits`
+   --> src/base122.rs:167:13
+    |
+166 |             let next_bits = bit_reader.read(7).0;
+    |                 --------- first assignment to `next_bits`
+167 |             next_bits <<= 7 - next_bits;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+166 |             let mut next_bits = bit_reader.read(7).0;
+    |                 +++
+
+
+error[E0384]: cannot assign twice to immutable variable `b1`
+   --> src/base122.rs:173:13
+    |
+169 |             let b1 = 0xC2; // 11000010
+    |                 -- first assignment to `b1`
+...
+173 |             b1 |= illegal_index << 2 | first_bit;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+169 |             let mut b1 = 0xC2; // 11000010
+    |                 +++
+
+
+error[E0384]: cannot assign twice to immutable variable `b2`
+   --> src/base122.rs:174:13
+    |
+170 |             let b2 = 0x80; // 10000000
+    |                 -- first assignment to `b2`
+...
+174 |             b2 |= next_bits & 0x3F; // 00111111
+    |             ^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+170 |             let mut b2 = 0x80; // 10000000
+    |                 +++
+
+
+error[E0384]: cannot assign to immutable argument `byte_val`
+   --> src/base122.rs:199:5
+    |
+199 |     byte_val >>= 7 - remaining_bits;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+    |
+help: consider making this binding mutable
+    |
+190 | fn write_last_7(writer: &mut BitWriter, mut byte_val: u8, error: &mut Base122Error) -> Result<(), Base122Error> {
+    |                                         +++
+
+Some errors have detailed explanations: E0384, E0599.
+For more information about an error, try `rustc --explain E0384`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

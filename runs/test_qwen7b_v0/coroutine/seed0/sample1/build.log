@@ -1,0 +1,371 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/coroutine_s0_c1)
+error: associated `static` items are not allowed
+   --> src/coroutine.rs:134:5
+    |
+134 |     static mut main_context: ucontext_t = unsafe { MaybeUninit::zeroed().assume_init() };
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0432]: unresolved imports `nix::unistd::getrlimit`, `nix::unistd::Rlimit`, `nix::unistd::Resource`
+ --> src/coroutine.rs:1:19
+  |
+1 | use nix::unistd::{getrlimit, Rlimit, Resource};
+  |                   ^^^^^^^^^  ^^^^^^  ^^^^^^^^ no `Resource` in `unistd`
+  |                   |          |
+  |                   |          no `Rlimit` in `unistd`
+  |                   no `getrlimit` in `unistd`
+
+error[E0425]: cannot find type `ucontext_t` in this scope
+  --> src/coroutine.rs:29:18
+   |
+29 |     pub context: ucontext_t,
+   |                  ^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find type `c_void` in this scope
+  --> src/coroutine.rs:71:75
+   |
+71 |             self.context.uc_stack.ss_sp = self.stack.as_mut_ptr() as *mut c_void;
+   |                                                                           ^^^^^^ not found in this scope
+   |
+help: consider importing one of these items
+   |
+ 1 + use std::ffi::c_void;
+   |
+ 1 + use std::os::raw::c_void;
+   |
+ 1 + use core::ffi::c_void;
+   |
+
+error[E0425]: cannot find value `schedule` in this scope
+  --> src/coroutine.rs:73:37
+   |
+73 |             self.context.uc_link = &schedule.main_context;
+   |                                     ^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find type `c_void` in this scope
+   --> src/coroutine.rs:113:80
+    |
+113 |             self.main_context.uc_stack.ss_sp = self.stack.as_mut_ptr() as *mut c_void;
+    |                                                                                ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+  1 + use std::ffi::c_void;
+    |
+  1 + use std::os::raw::c_void;
+    |
+  1 + use core::ffi::c_void;
+    |
+
+error[E0425]: cannot find type `c_void` in this scope
+   --> src/coroutine.rs:120:34
+    |
+120 |     fn call_main_func(argp: *mut c_void) -> ! {
+    |                                  ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+  1 + use std::ffi::c_void;
+    |
+  1 + use std::os::raw::c_void;
+    |
+  1 + use core::ffi::c_void;
+    |
+
+error[E0425]: cannot find type `ucontext_t` in this scope
+   --> src/coroutine.rs:134:30
+    |
+134 |     static mut main_context: ucontext_t = unsafe { MaybeUninit::zeroed().assume_init() };
+    |                              ^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find type `c_void` in this scope
+   --> src/coroutine.rs:148:90
+    |
+148 |                 makecontext(&mut co.context, func_ptr as extern "C" fn(), 1, arg as *mut c_void);
+    |                                                                                          ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+  1 + use std::ffi::c_void;
+    |
+  1 + use std::os::raw::c_void;
+    |
+  1 + use core::ffi::c_void;
+    |
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/coroutine.rs:46:34
+   |
+46 |             if limit.rlim_cur == libc::RLIM_INFINITY || limit.rlim_cur > STACK_SIZE as u64 {
+   |                                  ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find function `getcontext` in this scope
+  --> src/coroutine.rs:70:13
+   |
+70 |             getcontext(&mut self.context);
+   |             ^^^^^^^^^^ not found in this scope
+
+error[E0599]: no method named `as_mut_ptr` found for enum `Option<T>` in the current scope
+    --> src/coroutine.rs:71:54
+     |
+  71 |             self.context.uc_stack.ss_sp = self.stack.as_mut_ptr() as *mut c_void;
+     |                                                      ^^^^^^^^^^
+     |
+note: the method `as_mut_ptr` exists on the type `Vec<u8>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:1972:5
+     |
+1972 |     pub const fn as_mut_ptr(&mut self) -> *mut T {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<u8>` value, panicking if the value is an `Option::None`
+     |
+  71 |             self.context.uc_stack.ss_sp = self.stack.expect("REASON").as_mut_ptr() as *mut c_void;
+     |                                                     +++++++++++++++++
+help: there is a method `as_mut` with a similar name
+     |
+  71 -             self.context.uc_stack.ss_sp = self.stack.as_mut_ptr() as *mut c_void;
+  71 +             self.context.uc_stack.ss_sp = self.stack.as_mut() as *mut c_void;
+     |
+
+error[E0425]: cannot find function `setcontext` in this scope
+  --> src/coroutine.rs:79:13
+   |
+79 |             setcontext(&self.context);
+   |             ^^^^^^^^^^ not found in this scope
+
+error[E0599]: the method `resize` exists for struct `std::sync::MutexGuard<'_, VecDeque<Option<coroutine::Coroutine>>>`, but its trait bounds were not satisfied
+   --> src/coroutine.rs:96:33
+    |
+ 22 | pub struct Coroutine {
+    | -------------------- doesn't satisfy `coroutine::Coroutine: Clone`
+...
+ 96 |         self.co.lock().unwrap().resize(self.cap * 2, None);
+    |                                 ^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 | pub enum Option<T> {
+    | ------------------ doesn't satisfy `Option<coroutine::Coroutine>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `coroutine::Coroutine: Clone`
+            which is required by `Option<coroutine::Coroutine>: Clone`
+help: consider annotating `coroutine::Coroutine` with `#[derive(Clone)]`
+    |
+ 22 + #[derive(Clone)]
+ 23 | pub struct Coroutine {
+    |
+
+error[E0599]: no method named `capacity` found for struct `std::sync::Mutex<T>` in the current scope
+    --> src/coroutine.rs:101:29
+     |
+ 101 |         for i in 0..self.co.capacity() {
+     |                             ^^^^^^^^ method not found in `std::sync::Mutex<VecDeque<Option<coroutine::Coroutine>>>`
+     |
+note: the method `capacity` exists on the type `VecDeque<Option<coroutine::Coroutine>>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/collections/vec_deque/mod.rs:1083:5
+     |
+1083 |     pub fn capacity(&self) -> usize {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use `.lock().unwrap()` to borrow the `VecDeque<Option<coroutine::Coroutine>>`, blocking the current thread until it can be acquired
+     |
+ 101 |         for i in 0..self.co.lock().unwrap().capacity() {
+     |                            ++++++++++++++++
+
+error[E0599]: no method named `capacity` found for struct `std::sync::Mutex<T>` in the current scope
+    --> src/coroutine.rs:102:47
+     |
+ 102 |             let id = (i + self.nco) % self.co.capacity();
+     |                                               ^^^^^^^^ method not found in `std::sync::Mutex<VecDeque<Option<coroutine::Coroutine>>>`
+     |
+note: the method `capacity` exists on the type `VecDeque<Option<coroutine::Coroutine>>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/collections/vec_deque/mod.rs:1083:5
+     |
+1083 |     pub fn capacity(&self) -> usize {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use `.lock().unwrap()` to borrow the `VecDeque<Option<coroutine::Coroutine>>`, blocking the current thread until it can be acquired
+     |
+ 102 |             let id = (i + self.nco) % self.co.lock().unwrap().capacity();
+     |                                              ++++++++++++++++
+
+error[E0609]: no field `main_context` on type `&mut Schedule`
+   --> src/coroutine.rs:112:34
+    |
+112 |             getcontext(&mut self.main_context);
+    |                                  ^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0425]: cannot find function `getcontext` in this scope
+   --> src/coroutine.rs:112:13
+    |
+112 |             getcontext(&mut self.main_context);
+    |             ^^^^^^^^^^ not found in this scope
+
+error[E0609]: no field `main_context` on type `&mut Schedule`
+   --> src/coroutine.rs:113:18
+    |
+113 |             self.main_context.uc_stack.ss_sp = self.stack.as_mut_ptr() as *mut c_void;
+    |                  ^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `main_context` on type `&mut Schedule`
+   --> src/coroutine.rs:114:18
+    |
+114 |             self.main_context.uc_stack.ss_size = STACK_SIZE as usize;
+    |                  ^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `main_context` on type `&mut Schedule`
+   --> src/coroutine.rs:115:18
+    |
+115 |             self.main_context.uc_link = std::ptr::null_mut();
+    |                  ^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:138:33
+    |
+138 |         assert!(id >= 0 && id < self.co.lock().unwrap().len());
+    |                            --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `i32`, found `usize`
+    |                            |
+    |                            expected because this is `i32`
+    |
+help: you can convert a `usize` to an `i32` and panic if the converted value doesn't fit
+    |
+138 |         assert!(id >= 0 && id < self.co.lock().unwrap().len().try_into().unwrap());
+    |                                                              ++++++++++++++++++++
+
+error[E0369]: no implementation for `*const usize << {integer}`
+   --> src/coroutine.rs:146:102
+    |
+146 |                 let arg = (self as *const Self).cast::<usize>().wrapping_add(id.try_into().unwrap()) << 32;
+    |                           -------------------------------------------------------------------------- ^^ -- {integer}
+    |                           |
+    |                           *const usize
+
+error[E0425]: cannot find function `makecontext` in this scope
+   --> src/coroutine.rs:148:17
+    |
+148 |                 makecontext(&mut co.context, func_ptr as extern "C" fn(), 1, arg as *mut c_void);
+    |                 ^^^^^^^^^^^ not found in this scope
+
+error[E0609]: no field `main_context` on type `&mut Schedule`
+   --> src/coroutine.rs:149:35
+    |
+149 |                 swapcontext(&self.main_context, &mut co.context);
+    |                                   ^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0425]: cannot find function `swapcontext` in this scope
+   --> src/coroutine.rs:149:17
+    |
+149 |                 swapcontext(&self.main_context, &mut co.context);
+    |                 ^^^^^^^^^^^ not found in this scope
+
+error[E0277]: can't compare `Vec<u8>` with `{integer}`
+   --> src/coroutine.rs:152:72
+    |
+152 |                 co.size = STACK_SIZE - co.stack.iter().position(|&x| x != 0).unwrap_or(STACK_SIZE);
+    |                                                                        ^^ no implementation for `Vec<u8> == {integer}`
+    |
+    = help: the trait `PartialEq<{integer}>` is not implemented for `Vec<u8>`
+help: `Vec<u8>` implements trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `PartialEq<ByteStr>`
+    |         `PartialEq<ByteString>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:531:1
+    |
+531 | impl_partial_eq!(ByteString, Vec<u8>);
+    | ------------------------------------- in this macro invocation
+...
+675 | impl_partial_eq!(ByteStr, Vec<u8>);
+    | ---------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0609]: no field `main_context` on type `&mut Schedule`
+   --> src/coroutine.rs:155:35
+    |
+155 |                 swapcontext(&self.main_context, &mut co.context);
+    |                                   ^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0425]: cannot find function `swapcontext` in this scope
+   --> src/coroutine.rs:155:17
+    |
+155 |                 swapcontext(&self.main_context, &mut co.context);
+    |                 ^^^^^^^^^^^ not found in this scope
+
+error[E0605]: non-primitive cast: `usize` as `extern "C" fn()`
+   --> src/coroutine.rs:148:46
+    |
+148 |                 makecontext(&mut co.context, func_ptr as extern "C" fn(), 1, arg as *mut c_void);
+    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+
+error[E0599]: no method named `as_ptr` found for enum `Option<T>` in the current scope
+    --> src/coroutine.rs:165:27
+     |
+ 165 |         assert!((co.stack.as_ptr() as usize + co.size) < self.stack.as_ptr() as usize + STACK_SIZE);
+     |                           ^^^^^^ method not found in `Option<Vec<u8>>`
+     |
+note: the method `as_ptr` exists on the type `Vec<u8>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:1887:5
+     |
+1887 |     pub const fn as_ptr(&self) -> *const T {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Option::expect` to unwrap the `Vec<u8>` value, panicking if the value is an `Option::None`
+     |
+ 165 |         assert!((co.stack.expect("REASON").as_ptr() as usize + co.size) < self.stack.as_ptr() as usize + STACK_SIZE);
+     |                          +++++++++++++++++
+
+error[E0608]: cannot index into a value of type `Option<Vec<u8>>`
+   --> src/coroutine.rs:166:69
+    |
+166 |         self.stack[STACK_SIZE - co.size..].copy_from_slice(&co.stack[..co.size]);
+    |                                                                     ^^^^^^^^^^^
+
+error[E0609]: no field `main_context` on type `&mut Schedule`
+   --> src/coroutine.rs:169:44
+    |
+169 |         swapcontext(&mut co.context, &self.main_context);
+    |                                            ^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0425]: cannot find function `swapcontext` in this scope
+   --> src/coroutine.rs:169:9
+    |
+169 |         swapcontext(&mut co.context, &self.main_context);
+    |         ^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:173:33
+    |
+173 |         assert!(id >= 0 && id < self.co.lock().unwrap().len());
+    |                            --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `i32`, found `usize`
+    |                            |
+    |                            expected because this is `i32`
+    |
+help: you can convert a `usize` to an `i32` and panic if the converted value doesn't fit
+    |
+173 |         assert!(id >= 0 && id < self.co.lock().unwrap().len().try_into().unwrap());
+    |                                                              ++++++++++++++++++++
+
+Some errors have detailed explanations: E0277, E0308, E0369, E0425, E0432, E0433, E0599, E0605, E0608...
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `coroutine` (lib) due to 35 previous errors
+warning: build failed, waiting for other jobs to finish...

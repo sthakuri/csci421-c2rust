@@ -1,0 +1,4 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s1_r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/totp_s1_r2/debug/build/totp/bc3c70af4b70b90f/out/totp-bc3c70af4b70b90f)
+  Executable unittests src/bin/test.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/totp_s1_r2/debug/build/totp/160f8078e93d5312/out/test-160f8078e93d5312)

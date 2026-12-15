@@ -1,0 +1,27 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s1_r2)
+error[E0308]: mismatched types
+   --> src/utf8.rs:115:54
+    |
+115 |                 new_str.push_str(std::str::from_utf8(&slice[i..char_validity.next_offset]).unwrap());
+    |                                  ------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&str`
+    |                                  |
+    |                                  arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&str`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/converts.rs:89:14
+    |
+ 89 | pub const fn from_utf8(v: &[u8]) -> Result<&str, Utf8Error> {
+    |              ^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:363:19
+    |
+363 |         byte_len: char_validity.next_offset - pos as usize,
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `usize`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `utf8` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 2 previous errors

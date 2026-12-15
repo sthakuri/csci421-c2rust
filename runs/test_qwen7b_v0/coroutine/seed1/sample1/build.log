@@ -1,0 +1,246 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/coroutine_s1_c1)
+error[E0308]: mismatched types
+  --> src/coroutine.rs:46:23
+   |
+46 |         if self.cap < top as usize - &dummy as usize {
+   |            --------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `isize`, found `usize`
+   |            |
+   |            expected because this is `isize`
+   |
+help: you can convert a `usize` to an `isize` and panic if the converted value doesn't fit
+   |
+46 |         if self.cap < (top as usize - &dummy as usize).try_into().unwrap() {
+   |                       +                              +++++++++++++++++++++
+
+error[E0606]: casting `&{integer}` as `usize` is invalid
+  --> src/coroutine.rs:45:32
+   |
+45 |         assert!(top as usize - &dummy as usize <= STACK_SIZE);
+   |                                ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+45 -         assert!(top as usize - &dummy as usize <= STACK_SIZE);
+45 +         assert!(top as usize - dummy as usize <= STACK_SIZE);
+   |
+
+error[E0606]: casting `&{integer}` as `usize` is invalid
+  --> src/coroutine.rs:46:38
+   |
+46 |         if self.cap < top as usize - &dummy as usize {
+   |                                      ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+46 -         if self.cap < top as usize - &dummy as usize {
+46 +         if self.cap < top as usize - dummy as usize {
+   |
+
+error[E0606]: casting `&{integer}` as `usize` is invalid
+  --> src/coroutine.rs:47:54
+   |
+47 |             self.stack = Some(vec![0; top as usize - &dummy as usize]);
+   |                                                      ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+47 -             self.stack = Some(vec![0; top as usize - &dummy as usize]);
+47 +             self.stack = Some(vec![0; top as usize - dummy as usize]);
+   |
+
+error[E0606]: casting `&{integer}` as `isize` is invalid
+  --> src/coroutine.rs:48:39
+   |
+48 |             self.cap = top as isize - &dummy as isize;
+   |                                       ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+48 -             self.cap = top as isize - &dummy as isize;
+48 +             self.cap = top as isize - dummy as isize;
+   |
+
+error[E0606]: casting `&{integer}` as `isize` is invalid
+  --> src/coroutine.rs:50:36
+   |
+50 |         self.size = top as isize - &dummy as isize;
+   |                                    ^^^^^^^^^^^^^^^
+   |
+help: remove the unneeded borrow
+   |
+50 -         self.size = top as isize - &dummy as isize;
+50 +         self.size = top as isize - dummy as isize;
+   |
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:73:22
+     |
+  73 |             co: vec![None; DEFAULT_COROUTINE],
+     |                 -----^^^^--------------------
+     |                 |    |
+     |                 |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |                 required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  73 |             co: vec![&None; DEFAULT_COROUTINE],
+     |                      +
+
+error[E0599]: the method `resize` exists for struct `Vec<Option<Box<coroutine::Coroutine>>>`, but its trait bounds were not satisfied
+   --> src/coroutine.rs:91:21
+    |
+ 22 | pub struct Coroutine {
+    | -------------------- doesn't satisfy `coroutine::Coroutine: Clone`
+...
+ 91 |             self.co.resize(self.cap * 2, None);
+    |                     ^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 | pub enum Option<T> {
+    | ------------------ doesn't satisfy `Option<Box<coroutine::Coroutine>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `coroutine::Coroutine: Clone`
+            which is required by `Option<Box<coroutine::Coroutine>>: Clone`
+help: consider annotating `coroutine::Coroutine` with `#[derive(Clone)]`
+    |
+ 22 + #[derive(Clone)]
+ 23 | pub struct Coroutine {
+    |
+
+error[E0277]: the trait bound `(): TryFrom<usize>` is not satisfied
+  --> src/coroutine.rs:95:16
+   |
+95 |             id.try_into().unwrap()
+   |                ^^^^^^^^ the trait `From<usize>` is not implemented for `()`
+   |
+   = help: the following other types implement trait `From<T>`:
+             `(T,)` implements `From<[T; 1]>`
+             `(T, T)` implements `From<[T; 2]>`
+             `(T, T, T)` implements `From<[T; 3]>`
+             `(T, T, T, T)` implements `From<[T; 4]>`
+             `(T, T, T, T, T)` implements `From<[T; 5]>`
+             `(T, T, T, T, T, T)` implements `From<[T; 6]>`
+             `(T, T, T, T, T, T, T)` implements `From<[T; 7]>`
+             `(T, T, T, T, T, T, T, T)` implements `From<[T; 8]>`
+           and 4 others
+   = note: required for `usize` to implement `Into<()>`
+   = note: required for `()` to implement `TryFrom<usize>`
+   = note: required for `usize` to implement `TryInto<()>`
+
+error[E0282]: type annotations needed
+   --> src/coroutine.rs:114:19
+    |
+114 |             match coroutine.status {
+    |                   ^^^^^^^^^^^^^^^^ cannot infer type for type parameter `T` declared on the enum `Option`
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:118:32
+    |
+118 |                         ss_sp: self.stack.as_mut_ptr(),
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut c_void`, found `*mut u8`
+    |
+    = note: expected raw pointer `*mut c_void`
+               found raw pointer `*mut u8`
+
+error[E0277]: the trait bound `stack_t: Default` is not satisfied
+   --> src/coroutine.rs:120:27
+    |
+120 |                         ..Default::default()
+    |                           ^^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `stack_t`
+
+error[E0369]: cannot add `usize` to `*const _`
+   --> src/coroutine.rs:131:74
+    |
+131 |                     coroutine.save_stack(self.stack.as_ptr() as *const _ + STACK_SIZE);
+    |                                          ------------------------------- ^ ---------- usize
+    |                                          |
+    |                                          *const _
+    |
+help: consider using `wrapping_add` or `add` for pointer + {integer}
+    |
+131 -                     coroutine.save_stack(self.stack.as_ptr() as *const _ + STACK_SIZE);
+131 +                     coroutine.save_stack(self.stack.as_ptr() as *const _.wrapping_add(STACK_SIZE));
+    |
+
+error[E0369]: cannot add `usize` to `*const _`
+   --> src/coroutine.rs:145:66
+    |
+145 |         coroutine.save_stack(schedule.stack.as_ptr() as *const _ + STACK_SIZE);
+    |                              ----------------------------------- ^ ---------- usize
+    |                              |
+    |                              *const _
+    |
+help: consider using `wrapping_add` or `add` for pointer + {integer}
+    |
+145 -         coroutine.save_stack(schedule.stack.as_ptr() as *const _ + STACK_SIZE);
+145 +         coroutine.save_stack(schedule.stack.as_ptr() as *const _.wrapping_add(STACK_SIZE));
+    |
+
+error[E0609]: no field `ctx` on type `&mut &mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:148:36
+    |
+148 |         swapcontext(&mut coroutine.ctx, schedule.main_context());
+    |                                    ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0282]: type annotations needed
+   --> src/coroutine.rs:155:20
+    |
+155 |             return coroutine.status;
+    |                    ^^^^^^^^^^^^^^^^ cannot infer type for type parameter `T` declared on the enum `Option`
+
+error[E0599]: no method named `func` found for mutable reference `&mut &mut Box<coroutine::Coroutine>` in the current scope
+   --> src/coroutine.rs:176:15
+    |
+176 |     coroutine.func(schedule, &mut *coroutine.data);
+    |               ^^^^ field, not a method
+    |
+help: to call the function pointer stored in `func`, surround the field access with parentheses
+    |
+176 |     (coroutine.func)(schedule, &mut *coroutine.data);
+    |     +              +
+
+error[E0382]: use of partially moved value: `coroutine`
+  --> src/coroutine.rs:83:22
+   |
+79 |             if let Some(coroutine) = coroutine {
+   |                         --------- this reinitialization might get skipped
+80 |                 if let Some(stack) = coroutine.stack {
+   |                             ----- value partially moved here
+...
+83 |                 drop(coroutine);
+   |                      ^^^^^^^^^ value used here after partial move
+   |
+   = note: partial move occurs because value has type `Vec<u8>`, which does not implement the `Copy` trait
+help: borrow this binding in the pattern to avoid moving the value
+   |
+80 |                 if let Some(ref stack) = coroutine.stack {
+   |                             +++
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/coroutine.rs:169:14
+    |
+169 |         &mut MAIN_CTX
+    |              ^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+Some errors have detailed explanations: E0133, E0277, E0282, E0308, E0369, E0382, E0599, E0606, E0609.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `coroutine` (lib) due to 19 previous errors
+warning: build failed, waiting for other jobs to finish...

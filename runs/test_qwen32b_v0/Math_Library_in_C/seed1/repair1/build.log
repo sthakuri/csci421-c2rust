@@ -1,0 +1,4 @@
+   Compiling Math_Library_in_C v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/Math_Library_in_C_s1_r1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/Math_Library_in_C_s1_r1/debug/build/Math_Library_in_C/7ec28c00f707bb6d/out/Math_Library_in_C-7ec28c00f707bb6d)
+  Executable unittests src/bin/tests.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/Math_Library_in_C_s1_r1/debug/build/Math_Library_in_C/645c1b24d7ab7bc1/out/tests-645c1b24d7ab7bc1)

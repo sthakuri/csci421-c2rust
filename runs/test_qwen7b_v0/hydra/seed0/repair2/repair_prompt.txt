@@ -1,0 +1,163 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `termios`
+ --> src/hydra.rs:5:5
+  |
+5 | use termios::{self, Termios};
+  |     ^^^^^^^ use of unresolved module or unlinked crate `termios`
+  |
+  = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+
+error: the `bytes` method cannot be invoked on a trait object
+   --> src/hydra.rs:57:33
+    |
+ 57 |     while let Some(byte) = file.bytes().next() {
+    |                                 ^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:525:15
+    |
+525 |         Self: Sized,
+    |               ----- this has a `Sized` requirement
+    |
+help: another candidate was found in the following trait, perhaps add a `use` for it:
+    |
+  1 + use std::io::Read;
+    |
+
+
+error[E0277]: the trait bound `Vec<u8>: BufRead` is not satisfied
+  --> src/hydra.rs:78:22
+   |
+78 |         read_line(c, &mut buffer);
+   |                      ^^^^^^^^^^^ the trait `BufRead` is not implemented for `Vec<u8>`
+   |
+   = note: required for the cast from `&mut Vec<u8>` to `&mut dyn BufRead`
+
+
+error[E0308]: mismatched types
+    --> src/hydra.rs:107:29
+     |
+ 107 |             current.replace(child);
+     |                     ------- ^^^^^ types differ in mutability
+     |                     |
+     |                     arguments to this method are incorrect
+     |
+     = note: expected mutable reference `&mut Command`
+                        found reference `&Command`
+help: the return type of this call is `&hydra::Command` due to the type of the argument passed
+    --> src/hydra.rs:107:13
+     |
+ 107 |             current.replace(child);
+     |             ^^^^^^^^^^^^^^^^-----^
+     |                             |
+     |                             this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+
+
+error[E0308]: mismatched types
+    --> src/hydra.rs:111:29
+     |
+ 111 |             current.replace(current.unwrap().find_command(key).unwrap());
+     |                     ------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+     |                     |
+     |                     arguments to this method are incorrect
+     |
+     = note: expected mutable reference `&mut Command`
+                        found reference `&Command`
+help: the return type of this call is `&hydra::Command` due to the type of the argument passed
+    --> src/hydra.rs:111:13
+     |
+ 111 |             current.replace(current.unwrap().find_command(key).unwrap());
+     |             ^^^^^^^^^^^^^^^^-------------------------------------------^
+     |                             |
+     |                             this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+
+
+error[E0599]: no method named `read_exact` found for struct `Stdin` in the current scope
+   --> src/hydra.rs:137:17
+    |
+137 |     io::stdin().read_exact(&mut buf).unwrap();
+    |                 ^^^^^^^^^^ method not found in `Stdin`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `Stdin` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+
+error[E0604]: only `u8` can be cast as `char`, not `{integer}`
+   --> src/hydra.rs:142:5
+    |
+142 |     buf[0] as char
+    |     ^^^^^^^^^^^^^^ invalid cast
+    |
+help: consider using `char::from_u32` instead (via a `u32`)
+   --> src/hydra.rs:142:5
+    |
+142 |     buf[0] as char
+    |     ^^^^^^^^^^^^^^
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/hydra.rs:148:14
+    |
+148 |     unsafe { libc::ioctl(2, libc::TIOCGWINSZ, &mut winsize) };
+    |              ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/hydra.rs:148:29
+    |
+148 |     unsafe { libc::ioctl(2, libc::TIOCGWINSZ, &mut winsize) };
+    |                             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0369]: binary operation `==` cannot be applied to type `&hydra::Command`
+   --> src/hydra.rs:183:52
+    |
+183 |         if c.children.iter().position(|(_, ch)| ch == child) % items_per_row == 0 {
+    |                                                 -- ^^ ----- &hydra::Command
+    |                                                 |
+    |                                                 &hydra::Command
+    |
+note: an implementation of `PartialEq` might be missing for `hydra::Command`
+   --> src/hydra.rs:20:1
+    |
+ 20 | pub struct Command {
+    | ^^^^^^^^^^^^^^^^^^ must implement `PartialEq`
+help: consider annotating `hydra::Command` with `#[derive(PartialEq)]`
+    |
+ 20 + #[derive(PartialEq)]
+ 21 | pub struct Command {
+    |
+
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:183:81
+    |
+183 |         if c.children.iter().position(|(_, ch)| ch == child) % items_per_row == 0 {
+    |            ----------------------------------
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

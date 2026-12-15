@@ -1,0 +1,105 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0133]: call to unsafe function `from_raw_fd` is unsafe and requires unsafe function or block
+  --> src/fs.rs:35:21
+   |
+35 |         .map(|file| OwnedFd::from_raw_fd(file.as_raw_fd()))
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+
+error[E0133]: call to unsafe function `from_raw_fd` is unsafe and requires unsafe function or block
+  --> src/fs.rs:53:5
+   |
+53 |     fs::File::from_raw_fd(fd.as_raw_fd()).metadata()
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+
+error[E0133]: call to unsafe function `from_raw_fd` is unsafe and requires unsafe function or block
+  --> src/fs.rs:70:5
+   |
+70 |     fs::File::from_raw_fd(fd.as_raw_fd()).set_len(length)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+
+error[E0133]: call to unsafe function `from_raw_fd` is unsafe and requires unsafe function or block
+   --> src/fs.rs:119:16
+    |
+119 |     let file = fs::File::from_raw_fd(fd.as_raw_fd());
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/fs.rs:119:9
+    |
+119 |     let file = fs::File::from_raw_fd(fd.as_raw_fd());
+    |         ^^^^ not mutable
+120 |     let current_pos = file.stream_position()?;
+    |                       ---- cannot borrow as mutable
+121 |     let end_pos = file.seek(SeekFrom::End(0))?;
+    |                   ---- cannot borrow as mutable
+122 |     file.seek(SeekFrom::Start(current_pos))?;
+    |     ---- cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+119 |     let mut file = fs::File::from_raw_fd(fd.as_raw_fd());
+    |         +++
+
+
+error[E0133]: call to unsafe function `from_raw_fd` is unsafe and requires unsafe function or block
+   --> src/fs.rs:139:20
+    |
+139 |     let mut file = fs::File::from_raw_fd(fd.as_raw_fd());
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+
+error[E0133]: call to unsafe function `from_raw_fd` is unsafe and requires unsafe function or block
+   --> src/fs.rs:147:20
+    |
+147 |     let mut file = fs::File::from_raw_fd(fd.as_raw_fd());
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+
+error[E0133]: call to unsafe function `from_raw_fd` is unsafe and requires unsafe function or block
+   --> src/fs.rs:166:20
+    |
+166 |     let mut file = fs::File::from_raw_fd(fd.as_raw_fd());
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+
+error[E0133]: call to unsafe function `from_raw_fd` is unsafe and requires unsafe function or block
+   --> src/fs.rs:173:20
+    |
+173 |     let mut file = fs::File::from_raw_fd(fd.as_raw_fd());
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/fs.rs:182:44
+    |
+182 |         fs::DirBuilder::new().mode(mode as libc::mode_t).create(path)
+    |                                            ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0133, E0433, E0596.
+For more information about an error, try `rustc --explain E0133`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

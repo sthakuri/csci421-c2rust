@@ -1,0 +1,220 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: cast cannot be followed by `?`
+  --> src/base64.rs:12:27
+   |
+12 |         let octet_a = i < len as usize ? input[i] as u32 : 0;
+   |                           ^^^^^^^^^^^^
+   |
+help: try surrounding the expression in parentheses
+   |
+12 |         let octet_a = i < (len as usize) ? input[i] as u32 : 0;
+   |                           +            +
+
+
+error: Rust has no ternary operator
+  --> src/base64.rs:12:40
+   |
+12 |         let octet_a = i < len as usize ? input[i] as u32 : 0;
+   |                                        ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: use an `if-else` expression instead
+
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:59:27
+   |
+59 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                           ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:59:45
+   |
+59 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                                             ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:59:57
+   |
+59 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                                                         ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:11:5
+   |
+11 |     add(&mut state, &w[0..NB * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:14:9
+   |
+14 |         shift(&mut state);
+   |         ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:17:9
+   |
+17 |         add(&mut state, &w[round * NB * NB..(round + 1) * NB * NB]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:20:5
+   |
+20 |     shift(&mut state);
+   |     ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:22:5
+   |
+22 |     add(&mut state, &w[NR * NB * NB..(NR + 1) * NB * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:37:5
+   |
+37 |     add(&mut state, &w[NR * NB * NB..(NR + 1) * NB * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:42:9
+   |
+42 |         inv_shift(&mut state);
+   |         ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:43:9
+   |
+43 |         add(&mut state, &w[round * NB * NB..(round + 1) * NB * NB]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:48:5
+   |
+48 |     inv_shift(&mut state);
+   |     ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:49:5
+   |
+49 |     add(&mut state, &w[0..NB * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+
+error[E0277]: the type `[{integer}]` cannot be indexed by `u8`
+   --> src/keys.rs:49:31
+    |
+ 49 |             let mut t0 = sbox[t0];
+    |                               ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[{integer}]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `[{integer}]` to implement `Index<u8>`
+
+
+error[E0277]: the type `[{integer}]` cannot be indexed by `u8`
+   --> src/keys.rs:53:28
+    |
+ 53 |             sbox[sbox[sbox[t0]]]
+    |                            ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[{integer}]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

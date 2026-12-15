@@ -1,0 +1,83 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v0/proj/libwecan_s2_c0/src/bin/tests.rs` found to be present in multiple build targets:
+  * `bin` target `tests`
+  * `integration-test` target `test`
+warning: `libwecan` (manifest) generated 1 warning
+   Compiling libwecan v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/libwecan_s2_c0)
+error[E0308]: mismatched types
+  --> src/libwecan.rs:28:25
+   |
+28 |         let msb = lsb + len - 1;
+   |                         ^^^ expected `u16`, found `u8`
+
+error[E0277]: cannot add `u8` to `u16`
+   --> src/libwecan.rs:28:23
+    |
+ 28 |         let msb = lsb + len - 1;
+    |                       ^ no implementation for `u16 + u8`
+    |
+    = help: the trait `Add<u8>` is not implemented for `u16`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u16` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u16` implements `Add<u16>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u16` implements `Add<&u16>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u16` implements `Add`
+    = note: this error originates in the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/libwecan.rs:231:5
+    |
+229 | ) -> f32 {
+    |      --- expected `f32` because of return type
+230 |     let can_value = extract(frame, startbit, len, SIGNED, endianness) as i64;
+231 |     (can_value as f64 * factor) + offset
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `f32`, found `f64`
+
+error[E0133]: call to unsafe function `std::ptr::mut_ptr::<impl *mut T>::add` is unsafe and requires unsafe function or block
+  --> src/libwecan.rs:45:20
+   |
+45 |             dest = dest.add(1);
+   |                    ^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `std::ptr::mut_ptr::<impl *mut T>::add` is unsafe and requires unsafe function or block
+  --> src/libwecan.rs:53:20
+   |
+53 |             dest = dest.add(1);
+   |                    ^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0384]: cannot assign twice to immutable variable `target`
+  --> src/libwecan.rs:84:9
+   |
+79 |     let target = target & mask;
+   |         ------ first assignment to `target`
+...
+84 |         target |= sign_ext_mask;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+79 |     let mut target = target & mask;
+   |         +++
+
+Some errors have detailed explanations: E0133, E0277, E0308, E0384.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `libwecan` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libwecan` (lib test) due to 6 previous errors

@@ -1,0 +1,182 @@
+   Compiling NandC v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/NandC_s1_c3)
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:62:16
+   |
+62 |     result |= (add_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0;
+   |                ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                        |
+   |                        expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:62:76
+   |
+62 |     result |= (add_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0;
+   |               ------------------------------------------------------------ ^^ - {integer}
+   |               |
+   |               bool
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:63:16
+   |
+63 |     result |= (add_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1;
+   |                ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                        |
+   |                        expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:63:76
+   |
+63 |     result |= (add_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1;
+   |               ------------------------------------------------------------ ^^ - {integer}
+   |               |
+   |               bool
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:64:16
+   |
+64 |     result |= (add_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2;
+   |                ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                        |
+   |                        expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:64:76
+   |
+64 |     result |= (add_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2;
+   |               ------------------------------------------------------------ ^^ - {integer}
+   |               |
+   |               bool
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:65:16
+   |
+65 |     result |= (add_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3;
+   |                ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                        |
+   |                        expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:65:76
+   |
+65 |     result |= (add_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3;
+   |               ------------------------------------------------------------ ^^ - {integer}
+   |               |
+   |               bool
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:72:16
+   |
+72 |     result |= (sub_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0;
+   |                ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                        |
+   |                        expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:37:4
+   |
+37 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:72:76
+   |
+72 |     result |= (sub_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0;
+   |               ------------------------------------------------------------ ^^ - {integer}
+   |               |
+   |               bool
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:73:16
+   |
+73 |     result |= (sub_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1;
+   |                ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                        |
+   |                        expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:37:4
+   |
+37 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:73:76
+   |
+73 |     result |= (sub_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1;
+   |               ------------------------------------------------------------ ^^ - {integer}
+   |               |
+   |               bool
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:74:16
+   |
+74 |     result |= (sub_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2;
+   |                ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                        |
+   |                        expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:37:4
+   |
+37 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:74:76
+   |
+74 |     result |= (sub_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2;
+   |               ------------------------------------------------------------ ^^ - {integer}
+   |               |
+   |               bool
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:75:16
+   |
+75 |     result |= (sub_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3;
+   |                ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                        |
+   |                        expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:37:4
+   |
+37 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:75:76
+   |
+75 |     result |= (sub_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3;
+   |               ------------------------------------------------------------ ^^ - {integer}
+   |               |
+   |               bool
+
+Some errors have detailed explanations: E0308, E0369.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `NandC` (lib test) due to 16 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `NandC` (lib) due to 16 previous errors

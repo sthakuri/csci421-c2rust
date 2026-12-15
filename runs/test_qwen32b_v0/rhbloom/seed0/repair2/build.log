@@ -1,0 +1,4 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/rhbloom_s0_r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/rhbloom_s0_r2/debug/build/rhbloom/42c7b61536b88143/out/rhbloom-42c7b61536b88143)
+  Executable unittests src/bin/test.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/rhbloom_s0_r2/debug/build/rhbloom/90a87ae08f5e03ee/out/test-90a87ae08f5e03ee)

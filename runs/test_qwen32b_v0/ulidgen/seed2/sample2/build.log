@@ -1,0 +1,77 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/ulidgen_s2_c2)
+error[E0433]: cannot find module or crate `rand` in this scope
+ --> src/ulid.rs:4:5
+  |
+4 | use rand::rngs::StdRng;
+  |     ^^^^ use of unresolved module or unlinked crate `rand`
+  |
+  = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `rand`
+ --> src/ulid.rs:3:5
+  |
+3 | use rand::{Rng, SeedableRng};
+  |     ^^^^ use of unresolved module or unlinked crate `rand`
+  |
+  = help: if you wanted to use a crate named `rand`, use `cargo add rand` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+  --> src/ulidgen.rs:15:13
+   |
+14 |         match arg {
+   |               --- this expression has type `&&str`
+15 |             "-n" => {
+   |             ^^^^ expected `&&str`, found `&str`
+   |
+   = note: expected reference `&&_`
+              found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+   |
+14 |         match *arg {
+   |               +
+
+error[E0308]: mismatched types
+  --> src/ulidgen.rs:20:13
+   |
+14 |         match arg {
+   |               --- this expression has type `&&str`
+...
+20 |             "-t" => {
+   |             ^^^^ expected `&&str`, found `&str`
+   |
+   = note: expected reference `&&_`
+              found reference `&'static _`
+help: consider dereferencing to access the inner value using the `Deref` trait
+   |
+14 |         match *arg {
+   |               +
+
+error[E0277]: `[char]` doesn't implement `std::fmt::Display`
+  --> src/ulidgen.rs:37:35
+   |
+37 |                 println!("{} {}", &ulid[..26], line);
+   |                           --      ^^^^^^^^^^^ `[char]` cannot be formatted with the default formatter
+   |                           |
+   |                           required by this formatting parameter
+   |
+   = help: the trait `std::fmt::Display` is not implemented for `[char]`
+   = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead
+   = note: required for `&[char]` to implement `std::fmt::Display`
+
+error[E0277]: `[char]` doesn't implement `std::fmt::Display`
+  --> src/ulidgen.rs:43:28
+   |
+43 |             println!("{}", &ulid[..26]);
+   |                       --   ^^^^^^^^^^^ `[char]` cannot be formatted with the default formatter
+   |                       |
+   |                       required by this formatting parameter
+   |
+   = help: the trait `std::fmt::Display` is not implemented for `[char]`
+   = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead
+   = note: required for `&[char]` to implement `std::fmt::Display`
+
+Some errors have detailed explanations: E0277, E0308, E0432, E0433.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `ulidgen` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib test) due to 6 previous errors

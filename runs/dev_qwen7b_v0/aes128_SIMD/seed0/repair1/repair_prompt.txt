@@ -1,0 +1,193 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:26:21
+   |
+26 |             let t = g_mult(t, 0x02) ^ g_mult(g_mult(t, 0x02), 0x03);
+   |                     ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:26:39
+   |
+26 |             let t = g_mult(t, 0x02) ^ g_mult(g_mult(t, 0x02), 0x03);
+   |                                       ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:26:46
+   |
+26 |             let t = g_mult(t, 0x02) ^ g_mult(g_mult(t, 0x02), 0x03);
+   |                                              ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:21
+   |
+27 | ...   let t = g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02) ^ g_mult(g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02), 0x03) ^ g_mult(g_mul...
+   |               ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:28
+   |
+27 | ...   let t = g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02) ^ g_mult(g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02), 0x03) ^ g_mult(g_mul...
+   |                      ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:35
+   |
+27 | ...   let t = g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02) ^ g_mult(g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02), 0x03) ^ g_mult(g_mul...
+   |                             ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:67
+   |
+27 | ...   let t = g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02) ^ g_mult(g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02), 0x03) ^ g_mult(g_mul...
+   |                                                             ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:74
+   |
+27 | ...   let t = g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02) ^ g_mult(g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02), 0x03) ^ g_mult(g_mul...
+   |                                                                    ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:81
+   |
+27 | ...   let t = g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02) ^ g_mult(g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02), 0x03) ^ g_mult(g_mul...
+   |                                                                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:88
+   |
+27 | ...   let t = g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02) ^ g_mult(g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02), 0x03) ^ g_mult(g_mul...
+   |                                                                                  ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:127
+   |
+27 | ...lt(g_mult(g_mult(t, 0x02), 0x03), 0x02), 0x03) ^ g_mult(g_mult(g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02), 0x03), 0x02);
+   |                                                     ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:134
+   |
+27 | ...lt(g_mult(t, 0x02), 0x03), 0x02), 0x03) ^ g_mult(g_mult(g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02), 0x03), 0x02);
+   |                                                     ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:141
+   |
+27 | ...lt(t, 0x02), 0x03), 0x02), 0x03) ^ g_mult(g_mult(g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02), 0x03), 0x02);
+   |                                                     ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:148
+   |
+27 | ...x02), 0x03), 0x02), 0x03) ^ g_mult(g_mult(g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02), 0x03), 0x02);
+   |                                                     ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:155
+   |
+27 | ...x03), 0x02), 0x03) ^ g_mult(g_mult(g_mult(g_mult(g_mult(t, 0x02), 0x03), 0x02), 0x03), 0x02);
+   |                                                     ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:63:27
+   |
+63 | pub fn g_mult_sse(_first: __m128i, _second: __m128i) -> __m128i {
+   |                           ^^^^^^^ not found in this scope
+   |
+help: consider imp
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

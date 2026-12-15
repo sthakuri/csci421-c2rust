@@ -1,0 +1,360 @@
+   Compiling libc v0.2.171
+   Compiling cfg-if v1.0.0
+   Compiling bitflags v1.3.2
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/coroutine_s2_c2)
+error[E0432]: unresolved imports `nix::unistd::getrlimit`, `nix::unistd::setrlimit`, `nix::unistd::Rlimit`, `nix::unistd::Resource`
+ --> src/coroutine.rs:4:19
+  |
+4 | use nix::unistd::{getrlimit, setrlimit, Rlimit, Resource};
+  |                   ^^^^^^^^^  ^^^^^^^^^  ^^^^^^  ^^^^^^^^ no `Resource` in `unistd`
+  |                   |          |          |
+  |                   |          |          no `Rlimit` in `unistd`
+  |                   |          no `setrlimit` in `unistd`
+  |                   no `getrlimit` in `unistd`
+
+error[E0432]: unresolved imports `nix::sys::mman::MprotectFlags`, `nix::sys::mman::AddressSpec`
+ --> src/coroutine.rs:5:49
+  |
+5 | use nix::sys::mman::{mmap, MapFlags, ProtFlags, MprotectFlags, AddressSpec};
+  |                                                 ^^^^^^^^^^^^^  ^^^^^^^^^^^ no `AddressSpec` in `sys::mman`
+  |                                                 |
+  |                                                 no `MprotectFlags` in `sys::mman`
+
+error[E0425]: cannot find type `c_char` in this scope
+  --> src/coroutine.rs:56:53
+   |
+56 |         ctx.uc_stack.ss_sp = stack.as_ptr() as *mut c_char;
+   |                                                     ^^^^^^ not found in this scope
+   |
+help: a builtin type with a similar name exists
+   |
+56 -         ctx.uc_stack.ss_sp = stack.as_ptr() as *mut c_char;
+56 +         ctx.uc_stack.ss_sp = stack.as_ptr() as *mut char;
+   |
+help: consider importing one of these type aliases
+   |
+ 1 + use std::ffi::c_char;
+   |
+ 1 + use std::os::raw::c_char;
+   |
+ 1 + use core::ffi::c_char;
+   |
+
+error[E0425]: cannot find type `c_char` in this scope
+   --> src/coroutine.rs:174:72
+    |
+174 |         schedule.main.uc_stack.ss_sp = schedule.stack.as_ptr() as *mut c_char;
+    |                                                                        ^^^^^^ not found in this scope
+    |
+help: a builtin type with a similar name exists
+    |
+174 -         schedule.main.uc_stack.ss_sp = schedule.stack.as_ptr() as *mut c_char;
+174 +         schedule.main.uc_stack.ss_sp = schedule.stack.as_ptr() as *mut char;
+    |
+help: consider importing one of these type aliases
+    |
+  1 + use std::ffi::c_char;
+    |
+  1 + use std::os::raw::c_char;
+    |
+  1 + use core::ffi::c_char;
+    |
+
+error[E0433]: cannot find module or crate `mman` in this scope
+  --> src/coroutine.rs:50:9
+   |
+50 |         mman::munmap(stack_ptr, length).unwrap();
+   |         ^^^^ use of unresolved module or unlinked crate `mman`
+   |
+   = help: if you wanted to use a crate named `mman`, use `cargo add mman` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:59:26
+    |
+ 59 |         makecontext(ctx, Some(entry_point), 1, arg);
+    |         -----------      ^^^^^^^^^^^^^^^^^ expected fn pointer, found `Option<extern "C" fn(ucontext_t)>`
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected fn pointer `extern "C" fn()`
+                     found enum `Option<extern "C" fn(ucontext_t)>`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.171/src/unix/linux_like/linux/gnu/b64/x86_64/mod.rs:826:12
+    |
+826 |     pub fn makecontext(ucp: *mut ucontext_t, func: extern "C" fn(), argc: c_int, ...);
+    |            ^^^^^^^^^^^
+
+error[E0277]: the type `[Option<Box<coroutine::Coroutine>>]` cannot be indexed by `i32`
+   --> src/coroutine.rs:66:40
+    |
+ 66 |     let coroutine = unsafe { (*ptr).co[id].as_mut().unwrap() };
+    |                                        ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[Option<Box<coroutine::Coroutine>>]>` is not implemented for `i32`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `Vec<Option<Box<coroutine::Coroutine>>>` to implement `Index<i32>`
+
+error[E0277]: the type `[Option<Box<coroutine::Coroutine>>]` cannot be indexed by `i32`
+   --> src/coroutine.rs:69:24
+    |
+ 69 |     unsafe { (*ptr).co[id] = None };
+    |                        ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[Option<Box<coroutine::Coroutine>>]>` is not implemented for `i32`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `Vec<Option<Box<coroutine::Coroutine>>>` to implement `Index<i32>`
+
+error[E0605]: non-primitive cast: `ucontext_t` as `*mut Schedule`
+  --> src/coroutine.rs:64:15
+   |
+64 |     let ptr = arg as *mut Schedule;
+   |               ^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:83:22
+     |
+  83 |             co: vec![None; DEFAULT_COROUTINE],
+     |                 -----^^^^--------------------
+     |                 |    |
+     |                 |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |                 required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  83 |             co: vec![&None; DEFAULT_COROUTINE],
+     |                      +
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:117:29
+     |
+ 117 |         self.co.extend(vec![None; self.cap]);
+     |                        -----^^^^-----------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |                        required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+ 117 |         self.co.extend(vec![&None; self.cap]);
+     |                             +
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+   --> src/coroutine.rs:125:36
+    |
+125 |             coroutine.stack = Some(deallocate_stack(coroutine.stack.unwrap())?);
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `()`
+    |
+    = help: the nightly-only, unstable trait `Try` is not implemented for `()`
+
+error[E0277]: the `?` operator can only be used in a method that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> src/coroutine.rs:125:78
+    |
+121 |     fn save_stack(&self, coroutine: &mut Coroutine, top: *const u8) {
+    |     --------------------------------------------------------------- this function should return `Result` or `Option` to accept `?`
+...
+125 |             coroutine.stack = Some(deallocate_stack(coroutine.stack.unwrap())?);
+    |                                                                              ^ cannot use the `?` operator in a method that returns `()`
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:141:46
+    |
+141 |                 setup_context(&mut coroutine.ctx, coroutine.stack.as_ref().unwrap(), mainfunc, self as *mut Schedule as ucontext_t);
+    |                                              ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:142:35
+    |
+142 |                 swapcontext(&self.main, &coroutine.ctx);
+    |                                   ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:142:52
+    |
+142 |                 swapcontext(&self.main, &coroutine.ctx);
+    |                                                    ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:148:35
+    |
+148 |                 swapcontext(&self.main, &coroutine.ctx);
+    |                                   ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:148:52
+    |
+148 |                 swapcontext(&self.main, &coroutine.ctx);
+    |                                                    ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0605]: non-primitive cast: `*mut Schedule` as `ucontext_t`
+   --> src/coroutine.rs:141:96
+    |
+141 |                 setup_context(&mut coroutine.ctx, coroutine.stack.as_ref().unwrap(), mainfunc, self as *mut Schedule as ucontext_t);
+    |                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:161:32
+    |
+161 |         swapcontext(&coroutine.ctx, &self.main);
+    |                                ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:161:43
+    |
+161 |         swapcontext(&coroutine.ctx, &self.main);
+    |                                           ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:173:34
+    |
+173 |         getcontext(&mut schedule.main);
+    |                                  ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:174:18
+    |
+174 |         schedule.main.uc_stack.ss_sp = schedule.stack.as_ptr() as *mut c_char;
+    |                  ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:175:18
+    |
+175 |         schedule.main.uc_stack.ss_size = STACK_SIZE;
+    |                  ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:176:18
+    |
+176 |         schedule.main.uc_link = std::ptr::null_mut();
+    |                  ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:182:31
+    |
+182 |         SigHandler::SigAction(mainfunc),
+    |         --------------------- ^^^^^^^^ incorrect number of function parameters
+    |         |
+    |         arguments to this enum variant are incorrect
+    |
+    = note: expected fn pointer `extern "C" fn(i32, *mut siginfo_t, *mut c_void)`
+                  found fn item `extern "C" fn(ucontext_t) {mainfunc}`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/nix-0.20.0/src/sys/signal.rs:518:5
+    |
+518 |     SigAction(extern fn(libc::c_int, *mut libc::siginfo_t, *mut libc::c_void))
+    |     ^^^^^^^^^
+
+error[E0509]: cannot move out of type `Schedule`, which implements the `Drop` trait
+  --> src/coroutine.rs:88:26
+   |
+88 |         for coroutine in self.co.into_iter().flatten() {
+   |                          ^^^^^^^
+   |                          |
+   |                          cannot move out of here
+   |                          move occurs because `self.co` has type `Vec<Option<Box<coroutine::Coroutine>>>`, which does not implement the `Copy` trait
+   |
+note: if `coroutine::Coroutine` implemented `Clone`, you could clone the value
+  --> src/coroutine.rs:16:1
+   |
+16 | pub struct Coroutine {
+   | ^^^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+88 |         for coroutine in self.co.into_iter().flatten() {
+   |                          ------- you could clone this value
+
+error[E0509]: cannot move out of type `Schedule`, which implements the `Drop` trait
+  --> src/coroutine.rs:91:26
+   |
+91 |         deallocate_stack(self.stack);
+   |                          ^^^^^^^^^^
+   |                          |
+   |                          cannot move out of here
+   |                          move occurs because `self.stack` has type `Box<[u8]>`, which does not implement the `Copy` trait
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+91 |         deallocate_stack(self.stack.clone());
+   |                                    ++++++++
+
+error[E0507]: cannot move out of `*self` which is behind a mutable reference
+   --> src/coroutine.rs:167:9
+    |
+167 |         self.delete();
+    |         ^^^^ -------- `*self` moved due to this method call
+    |         |
+    |         move occurs because `*self` has type `Schedule`, which does not implement the `Copy` trait
+    |
+note: `coroutine::Schedule::delete` takes ownership of the receiver `self`, which moves `*self`
+   --> src/coroutine.rs:87:15
+    |
+ 87 |     fn delete(self) {
+    |               ^^^^
+note: if `Schedule` implemented `Clone`, you could clone the value
+   --> src/coroutine.rs:24:1
+    |
+ 24 | pub struct Schedule {
+    | ^^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+167 |         self.delete();
+    |         ---- you could clone this value
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0432, E0433, E0507, E0509, E0605, E0609.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `coroutine` (lib) due to 29 previous errors
+warning: build failed, waiting for other jobs to finish...

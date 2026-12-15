@@ -1,0 +1,63 @@
+// Import statements
+use std::char;
+use std::time::{SystemTime, UNIX_EPOCH};
+
+// Constants
+pub const ULID_LENGTH: usize = 27;
+
+// Function Declarations
+pub fn ulidgen_r(ulid: &mut [char; ULID_LENGTH]) {
+    static B32_ALPHABET: [char; 32] = [
+        '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 
+        'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 
+        'M', 'N', 'P', 'Q', 'R', 'S', 'T', 'V', 'W', 'X', 
+        'Y', 'Z'
+    ];
+
+    let mut buf = &mut ulid[10..];
+    let mut same = true;
+
+    // Get current time in milliseconds since Unix epoch
+    let t = SystemTime::now().duration_since(UNIX_EPOCH).expect("Time went backwards").as_millis() as u64;
+
+    for i in (0..10).rev() {
+        if ulid[i] != B32_ALPHABET[(t % 32) as usize] {
+            ulid[i] = B32_ALPHABET[(t % 32) as usize];
+            same = false;
+        }
+        t /= 32;
+    }
+
+    if same {
+        // Increment random part in place
+        let mut i = 15;
+        while i >= 0 && buf[i] == 'Z' {
+            buf[i] = '0';
+            i -= 1;
+        }
+
+        if i < 0 {
+            // Restart 1ms + a bit later
+            std::thread::sleep(std::time::Duration::from_micros(1234));
+            ulidgen_r(ulid);
+            return;
+        }
+
+        if let Some(s) = B32_ALPHABET.iter().position(|&c| c == buf[i]) {
+            buf[i] = B32_ALPHABET[s + 1];
+            return;
+        }
+        // Else randomize again when we found invalid chars
+    }
+
+    // Generate random bytes
+    let mut rnd = [0u8; 16];
+    getrandom::getrandom(&mut rnd).expect("Failed to generate random bytes");
+
+    for i in 0..16 {
+        buf[i] = B32_ALPHABET[(rnd[i] % 32) as usize];
+    }
+
+    ulid[26] = '\0'; // Null terminator
+}
+

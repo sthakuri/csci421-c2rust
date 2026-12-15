@@ -1,0 +1,13 @@
+   Compiling murmurhash-c v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/murmurhash_c_s0_c3)
+error[E0432]: unresolved import `byteorder`
+ --> src/murmurhash.rs:1:5
+  |
+1 | use byteorder::{ByteOrder, LittleEndian};
+  |     ^^^^^^^^^ use of unresolved module or unlinked crate `byteorder`
+  |
+  = help: if you wanted to use a crate named `byteorder`, use `cargo add byteorder` to add it to your `Cargo.toml`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `murmurhash-c` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `murmurhash-c` (lib test) due to 1 previous error

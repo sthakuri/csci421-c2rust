@@ -1,0 +1,65 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s2_c3)
+error[E0425]: cannot find value `SIZE_MAX` in this scope
+  --> src/totp.rs:51:14
+   |
+51 |     if len > SIZE_MAX - 9 - 63 || len + 9 + 63 > cap {
+   |              ^^^^^^^^ not found in this scope
+   |
+help: consider importing this constant
+   |
+ 2 + use crate::std::SIZE_MAX;
+   |
+
+error[E0308]: mismatched types
+  --> src/totp.rs:42:29
+   |
+42 |     let truncated = (pack32(&hash[19..23]) & 0x7FFFFFFF) % 1_000_000;
+   |                      ------ ^^^^^^^^^^^^^ expected `&[u8; 4]`, found `&[u8]`
+   |                      |
+   |                      arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/totp.rs:23:4
+   |
+23 | fn pack32(a: &[u8; 4]) -> u32 {
+   |    ^^^^^^ -----------
+
+error[E0308]: mismatched types
+  --> src/totp.rs:57:32
+   |
+57 |     unpack64((len * 8) as u64, &mut buf[new_len - 8]);
+   |     --------                   ^^^^^^^^^^^^^^^^^^^^^ expected `&mut [u8; 8]`, found `&mut u8`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 8]`
+              found mutable reference `&mut u8`
+note: function defined here
+  --> src/totp.rs:12:4
+   |
+12 | fn unpack64(x: u64, a: &mut [u8; 8]) {
+   |    ^^^^^^^^         ---------------
+
+error[E0308]: mismatched types
+  --> src/totp.rs:67:27
+   |
+67 |             w[j] = pack32(&buf[i * 64 + j * 4..i * 64 + (j + 1) * 4]);
+   |                    ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 4]`, found `&[u8]`
+   |                    |
+   |                    arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/totp.rs:23:4
+   |
+23 | fn pack32(a: &[u8; 4]) -> u32 {
+   |    ^^^^^^ -----------
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `totp` (lib test) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib) due to 4 previous errors

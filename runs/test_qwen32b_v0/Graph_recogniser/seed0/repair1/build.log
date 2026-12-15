@@ -1,0 +1,272 @@
+   Compiling Graph_recogniser v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/Graph_recogniser_s0_r1)
+error: cannot find macro `check` in this scope
+  --> src/cuckoohash.rs:93:9
+   |
+93 |         check!(entry.key.is_some() && entry.key.unwrap() == key);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/cuckoohash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:164:13
+    |
+164 |             check!(entry.key.unwrap() != key);
+    |             ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:3:5
+    |
+  3 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:38:9
+   |
+38 |         check!(key != crate::hash::EMPTY_KEY.unwrap());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:62:9
+   |
+62 |         check!((self.cur_size as f32 / self.max_size as f32) < LOAD_FACTOR + EPS);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:78:9
+   |
+78 |         check!(entry.key.is_none());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:88:9
+   |
+88 |         check!(entry.key.is_some());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:50:12
+   |
+49 |         let mut first_entry = self.get_first_entry_mut(key);
+   |                               ---- first mutable borrow occurs here
+50 |         if self.try_to_store(key, data, &mut first_entry) {
+   |            ^^^^                         ---------------- first borrow later used here
+   |            |
+   |            second mutable borrow occurs here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:53:32
+   |
+49 |         let mut first_entry = self.get_first_entry_mut(key);
+   |                               ---- first mutable borrow occurs here
+...
+53 |         let mut second_entry = self.get_second_entry_mut(key);
+   |                                ^^^^ second mutable borrow occurs here
+...
+58 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                                      -------------------- first borrow later used here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:54:12
+   |
+49 |         let mut first_entry = self.get_first_entry_mut(key);
+   |                               ---- first mutable borrow occurs here
+...
+54 |         if self.try_to_store(key, data, &mut second_entry) {
+   |            ^^^^ second mutable borrow occurs here
+...
+58 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                                      -------------------- first borrow later used here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:58:13
+   |
+49 |         let mut first_entry = self.get_first_entry_mut(key);
+   |                               ---- first mutable borrow occurs here
+...
+58 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |             ^^^^                     -------------------- first borrow later used here
+   |             |
+   |             second mutable borrow occurs here
+
+error[E0499]: cannot borrow `first_entry` as mutable more than once at a time
+  --> src/cuckoohash.rs:58:83
+   |
+58 |             self.swap_key_data_entry(&mut first_entry.key, &mut first_entry.data, &mut first_entry);
+   |                  ------------------- --------------------                         ^^^^^^^^^^^^^^^^ second mutable borrow occurs here
+   |                  |                   |
+   |                  |                   first mutable borrow occurs here
+   |                  first borrow later used by call
+
+error[E0503]: cannot use `self.cur_marker` because it was mutably borrowed
+  --> src/cuckoohash.rs:59:34
+   |
+49 |         let mut first_entry = self.get_first_entry_mut(key);
+   |                               ---- `*self` is borrowed here
+...
+59 |             first_entry.marker = self.cur_marker;
+   |             ---------------------^^^^^^^^^^^^^^^
+   |             |                    |
+   |             |                    use of borrowed `*self`
+   |             borrow later used here
+
+error[E0503]: cannot use `self.cur_marker` because it was mutably borrowed
+  --> src/cuckoohash.rs:61:39
+   |
+60 |             second_entry = self.get_second_entry_mut(key);
+   |                            ---- `*self` is borrowed here
+61 |             if second_entry.marker == self.cur_marker {
+   |                                       ^^^^^^^^^^^^^^^ use of borrowed `*self`
+...
+66 |             if self.try_to_store(key, data, &mut second_entry) {
+   |                                             ----------------- borrow later used here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:66:16
+   |
+60 |             second_entry = self.get_second_entry_mut(key);
+   |                            ---- first mutable borrow occurs here
+...
+66 |             if self.try_to_store(key, data, &mut second_entry) {
+   |                ^^^^                         ----------------- first borrow later used here
+   |                |
+   |                second mutable borrow occurs here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:69:13
+   |
+60 |             second_entry = self.get_second_entry_mut(key);
+   |                            ---- first mutable borrow occurs here
+...
+69 |             self.swap_key_data_entry(&mut second_entry.key, &mut second_entry.data, &mut second_entry);
+   |             ^^^^                     --------------------- first borrow later used here
+   |             |
+   |             second mutable borrow occurs here
+
+error[E0499]: cannot borrow `second_entry` as mutable more than once at a time
+  --> src/cuckoohash.rs:69:85
+   |
+69 |             self.swap_key_data_entry(&mut second_entry.key, &mut second_entry.data, &mut second_entry);
+   |                  ------------------- ---------------------                          ^^^^^^^^^^^^^^^^^ second mutable borrow occurs here
+   |                  |                   |
+   |                  |                   first mutable borrow occurs here
+   |                  first borrow later used by call
+
+error[E0503]: cannot use `self.cur_marker` because it was mutably borrowed
+  --> src/cuckoohash.rs:70:35
+   |
+60 |             second_entry = self.get_second_entry_mut(key);
+   |                            ---- `*self` is borrowed here
+...
+70 |             second_entry.marker = self.cur_marker;
+   |             ----------------------^^^^^^^^^^^^^^^
+   |             |                     |
+   |             |                     use of borrowed `*self`
+   |             borrow later used here
+
+error[E0503]: cannot use `self.cur_marker` because it was mutably borrowed
+  --> src/cuckoohash.rs:72:38
+   |
+71 |             first_entry = self.get_first_entry_mut(key);
+   |                           ---- `*self` is borrowed here
+72 |             if first_entry.marker == self.cur_marker {
+   |                                      ^^^^^^^^^^^^^^^ use of borrowed `*self`
+...
+77 |             if self.try_to_store(key, data, &mut first_entry) {
+   |                                             ---------------- borrow later used here
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+  --> src/cuckoohash.rs:77:16
+   |
+71 |             first_entry = self.get_first_entry_mut(key);
+   |                           ---- first mutable borrow occurs here
+...
+77 |             if self.try_to_store(key, data, &mut first_entry) {
+   |                ^^^^                         ---------------- first borrow later used here
+   |                |
+   |                second mutable borrow occurs here
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:128:17
+    |
+127 |     fn get_first_entry(&self, key: &str) -> &CuckooEntry {
+    |                               ---  - let's call the lifetime of this reference `'1`
+    |                               |
+    |                               `key` is only valid in the method body
+128 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:135:17
+    |
+134 |     fn get_second_entry(&self, key: &str) -> &CuckooEntry {
+    |                                ---  - let's call the lifetime of this reference `'1`
+    |                                |
+    |                                `key` is only valid in the method body
+135 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:142:17
+    |
+141 |     fn get_first_entry_mut(&mut self, key: &str) -> &mut CuckooEntry {
+    |                                       ---  - let's call the lifetime of this reference `'1`
+    |                                       |
+    |                                       `key` is only valid in the method body
+142 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:149:17
+    |
+148 |     fn get_second_entry_mut(&mut self, key: &str) -> &mut CuckooEntry {
+    |                                        ---  - let's call the lifetime of this reference `'1`
+    |                                        |
+    |                                        `key` is only valid in the method body
+149 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+Some errors have detailed explanations: E0499, E0503, E0521.
+For more information about an error, try `rustc --explain E0499`.
+error: could not compile `Graph_recogniser` (lib test) due to 23 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib) due to 23 previous errors

@@ -1,0 +1,17 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0596]: cannot borrow `file` as mutable, as it is not declared as mutable
+   --> src/parser.rs:106:5
+    |
+106 |     file.rewind().expect("Failed to seek to start of file");
+    |     ^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+ 95 | pub fn prog_len(mut file: &File) -> usize {
+    |                 +++
+
+For more information about this error, try `rustc --explain E0596`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

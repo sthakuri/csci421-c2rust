@@ -1,0 +1,35 @@
+{
+ "split": "dev",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "base_url": "http://localhost:8000/v1",
+ "run_name": "dev_qwen7b_v0",
+ "temperature": 0.7,
+ "top_p": 0.95,
+ "max_tokens": 8192,
+ "max_repairs": 3,
+ "test_timeout": 120,
+ "workers": 8,
+ "work": "/tmp/suvash.shah/work",
+ "projects": [
+  "geofence",
+  "NandC",
+  "avalanche",
+  "amp",
+  "gfc",
+  "FastHamming",
+  "totp",
+  "libwecan",
+  "aes128_SIMD",
+  "utf8"
+ ],
+ "prompt_version": "v0",
+ "system_prompt": "You are an expert C and Rust programmer. You translate C code into safe, idiomatic Rust that compiles and behaves exactly like the original.",
+ "user_template": "Translate the C project below into safe Rust by completing the provided Rust interface files.\n\nRules:\n- Keep every public item of the interface exactly as given: names, signatures, struct and enum definitions, and `use`/`mod` lines. The tests depend on them.\n- Replace every `unimplemented!()` with a working implementation that matches the C behaviour.\n- Do not use `unsafe` anywhere.\n- Use only the Rust standard library and the crates already listed in Cargo.toml: {deps}.\n- You may add private helper functions, constants and `use` lines.\n- Output every interface file IN FULL. Put each file in its own ```rust code block, directly after a line of the form:\n### FILE: src/<file_name>.rs\n\n## C source files\n{c_src}\n## Rust interface files to complete\n{ifaces}",
+ "repair_template": "Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):\n\n```\n{errors}\n```\n{missing}Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.",
+ "started": "2026-11-21 04:34:28"
+}

@@ -1,0 +1,82 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/totp_s1_c1)
+error[E0425]: cannot find function `unpack64` in module `std`
+ --> src/totp.rs:8:10
+  |
+8 |     std::unpack64(counter, &mut data);
+  |          ^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `pack32` in module `std`
+  --> src/totp.rs:11:22
+   |
+11 |     let trunc = std::pack32(&hash[hash[19] as usize & 0xF]) & 0x7FFFFFFF;
+   |                      ^^^^^^ not found in `std`
+
+error[E0425]: cannot find value `SIZE_MAX` in this scope
+  --> src/totp.rs:15:14
+   |
+15 |     if len > SIZE_MAX - 9 - 63 || cap < (len + 9 + 63) / 64 * 64 {
+   |              ^^^^^^^^ not found in this scope
+   |
+help: consider importing this constant
+   |
+ 2 + use crate::std::SIZE_MAX;
+   |
+
+error[E0425]: cannot find function `unpack64` in module `std`
+  --> src/totp.rs:21:10
+   |
+21 |     std::unpack64(len as u64 * 8, &mut buf[new_len - 8..new_len]);
+   |          ^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `pack32` in module `std`
+  --> src/totp.rs:29:25
+   |
+29 |             w[t] = std::pack32(&buf[i * 64 + t * 4..i * 64 + (t + 1) * 4]);
+   |                         ^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `unpack32` in module `std`
+  --> src/totp.rs:55:14
+   |
+55 |         std::unpack32(h[i], &mut hash[i * 4..i * 4 + 4]);
+   |              ^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `rotate_left` in this scope
+  --> src/totp.rs:32:20
+   |
+32 |             w[t] = rotate_left(w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16], 1);
+   |                    ^^^^^^^^^^^ not found in this scope
+   |
+help: use the `.` operator to call the method `rotate_left` on `u32`
+   |
+32 -             w[t] = rotate_left(w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16], 1);
+32 +             w[t] = (w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16]).rotate_left(1);
+   |
+
+error[E0425]: cannot find function `rotate_left` in this scope
+  --> src/totp.rs:47:21
+   |
+47 |             let t = rotate_left(a, 5) + f + e + k[t / 20] + w[t as usize];
+   |                     ^^^^^^^^^^^ not found in this scope
+   |
+help: use the `.` operator to call the method `compiler_builtins::math::libm_math::support::int_traits::Int::rotate_left` on `{integer}`
+   |
+47 -             let t = rotate_left(a, 5) + f + e + k[t / 20] + w[t as usize];
+47 +             let t = a.rotate_left(5) + f + e + k[t / 20] + w[t as usize];
+   |
+
+error[E0425]: cannot find function `rotate_left` in this scope
+  --> src/totp.rs:48:31
+   |
+48 |             e = d; d = c; c = rotate_left(b, 30); b = a; a = t;
+   |                               ^^^^^^^^^^^ not found in this scope
+   |
+help: use the `.` operator to call the method `compiler_builtins::math::libm_math::support::int_traits::Int::rotate_left` on `{integer}`
+   |
+48 -             e = d; d = c; c = rotate_left(b, 30); b = a; a = t;
+48 +             e = d; d = c; c = b.rotate_left(30); b = a; a = t;
+   |
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `totp` (lib) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 9 previous errors

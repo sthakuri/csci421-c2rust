@@ -1,0 +1,187 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/fs_c_s1_c2)
+error[E0425]: cannot find function `create_dir_with` in module `fs`
+    --> src/fs.rs:132:9
+     |
+ 132 |     fs::create_dir_with(path, mode)?;
+     |         ^^^^^^^^^^^^^^^ not found in `fs`
+     |
+note: similarly named function `create_dir_all` defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/fs.rs:3388:1
+     |
+3388 | pub fn create_dir_all<P: AsRef<Path>>(path: P) -> io::Result<()> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+     |
+ 132 -     fs::create_dir_with(path, mode)?;
+ 132 +     fs::create_dir_all(path, mode)?;
+     |
+
+error[E0599]: no method named `into_file` found for struct `OwnedFd` in the current scope
+  --> src/fs.rs:31:8
+   |
+31 |     fd.into_file().sync_all()?;
+   |        ^^^^^^^^^ method not found in `OwnedFd`
+
+error[E0277]: the trait bound `i32: AsRef<Path>` is not satisfied
+    --> src/fs.rs:45:18
+     |
+  45 |     fs::metadata(fd.as_raw_fd())
+     |     ------------ ^^^^^^^^^^^^^^ the trait `AsRef<Path>` is not implemented for `i32`
+     |     |
+     |     required by a bound introduced by this call
+     |
+note: required by a bound in `std::fs::metadata`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/fs.rs:2987:20
+     |
+2987 | pub fn metadata<P: AsRef<Path>>(path: P) -> io::Result<Metadata> {
+     |                    ^^^^^^^^^^^ required by this bound in `metadata`
+
+error[E0599]: no method named `into_file` found for reference `&OwnedFd` in the current scope
+  --> src/fs.rs:53:8
+   |
+53 |     fd.into_file().set_len(length)?;
+   |        ^^^^^^^^^ method not found in `&OwnedFd`
+
+error[E0277]: the trait bound `i32: AsRef<Path>` is not satisfied
+    --> src/fs.rs:80:33
+     |
+  80 |     let metadata = fs::metadata(fd.as_raw_fd())?;
+     |                    ------------ ^^^^^^^^^^^^^^ the trait `AsRef<Path>` is not implemented for `i32`
+     |                    |
+     |                    required by a bound introduced by this call
+     |
+note: required by a bound in `std::fs::metadata`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/fs.rs:2987:20
+     |
+2987 | pub fn metadata<P: AsRef<Path>>(path: P) -> io::Result<Metadata> {
+     |                    ^^^^^^^^^^^ required by this bound in `metadata`
+
+error[E0599]: no associated function or constant named `from_raw_fd` found for struct `File` in the current scope
+   --> src/fs.rs:96:44
+    |
+ 96 |     let mut file = unsafe { std::fs::File::from_raw_fd(fd.as_raw_fd()) };
+    |                                            ^^^^^^^^^^^ associated function or constant not found in `File`
+    |
+note: if you're trying to build a new `File` consider using one of the following associated functions:
+      File::open
+      File::create
+      File::create_new
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/fs.rs:577:5
+    |
+577 |     pub fn open<P: AsRef<Path>>(path: P) -> io::Result<File> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+643 |     pub fn create<P: AsRef<Path>>(path: P) -> io::Result<File> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+715 |     pub fn create_new<P: AsRef<Path>>(path: P) -> io::Result<File> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `as_raw_fd` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:5
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `FromRawFd` which provides `from_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::FromRawFd;
+    |
+
+error[E0599]: no associated function or constant named `from_raw_fd` found for struct `File` in the current scope
+   --> src/fs.rs:103:44
+    |
+103 |     let mut file = unsafe { std::fs::File::from_raw_fd(fd.as_raw_fd()) };
+    |                                            ^^^^^^^^^^^ associated function or constant not found in `File`
+    |
+note: if you're trying to build a new `File` consider using one of the following associated functions:
+      File::open
+      File::create
+      File::create_new
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/fs.rs:577:5
+    |
+577 |     pub fn open<P: AsRef<Path>>(path: P) -> io::Result<File> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+643 |     pub fn create<P: AsRef<Path>>(path: P) -> io::Result<File> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+715 |     pub fn create_new<P: AsRef<Path>>(path: P) -> io::Result<File> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `as_raw_fd` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:5
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `FromRawFd` which provides `from_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::FromRawFd;
+    |
+
+error[E0599]: no associated function or constant named `from_raw_fd` found for struct `File` in the current scope
+   --> src/fs.rs:120:44
+    |
+120 |     let mut file = unsafe { std::fs::File::from_raw_fd(fd.as_raw_fd()) };
+    |                                            ^^^^^^^^^^^ associated function or constant not found in `File`
+    |
+note: if you're trying to build a new `File` consider using one of the following associated functions:
+      File::open
+      File::create
+      File::create_new
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/fs.rs:577:5
+    |
+577 |     pub fn open<P: AsRef<Path>>(path: P) -> io::Result<File> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+643 |     pub fn create<P: AsRef<Path>>(path: P) -> io::Result<File> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+715 |     pub fn create_new<P: AsRef<Path>>(path: P) -> io::Result<File> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `as_raw_fd` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:5
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `FromRawFd` which provides `from_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::FromRawFd;
+    |
+
+error[E0599]: no associated function or constant named `from_raw_fd` found for struct `File` in the current scope
+   --> src/fs.rs:126:44
+    |
+126 |     let mut file = unsafe { std::fs::File::from_raw_fd(fd.as_raw_fd()) };
+    |                                            ^^^^^^^^^^^ associated function or constant not found in `File`
+    |
+note: if you're trying to build a new `File` consider using one of the following associated functions:
+      File::open
+      File::create
+      File::create_new
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/fs.rs:577:5
+    |
+577 |     pub fn open<P: AsRef<Path>>(path: P) -> io::Result<File> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+643 |     pub fn create<P: AsRef<Path>>(path: P) -> io::Result<File> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+715 |     pub fn create_new<P: AsRef<Path>>(path: P) -> io::Result<File> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `as_raw_fd` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:5
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `FromRawFd` which provides `from_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::FromRawFd;
+    |
+
+Some errors have detailed explanations: E0277, E0425, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `fs-c` (lib test) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib) due to 9 previous errors

@@ -1,0 +1,101 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/aes128_SIMD_s0_r3)
+error[E0308]: mismatched types
+    --> src/cipher.rs:12:31
+     |
+  12 |     round_key.copy_from_slice(&w[..4 * NB]);
+     |               --------------- ^^^^^^^^^^^^ expected `&[[u8; 4]]`, found `&[u8]`
+     |               |
+     |               arguments to this method are incorrect
+     |
+     = note: expected reference `&[[u8; 4]]`
+                found reference `&[u8]`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:4337:18
+     |
+4337 |     pub const fn copy_from_slice(&mut self, src: &[T])
+     |                  ^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/cipher.rs:18:35
+     |
+  18 |         round_key.copy_from_slice(&w[round * 4 * NB..(round + 1) * 4 * NB]);
+     |                   --------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]]`, found `&[u8]`
+     |                   |
+     |                   arguments to this method are incorrect
+     |
+     = note: expected reference `&[[u8; 4]]`
+                found reference `&[u8]`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:4337:18
+     |
+4337 |     pub const fn copy_from_slice(&mut self, src: &[T])
+     |                  ^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/cipher.rs:23:31
+     |
+  23 |     round_key.copy_from_slice(&w[NR * 4 * NB..]);
+     |               --------------- ^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]]`, found `&[u8]`
+     |               |
+     |               arguments to this method are incorrect
+     |
+     = note: expected reference `&[[u8; 4]]`
+                found reference `&[u8]`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:4337:18
+     |
+4337 |     pub const fn copy_from_slice(&mut self, src: &[T])
+     |                  ^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/cipher.rs:36:31
+     |
+  36 |     round_key.copy_from_slice(&w[NR * 4 * NB..]);
+     |               --------------- ^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]]`, found `&[u8]`
+     |               |
+     |               arguments to this method are incorrect
+     |
+     = note: expected reference `&[[u8; 4]]`
+                found reference `&[u8]`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:4337:18
+     |
+4337 |     pub const fn copy_from_slice(&mut self, src: &[T])
+     |                  ^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/cipher.rs:41:35
+     |
+  41 |         round_key.copy_from_slice(&w[round * 4 * NB..(round + 1) * 4 * NB]);
+     |                   --------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]]`, found `&[u8]`
+     |                   |
+     |                   arguments to this method are incorrect
+     |
+     = note: expected reference `&[[u8; 4]]`
+                found reference `&[u8]`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:4337:18
+     |
+4337 |     pub const fn copy_from_slice(&mut self, src: &[T])
+     |                  ^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/cipher.rs:47:31
+     |
+  47 |     round_key.copy_from_slice(&w[..4 * NB]);
+     |               --------------- ^^^^^^^^^^^^ expected `&[[u8; 4]]`, found `&[u8]`
+     |               |
+     |               arguments to this method are incorrect
+     |
+     = note: expected reference `&[[u8; 4]]`
+                found reference `&[u8]`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:4337:18
+     |
+4337 |     pub const fn copy_from_slice(&mut self, src: &[T])
+     |                  ^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `aes128_SIMD` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 6 previous errors

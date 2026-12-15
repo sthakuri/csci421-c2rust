@@ -1,0 +1,155 @@
+   Compiling btree_map v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/btree_map_s2_r1)
+error[E0599]: no method named `delete_node` found for mutable reference `&mut Arc<Node>` in the current scope
+   --> src/btree.rs:70:30
+    |
+ 70 |             self.node = node.delete_node(calc_key_hash(key, key_len), key.clone(), key_len);
+    |                              ^^^^^^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `Node`
+   --> src/btree.rs:138:5
+    |
+138 | /     pub fn delete_node(
+139 | |         root: &mut Arc<Node>,
+140 | |         key_hash: u32,
+141 | |         key: Vec<u8>,
+142 | |         key_len: usize,
+143 | |     ) -> Option<Arc<Node>> {
+    | |__________________________^
+help: use associated function syntax instead
+    |
+ 70 -             self.node = node.delete_node(calc_key_hash(key, key_len), key.clone(), key_len);
+ 70 +             self.node = Node::delete_node(calc_key_hash(key, key_len), key.clone(), key_len);
+    |
+
+error[E0599]: no method named `is_none` found for mutable reference `&mut Arc<Node>` in the current scope
+   --> src/btree.rs:144:17
+    |
+144 |         if root.is_none() {
+    |                 ^^^^^^^ method not found in `&mut Arc<Node>`
+    |
+help: some of the expressions' fields have a method of the same name
+    |
+144 |         if root.child_left.is_none() {
+    |                 +++++++++++
+144 |         if root.child_right.is_none() {
+    |                 ++++++++++++
+
+error[E0277]: the trait bound `Node: CloneToUninit` is not satisfied
+    --> src/btree.rs:150:38
+     |
+ 150 |         let mut root = Arc::make_mut(root);
+     |                        ------------- ^^^^ the trait `CloneToUninit` is not implemented for `Node`
+     |                        |
+     |                        required by a bound introduced by this call
+     |
+     = note: required for `Node` to implement `CloneToUninit`
+note: required by a bound in `Arc::<T, A>::make_mut`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:2592:18
+     |
+2592 | impl<T: ?Sized + CloneToUninit, A: AllocatorClone> Arc<T, A> {
+     |                  ^^^^^^^^^^^^^ required by this bound in `Arc::<T, A>::make_mut`
+...
+2645 |     pub fn make_mut(this: &mut Self) -> &mut T {
+     |
+help: consider borrowing here
+     |
+ 150 |         let mut root = Arc::make_mut(&root);
+     |                                      +
+
+error[E0308]: mismatched types
+   --> src/btree.rs:152:49
+    |
+152 |             root.child_left = Node::delete_node(&mut root.child_left, key_hash, key.clone(), key_len);
+    |                               ----------------- ^^^^^^^^^^^^^^^^^^^^ expected `&mut Arc<Node>`, found `&mut Option<Arc<Node>>`
+    |                               |
+    |                               arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Arc<_>`
+               found mutable reference `&mut Option<Arc<_>>`
+note: associated function defined here
+   --> src/btree.rs:138:12
+    |
+138 |     pub fn delete_node(
+    |            ^^^^^^^^^^^
+139 |         root: &mut Arc<Node>,
+    |         --------------------
+
+error[E0308]: mismatched types
+   --> src/btree.rs:154:50
+    |
+154 |             root.child_right = Node::delete_node(&mut root.child_right, key_hash, key.clone(), key_len);
+    |                                ----------------- ^^^^^^^^^^^^^^^^^^^^^ expected `&mut Arc<Node>`, found `&mut Option<Arc<Node>>`
+    |                                |
+    |                                arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Arc<_>`
+               found mutable reference `&mut Option<Arc<_>>`
+note: associated function defined here
+   --> src/btree.rs:138:12
+    |
+138 |     pub fn delete_node(
+    |            ^^^^^^^^^^^
+139 |         root: &mut Arc<Node>,
+    |         --------------------
+
+error[E0308]: mismatched types
+   --> src/btree.rs:180:14
+    |
+180 |         Some(Arc::from(root))
+    |         ---- ^^^^^^^^^^^^^^^ expected `Arc<Node>`, found `Arc<&mut Node>`
+    |         |
+    |         arguments to this enum variant are incorrect
+    |
+    = note: expected struct `Arc<Node>`
+               found struct `Arc<&mut Node>`
+help: the type constructed contains `Arc<&mut Node>` due to the type of the argument passed
+   --> src/btree.rs:180:9
+    |
+180 |         Some(Arc::from(root))
+    |         ^^^^^---------------^
+    |              |
+    |              this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:49:13
+   |
+49 |             node.add_node(new_node);
+   |             ^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:117:17
+    |
+117 |                 right.add_node(n_node);
+    |                 ^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:125:17
+    |
+125 |                 left.add_node(n_node);
+    |                 ^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:131:17
+    |
+131 |                 left.add_node(n_node);
+    |                 ^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+Some errors have detailed explanations: E0277, E0308, E0596, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `btree_map` (lib) due to 10 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `btree_map` (lib test) due to 10 previous errors

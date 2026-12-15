@@ -1,0 +1,39 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test test_murmurhash ... FAILED
+
+failures:
+
+---- test_murmurhash stdout ----
+[''] '00000000' = '00000000' ...ok
+['0'] 'd271c07f' = 'de16de16' ...ok
+
+thread 'test_murmurhash' (2812907) panicked at src/bin/test_murmurhash.rs:8:5:
+assertion `left == right` failed
+  left: 3726040598
+ right: 3530670207
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    test_murmurhash
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/murmurhash_c_s1_c3/debug/build/murmurhash-c/eac9cddd4344e4dc/out/murmurhash_c-eac9cddd4344e4dc)
+     Running unittests src/bin/test_murmurhash.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/murmurhash_c_s1_c3/debug/build/murmurhash-c/963b2984a1e5082b/out/test_murmurhash-963b2984a1e5082b)
+error: test failed, to rerun pass `--bin test_murmurhash`
+   Doc-tests murmurhash_c
+error: 1 target failed:
+    `--bin test_murmurhash`

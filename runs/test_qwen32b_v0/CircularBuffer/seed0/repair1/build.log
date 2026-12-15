@@ -1,0 +1,4 @@
+   Compiling CircularBuffer v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/CircularBuffer_s0_r1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/CircularBuffer_s0_r1/debug/build/CircularBuffer/0aec0c811f6bd631/out/CircularBuffer-0aec0c811f6bd631)
+  Executable unittests src/bin/test_circular_buffer.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/CircularBuffer_s0_r1/debug/build/CircularBuffer/16742204f71b36b2/out/test_circular_buffer-16742204f71b36b2)

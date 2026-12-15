@@ -1,0 +1,224 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/bhshell_s2_c0)
+error[E0425]: cannot find function `read_line` in module `io`
+  --> src/input.rs:16:9
+   |
+16 |     io::read_line(&mut io::stdin()).expect("Failed to read line")
+   |         ^^^^^^^^^ not found in `io`
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:12:9
+   |
+12 |         io::stdout().flush().unwrap();
+   |         ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+12 -         io::stdout().flush().unwrap();
+12 +         i8::stdout().flush().unwrap();
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:15:9
+   |
+15 |         io::stdin().read_line(&mut line).expect("Failed to read line");
+   |         ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+15 -         io::stdin().read_line(&mut line).expect("Failed to read line");
+15 +         i8::stdin().read_line(&mut line).expect("Failed to read line");
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0282]: type annotations needed for `Option<_>`
+  --> src/input.rs:24:9
+   |
+24 |     let mut prev_part = None;
+   |         ^^^^^^^^^^^^^
+...
+29 |                 cmd.args.push(prev_part.to_string());
+   |                               --------- type must be known at this point
+   |
+help: consider giving `prev_part` an explicit type, where the placeholder `_` is specified
+   |
+24 |     let mut prev_part: Option<T> = None;
+   |                      +++++++++++
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:10:62
+   |
+10 |         let dir = std::env::current_dir().unwrap_or_else(|_| "/".to_string());
+   |                                                              ^^^^^^^^^^^^^^^ expected `PathBuf`, found `String`
+   |
+help: call `Into::into` on this expression to convert `String` into `PathBuf`
+   |
+10 |         let dir = std::env::current_dir().unwrap_or_else(|_| "/".to_string().into());
+   |                                                                             +++++++
+
+error[E0308]: mismatched types
+   --> src/bhshell.rs:106:12
+    |
+106 |     if let Some(pipe_args) = &cmd.pipe_args {
+    |            ^^^^^^^^^^^^^^^   -------------- this expression has type `&Vec<String>`
+    |            |
+    |            expected `Vec<String>`, found `Option<_>`
+    |
+    = note: expected struct `Vec<String>`
+                 found enum `Option<_>`
+
+error[E0277]: the trait bound `Stdio: From<&[u8]>` is not satisfied
+    --> src/bhshell.rs:111:27
+     |
+ 111 |         cmd_builder.stdin(output.stdout.as_slice());
+     |                     ----- ^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<&[u8]>` is not implemented for `Stdio`
+     |                     |
+     |                     required by a bound introduced by this call
+     |
+     = help: `Stdio` implements trait `From<T>`:
+               From<ChildStderr>
+               From<ChildStdin>
+               From<ChildStdout>
+               From<File>
+               From<OwnedFd>
+               From<PipeReader>
+               From<PipeWriter>
+               From<Stderr>
+               From<Stdout>
+     = note: required for `&[u8]` to implement `Into<Stdio>`
+note: required by a bound in `std::process::Command::stdin`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/process.rs:1002:21
+     |
+ 596 | impl Command {
+...
+1002 |     pub fn stdin<T: Into<Stdio>>(&mut self, cfg: T) -> &mut Command {
+     |                     ^^^^^^^^^^^ required by this bound in `Command::stdin`
+help: consider removing this method call, as the receiver has type `Vec<u8>` and `Vec<u8>: From<&[u8]>` trivially holds
+     |
+ 111 -         cmd_builder.stdin(output.stdout.as_slice());
+ 111 +         cmd_builder.stdin(output.stdout);
+     |
+
+error[E0599]: no method named `write_all` found for struct `Stdout` in the current scope
+   --> src/bhshell.rs:115:23
+    |
+115 |     std::io::stdout().write_all(&output.stdout)?;
+    |                       ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:214:8
+    |
+214 |     fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
+    |        --------- the method is available for `Stdout` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `write_all` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+help: there is a method `write` with a similar name
+    |
+115 -     std::io::stdout().write_all(&output.stdout)?;
+115 +     std::io::stdout().write(&output.stdout)?;
+    |
+
+error[E0599]: no method named `write_all` found for struct `Stderr` in the current scope
+   --> src/bhshell.rs:116:23
+    |
+116 |     std::io::stderr().write_all(&output.stderr)?;
+    |                       ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:214:8
+    |
+214 |     fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
+    |        --------- the method is available for `Stderr` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `write_all` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+help: there is a method `write` with a similar name
+    |
+116 -     std::io::stderr().write_all(&output.stderr)?;
+116 +     std::io::stderr().write(&output.stderr)?;
+    |
+
+error[E0596]: cannot borrow `l.items` as mutable, as it is behind a `&` reference
+  --> src/dynamicarr.rs:25:10
+   |
+25 |     swap(&mut l.items, &mut l.items.clone());
+   |          ^^^^^^^^^^^^ `l` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+24 | pub fn get_args(l: &mut ArgList) -> Vec<String> {
+   |                     +++
+
+error[E0596]: cannot borrow `l.items` as mutable, as it is behind a `&` reference
+  --> src/dynamicarr.rs:26:5
+   |
+26 |     l.items.pop();
+   |     ^^^^^^^ `l` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+24 | pub fn get_args(l: &mut ArgList) -> Vec<String> {
+   |                     +++
+
+error[E0507]: cannot move out of `l.items` which is behind a shared reference
+  --> src/dynamicarr.rs:27:5
+   |
+27 |     l.items
+   |     ^^^^^^^ move occurs because `l.items` has type `Vec<String>`, which does not implement the `Copy` trait
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+27 |     l.items.clone()
+   |            ++++++++
+
+error[E0596]: cannot borrow `s.items` as mutable, as it is behind a `&` reference
+  --> src/dynamicarr.rs:33:10
+   |
+33 |     swap(&mut s.items, &mut s.items.clone());
+   |          ^^^^^^^^^^^^ `s` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+32 | pub fn get_string(s: &mut Str) -> String {
+   |                       +++
+
+error[E0596]: cannot borrow `s.items` as mutable, as it is behind a `&` reference
+  --> src/dynamicarr.rs:34:5
+   |
+34 |     s.items.pop();
+   |     ^^^^^^^ `s` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+32 | pub fn get_string(s: &mut Str) -> String {
+   |                       +++
+
+error[E0507]: cannot move out of `s.items` which is behind a shared reference
+  --> src/dynamicarr.rs:35:5
+   |
+35 |     s.items
+   |     ^^^^^^^ move occurs because `s.items` has type `String`, which does not implement the `Copy` trait
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+35 |     s.items.clone()
+   |            ++++++++
+
+Some errors have detailed explanations: E0277, E0282, E0308, E0425, E0433, E0507, E0596, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `bhshell` (lib test) due to 15 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib) due to 15 previous errors

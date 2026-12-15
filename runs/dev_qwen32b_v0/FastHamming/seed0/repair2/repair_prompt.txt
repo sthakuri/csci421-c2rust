@@ -1,0 +1,73 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:23:60
+   |
+23 |         hecc_encode_impl(&inbuf[..15].try_into().unwrap(), &mut outbuf[..16]);
+   |         ----------------                                   ^^^^^^^^^^^^^^^^^ expected `&mut [u8; 16]`, found `&mut [u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 16]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/fast_hamming.rs:40:4
+   |
+40 | fn hecc_encode_impl(input: &[u8; 15], output: &mut [u8; 16]) {
+   |    ^^^^^^^^^^^^^^^^                   ---------------------
+
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:32:32
+   |
+32 |         hecc_encode_impl(&buf, &mut outbuf[..16]);
+   |         ----------------       ^^^^^^^^^^^^^^^^^ expected `&mut [u8; 16]`, found `&mut [u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 16]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/fast_hamming.rs:40:4
+   |
+40 | fn hecc_encode_impl(input: &[u8; 15], output: &mut [u8; 16]) {
+   |    ^^^^^^^^^^^^^^^^                   ---------------------
+
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:92:64
+    |
+ 92 |         if !hecc_decode_impl(&inbuf[..16].try_into().unwrap(), &mut outbuf[..15]) {
+    |             ----------------                                   ^^^^^^^^^^^^^^^^^ expected `&mut [u8; 15]`, found `&mut [{integer}]`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 15]`
+               found mutable reference `&mut [{integer}]`
+note: function defined here
+   --> src/fast_hamming.rs:113:4
+    |
+113 | fn hecc_decode_impl(input: &[u8; 16], output: &mut [u8; 15]) -> bool {
+    |    ^^^^^^^^^^^^^^^^                   ---------------------
+
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:103:36
+    |
+103 |         if !hecc_decode_impl(&buf, &mut buf[..15]) {
+    |             ----------------       ^^^^^^^^^^^^^^ expected `&mut [u8; 15]`, found `&mut [u8]`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 15]`
+               found mutable reference `&mut [u8]`
+note: function defined here
+   --> src/fast_hamming.rs:113:4
+    |
+113 | fn hecc_decode_impl(input: &[u8; 16], output: &mut [u8; 15]) -> bool {
+    |    ^^^^^^^^^^^^^^^^                   ---------------------
+
+For more information about this error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

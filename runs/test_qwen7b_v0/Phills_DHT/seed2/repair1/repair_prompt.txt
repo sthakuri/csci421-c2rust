@@ -1,0 +1,60 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/dht.rs:33:61
+   |
+33 |                         let absolute_position = (i as u32 + self.lower_bound) as usize;
+   |                                                             ^^^^^^^^^^^^^^^^ expected `u32`, found `i32`
+
+
+error[E0277]: cannot add `i32` to `u32`
+   --> src/dht.rs:33:59
+    |
+ 33 |                         let absolute_position = (i as u32 + self.lower_bound) as usize;
+    |                                                           ^ no implementation for `u32 + i32`
+    |
+    = help: the trait `Add<i32>` is not implemented for `u32`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Add<u32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Add<&u32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+  --> src/dht.rs:47:31
+   |
+11 |     impl <T> HASHTABLE<T> {
+   |           - expected this type parameter
+...
+35 |                             new_hash_table[absolute_position - new_lower_bound as usize] = Some(item.clone());
+   |                             -------------- here the type of `new_hash_table` is inferred to be `Vec<Option<&T>>`
+...
+47 |             self.hash_table = new_hash_table;
+   |             ---------------   ^^^^^^^^^^^^^^ expected `Vec<Option<T>>`, found `Vec<Option<&T>>`
+   |             |
+   |             expected due to the type of this binding
+   |
+   = note: expected struct `Vec<Option<_>>`
+              found struct `Vec<Option<&_>>`
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

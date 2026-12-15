@@ -1,0 +1,4 @@
+   Compiling fft v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/fft_s1_c1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/fft_s1_c1/debug/build/fft/f22e12be21b01acb/out/fft-f22e12be21b01acb)
+  Executable unittests src/bin/test_fft.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/fft_s1_c1/debug/build/fft/ca71f69ed5122e2f/out/test_fft-ca71f69ed5122e2f)

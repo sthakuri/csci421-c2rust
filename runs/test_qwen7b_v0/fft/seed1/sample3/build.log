@@ -1,0 +1,14 @@
+   Compiling fft v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/fft_s1_c3)
+error[E0599]: no associated function or constant named `new` found for struct `FftComplex` in the current scope
+   --> src/fft.rs:106:44
+    |
+  5 | pub struct FftComplex {
+    | --------------------- associated function or constant `new` not found for this struct
+...
+106 |                 let mut unit = FftComplex::new(1.0, 0.0);
+    |                                            ^^^ associated function or constant not found in `FftComplex`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `fft` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fft` (lib) due to 1 previous error

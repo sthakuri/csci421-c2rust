@@ -1,0 +1,80 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: `<<` is interpreted as a start of generic arguments for `u128`, not a shift
+  --> src/closed_syncmers_naive.rs:30:66
+   |
+30 |                 hash_rev = ((hash_rev >> 2) | (comp_base as u128 << (2 * (s - 1)))) & (((1u128) << (2 * s)) - 1);
+   |                                                                  ^^ -- interpreted as generic arguments
+   |                                                                  |
+   |                                                                  not interpreted as shift
+   |
+help: try shifting the cast value
+   |
+30 |                 hash_rev = ((hash_rev >> 2) | ((comp_base as u128) << (2 * (s - 1)))) & (((1u128) << (2 * s)) - 1);
+   |                                                +                 +
+
+
+error: `<<` is interpreted as a start of generic arguments for `u128`, not a shift
+  --> src/closed_syncmers.rs:36:58
+   |
+36 |         hash_rev = ((hash_rev >> 2) | (comp_base as u128 << rc_shift)) & mask;
+   |                                                          ^^ --------- interpreted as generic arguments
+   |                                                          |
+   |                                                          not interpreted as shift
+   |
+help: try shifting the cast value
+   |
+36 |         hash_rev = ((hash_rev >> 2) | ((comp_base as u128) << rc_shift)) & mask;
+   |                                        +                 +
+
+
+error[E0425]: cannot find function `base_to_bits` in this scope
+  --> src/closed_syncmers_naive.rs:22:28
+   |
+22 |                 let base = base_to_bits(sequence.chars().nth(s_mer_pos + l).unwrap());
+   |                            ^^^^^^^^^^^^ not found in this scope
+   |
+note: function `crate::closed_syncmers::base_to_bits` exists but is inaccessible
+  --> src/closed_syncmers.rs:76:1
+   |
+76 | fn base_to_bits(base: char) -> u8 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+
+error[E0425]: cannot find function `base_to_bits` in this scope
+  --> src/closed_syncmers_naive.rs:28:28
+   |
+28 |                 let base = base_to_bits(sequence.chars().nth(pos).unwrap());
+   |                            ^^^^^^^^^^^^ not found in this scope
+   |
+note: function `crate::closed_syncmers::base_to_bits` exists but is inaccessible
+  --> src/closed_syncmers.rs:76:1
+   |
+76 | fn base_to_bits(base: char) -> u8 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+
+error[E0425]: cannot find function `complement_base` in this scope
+  --> src/closed_syncmers_naive.rs:29:33
+   |
+29 |                 let comp_base = complement_base(base);
+   |                                 ^^^^^^^^^^^^^^^ not found in this scope
+   |
+note: function `crate::closed_syncmers::complement_base` exists but is inaccessible
+  --> src/closed_syncmers.rs:86:1
+   |
+86 | fn complement_base(base: u8) -> u8 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+
+error[E0614]: type `char` cannot be dereferenced
+  --> src/closed_syncmers.rs:33:33
+   |
+33 |         let base = base_to_bits(*base_char);
+   |                                 ^^^^^^^^^^ can't be dereferenced
+
+Some errors have detailed explanations: E0425, E0614.
+For more information about an error, try `rustc --explain E0425`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

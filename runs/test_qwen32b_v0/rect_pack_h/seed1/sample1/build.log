@@ -1,0 +1,43 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/rect_pack_h_s1_c1)
+error[E0277]: `&mut &mut [Rect]` is not an iterator
+  --> src/rect_pack.rs:96:21
+   |
+96 |         for rect in &mut ctx.rects {
+   |                     ^^^^^^^^^^^^^^ `&mut &mut [Rect]` is not an iterator
+   |
+   = help: the trait `Iterator` is not implemented for `[Rect]`
+   = note: required for `&mut [Rect]` to implement `Iterator`
+   = note: 1 redundant requirement hidden
+   = note: required for `&mut &mut [Rect]` to implement `Iterator`
+   = note: required for `&mut &mut [Rect]` to implement `IntoIterator`
+help: consider removing the leading `&`-reference
+   |
+96 -         for rect in &mut ctx.rects {
+96 +         for rect in ctx.rects {
+   |
+
+error[E0382]: use of moved value: `old`
+   --> src/rect_pack.rs:204:67
+    |
+188 |         let old = BinNode {
+    |             --- move occurs because `old` has type `BinNode`, which does not implement the `Copy` trait
+...
+203 |         self.down = Some(Box::new(old));
+    |                                   --- value moved here
+204 |         self.right = Some(Box::new(BinNode::new(old.w, 0, rect.w, old.h)));
+    |                                                                   ^^^^^ value used here after move
+    |
+note: if `BinNode` implemented `Clone`, you could clone the value
+   --> src/rect_pack.rs:133:1
+    |
+133 | struct BinNode {
+    | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+203 |         self.down = Some(Box::new(old));
+    |                                   --- you could clone this value
+
+Some errors have detailed explanations: E0277, E0382.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `rect_pack_h` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib test) due to 2 previous errors

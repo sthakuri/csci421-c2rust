@@ -1,0 +1,420 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s1_c1/src/bin/test_001.rs` found to be present in multiple build targets:
+  * `bin` target `test_001`
+  * `integration-test` target `test_001`
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s1_c1/src/bin/test_002.rs` found to be present in multiple build targets:
+  * `bin` target `test_002`
+  * `integration-test` target `test_002`
+warning: `ljmm` (manifest) generated 2 warnings
+   Compiling ljmm v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s1_c1)
+error[E0425]: cannot find value `advance` in this scope
+   --> src/ljmm.rs:168:108
+    |
+168 |             let (start_addr, advance) = parse_addr(std::str::from_utf8_unchecked(&buffer[ofst..]).split_at(advance).0);
+    |                                                                                                            ^^^^^^^ not found in this scope
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:46:30
+   |
+46 |         LJMM.addr_lowbound = libc::sbrk(0) as usize;
+   |                              ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:49:26
+   |
+49 |         LJMM.page_size = libc::sysconf(libc::_SC_PAGESIZE) as usize;
+   |                          ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:49:40
+   |
+49 |         LJMM.page_size = libc::sysconf(libc::_SC_PAGESIZE) as usize;
+   |                                        ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:54:17
+   |
+54 |         let p = libc::mmap(
+   |                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:55:13
+   |
+55 |             libc::sbrk(0) as *mut libc::c_void,
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:57:13
+   |
+57 |             libc::PROT_READ | libc::PROT_WRITE,
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:57:31
+   |
+57 |             libc::PROT_READ | libc::PROT_WRITE,
+   |                               ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:58:13
+   |
+58 |             libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:58:33
+   |
+58 |             libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+   |                                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:62:17
+   |
+62 |         if p == libc::MAP_FAILED as *mut u8 {
+   |                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:68:17
+   |
+68 |         let p = libc::mmap(
+   |                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:71:13
+   |
+71 |             libc::PROT_READ | libc::PROT_WRITE,
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:71:31
+   |
+71 |             libc::PROT_READ | libc::PROT_WRITE,
+   |                               ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:72:13
+   |
+72 |             libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:72:33
+   |
+72 |             libc::MAP_PRIVATE | libc::MAP_ANONYMOUS,
+   |                                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:76:17
+   |
+76 |         if p == libc::MAP_FAILED as *mut u8 {
+   |                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:88:59
+   |
+88 |         if !LJMM.dummy_blk.is_null() && LJMM.dummy_blk != libc::MAP_FAILED as *mut u8 {
+   |                                                           ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:89:13
+   |
+89 |             libc::munmap(LJMM.dummy_blk as *mut libc::c_void, DUMMY_BLK_SZ);
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:95:13
+   |
+95 |             libc::munmap(LJMM.buffer as *mut libc::c_void, BUFFER_SZ);
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:104:18
+    |
+104 |         let fd = libc::open(
+    |                  ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:106:13
+    |
+106 |             libc::O_RDONLY,
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:112:19
+    |
+112 |         let len = libc::read(fd, LJMM.buffer as *mut libc::c_void, BUFFER_SZ - 1);
+    |                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:113:9
+    |
+113 |         libc::close(fd);
+    |         ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> src/ljmm.rs:168:89
+    |
+168 |             let (start_addr, advance) = parse_addr(std::str::from_utf8_unchecked(&buffer[ofst..]).split_at(advance).0);
+    |                                                                                         ^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> src/ljmm.rs:169:37
+    |
+169 |             if advance > 0 && buffer[ofst + advance] == b'-' {
+    |                                     ^^^^^^^^^^^^^^^^
+    |
+help: consider using `wrapping_add` or `add` for indexing into raw pointer
+    |
+169 -             if advance > 0 && buffer[ofst + advance] == b'-' {
+169 +             if advance > 0 && buffer.wrapping_add(ofst + advance) == b'-' {
+    |
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> src/ljmm.rs:175:87
+    |
+175 |             let (end_addr, advance) = parse_addr(std::str::from_utf8_unchecked(&buffer[ofst..]).split_at(advance).0);
+    |                                                                                       ^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> src/ljmm.rs:176:37
+    |
+176 |             if advance > 0 && buffer[ofst + advance] == b' ' {
+    |                                     ^^^^^^^^^^^^^^^^
+    |
+help: consider using `wrapping_add` or `add` for indexing into raw pointer
+    |
+176 -             if advance > 0 && buffer[ofst + advance] == b' ' {
+176 +             if advance > 0 && buffer.wrapping_add(ofst + advance) == b' ' {
+    |
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> src/ljmm.rs:178:29
+    |
+178 |                 while buffer[ofst] != b'\n' {
+    |                             ^^^^^^
+    |
+help: consider using `wrapping_add` or `add` for indexing into raw pointer
+    |
+178 -                 while buffer[ofst] != b'\n' {
+178 +                 while buffer.wrapping_add(ofst) != b'\n' {
+    |
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:244:18
+    |
+244 |     if !(flags & libc::MAP_32BIT != 0) || !addr.is_null() || !LJMM.init_succ {
+    |                  ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:245:16
+    |
+245 |         return libc::mmap(addr, length, prot, flags, fd, offset);
+    |                ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:249:19
+    |
+249 |         let blk = libc::mmap(ptr::null_mut(), length, prot, flags, fd, offset);
+    |                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:250:19
+    |
+250 |         if blk != libc::MAP_FAILED {
+    |                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:257:16
+    |
+257 |         return libc::mmap(best_fit as *mut libc::c_void, length, prot, flags & !libc::MAP_32BIT, fd, offset);
+    |                ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:257:81
+    |
+257 |         return libc::mmap(best_fit as *mut libc::c_void, length, prot, flags & !libc::MAP_32BIT, fd, offset);
+    |                                                                                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:260:5
+    |
+260 |     libc::mmap(ptr::null_mut(), length, prot, flags, fd, offset)
+    |     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error: lifetime may not live long enough
+   --> src/ljmm.rs:282:9
+    |
+279 | pub fn ljmm_test_set_test_param(map_file: &str, sbrk0: usize, page_size: i32) {
+    |                                           - let's call the lifetime of this reference `'1`
+...
+282 |         LJMM.map_file = map_file.as_bytes();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment requires that `'1` must outlive `'static`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:239:11
+    |
+239 |     prot: libc::c_int,
+    |           ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:238:13
+    |
+238 |     length: libc::size_t,
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:257:44
+    |
+257 |         return libc::mmap(best_fit as *mut libc::c_void, length, prot, flags & !libc::MAP_32BIT, fd, offset);
+    |                                            ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:237:16
+    |
+237 |     addr: *mut libc::c_void,
+    |                ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:105:46
+    |
+105 |             LJMM.map_file.as_ptr() as *const libc::c_char,
+    |                                              ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:55:35
+   |
+55 |             libc::sbrk(0) as *mut libc::c_void,
+   |                                   ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:112:54
+    |
+112 |         let len = libc::read(fd, LJMM.buffer as *mut libc::c_void, BUFFER_SZ - 1);
+    |                                                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:95:46
+   |
+95 |             libc::munmap(LJMM.buffer as *mut libc::c_void, BUFFER_SZ);
+   |                                              ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/ljmm.rs:89:49
+   |
+89 |             libc::munmap(LJMM.dummy_blk as *mut libc::c_void, DUMMY_BLK_SZ);
+   |                                                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:243:11
+    |
+243 | ) -> *mut libc::c_void {
+    |           ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:242:13
+    |
+242 |     offset: libc::off_t,
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:241:9
+    |
+241 |     fd: libc::c_int,
+    |         ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:240:12
+    |
+240 |     flags: libc::c_int,
+    |            ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0425, E0433, E0608.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `ljmm` (lib) due to 50 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ljmm` (lib test) due to 50 previous errors

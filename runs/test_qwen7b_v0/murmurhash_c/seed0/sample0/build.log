@@ -1,0 +1,30 @@
+   Compiling murmurhash-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/murmurhash_c_s0_c0)
+error: `<<` is interpreted as a start of generic arguments for `u32`, not a shift
+  --> src/murmurhash.rs:46:44
+   |
+46 |             k |= (d[key.len() - 3]) as u32 << 16;
+   |                                            ^^ -- interpreted as generic arguments
+   |                                            |
+   |                                            not interpreted as shift
+   |
+help: try shifting the cast value
+   |
+46 |             k |= ((d[key.len() - 3]) as u32) << 16;
+   |                  +                         +
+
+error: `<<` is interpreted as a start of generic arguments for `u32`, not a shift
+  --> src/murmurhash.rs:49:44
+   |
+49 |             k |= (d[key.len() - 2]) as u32 << 8;
+   |                                            ^^ - interpreted as generic arguments
+   |                                            |
+   |                                            not interpreted as shift
+   |
+help: try shifting the cast value
+   |
+49 |             k |= ((d[key.len() - 2]) as u32) << 8;
+   |                  +                         +
+
+error: could not compile `murmurhash-c` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `murmurhash-c` (lib test) due to 2 previous errors

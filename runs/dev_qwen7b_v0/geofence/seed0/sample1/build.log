@@ -1,0 +1,4 @@
+   Compiling geofence v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/geofence_s0_c1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen7b_v0/target/geofence_s0_c1/debug/build/geofence/f7e30b08c0915d22/out/geofence-f7e30b08c0915d22)
+  Executable unittests src/bin/test.rs (/tmp/suvash.shah/work/dev_qwen7b_v0/target/geofence_s0_c1/debug/build/geofence/b90be04e629d9c06/out/test-b90be04e629d9c06)

@@ -1,0 +1,11 @@
+   Compiling geofence v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/geofence_s1_c1)
+error[E0425]: cannot find function `lat2rad` in this scope
+  --> src/geofence.rs:20:6
+   |
+20 |     (lat2rad(lat) / 2.0 + PI / 4.0).tan().ln() * EARTH_RADIUS
+   |      ^^^^^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `geofence` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `geofence` (lib) due to 1 previous error

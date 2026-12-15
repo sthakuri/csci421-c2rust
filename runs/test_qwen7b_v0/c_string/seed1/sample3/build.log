@@ -1,0 +1,58 @@
+   Compiling c_string v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/c_string_s1_c3)
+error[E0599]: no method named `trim_start_matches` found for struct `Vec<u8>` in the current scope
+  --> src/string_t.rs:76:33
+   |
+76 |         let trimmed = str.bytes.trim_start_matches(STRING_T_SPACE_CHARS_ARR.as_bytes());
+   |                                 ^^^^^^^^^^^^^^^^^^ method not found in `Vec<u8>`
+
+error[E0382]: use of moved value: `bytes`
+  --> src/string_t.rs:23:19
+   |
+21 |         let mut bytes = vec![0u8; size];
+   |             --------- move occurs because `bytes` has type `Vec<u8>`, which does not implement the `Copy` trait
+22 |         mem::forget(bytes); // Forget ownership of the vector to avoid freeing it later
+   |                     ----- value moved here
+23 |         StringT { bytes, size }
+   |                   ^^^^^ value used here after move
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+22 |         mem::forget(bytes.clone()); // Forget ownership of the vector to avoid freeing it later
+   |                          ++++++++
+
+error[E0382]: use of moved value: `bytes_vec`
+  --> src/string_t.rs:29:26
+   |
+27 |         let mut bytes_vec = bytes.as_bytes().to_vec();
+   |             ------------- move occurs because `bytes_vec` has type `Vec<u8>`, which does not implement the `Copy` trait
+28 |         mem::forget(bytes_vec); // Forget ownership of the vector to avoid freeing it later
+   |                     --------- value moved here
+29 |         StringT { bytes: bytes_vec, size: bytes.len() }
+   |                          ^^^^^^^^^ value used here after move
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+28 |         mem::forget(bytes_vec.clone()); // Forget ownership of the vector to avoid freeing it later
+   |                              ++++++++
+
+error[E0382]: borrow of moved value: `joined`
+   --> src/string_t.rs:133:40
+    |
+126 |         let mut joined = Vec::new();
+    |             ---------- move occurs because `joined` has type `Vec<u8>`, which does not implement the `Copy` trait
+...
+133 |         StringT { bytes: joined, size: joined.len() }
+    |                          ------        ^^^^^^ value borrowed here after move
+    |                          |
+    |                          value moved here
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+133 |         StringT { bytes: joined.clone(), size: joined.len() }
+    |                                ++++++++
+
+Some errors have detailed explanations: E0382, E0599.
+For more information about an error, try `rustc --explain E0382`.
+error: could not compile `c_string` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `c_string` (lib test) due to 4 previous errors

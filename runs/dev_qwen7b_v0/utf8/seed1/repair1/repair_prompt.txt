@@ -1,0 +1,66 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+   --> src/utf8.rs:227:71
+    |
+227 |     while byte_len < current_boundary.len() && !is_utf8_char_boundary(&current_boundary[byte_len..]) {
+    |                                                 --------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&str`
+    |                                                 |
+    |                                                 arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&str`
+note: function defined here
+   --> src/utf8.rs:175:4
+    |
+175 | fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^ ------------
+
+
+error[E0133]: call to unsafe function `String::from_utf8_unchecked` is unsafe and requires unsafe function or block
+   --> src/utf8.rs:170:14
+    |
+170 |         str: String::from_utf8_unchecked(buffer),
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+
+error[E0596]: cannot borrow `buffer` as mutable, as it is not declared as mutable
+   --> src/utf8.rs:133:9
+    |
+133 |     let buffer = vec![0u8; worst_case_size];
+    |         ^^^^^^ not mutable
+...
+144 |             buffer[buffer_offset] = 0xEF;
+    |             ------ cannot borrow as mutable
+145 |             buffer[buffer_offset + 1] = 0xBF;
+    |             ------ cannot borrow as mutable
+146 |             buffer[buffer_offset + 2] = 0xBD;
+    |             ------ cannot borrow as mutable
+...
+152 |             buffer[buffer_offset] = 0xEF;
+    |             ------ cannot borrow as mutable
+153 |             buffer[buffer_offset + 1] = 0xBF;
+    |             ------ cannot borrow as mutable
+154 |             buffer[buffer_offset + 2] = 0xBD;
+    |             ------ cannot borrow as mutable
+...
+160 |             buffer[buffer_offset] = 0xEF;
+    |             ------ cannot borrow as mutable
+161 |             buffer[buffer_offset + 1] = 0xBF;
+    |             ------ cannot borrow as mutable
+162 |             buffer[buffer_offset + 2] = 0xBD;
+    |             ------ cannot borrow as mutable
+    |
+    = note: ...and 1 other attempted mutable borrows
+help: consider changing this to be mutable
+    |
+133 |     let mut buffer = vec![0u8; worst_case_size];
+    |         +++
+
+Some errors have detailed explanations: E0133, E0308, E0596.
+For more information about an error, try `rustc --explain E0133`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

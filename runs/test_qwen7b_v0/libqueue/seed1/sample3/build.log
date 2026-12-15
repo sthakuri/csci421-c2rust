@@ -1,0 +1,83 @@
+   Compiling libqueue v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libqueue_s1_c3)
+error[E0308]: mismatched types
+    --> src/queue.rs:36:44
+     |
+  36 |             self.tail = Some(Box::into_raw(self.head.as_mut().unwrap()));
+     |                              ------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Box<QueueNode<T>>`, found `&mut Box<QueueNode<T>>`
+     |                              |
+     |                              arguments to this function are incorrect
+     |
+     = note:         expected struct `Box<_>`
+             found mutable reference `&mut Box<_>`
+note: associated function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:1495:12
+     |
+1495 |     pub fn into_raw(b: Self) -> *mut T {
+     |            ^^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/queue.rs:41:53
+     |
+  41 |             self.tail = Some(unsafe { Box::into_raw((*self.tail.unwrap()).next.as_mut().unwrap()) });
+     |                                       ------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Box<QueueNode<T>>`, found `&mut Box<QueueNode<T>>`
+     |                                       |
+     |                                       arguments to this function are incorrect
+     |
+     = note:         expected struct `Box<_>`
+             found mutable reference `&mut Box<_>`
+note: associated function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:1495:12
+     |
+1495 |     pub fn into_raw(b: Self) -> *mut T {
+     |            ^^^^^^^^
+
+error[E0599]: the method `clone` exists for enum `Option<Box<QueueNode<T>>>`, but its trait bounds were not satisfied
+   --> src/queue.rs:54:45
+    |
+ 54 |           self.head = old_head.as_ref()?.next.clone();
+    |                                               ^^^^^ method cannot be called on `Option<Box<QueueNode<T>>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<QueueNode<T>>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QueueNode<T>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<QueueNode<T>>: Clone`
+            which is required by `Option<Box<QueueNode<T>>>: Clone`
+
+error[E0599]: no method named `into_raw` found for struct `Box<QueueNode<T>>` in the current scope
+  --> src/queue.rs:62:47
+   |
+62 |         unsafe { Some(Box::from_raw(old_head?.into_raw()).value) }
+   |                                               ^^^^^^^^ this is an associated function, not a method
+   |
+   = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+   = note: the candidate is defined in an impl for the type `Box<T>`
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following trait defines an item `into_raw`, perhaps you need to implement it:
+           candidate #1: `ExitStatusExt`
+help: use associated function syntax instead
+   |
+62 -         unsafe { Some(Box::from_raw(old_head?.into_raw()).value) }
+62 +         unsafe { Some(Box::from_raw(Box::<QueueNode<T>>::into_raw(old_head?)).value) }
+   |
+help: there is a method `into` with a similar name
+   |
+62 -         unsafe { Some(Box::from_raw(old_head?.into_raw()).value) }
+62 +         unsafe { Some(Box::from_raw(old_head?.into()).value) }
+   |
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `libqueue` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libqueue` (lib test) due to 4 previous errors

@@ -1,0 +1,14 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `num_traits`
+ --> src/castom_math.rs:1:5
+  |
+1 | use num_traits::One;
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `num_traits`
+  |
+  = help: if you wanted to use a crate named `num_traits`, use `cargo add num_traits` to add it to your `Cargo.toml`
+
+For more information about this error, try `rustc --explain E0432`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

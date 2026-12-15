@@ -1,0 +1,55 @@
+   Compiling ulidgen v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/ulidgen_s2_c3)
+error[E0432]: unresolved import `getrandom`
+ --> src/ulid.rs:2:5
+  |
+2 | use getrandom::getrandom;
+  |     ^^^^^^^^^ use of unresolved module or unlinked crate `getrandom`
+  |
+  = help: if you wanted to use a crate named `getrandom`, use `cargo add getrandom` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `ulidgen` in this scope
+  --> src/ulidgen.rs:31:17
+   |
+31 |                 ulidgen::ulidgen_r(&mut ulid);
+   |                 ^^^^^^^ use of unresolved module or unlinked crate `ulidgen`
+   |
+help: to make use of source file src/ulidgen.rs, use `mod ulidgen` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod ulidgen;
+   |
+
+error[E0433]: cannot find module or crate `ulidgen` in this scope
+  --> src/ulidgen.rs:38:13
+   |
+38 |             ulidgen::ulidgen_r(&mut ulid);
+   |             ^^^^^^^ use of unresolved module or unlinked crate `ulidgen`
+   |
+help: to make use of source file src/ulidgen.rs, use `mod ulidgen` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod ulidgen;
+   |
+
+error[E0599]: no method named `flush` found for struct `Stdout` in the current scope
+   --> src/ulidgen.rs:43:21
+    |
+ 43 |     if io::stdout().flush().is_err() {
+    |                     ^^^^^ method not found in `Stdout`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:178:8
+    |
+178 |     fn flush(&mut self) -> Result<()>;
+    |        ----- the method is available for `Stdout` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `flush` is implemented but not in scope; perhaps you want to import it
+    |
+  2 + use std::io::Write;
+    |
+
+Some errors have detailed explanations: E0432, E0433, E0599.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `ulidgen` (lib test) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ulidgen` (lib) due to 4 previous errors

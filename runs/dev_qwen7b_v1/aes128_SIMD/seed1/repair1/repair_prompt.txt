@@ -1,0 +1,226 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: missing `in` in `for` loop
+  --> src/keys.rs:35:10
+   |
+35 |     for i inNK..(NR + 1) * NK {
+   |          ^
+   |
+help: try adding `in` here
+   |
+35 |     for i in inNK..(NR + 1) * NK {
+   |           ++
+
+
+error[E0425]: cannot find value `inNK` in this scope
+  --> src/keys.rs:35:11
+   |
+35 |     for i inNK..(NR + 1) * NK {
+   |           ^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:42:28
+   |
+42 |                 temp[j] ^= g_mult(SBOX[t[j] as usize], RCON[i / NK]);
+   |                            ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:46:27
+   |
+46 |                 temp[j] = g_mult(SBOX[temp[j] as usize], 2);
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:47:31
+   |
+47 |                 temp[j + 1] = g_mult(SBOX[temp[j + 1] as usize], 2);
+   |                               ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:48:31
+   |
+48 |                 temp[j + 2] = g_mult(SBOX[temp[j + 2] as usize], 2);
+   |                               ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:49:31
+   |
+49 |                 temp[j + 3] = g_mult(SBOX[temp[j + 3] as usize], 2);
+   |                               ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `_mm_setzero_si128` in this scope
+  --> src/base64.rs:72:17
+   |
+72 |     let mut p = _mm_setzero_si128();
+   |                 ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_setzero_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_cmpeq_epi8` in this scope
+  --> src/base64.rs:75:20
+   |
+75 |         let mask = _mm_cmpeq_epi8(second, _mm_set1_epi8((1 << i) as u8));
+   |                    ^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_cmpeq_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/base64.rs:75:43
+   |
+75 |         let mask = _mm_cmpeq_epi8(second, _mm_set1_epi8((1 << i) as u8));
+   |                                           ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_and_si128` in this scope
+  --> src/base64.rs:76:20
+   |
+76 |         let term = _mm_and_si128(mask, first);
+   |                    ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_and_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/base64.rs:77:13
+   |
+77 |         p = _mm_xor_si128(p, term);
+   |             ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_set1_epi16` in this scope
+  --> src/base64.rs:80:42
+   |
+80 |         let hi_bit_set = _mm_testc_epi16(_mm_set1_epi16(first), _mm_set1_epi16(0x8000));
+   |                                          ^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi16;
+   |
+
+
+error[E0425]: cannot find function `_mm_set1_epi16` in this scope
+  --> src/base64.rs:80:65
+   |
+80 |         let hi_bit_set = _mm_testc_epi16(_mm_set1_epi16(first), _mm_set1_epi16(0x8000));
+   |                                                                 ^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi16;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/base64.rs:82:21
+   |
+82 |             first = _mm_xor_si128(first, _mm_set1_epi16(0x1b00));
+   |                     ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_set1_epi16` in this scope
+  --> src/base64.rs:82:42
+   |
+82 |             first = _mm_xor_si128(first, _mm_set1_epi16(0x1b00));
+   |                                          ^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi16;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:15:22
+   |
+15 |             col[0] ^ g_mult(col[1], 0x02) ^ g_mult(col[2], 0x03) ^ col[3],
+   |                      ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:15:45
+   |
+15 |             col[0] ^ g_mult(col[1], 0x02) ^ g_mult(col[2], 0x03) ^ col[3],
+   |                                             ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:16:31
+   |
+16 |             col[1] ^ col[0] ^ g_mult(col[2], 0x02) ^ g_mult(col[3], 0x03),
+   |                               ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::ciphe
+... (more errors truncated)
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

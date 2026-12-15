@@ -1,0 +1,225 @@
+   Compiling gfc v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/gfc_s2_r2)
+error[E0308]: mismatched types
+  --> src/gfc.rs:40:41
+   |
+40 |             speck_exp: vec![0; rounds * SPECK_ROUNDS],
+   |                                         ^^^^^^^^^^^^ expected `u64`, found `usize`
+
+error[E0277]: cannot multiply `u64` by `usize`
+   --> src/gfc.rs:40:39
+    |
+ 40 |             speck_exp: vec![0; rounds * SPECK_ROUNDS],
+    |                                       ^ no implementation for `u64 * usize`
+    |
+    = help: the trait `Mul<usize>` is not implemented for `u64`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+    --> src/gfc.rs:40:32
+     |
+  40 |             speck_exp: vec![0; rounds * SPECK_ROUNDS],
+     |                        --------^^^^^^^^^^^^^^^^^^^^^-
+     |                        |       |
+     |                        |       expected `usize`, found `u64`
+     |                        arguments to this function are incorrect
+     |
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:8
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |        ^^^^^^^^^
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+  40 |             speck_exp: vec![0; (rounds * SPECK_ROUNDS).try_into().unwrap()],
+     |                                +                     +++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/gfc.rs:49:55
+   |
+49 |             speck_expand(&key, &mut gfc.speck_exp[i * SPECK_ROUNDS..(i + 1) * SPECK_ROUNDS]);
+   |                                                       ^^^^^^^^^^^^ expected `u64`, found `usize`
+
+error[E0277]: cannot multiply `u64` by `usize`
+   --> src/gfc.rs:49:53
+    |
+ 49 |             speck_expand(&key, &mut gfc.speck_exp[i * SPECK_ROUNDS..(i + 1) * SPECK_ROUNDS]);
+    |                                                     ^ no implementation for `u64 * usize`
+    |
+    = help: the trait `Mul<usize>` is not implemented for `u64`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/gfc.rs:49:79
+   |
+49 |             speck_expand(&key, &mut gfc.speck_exp[i * SPECK_ROUNDS..(i + 1) * SPECK_ROUNDS]);
+   |                                                                               ^^^^^^^^^^^^ expected `u64`, found `usize`
+
+error[E0277]: cannot multiply `u64` by `usize`
+   --> src/gfc.rs:49:77
+    |
+ 49 |             speck_expand(&key, &mut gfc.speck_exp[i * SPECK_ROUNDS..(i + 1) * SPECK_ROUNDS]);
+    |                                                                             ^ no implementation for `u64 * usize`
+    |
+    = help: the trait `Mul<usize>` is not implemented for `u64`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the type `[u32]` cannot be indexed by `std::ops::Range<u64>`
+   --> src/gfc.rs:49:51
+    |
+ 49 |             speck_expand(&key, &mut gfc.speck_exp[i * SPECK_ROUNDS..(i + 1) * SPECK_ROUNDS]);
+    |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u32]>` is not implemented for `std::ops::Range<u64>`
+help: `std::ops::Range<usize>` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:234:9
+    |
+234 |         unsafe impl SliceIndex<ByteStr> for $index {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+...
+267 | impl_slice_index!(ops::Range<usize>);
+    | ------------------------------------ in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:331:1
+    |
+331 | const unsafe impl<T> SliceIndex<[T]> for ops::Range<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/traits.rs:189:1
+    |
+189 | const unsafe impl SliceIndex<str> for ops::Range<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<str>`
+    = note: required for `Vec<u32>` to implement `Index<std::ops::Range<u64>>`
+    = note: this error originates in the macro `impl_slice_index` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/gfc.rs:49:26
+    |
+ 49 |             speck_expand(&key, &mut gfc.speck_exp[i * SPECK_ROUNDS..(i + 1) * SPECK_ROUNDS]);
+    |             ------------ ^^^^ expected `&[u32; 4]`, found `&[u64; 2]`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected reference `&[u32; 4]`
+               found reference `&[u64; 2]`
+note: function defined here
+   --> src/gfc.rs:120:4
+    |
+120 | fn speck_expand(key: &[u32; SPECK_KEY_LEN], round_keys: &mut [u32]) {
+    |    ^^^^^^^^^^^^ --------------------------
+
+error[E0599]: no method named `fspeck` found for reference `&GFC` in the current scope
+   --> src/gfc.rs:105:14
+    |
+105 |         self.fspeck(j, r)
+    |              ^^^^^^ method not found in `&GFC`
+
+error[E0308]: mismatched types
+   --> src/gfc.rs:135:18
+    |
+135 |     speck_expand(key, &mut S);
+    |     ------------ ^^^ expected `&[u32; 4]`, found `&[u32]`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected reference `&[u32; 4]`
+               found reference `&[u32]`
+note: function defined here
+   --> src/gfc.rs:120:4
+    |
+120 | fn speck_expand(key: &[u32; SPECK_KEY_LEN], round_keys: &mut [u32]) {
+    |    ^^^^^^^^^^^^ --------------------------
+
+error[E0596]: cannot borrow `a` as mutable, as it is not declared as mutable
+   --> src/gfc.rs:127:20
+    |
+127 |         round(&mut a[(i % a.len())], &mut S[i], i as u32);
+    |                    ^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+123 |     let mut a = key[1..].to_vec();
+    |         +++
+
+error[E0502]: cannot borrow `a` as immutable because it is also borrowed as mutable
+   --> src/gfc.rs:127:27
+    |
+127 |         round(&mut a[(i % a.len())], &mut S[i], i as u32);
+    |                    -------^--------
+    |                    ||     |
+    |                    ||     immutable borrow occurs here
+    |                    |mutable borrow later used here
+    |                    mutable borrow occurs here
+    |
+help: try adding a local storing this...
+   --> src/gfc.rs:127:27
+    |
+127 |         round(&mut a[(i % a.len())], &mut S[i], i as u32);
+    |                           ^^^^^^^
+help: ...and then using that local here
+   --> src/gfc.rs:127:21
+    |
+127 |         round(&mut a[(i % a.len())], &mut S[i], i as u32);
+    |                     ^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0277, E0308, E0502, E0596, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `gfc` (lib test) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `gfc` (lib) due to 13 previous errors

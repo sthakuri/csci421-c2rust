@@ -1,0 +1,77 @@
+   Compiling libvcd v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libvcd_s1_c2)
+error[E0599]: no method named `read_line` found for type parameter `R` in the current scope
+  --> src/vcd.rs:62:20
+   |
+47 |     fn read_from_reader<R: Read>(mut reader: R) -> Result<Self, io::Error> {
+   |                         - method `read_line` not found for this type parameter
+...
+62 |             reader.read_line(&mut buffer)?;
+   |                    ^^^^^^^^^ method not found in `R`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `read_line`, perhaps you need to restrict type parameter `R` with it:
+   |
+47 |     fn read_from_reader<R: Read + BufRead>(mut reader: R) -> Result<Self, io::Error> {
+   |                                 +++++++++
+
+error[E0308]: mismatched types
+  --> src/vcd.rs:91:9
+   |
+90 |       pub fn get_value_at_timestamp(&self, timestamp: Timestamp) -> Option<&[u8; VCD_SIGNAL_SIZE]> {
+   |                                                                     ------------------------------ expected `Option<&[u8; 64]>` because of return type
+91 | /         self.value_changes
+92 | |             .iter()
+93 | |             .rev()
+94 | |             .find(|&&ValueChange { timestamp: change_timestamp, .. }| timestamp >= change_timestamp)
+95 | |             .map(|&ValueChange { value, .. }| value)
+   | |____________________________________________________^ expected `Option<&[u8; 64]>`, found `Option<[u8; 64]>`
+   |
+   = note: expected enum `Option<&_>`
+              found enum `Option<_>`
+help: try using `.as_ref()` to convert `Option<[u8; 64]>` to `Option<&[u8; 64]>`
+   |
+95 |             .map(|&ValueChange { value, .. }| value).as_ref()
+   |                                                     +++++++++
+
+error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`
+   --> src/vcd.rs:130:52
+    |
+105 | fn parse_instruction(line: &str, vcd: &mut VCD, state: &mut State) -> Result<(), io::Error> {
+    | ------------------------------------------------------------------------------------------- this function returns a `Result`
+...
+130 |             let index = get_signal_index(signal_id)?;
+    |                                                    ^ use `.ok_or(...)?` to provide an error compatible with `Result<(), std::io::Error>`
+
+error[E0277]: `?` couldn't convert the error to `std::io::Error`
+   --> src/vcd.rs:150:52
+    |
+105 | fn parse_instruction(line: &str, vcd: &mut VCD, state: &mut State) -> Result<(), io::Error> {
+    |                                                                       --------------------- expected `std::io::Error` because of this
+...
+150 |             vcd.timescale.scale = scale_str.parse()?;
+    |                                             -------^ the trait `From<ParseIntError>` is not implemented for `std::io::Error`
+    |                                             |
+    |                                             this can't be annotated with `?` because it has type `Result<_, ParseIntError>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+
+error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`
+   --> src/vcd.rs:189:44
+    |
+164 | fn parse_assignment(chars: &mut std::str::Chars, vcd: &mut VCD, timestamp: &Timestamp) -> Result<(), io::Error> {
+    | --------------------------------------------------------------------------------------------------------------- this function returns a `Result`
+...
+189 |     let index = get_signal_index(signal_id)?;
+    |                                            ^ use `.ok_or(...)?` to provide an error compatible with `Result<(), std::io::Error>`
+
+Some errors have detailed explanations: E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libvcd` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libvcd` (lib test) due to 5 previous errors

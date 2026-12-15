@@ -1,0 +1,30 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/utf8_s1_r1)
+error[E0308]: mismatched types
+   --> src/utf8.rs:227:71
+    |
+227 |     while byte_len < current_boundary.len() && !is_utf8_char_boundary(&current_boundary[byte_len..]) {
+    |                                                 --------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&str`
+    |                                                 |
+    |                                                 arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&str`
+note: function defined here
+   --> src/utf8.rs:175:4
+    |
+175 | fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^ ------------
+
+error[E0133]: call to unsafe function `String::from_utf8_unchecked` is unsafe and requires unsafe function or block
+   --> src/utf8.rs:170:14
+    |
+170 |         str: String::from_utf8_unchecked(buffer.into()),
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+Some errors have detailed explanations: E0133, E0308.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `utf8` (lib test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib) due to 2 previous errors

@@ -1,0 +1,213 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hamta_s2_c3)
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+  --> src/hamta.rs:59:57
+   |
+25 | impl<T, U> HamtNode<T, U> {
+   |      - method `clone` not found for this type parameter
+...
+59 |                     let old_kv = KeyValue { key: kv.key.clone(), value: kv.value.clone() };
+   |                                                         ^^^^^ method not found in `T`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+   |
+25 | impl<T: Clone, U> HamtNode<T, U> {
+   |       +++++++
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+  --> src/hamta.rs:59:82
+   |
+25 | impl<T, U> HamtNode<T, U> {
+   |         - method `clone` not found for this type parameter
+...
+59 |                     let old_kv = KeyValue { key: kv.key.clone(), value: kv.value.clone() };
+   |                                                                                  ^^^^^ method not found in `U`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+   |
+25 | impl<T, U: Clone> HamtNode<T, U> {
+   |          +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+  --> src/hamta.rs:67:72
+   |
+67 |                     let mut new_children = vec![HamtNode::Leaf(Some(kv.clone()))];
+   |                                                                        ^^^^^ method not found in `&mut KeyValue<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0277]: the trait bound `HamtNode<T, U>: Clone` is not satisfied
+    --> src/hamta.rs:92:34
+     |
+  92 |                     new_children.extend_from_slice(&sub.children[..children_before]);
+     |                                  ^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+     |
+help: the trait `Clone` is not implemented for `HamtNode<T, U>`
+    --> src/hamta.rs:20:1
+     |
+  20 | pub enum HamtNode<T, U> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `Vec::<T, A>::extend_from_slice`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3498:9
+     |
+3498 | impl<T: Clone, A: Allocator> Vec<T, A> {
+     |         ^^^^^ required by this bound in `Vec::<T, A>::extend_from_slice`
+...
+3562 |     pub fn extend_from_slice(&mut self, other: &[T]) {
+     |
+
+error[E0599]: the method `extend_from_slice` exists for struct `Vec<HamtNode<T, U>>`, but its trait bounds were not satisfied
+  --> src/hamta.rs:94:34
+   |
+20 | pub enum HamtNode<T, U> {
+   | ----------------------- doesn't satisfy `HamtNode<T, U>: Clone`
+...
+94 |                     new_children.extend_from_slice(&sub.children[children_before..]);
+   |                                  ^^^^^^^^^^^^^^^^^
+   |
+   = note: the following trait bounds were not satisfied:
+           `HamtNode<T, U>: Clone`
+help: consider annotating `HamtNode<T, U>` with `#[derive(Clone)]`
+   |
+20 + #[derive(Clone)]
+21 | pub enum HamtNode<T, U> {
+   |
+
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+   --> src/hamta.rs:107:61
+    |
+ 25 | impl<T, U> HamtNode<T, U> {
+    |      - method `clone` not found for this type parameter
+...
+107 |                     let removed_kv = KeyValue { key: kv.key.clone(), value: kv.value.clone() };
+    |                                                             ^^^^^ method not found in `T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+ 25 | impl<T: Clone, U> HamtNode<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+   --> src/hamta.rs:107:86
+    |
+ 25 | impl<T, U> HamtNode<T, U> {
+    |         - method `clone` not found for this type parameter
+...
+107 |                     let removed_kv = KeyValue { key: kv.key.clone(), value: kv.value.clone() };
+    |                                                                                      ^^^^^ method not found in `U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+ 25 | impl<T, U: Clone> HamtNode<T, U> {
+    |          +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:206:79
+    |
+206 |             self.root = Some(Box::new(HamtNode::Leaf(Some(KeyValue { key: key.clone(), value: value.clone() }))));
+    |                                                                               ^^^^^ method not found in `&mut T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+187 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:206:101
+    |
+206 |             self.root = Some(Box::new(HamtNode::Leaf(Some(KeyValue { key: key.clone(), value: value.clone() }))));
+    |                                                                                                     ^^^^^ method not found in `&mut U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+187 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:211:73
+    |
+211 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |                                                                         ^^^^^ method not found in `&mut T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+187 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:211:88
+    |
+211 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |                                                                                        ^^^^^ method not found in `&mut U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+187 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:245:20
+    |
+245 |             if let HamtNode::Leaf(Some(kv)) = &*self.root.as_ref().unwrap() {
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^   ----------------------------- this expression has type `&Box<HamtNode<T, U>>`
+    |                    |
+    |                    expected `Box<HamtNode<T, U>>`, found `HamtNode<_, _>`
+    |
+    = note: expected struct `Box<HamtNode<T, U>>`
+                 found enum `HamtNode<_, _>`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+245 |             if let HamtNode::Leaf(Some(kv)) = &**self.root.as_ref().unwrap() {
+    |                                                 +
+
+error[E0599]: no method named `to_ne_bytes` found for reference `&T` in the current scope
+   --> src/hamta.rs:289:25
+    |
+289 |     hamt_fnv1_hash(&key.to_ne_bytes())
+    |                         ^^^^^^^^^^^ method not found in `&T`
+
+error[E0599]: no method named `to_ne_bytes` found for reference `&T` in the current scope
+   --> src/hamta.rs:293:21
+    |
+293 |     let bytes = key.to_ne_bytes();
+    |                     ^^^^^^^^^^^ method not found in `&T`
+
+error[E0369]: binary operation `==` cannot be applied to type `&T`
+   --> src/hamta.rs:303:7
+    |
+303 |     a == b
+    |     - ^^ - &T
+    |     |
+    |     &T
+    |
+help: consider restricting type parameter `T` with trait `PartialEq`
+    |
+302 | pub fn hamt_int_equals<T: std::cmp::PartialEq>(a: &T, b: &T) -> bool {
+    |                         +++++++++++++++++++++
+
+error[E0369]: binary operation `==` cannot be applied to type `&T`
+   --> src/hamta.rs:307:7
+    |
+307 |     a == b
+    |     - ^^ - &T
+    |     |
+    |     &T
+    |
+help: consider restricting type parameter `T` with trait `PartialEq`
+    |
+306 | pub fn hamt_str_equals<T: std::cmp::PartialEq>(a: &T, b: &T) -> bool {
+    |                         +++++++++++++++++++++
+
+Some errors have detailed explanations: E0277, E0308, E0369, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hamta` (lib) due to 16 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib test) due to 16 previous errors

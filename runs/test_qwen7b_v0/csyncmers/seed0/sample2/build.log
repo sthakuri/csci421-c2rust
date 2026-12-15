@@ -1,0 +1,172 @@
+   Compiling libc v0.2.171
+   Compiling zerocopy v0.8.23
+   Compiling cfg-if v1.0.0
+   Compiling getrandom v0.2.15
+   Compiling rand_core v0.6.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.5
+   Compiling csyncmers v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/csyncmers_s0_c2)
+error: `<<` is interpreted as a start of generic arguments for `u128`, not a shift
+  --> src/closed_syncmers.rs:33:58
+   |
+33 |         hash_rev = ((hash_rev >> 2) | (comp_base as u128 << rc_shift)) & mask;
+   |                                                          ^^ --------- interpreted as generic arguments
+   |                                                          |
+   |                                                          not interpreted as shift
+   |
+help: try shifting the cast value
+   |
+33 |         hash_rev = ((hash_rev >> 2) | ((comp_base as u128) << rc_shift)) & mask;
+   |                                        +                 +
+
+error[E0425]: cannot find function `base_to_bits` in this scope
+  --> src/closed_syncmers_naive.rs:19:28
+   |
+19 |                 let base = base_to_bits(base_char);
+   |                            ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 2 + use crate::closed_syncmers::base_to_bits;
+   |
+
+error[E0425]: cannot find function `base_to_bits` in this scope
+  --> src/closed_syncmers_naive.rs:27:28
+   |
+27 |                 let base = base_to_bits(base_char);
+   |                            ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 2 + use crate::closed_syncmers::base_to_bits;
+   |
+
+error[E0425]: cannot find function `complement_base` in this scope
+  --> src/closed_syncmers_naive.rs:28:33
+   |
+28 |                 let comp_base = complement_base(base);
+   |                                 ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 2 + use crate::closed_syncmers::complement_base;
+   |
+
+error[E0425]: cannot find value `K` in this scope
+  --> src/closed_syncmers.rs:58:61
+   |
+58 |             if min_pos == kmer_pos || min_pos == kmer_pos + K - S {
+   |                                                             ^ not found in this scope
+   |
+help: a local variable with a similar name exists (notice the capitalization)
+   |
+58 -             if min_pos == kmer_pos || min_pos == kmer_pos + K - S {
+58 +             if min_pos == kmer_pos || min_pos == kmer_pos + k - S {
+   |
+help: you might be missing a const parameter
+   |
+13 | pub fn compute_closed_syncmers<const K: /* Type */>(sequence_input: &str, len: i32, k: i32, s: i32, results: &mut Vec<MinimizerResult>, num_results: &mut i32) {
+   |                               +++++++++++++++++++++
+
+error[E0425]: cannot find value `S` in this scope
+  --> src/closed_syncmers.rs:58:65
+   |
+58 |             if min_pos == kmer_pos || min_pos == kmer_pos + K - S {
+   |                                                                 ^ not found in this scope
+   |
+help: a local variable with a similar name exists (notice the capitalization)
+   |
+58 -             if min_pos == kmer_pos || min_pos == kmer_pos + K - S {
+58 +             if min_pos == kmer_pos || min_pos == kmer_pos + K - s {
+   |
+help: you might be missing a const parameter
+   |
+13 | pub fn compute_closed_syncmers<const S: /* Type */>(sequence_input: &str, len: i32, k: i32, s: i32, results: &mut Vec<MinimizerResult>, num_results: &mut i32) {
+   |                               +++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers_naive.rs:18:66
+   |
+18 |                 let base_char = sequence.chars().nth(s_mer_pos + k).unwrap();
+   |                                                                  ^ expected `usize`, found `i32`
+
+error[E0277]: cannot add `i32` to `usize`
+  --> src/closed_syncmers_naive.rs:18:64
+   |
+18 |                 let base_char = sequence.chars().nth(s_mer_pos + k).unwrap();
+   |                                                                ^ no implementation for `usize + i32`
+   |
+   = help: the trait `Add<i32>` is not implemented for `usize`
+   = help: the following other types implement trait `Add<Rhs>`:
+             `&usize` implements `Add<usize>`
+             `&usize` implements `Add`
+             `usize` implements `Add<&usize>`
+             `usize` implements `Add<zerocopy::Usize<O>>`
+             `usize` implements `Add`
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers_naive.rs:25:39
+   |
+25 |                 let pos = s_mer_pos + s - 1 - k;
+   |                                       ^ expected `usize`, found `i32`
+
+error[E0277]: cannot add `i32` to `usize`
+  --> src/closed_syncmers_naive.rs:25:37
+   |
+25 |                 let pos = s_mer_pos + s - 1 - k;
+   |                                     ^ no implementation for `usize + i32`
+   |
+   = help: the trait `Add<i32>` is not implemented for `usize`
+   = help: the following other types implement trait `Add<Rhs>`:
+             `&usize` implements `Add<usize>`
+             `&usize` implements `Add`
+             `usize` implements `Add<&usize>`
+             `usize` implements `Add<zerocopy::Usize<O>>`
+             `usize` implements `Add`
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers_naive.rs:25:47
+   |
+25 |                 let pos = s_mer_pos + s - 1 - k;
+   |                                               ^ expected `usize`, found `i32`
+
+error[E0277]: cannot subtract `i32` from `usize`
+  --> src/closed_syncmers_naive.rs:25:45
+   |
+25 |                 let pos = s_mer_pos + s - 1 - k;
+   |                                             ^ no implementation for `usize - i32`
+   |
+   = help: the trait `Sub<i32>` is not implemented for `usize`
+   = help: the following other types implement trait `Sub<Rhs>`:
+             `&usize` implements `Sub<usize>`
+             `&usize` implements `Sub`
+             `usize` implements `Sub<&usize>`
+             `usize` implements `Sub<zerocopy::Usize<O>>`
+             `usize` implements `Sub`
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers_naive.rs:40:68
+   |
+40 |         if min_pos_in_kmer == 0 || min_pos_in_kmer == k as usize - s {
+   |                                                                    ^ expected `usize`, found `i32`
+
+error[E0277]: cannot subtract `i32` from `usize`
+  --> src/closed_syncmers_naive.rs:40:66
+   |
+40 |         if min_pos_in_kmer == 0 || min_pos_in_kmer == k as usize - s {
+   |                                                                  ^ no implementation for `usize - i32`
+   |
+   = help: the trait `Sub<i32>` is not implemented for `usize`
+   = help: the following other types implement trait `Sub<Rhs>`:
+             `&usize` implements `Sub<usize>`
+             `&usize` implements `Sub`
+             `usize` implements `Sub<&usize>`
+             `usize` implements `Sub<zerocopy::Usize<O>>`
+             `usize` implements `Sub`
+
+Some errors have detailed explanations: E0277, E0308, E0425.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `csyncmers` (lib) due to 14 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `csyncmers` (lib test) due to 14 previous errors

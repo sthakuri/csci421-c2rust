@@ -1,0 +1,123 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v0/proj/amp_s2_c3/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/amp_s2_c3)
+error[E0106]: missing lifetime specifier
+  --> src/amp.rs:29:40
+   |
+29 | fn decode_argument(buf: &mut &[u8]) -> &str {
+   |                         ----------     ^ expected named lifetime parameter
+   |
+   = help: this function's return type contains a borrowed value, but the signature does not say which one of `buf`'s 2 lifetimes it is borrowed from
+help: consider introducing a named lifetime parameter
+   |
+29 | fn decode_argument<'a>(buf: &'a mut &'a [u8]) -> &'a str {
+   |                   ++++       ++      ++           ++
+
+error[E0308]: mismatched types
+  --> src/amp.rs:69:28
+   |
+69 |         Ok(decode_argument(&mut &self.buf))
+   |            --------------- ^^^^^^^^^^^^^^ expected `&mut &[u8]`, found `&mut &Vec<u8>`
+   |            |
+   |            arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut &[u8]`
+              found mutable reference `&mut &Vec<u8>`
+note: function defined here
+  --> src/amp.rs:29:4
+   |
+29 | fn decode_argument(buf: &mut &[u8]) -> &str {
+   |    ^^^^^^^^^^^^^^^ ---------------
+
+error[E0308]: mismatched types
+  --> src/amp.rs:92:35
+   |
+92 |     buf[0] = (AMP_VERSION << 4) | argv.len() as u8;
+   |                                   ^^^^^^^^^^^^^^^^ expected `i16`, found `u8`
+
+error[E0277]: no implementation for `i16 | u8`
+   --> src/amp.rs:92:33
+    |
+ 92 |     buf[0] = (AMP_VERSION << 4) | argv.len() as u8;
+    |                                 ^ no implementation for `i16 | u8`
+    |
+    = help: the trait `BitOr<u8>` is not implemented for `i16`
+help: the following other types implement trait `BitOr<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i16` implements `BitOr<i16>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i16` implements `BitOr<&i16>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i16` implements `BitOr`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:278:9
+    |
+278 |         const impl BitOr for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ `i16` implements `BitOr`
+...
+291 | bitor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------ in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/amp.rs:96:22
+   |
+96 |         write_u32_be(&mut buf[offset..offset + 4], arg.len() as u32);
+   |         ------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut [u8]`, found `&mut [i16]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8]`
+              found mutable reference `&mut [i16]`
+note: function defined here
+  --> src/amp.rs:18:4
+   |
+18 | fn write_u32_be(buf: &mut [u8], value: u32) {
+   |    ^^^^^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+    --> src/amp.rs:98:57
+     |
+  98 |         buf[offset..offset + arg.len()].copy_from_slice(arg.as_bytes());
+     |                                         --------------- ^^^^^^^^^^^^^^ expected `&[i16]`, found `&[u8]`
+     |                                         |
+     |                                         arguments to this method are incorrect
+     |
+     = note: expected reference `&[i16]`
+                found reference `&[u8]`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:4337:18
+     |
+4337 |     pub const fn copy_from_slice(&mut self, src: &[T])
+     |                  ^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/amp.rs:102:23
+    |
+ 92 |     buf[0] = (AMP_VERSION << 4) | argv.len() as u8;
+    |     --- here the type of `buf` is inferred to be `Vec<i16>`
+...
+102 |     String::from_utf8(buf).unwrap()
+    |     ----------------- ^^^ expected `Vec<u8>`, found `Vec<i16>`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected struct `Vec<u8>`
+               found struct `Vec<i16>`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:569:12
+    |
+569 |     pub fn from_utf8(vec: Vec<u8>) -> Result<String, FromUtf8Error> {
+    |            ^^^^^^^^^
+
+Some errors have detailed explanations: E0106, E0277, E0308.
+For more information about an error, try `rustc --explain E0106`.
+error: could not compile `amp` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (lib) due to 7 previous errors

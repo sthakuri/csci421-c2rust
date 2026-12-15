@@ -1,0 +1,40 @@
+   Compiling proj_42_Kocaeli_Printf v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/proj_42_Kocaeli_Printf_s0_c2)
+error[E0425]: cannot find value `c` in this scope
+  --> src/ft_printf.rs:62:21
+   |
+62 |         arr[i] = if c == 'x' {
+   |                     ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+62 -         arr[i] = if c == 'x' {
+62 +         arr[i] = if i == 'x' {
+   |
+
+error[E0384]: cannot assign to immutable argument `n`
+  --> src/ft_printf.rs:18:9
+   |
+18 |         n /= 10;
+   |         ^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+10 | fn writeuint(mut n: u64, len: &mut i32) -> i32 {
+   |              +++
+
+error[E0384]: cannot assign to immutable argument `n`
+   --> src/ft_printf.rs:131:13
+    |
+131 |             n /= 16;
+    |             ^^^^^^^ cannot assign to immutable argument
+    |
+help: consider making this binding mutable
+    |
+118 | fn writehex(mut n: u64, c: char, len: &mut i32) -> i32 {
+    |             +++
+
+Some errors have detailed explanations: E0384, E0425.
+For more information about an error, try `rustc --explain E0384`.
+error: could not compile `proj_42_Kocaeli_Printf` (lib test) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `proj_42_Kocaeli_Printf` (lib) due to 3 previous errors

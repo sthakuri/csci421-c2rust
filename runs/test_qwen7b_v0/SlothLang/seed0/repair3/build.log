@@ -1,0 +1,89 @@
+   Compiling SlothLang v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/SlothLang_s0_r3)
+error[E0583]: file not found for module `parser`
+ --> src/slothvm.rs:1:1
+  |
+1 | mod parser;
+  | ^^^^^^^^^^^
+  |
+  = help: to create the module `parser`, create file "src/slothvm/parser.rs" or "src/slothvm/parser/mod.rs"
+  = note: if there is a `mod parser` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0583]: file not found for module `stack`
+ --> src/slothvm.rs:2:1
+  |
+2 | mod stack;
+  | ^^^^^^^^^^
+  |
+  = help: to create the module `stack`, create file "src/slothvm/stack.rs" or "src/slothvm/stack/mod.rs"
+  = note: if there is a `mod stack` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0583]: file not found for module `throw`
+ --> src/slothvm.rs:3:1
+  |
+3 | mod throw;
+  | ^^^^^^^^^^
+  |
+  = help: to create the module `throw`, create file "src/slothvm/throw.rs" or "src/slothvm/throw/mod.rs"
+  = note: if there is a `mod throw` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0255]: the name `parser` is defined multiple times
+ --> src/slothvm.rs:5:13
+  |
+1 | mod parser;
+  | ----------- previous definition of the module `parser` here
+...
+5 | use crate::{parser, stack, throw};
+  |             ^^^^^^ `parser` reimported here
+  |
+  = note: `parser` must be defined only once in the type namespace of this module
+help: you can use `as` to change the binding name of the import
+  |
+5 | use crate::{parser as other_parser, stack, throw};
+  |                    +++++++++++++++
+
+error[E0255]: the name `stack` is defined multiple times
+ --> src/slothvm.rs:5:21
+  |
+2 | mod stack;
+  | ---------- previous definition of the module `stack` here
+...
+5 | use crate::{parser, stack, throw};
+  |                     ^^^^^ `stack` reimported here
+  |
+  = note: `stack` must be defined only once in the type namespace of this module
+help: you can use `as` to change the binding name of the import
+  |
+5 | use crate::{parser, stack as other_stack, throw};
+  |                           ++++++++++++++
+
+error[E0255]: the name `throw` is defined multiple times
+ --> src/slothvm.rs:5:28
+  |
+3 | mod throw;
+  | ---------- previous definition of the module `throw` here
+4 |
+5 | use crate::{parser, stack, throw};
+  |                            ^^^^^ `throw` reimported here
+  |
+  = note: `throw` must be defined only once in the type namespace of this module
+help: you can use `as` to change the binding name of the import
+  |
+5 | use crate::{parser, stack, throw as other_throw};
+  |                                  ++++++++++++++
+
+error[E0433]: cannot find type `Rc` in this scope
+  --> src/parser.rs:48:16
+   |
+48 |         codes: Rc::new(byte_code),
+   |                ^^ use of undeclared type `Rc`
+   |
+help: consider importing this struct
+   |
+ 1 + use std::rc::Rc;
+   |
+
+Some errors have detailed explanations: E0255, E0433, E0583.
+For more information about an error, try `rustc --explain E0255`.
+error: could not compile `SlothLang` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `SlothLang` (lib) due to 7 previous errors

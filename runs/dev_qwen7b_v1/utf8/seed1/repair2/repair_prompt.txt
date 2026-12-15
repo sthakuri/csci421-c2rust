@@ -1,0 +1,31 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0061]: this function takes 1 argument but 2 arguments were supplied
+   --> src/utf8.rs:110:16
+    |
+110 |         while !is_utf8_char_boundary(slice.as_bytes(), utf8_validity.valid_upto) {
+    |                ^^^^^^^^^^^^^^^^^^^^^                   ------------------------ unexpected argument #2 of type `usize`
+    |
+note: function defined here
+   --> src/utf8.rs:297:8
+    |
+297 | pub fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+help: remove the extra argument
+    |
+110 -         while !is_utf8_char_boundary(slice.as_bytes(), utf8_validity.valid_upto) {
+110 +         while !is_utf8_char_boundary(slice.as_bytes()) {
+    |
+
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:351:19
+    |
+351 |         byte_len: char_validity.next_offset - pos as usize,
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `usize`
+
+Some errors have detailed explanations: E0061, E0308.
+For more information about an error, try `rustc --explain E0061`.
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

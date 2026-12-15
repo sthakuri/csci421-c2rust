@@ -1,0 +1,125 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hydra_s1_c1)
+error[E0433]: cannot find module or crate `termion` in this scope
+ --> src/hydra.rs:4:5
+  |
+4 | use termion::{clear, color, cursor, raw::IntoRawMode};
+  |     ^^^^^^^ use of unresolved module or unlinked crate `termion`
+  |
+  = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `termion`
+ --> src/hydra.rs:4:5
+  |
+4 | use termion::{clear, color, cursor, raw::IntoRawMode};
+  |     ^^^^^^^ use of unresolved module or unlinked crate `termion`
+  |
+  = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `into_raw_mode` found for struct `Stdout` in the current scope
+  --> src/hydra.rs:66:31
+   |
+66 |     let stdout = io::stdout().into_raw_mode().unwrap();
+   |                               ^^^^^^^^^^^^^ method not found in `Stdout`
+
+error[E0277]: the trait bound `hydra::Command: Clone` is not satisfied
+    --> src/hydra.rs:100:57
+     |
+ 100 |             let mut child = find_command_mut(tree, key).cloned().unwrap_or_else(|| {
+     |                                                         ^^^^^^ unsatisfied trait bound
+     |
+help: the trait `Clone` is not implemented for `hydra::Command`
+    --> src/hydra.rs:17:1
+     |
+  17 | pub struct Command {
+     | ^^^^^^^^^^^^^^^^^^
+note: required by a bound in `Option::<&mut T>::cloned`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2212:12
+     |
+2170 | impl<T> Option<&mut T> {
+...
+2210 |     pub fn cloned(self) -> Option<T>
+2211 |     where
+2212 |         T: Clone,
+     |            ^^^^^ required by this bound in `Option::<&mut T>::cloned`
+
+error[E0599]: no method named `clone` found for struct `hydra::Command` in the current scope
+   --> src/hydra.rs:102:49
+    |
+ 17 | pub struct Command {
+    | ------------------ method `clone` not found for this struct
+...
+102 |                 command_add_child(tree, new_cmd.clone());
+    |                                                 ^^^^^ method not found in `hydra::Command`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+error[E0599]: the method `clone` exists for mutable reference `&mut Box<hydra::Command>`, but its trait bounds were not satisfied
+   --> src/hydra.rs:133:33
+    |
+ 17 |   pub struct Command {
+    |   ------------------ doesn't satisfy `hydra::Command: Clone`
+...
+133 |               let new_next = next.clone();
+    |                                   ^^^^^ method cannot be called on `&mut Box<hydra::Command>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<hydra::Command>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `hydra::Command: Clone`
+            which is required by `Box<hydra::Command>: Clone`
+help: consider annotating `hydra::Command` with `#[derive(Clone)]`
+    |
+ 17 + #[derive(Clone)]
+ 18 | pub struct Command {
+    |
+
+error[E0599]: no method named `read_exact` found for struct `StdinLock<'a>` in the current scope
+   --> src/hydra.rs:147:12
+    |
+147 |     handle.read_exact(&mut buffer).unwrap();
+    |            ^^^^^^^^^^ method not found in `StdinLock<'_>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `StdinLock<'_>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0604]: only `u8` can be cast as `char`, not `{integer}`
+   --> src/hydra.rs:148:5
+    |
+148 |     buffer[0] as char
+    |     ^^^^^^^^^^^^^^^^^ invalid cast
+    |
+help: consider using `char::from_u32` instead (via a `u32`)
+   --> src/hydra.rs:148:5
+    |
+148 |     buffer[0] as char
+    |     ^^^^^^^^^^^^^^^^^
+
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:154:16
+    |
+154 |     let size = termion::terminal_size().unwrap_or((80, 24)).0 as usize;
+    |                ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0277, E0432, E0433, E0599, E0604.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hydra` (lib) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 9 previous errors

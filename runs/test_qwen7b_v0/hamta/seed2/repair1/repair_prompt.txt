@@ -1,0 +1,134 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:89:22
+   |
+89 |                 self.sub.bitmap = 1 << original_next_symbol;
+   |                      ^^^ unknown field
+
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:90:22
+   |
+90 |                 self.sub.children = new_children;
+   |                      ^^^ unknown field
+
+
+error[E0599]: no method named `take` found for type parameter `T` in the current scope
+   --> src/hamta.rs:120:57
+    |
+ 29 | impl<T, U> HamtNode<T, U> {
+    |      - method `take` not found for this type parameter
+...
+120 |                 *removed_kv = KeyValue::new(Some(kv.key.take()), Some(kv.value.take()));
+    |                                                         ^^^^ method cannot be called on `T` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `T` with one of them:
+    |
+ 29 | impl<T: Iterator, U> HamtNode<T, U> {
+    |       ++++++++++
+ 29 | impl<T: std::io::Read, U> HamtNode<T, U> {
+    |       +++++++++++++++
+
+
+error[E0599]: no method named `take` found for type parameter `U` in the current scope
+   --> src/hamta.rs:120:80
+    |
+ 29 | impl<T, U> HamtNode<T, U> {
+    |         - method `take` not found for this type parameter
+...
+120 |                 *removed_kv = KeyValue::new(Some(kv.key.take()), Some(kv.value.take()));
+    |                                                                                ^^^^ method cannot be called on `U` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+    |
+ 29 | impl<T, U: Iterator> HamtNode<T, U> {
+    |          ++++++++++
+ 29 | impl<T, U: std::io::Read> HamtNode<T, U> {
+    |          +++++++++++++++
+
+
+error[E0308]: arguments to this function are incorrect
+   --> src/hamta.rs:202:60
+    |
+180 | impl<T, U> Hamt<T, U> {
+    |      -  - expected this type parameter
+    |      |
+    |      expected this type parameter
+...
+202 |             self.root.replace(Box::new(HamtNode::Leaf(Some(KeyValue::new(key.clone(), value.clone())))));
+    |                                                            ^^^^^^^^^^^^^
+    |
+note: expected type parameter `T`, found `&T`
+   --> src/hamta.rs:202:74
+    |
+202 |             self.root.replace(Box::new(HamtNode::Leaf(Some(KeyValue::new(key.clone(), value.clone())))));
+    |                                                                          ^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `T` does not implement `Clone`, so `&T` was cloned instead
+   --> src/hamta.rs:202:74
+    |
+202 |             self.root.replace(Box::new(HamtNode::Leaf(Some(KeyValue::new(key.clone(), value.clone())))));
+    |                                                                          ^^^
+note: expected type parameter `U`, found `&U`
+   --> src/hamta.rs:202:87
+    |
+202 |             self.root.replace(Box::new(HamtNode::Leaf(Some(KeyValue::new(key.clone(), value.clone())))));
+    |                                                                                       ^^^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `U` does not implement `Clone`, so `&U` was cloned instead
+   --> src/hamta.rs:202:87
+    |
+202 |             self.root.replace(Box::new(HamtNode::Leaf(Some(KeyValue::new(key.clone(), value.clone())))));
+    |                                                                                       ^^^^^
+note: associated function defined here
+   --> src/hamta.rs:19:12
+    |
+ 19 |     pub fn new(key: T, value: U) -> Self {
+    |            ^^^ ------  --------
+
+
+error[E0308]: arguments to this method are incorrect
+   --> src/hamta.rs:207:41
+    |
+180 | impl<T, U> Hamt<T, U> {
+    |      -  - expected this type parameter
+    |      |
+    |      expected this type parameter
+...
+207 |             self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn, conflic...
+    |                                         ^^^^^^^^^^^^^^^^
+    |
+note: expected type parameter `T`, found `&T`
+   --> src/hamta.rs:207:67
+    |
+207 | ...   self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn, conflict_kv);
+    |                                                             ^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `T` does not implement `Clone`, so `&T` was cloned instead
+   --> src/hamta.rs:207:67
+    |
+207 | ...   self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn, conflict_kv);
+    |                                                             ^^^
+help: the return type of this call is `&T` due to the type of the argument passed
+   --> src/hamta.rs:207:13
+    |
+207 | ...   self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn, conflict_kv);
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-----------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                                             |
+    |                                                             this argument influences the return type of `hamt_node_insert`
+note: expected type parameter `U`, found `&U`
+   --> src/hamta.rs:207:80
+    |
+207 | ...   self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn, conflict_kv);
+    |                                                                          ^^^^^^^^^^^^^
+    = note: expected type par
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

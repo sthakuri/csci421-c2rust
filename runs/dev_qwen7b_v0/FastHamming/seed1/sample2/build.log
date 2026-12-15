@@ -1,0 +1,76 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/FastHamming_s1_c2)
+error[E0277]: the `?` operator can only be used on `Option`s, not `Result`s, in a function that returns `Option`
+  --> src/fast_hamming.rs:58:38
+   |
+52 | pub fn hecc_decode(input: &[u8]) -> Option<Vec<u8>> {
+   | --------------------------------------------------- this function returns an `Option`
+...
+58 |     decode_blocks(input, &mut output)?;
+   |                                      ^ use `.ok()?` if you want to discard the `Result<!, ()>` error information
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:129:5
+    |
+128 | pub fn log2uint8(x: u8) -> u8 {
+    |                            -- expected `u8` because of return type
+129 |     31 - x.leading_zeros()
+    |     ^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+    |
+help: you can convert a `u32` to a `u8` and panic if the converted value doesn't fit
+    |
+129 |     (31 - x.leading_zeros()).try_into().unwrap()
+    |     +                      +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:158:26
+    |
+158 |         hecc_encode_impl(&input[remaining - 15..remaining], output);
+    |         ---------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 15]`, found `&[u8]`
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8; 15]`
+               found reference `&[u8]`
+note: function defined here
+   --> src/fast_hamming.rs:10:4
+    |
+ 10 | fn hecc_encode_impl(input: &[u8; 15], output: &mut Vec<u8>) {
+    |    ^^^^^^^^^^^^^^^^ ----------------
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:172:30
+    |
+172 |         if !hecc_decode_impl(&input[remaining - 16..remaining], output)? {
+    |             ---------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 16]`, found `&[u8]`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8; 16]`
+               found reference `&[u8]`
+note: function defined here
+   --> src/fast_hamming.rs:63:4
+    |
+ 63 | fn hecc_decode_impl(input: &[u8; 16], output: &mut Vec<u8>) -> bool {
+    |    ^^^^^^^^^^^^^^^^ ----------------
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+   --> src/fast_hamming.rs:172:13
+    |
+172 |         if !hecc_decode_impl(&input[remaining - 16..remaining], output)? {
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `bool`
+    |
+    = help: the nightly-only, unstable trait `Try` is not implemented for `bool`
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+   --> src/fast_hamming.rs:185:13
+    |
+185 |         if !hecc_decode_impl(&buf, output)? {
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `bool`
+    |
+    = help: the nightly-only, unstable trait `Try` is not implemented for `bool`
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `FastHamming` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib test) due to 6 previous errors

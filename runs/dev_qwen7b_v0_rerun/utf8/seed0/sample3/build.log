@@ -1,0 +1,28 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s0_c3)
+error[E0425]: cannot find value `offset` in this scope
+   --> src/utf8.rs:245:40
+    |
+245 |     let end_byte_index = std::cmp::min(offset + byte_len, bytes.len());
+    |                                        ^^^^^^ not found in this scope
+
+error[E0277]: the type `str` cannot be indexed by `std::ops::Range<u8>`
+   --> src/utf8.rs:246:31
+    |
+246 |     let utf8_char = &iter.str[start_byte..end_byte_index];
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `std::ops::Range<u8>`
+help: the trait `SliceIndex<str>` is implemented for `std::ops::Range<usize>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/traits.rs:189:1
+    |
+189 | const unsafe impl SliceIndex<str> for ops::Range<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = note: required for `String` to implement `Index<std::ops::Range<u8>>`
+
+Some errors have detailed explanations: E0277, E0425.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `utf8` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 2 previous errors

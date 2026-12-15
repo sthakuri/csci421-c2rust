@@ -1,0 +1,461 @@
+                                                         ^^ no implementation for `[u8] == {integer}`
+    |
+    = help: the trait `PartialEq<{integer}>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+   --> src/hydra.rs:35:16
+    |
+ 35 |         buffer.push(**file);
+    |                ^^^^ ------ `[u8]` doesn't satisfy the trait bound
+    |                |
+    |                doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[u8]`
+note: required by a bound in `Vec::<T, A>::push`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:878:12
+    |
+878 | const impl<T, A: [const] Allocator + [const] Destruct> Vec<T, A> {
+    |            ^ required by this bound in `Vec::<T, A>::push`
+...
+962 |     pub fn push(&mut self, value: T) {
+    |
+help: consider borrowing this argument
+    |
+ 35 |         buffer.push(&**file);
+    |                     +
+help: consider mutably borrowing this argument
+    |
+ 35 |         buffer.push(&mut **file);
+    |                     ++++
+help: references are always `Sized`, even if they point to unsized data; consider not dereferencing the expression
+    |
+ 35 -         buffer.push(**file);
+ 35 +         buffer.push(*file);
+    |
+
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+   --> src/hydra.rs:33:22
+    |
+ 33 |     let mut buffer = Vec::new();
+    |                      ^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[u8]`
+note: required by an implicit `Sized` bound in `Vec`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:443:5
+    |
+442 | pub struct Vec<
+443 |     T,
+    |     ^ required by the implicit `Sized` requirement on this type parameter in `Vec`
+
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+   --> src/hydra.rs:33:22
+    |
+ 33 |     let mut buffer = Vec::new();
+    |                      ^^^^^^^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[u8]`
+note: required by a bound in `Vec::<T>::new`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:454:6
+    |
+454 | impl<T> Vec<T> {
+    |      ^ required by this bound in `Vec::<T>::new`
+...
+470 |     pub const fn new() -> Self {
+    |
+
+error[E0599]: no method named `ends_with` found for struct `Vec<T, A>` in the current scope
+  --> src/hydra.rs:38:15
+   |
+38 |     if buffer.ends_with(b',') {
+   |               ^^^^^^^^^ method not found in `Vec<[u8]>`
+
+error[E0599]: the method `pop` exists for struct `Vec<[u8]>`, but its trait bounds were not satisfied
+  --> src/hydra.rs:39:16
+   |
+39 |         buffer.pop();
+   |                ^^^ method cannot be called on `Vec<[u8]>` due to unsatisfied trait bounds
+   |
+   = note: the following trait bounds were not satisfied:
+           `[u8]: Sized`
+
+error[E0599]: no method named `ends_with` found for struct `Vec<T, A>` in the current scope
+  --> src/hydra.rs:40:22
+   |
+40 |     } else if buffer.ends_with(b'\n') {
+   |                      ^^^^^^^^^ method not found in `Vec<[u8]>`
+
+error[E0599]: the method `pop` exists for struct `Vec<[u8]>`, but its trait bounds were not satisfied
+  --> src/hydra.rs:41:16
+   |
+41 |         buffer.pop();
+   |                ^^^ method cannot be called on `Vec<[u8]>` due to unsatisfied trait bounds
+   |
+   = note: the following trait bounds were not satisfied:
+           `[u8]: Sized`
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:43:23
+    |
+ 35 |         buffer.push(**file);
+    |         ------      ------ this argument has type `[u8]`...
+    |         |
+    |         ... which causes `buffer` to have type `Vec<[u8]>`
+...
+ 43 |     String::from_utf8(buffer).unwrap()
+    |     ----------------- ^^^^^^ expected `Vec<u8>`, found `Vec<[u8]>`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected struct `Vec<u8>`
+               found struct `Vec<[u8]>`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:569:12
+    |
+569 |     pub fn from_utf8(vec: Vec<u8>) -> Result<String, FromUtf8Error> {
+    |            ^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:78:23
+   |
+78 |             current = child;
+   |                       ^^^^^ types differ in mutability
+   |
+   = note: expected mutable reference `&mut Command`
+                      found reference `&Command`
+
+error[E0614]: type `char` cannot be dereferenced
+  --> src/hydra.rs:81:57
+   |
+81 |             child.children = Some(Box::new(Command::new(*key_char, name.to_string(), command.to_string())));
+   |                                                         ^^^^^^^^^ can't be dereferenced
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+   --> src/hydra.rs:86:44
+    |
+ 86 |     if let Some(command) = current.command.get_mut() {
+    |                                            ^^^^^^^-- argument #1 is missing
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/mod.rs:667:18
+    |
+667 |     pub const fn get_mut<I: [const] SliceIndex<str>>(&mut self, i: I) -> Option<&mut I::Output> {
+    |                  ^^^^^^^
+help: provide the argument
+    |
+ 86 |     if let Some(command) = current.command.get_mut(/* i */) {
+    |                                                    +++++++
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+   --> src/hydra.rs:89:38
+    |
+ 89 |     if let Some(name) = current.name.get_mut() {
+    |                                      ^^^^^^^-- argument #1 is missing
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/mod.rs:667:18
+    |
+667 |     pub const fn get_mut<I: [const] SliceIndex<str>>(&mut self, i: I) -> Option<&mut I::Output> {
+    |                  ^^^^^^^
+help: provide the argument
+    |
+ 89 |     if let Some(name) = current.name.get_mut(/* i */) {
+    |                                              +++++++
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:115:38
+    |
+108 |                 let mut last_child = &mut children;
+    |                                      ------------- expected due to this value
+...
+115 |                         last_child = &mut last_child.next.as_mut().unwrap().next;
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut Box<Command>`, found `&mut Option<Box<Command>>`
+    |
+    = note: expected mutable reference `&mut Box<_>`
+               found mutable reference `&mut Option<Box<_>>`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:128:5
+    |
+128 |     termios::cfmakeraw(&mut settings);
+    |     ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:129:5
+    |
+129 |     termios::tcsetattr(0, termios::TCSANOW, &settings).unwrap();
+    |     ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:129:27
+    |
+129 |     termios::tcsetattr(0, termios::TCSANOW, &settings).unwrap();
+    |                           ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `read_exact` found for struct `Stdin` in the current scope
+   --> src/hydra.rs:132:22
+    |
+132 |     std::io::stdin().read_exact(&mut buf).unwrap();
+    |                      ^^^^^^^^^^ method not found in `Stdin`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `Stdin` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:135:5
+    |
+135 |     termios::tcsetattr(0, termios::TCSANOW, &std::mem::take(&mut settings)).unwrap();
+    |     ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:135:27
+    |
+135 |     termios::tcsetattr(0, termios::TCSANOW, &std::mem::take(&mut settings)).unwrap();
+    |                           ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0604]: only `u8` can be cast as `char`, not `{integer}`
+   --> src/hydra.rs:133:14
+    |
+133 |     let ch = buf[0] as char;
+    |              ^^^^^^^^^^^^^^ invalid cast
+    |
+help: consider using `char::from_u32` instead (via a `u32`)
+   --> src/hydra.rs:133:14
+    |
+133 |     let ch = buf[0] as char;
+    |              ^^^^^^^^^^^^^^
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/hydra.rs:142:9
+    |
+142 |         libc::ioctl(2, libc::TIOCGWINSZ, &mut terminal_size);
+    |         ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/hydra.rs:142:24
+    |
+142 |         libc::ioctl(2, libc::TIOCGWINSZ, &mut terminal_size);
+    |                        ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0277]: can't compare `[u8]` with `u8`
+   --> src/hydra.rs:220:38
+    |
+220 |     while !file.is_empty() && **file != b'\n' && **file != 0 {
+    |                                      ^^ no implementation for `[u8] == u8`
+    |
+    = help: the trait `PartialEq<u8>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: can't compare `[u8]` with `{integer}`
+   --> src/hydra.rs:220:57
+    |
+220 |     while !file.is_empty() && **file != b'\n' && **file != 0 {
+    |                                                         ^^ no implementation for `[u8] == {integer}`
+    |
+    = help: the trait `PartialEq<{integer}>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+   --> src/hydra.rs:221:16
+    |
+221 |         buffer.push(**file);
+    |                ^^^^ ------ `[u8]` doesn't satisfy the trait bound
+    |                |
+    |                doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[u8]`
+note: required by a bound in `Vec::<T, A>::push`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:878:12
+    |
+878 | const impl<T, A: [const] Allocator + [const] Destruct> Vec<T, A> {
+    |            ^ required by this bound in `Vec::<T, A>::push`
+...
+962 |     pub fn push(&mut self, value: T) {
+    |
+help: consider borrowing this argument
+    |
+221 |         buffer.push(&**file);
+    |                     +
+help: consider mutably borrowing this argument
+    |
+221 |         buffer.push(&mut **file);
+    |                     ++++
+help: references are always `Sized`, even if they point to unsized data; consider not dereferencing the expression
+    |
+221 -         buffer.push(**file);
+221 +         buffer.push(*file);
+    |
+
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+   --> src/hydra.rs:219:22
+    |
+219 |     let mut buffer = Vec::new();
+    |                      ^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[u8]`
+note: required by an implicit `Sized` bound in `Vec`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:443:5
+    |
+442 | pub struct Vec<
+443 |     T,
+    |     ^ required by the implicit `Sized` requirement on this type parameter in `Vec`
+
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+   --> src/hydra.rs:219:22
+    |
+219 |     let mut buffer = Vec::new();
+    |                      ^^^^^^^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[u8]`
+note: required by a bound in `Vec::<T>::new`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:454:6
+    |
+454 | impl<T> Vec<T> {
+    |      ^ required by this bound in `Vec::<T>::new`
+...
+470 |     pub const fn new() -> Self {
+    |
+
+error[E0599]: no method named `ends_with` found for struct `Vec<T, A>` in the current scope
+   --> src/hydra.rs:224:15
+    |
+224 |     if buffer.ends_with(b'\n') {
+    |               ^^^^^^^^^ method not found in `Vec<[u8]>`
+
+error[E0599]: the method `pop` exists for struct `Vec<[u8]>`, but its trait bounds were not satisfied
+   --> src/hydra.rs:225:16
+    |
+225 |         buffer.pop();
+    |                ^^^ method cannot be called on `Vec<[u8]>` due to unsatisfied trait bounds
+    |
+    = note: the following trait bounds were not satisfied:
+            `[u8]: Sized`
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:227:23
+    |
+221 |         buffer.push(**file);
+    |         ------      ------ this argument has type `[u8]`...
+    |         |
+    |         ... which causes `buffer` to have type `Vec<[u8]>`
+...
+227 |     String::from_utf8(buffer).unwrap()
+    |     ----------------- ^^^^^^ expected `Vec<u8>`, found `Vec<[u8]>`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected struct `Vec<u8>`
+               found struct `Vec<[u8]>`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:569:12
+    |
+569 |     pub fn from_utf8(vec: Vec<u8>) -> Result<String, FromUtf8Error> {
+    |            ^^^^^^^^^
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:140:29
+    |
+140 |     let mut terminal_size = termios::Winsize { ws_row: 0, ws_col: 0, ws_xpixel: 0, ws_ypixel: 0 };
+    |                             ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0061, E0277, E0308, E0433, E0599, E0604, E0614.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `hydra` (lib test) due to 37 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib) due to 37 previous errors

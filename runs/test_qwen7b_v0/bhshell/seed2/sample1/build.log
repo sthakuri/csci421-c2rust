@@ -1,0 +1,476 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/bhshell_s2_c1)
+error[E0425]: cannot find value `bhshell_builtin_str` in this scope
+  --> src/bhshell.rs:42:30
+   |
+42 |     for (i, &builtin_cmd) in bhshell_builtin_str.iter().enumerate() {
+   |                              ^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `file_name` in this scope
+   --> src/bhshell.rs:103:60
+    |
+103 | ...                   if let Err(e) = std::fs::write(file_name, output.stdout) {
+    |                                                      ^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `file_name` in this scope
+   --> src/bhshell.rs:125:56
+    |
+125 |                         if let Err(e) = std::fs::write(file_name, output.stdout) {
+    |                                                        ^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `file_name` in this scope
+   --> src/bhshell.rs:160:52
+    |
+160 |                     if let Err(e) = std::fs::write(file_name, output.stdout) {
+    |                                                    ^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `bhshell_builtin_str` in this scope
+   --> src/bhshell.rs:221:30
+    |
+221 |     for (i, &builtin_cmd) in bhshell_builtin_str.iter().enumerate() {
+    |                              ^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `bhshell_builtin_str` in this scope
+   --> src/bhshell.rs:234:5
+    |
+234 |     bhshell_builtin_str.len() as i32
+    |     ^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0369]: binary operation `==` cannot be applied to type `ArgType`
+  --> src/input.rs:32:24
+   |
+32 |             if current == ArgType::Redirect {
+   |                ------- ^^ ----------------- ArgType
+   |                |
+   |                ArgType
+   |
+note: an implementation of `PartialEq` might be missing for `ArgType`
+  --> src/input.rs:77:1
+   |
+77 | enum ArgType {
+   | ^^^^^^^^^^^^ must implement `PartialEq`
+help: consider annotating `ArgType` with `#[derive(PartialEq)]`
+   |
+77 + #[derive(PartialEq)]
+78 | enum ArgType {
+   |
+
+error[E0369]: binary operation `==` cannot be applied to type `ArgType`
+  --> src/input.rs:38:24
+   |
+38 |             if current == ArgType::PipeArg {
+   |                ------- ^^ ---------------- ArgType
+   |                |
+   |                ArgType
+   |
+note: an implementation of `PartialEq` might be missing for `ArgType`
+  --> src/input.rs:77:1
+   |
+77 | enum ArgType {
+   | ^^^^^^^^^^^^ must implement `PartialEq`
+help: consider annotating `ArgType` with `#[derive(PartialEq)]`
+   |
+77 + #[derive(PartialEq)]
+78 | enum ArgType {
+   |
+
+error[E0369]: binary operation `==` cannot be applied to type `ArgType`
+  --> src/input.rs:44:24
+   |
+44 |             if current == ArgType::Redirect {
+   |                ------- ^^ ----------------- ArgType
+   |                |
+   |                ArgType
+   |
+note: an implementation of `PartialEq` might be missing for `ArgType`
+  --> src/input.rs:77:1
+   |
+77 | enum ArgType {
+   | ^^^^^^^^^^^^ must implement `PartialEq`
+help: consider annotating `ArgType` with `#[derive(PartialEq)]`
+   |
+77 + #[derive(PartialEq)]
+78 | enum ArgType {
+   |
+
+error[E0369]: binary operation `==` cannot be applied to type `ArgType`
+  --> src/input.rs:47:31
+   |
+47 |             } else if current == ArgType::PipeArg {
+   |                       ------- ^^ ---------------- ArgType
+   |                       |
+   |                       ArgType
+   |
+note: an implementation of `PartialEq` might be missing for `ArgType`
+  --> src/input.rs:77:1
+   |
+77 | enum ArgType {
+   | ^^^^^^^^^^^^ must implement `PartialEq`
+help: consider annotating `ArgType` with `#[derive(PartialEq)]`
+   |
+77 + #[derive(PartialEq)]
+78 | enum ArgType {
+   |
+
+error[E0369]: binary operation `==` cannot be applied to type `ArgType`
+  --> src/input.rs:55:16
+   |
+55 |     if current == ArgType::Redirect {
+   |        ------- ^^ ----------------- ArgType
+   |        |
+   |        ArgType
+   |
+note: an implementation of `PartialEq` might be missing for `ArgType`
+  --> src/input.rs:77:1
+   |
+77 | enum ArgType {
+   | ^^^^^^^^^^^^ must implement `PartialEq`
+help: consider annotating `ArgType` with `#[derive(PartialEq)]`
+   |
+77 + #[derive(PartialEq)]
+78 | enum ArgType {
+   |
+
+error[E0308]: mismatched types
+ --> src/bhshell.rs:9:16
+  |
+9 |         if let Some(current_dir) = std::env::current_dir().map(|p| p.to_string_lossy().into_owned()) {
+  |                ^^^^^^^^^^^^^^^^^   ----------------------------------------------------------------- this expression has type `Result<String, std::io::Error>`
+  |                |
+  |                expected `Result<String, Error>`, found `Option<_>`
+  |
+  = note: expected enum `Result<String, std::io::Error>`
+             found enum `Option<_>`
+
+error[E0599]: no method named `flush` found for struct `Stdout` in the current scope
+   --> src/bhshell.rs:11:31
+    |
+ 11 |             std::io::stdout().flush().unwrap();
+    |                               ^^^^^ method not found in `Stdout`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:178:8
+    |
+178 |     fn flush(&mut self) -> Result<()>;
+    |        ----- the method is available for `Stdout` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `flush` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:16:17
+   |
+15 |             match cmd {
+   |                   --- this expression has type `input::Command`
+16 |                 None => {
+   |                 ^^^^ expected `Command`, found `Option<_>`
+   |
+   = note: expected struct `input::Command`
+                found enum `Option<_>`
+help: you might have meant to use field `redirect_file_name` whose type is `Option<String>`
+   |
+15 |             match cmd.redirect_file_name {
+   |                      +++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:20:17
+   |
+15 |             match cmd {
+   |                   --- this expression has type `input::Command`
+...
+20 |                 Some(mut cmd) => {
+   |                 ^^^^^^^^^^^^^ expected `Command`, found `Option<_>`
+   |
+   = note: expected struct `input::Command`
+                found enum `Option<_>`
+help: you might have meant to use field `redirect_file_name` whose type is `Option<String>`
+   |
+15 |             match cmd.redirect_file_name {
+   |                      +++++++++++++++++++
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:63:21
+   |
+63 |         if unsafe { libc::pipe(redirect_fd.as_mut_ptr()) } == -1 {
+   |                     ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `take` found for struct `Vec<String>` in the current scope
+  --> src/bhshell.rs:69:39
+   |
+69 |     if let Some(args) = cmd.pipe_args.take() {
+   |                                       ^^^^ `Vec<String>` is not an iterator
+   |
+help: call `.iter_mut()` first
+   |
+69 |     if let Some(args) = cmd.pipe_args.iter_mut().take() {
+   |                                       +++++++++++
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:70:21
+   |
+70 |         if unsafe { libc::pipe(pipe_fd.as_mut_ptr()) } == -1 {
+   |                     ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:76:20
+   |
+76 |     match unsafe { libc::fork() } {
+   |                    ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `take` found for struct `Vec<String>` in the current scope
+  --> src/bhshell.rs:82:52
+   |
+82 |             if let Some(pipe_args) = cmd.pipe_args.take() {
+   |                                                    ^^^^ `Vec<String>` is not an iterator
+   |
+help: call `.iter_mut()` first
+   |
+82 |             if let Some(pipe_args) = cmd.pipe_args.iter_mut().take() {
+   |                                                    +++++++++++
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:83:29
+   |
+83 |                 if unsafe { libc::close(pipe_fd[0]) } == -1 {
+   |                             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:86:29
+   |
+86 |                 if unsafe { libc::dup2(pipe_fd[1], libc::STDOUT_FILENO) } == -1 {
+   |                             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:86:52
+   |
+86 |                 if unsafe { libc::dup2(pipe_fd[1], libc::STDOUT_FILENO) } == -1 {
+   |                                                    ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:89:29
+   |
+89 |                 if unsafe { libc::close(pipe_fd[1]) } == -1 {
+   |                             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:93:33
+   |
+93 |                     if unsafe { libc::close(redirect_fd[0]) } == -1 {
+   |                                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/bhshell.rs:96:33
+   |
+96 |                     if unsafe { libc::close(redirect_fd[1]) } == -1 {
+   |                                 ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:112:26
+    |
+112 |                 unsafe { libc::_exit(0) };
+    |                          ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:115:29
+    |
+115 |                 if unsafe { libc::close(redirect_fd[0]) } == -1 {
+    |                             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:118:29
+    |
+118 |                 if unsafe { libc::close(redirect_fd[1]) } == -1 {
+    |                             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:134:22
+    |
+134 |             unsafe { libc::_exit(0) };
+    |                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `take` found for struct `Vec<String>` in the current scope
+   --> src/bhshell.rs:139:44
+    |
+139 |     if let Some(pipe_args) = cmd.pipe_args.take() {
+    |                                            ^^^^ `Vec<String>` is not an iterator
+    |
+help: call `.iter_mut()` first
+    |
+139 |     if let Some(pipe_args) = cmd.pipe_args.iter_mut().take() {
+    |                                            +++++++++++
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:140:21
+    |
+140 |         if unsafe { libc::close(pipe_fd[1]) } == -1 {
+    |                     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:143:21
+    |
+143 |         if unsafe { libc::dup2(pipe_fd[0], libc::STDIN_FILENO) } == -1 {
+    |                     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:143:44
+    |
+143 |         if unsafe { libc::dup2(pipe_fd[0], libc::STDIN_FILENO) } == -1 {
+    |                                            ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:146:21
+    |
+146 |         if unsafe { libc::close(pipe_fd[0]) } == -1 {
+    |                     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:150:25
+    |
+150 |             if unsafe { libc::close(redirect_fd[0]) } == -1 {
+    |                         ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:153:25
+    |
+153 |             if unsafe { libc::close(redirect_fd[1]) } == -1 {
+    |                         ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:169:18
+    |
+169 |         unsafe { libc::_exit(0) };
+    |                  ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:171:21
+    |
+171 |         if unsafe { libc::close(redirect_fd[0]) } == -1 {
+    |                     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:174:21
+    |
+174 |         if unsafe { libc::close(redirect_fd[1]) } == -1 {
+    |                     ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:189:18
+    |
+189 |         unsafe { libc::_exit(0) };
+    |                  ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:194:19
+    |
+194 |             while libc::waitpid(pid, std::ptr::null_mut(), 0) == -1 && errno::errno() == libc::EINTR {}
+    |                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `errno` in this scope
+   --> src/bhshell.rs:194:72
+    |
+194 |             while libc::waitpid(pid, std::ptr::null_mut(), 0) == -1 && errno::errno() == libc::EINTR {}
+    |                                                                        ^^^^^ use of unresolved module or unlinked crate `errno`
+    |
+    = help: if you wanted to use a crate named `errno`, use `cargo add errno` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/bhshell.rs:194:90
+    |
+194 |             while libc::waitpid(pid, std::ptr::null_mut(), 0) == -1 && errno::errno() == libc::EINTR {}
+    |                                                                                          ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `write_all` found for struct `File` in the current scope
+   --> src/bhshell.rs:242:14
+    |
+242 |         file.write_all(&buffer.as_bytes()).expect("Could not write to file");
+    |              ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:214:8
+    |
+214 |     fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
+    |        --------- the method is available for `File` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `write_all_at` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/unix/fs.rs:342:5
+    |
+342 |     fn write_all_at(&self, mut buf: &[u8], mut offset: u64) -> io::Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Write` which provides `write_all` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+
+error[E0596]: cannot borrow `data` as mutable, as it is not declared as mutable
+ --> src/xalloc.rs:3:17
+  |
+3 | pub fn xrealloc(data: Vec<u8>, new_size: usize) -> Vec<u8> {
+  |                 ^^^^ not mutable
+4 |     if new_size <= data.len() {
+5 |         data.truncate(new_size);
+  |         ---- cannot borrow as mutable
+6 |     } else {
+7 |         data.resize(new_size, 0);
+  |         ---- cannot borrow as mutable
+  |
+help: consider changing this to be mutable
+  |
+3 | pub fn xrealloc(mut data: Vec<u8>, new_size: usize) -> Vec<u8> {
+  |                 +++
+
+Some errors have detailed explanations: E0308, E0369, E0425, E0433, E0596, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `bhshell` (lib) due to 46 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib test) due to 46 previous errors

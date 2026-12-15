@@ -1,0 +1,390 @@
+   Compiling SlothLang v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/SlothLang_s1_r1)
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:80:25
+   |
+80 |                         CompCodes::Eq as u8 => a == b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:81:25
+   |
+81 |                         CompCodes::Neq as u8 => a != b,
+   |                         ^^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:82:25
+   |
+82 |                         CompCodes::Lt as u8 => a < b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:83:25
+   |
+83 |                         CompCodes::Le as u8 => a <= b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:84:25
+   |
+84 |                         CompCodes::Gt as u8 => a > b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:85:25
+   |
+85 |                         CompCodes::Ge as u8 => a >= b,
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:93:25
+   |
+93 |                         TypeCode::Int as u8 => {
+   |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+93 -                         TypeCode::Int as u8 => {
+93 +                         val if val == TypeCode::Int as u8 => {
+   |
+help: consider extracting the expression into a `const`
+   |
+92 +                     const VAL: /* Type */ = TypeCode::Int as u8;
+93 |                     match program.codes[pc] {
+94 ~                         VAL => {
+   |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:99:25
+    |
+ 99 |                         TypeCode::Chr as u8 => {
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+ 99 -                         TypeCode::Chr as u8 => {
+ 99 +                         val if val == TypeCode::Chr as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+ 92 +                     const VAL: /* Type */ = TypeCode::Chr as u8;
+ 93 |                     match program.codes[pc] {
+ 94 |                         TypeCode::Int as u8 => {
+...
+ 99 |                         },
+100 ~                         VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:111:25
+    |
+111 |                         TypeCode::Int as u8 => {
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+111 -                         TypeCode::Int as u8 => {
+111 +                         val if val == TypeCode::Int as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+110 +                     const VAL: /* Type */ = TypeCode::Int as u8;
+111 |                     match program.codes[pc] {
+112 ~                         VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:115:25
+    |
+115 |                         TypeCode::Chr as u8 => {
+    |                         ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+115 -                         TypeCode::Chr as u8 => {
+115 +                         val if val == TypeCode::Chr as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+110 +                     const VAL: /* Type */ = TypeCode::Chr as u8;
+111 |                     match program.codes[pc] {
+112 |                         TypeCode::Int as u8 => {
+...
+115 |                         },
+116 ~                         VAL => {
+    |
+
+error[E0433]: cannot find module or crate `stack` in this scope
+  --> src/slothvm.rs:35:25
+   |
+35 |         let mut stack = stack::Stack::new();
+   |                         ^^^^^ use of unresolved module or unlinked crate `stack`
+   |
+help: to make use of source file src/stack.rs, use `mod stack` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod stack;
+   |
+help: consider importing this struct
+   |
+ 1 + use crate::stack::Stack;
+   |
+help: if you import `Stack`, refer to it directly
+   |
+35 -         let mut stack = stack::Stack::new();
+35 +         let mut stack = Stack::new();
+   |
+
+error[E0599]: the method `clone` exists for struct `Box<ListNode>`, but its trait bounds were not satisfied
+   --> src/stack.rs:19:38
+    |
+  2 |   pub struct ListNode {
+    |   ------------------- doesn't satisfy `ListNode: Clone`
+...
+ 19 |               self.top = Some(new_node.clone());
+    |                                        ^^^^^ method cannot be called on `Box<ListNode>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<ListNode>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `ListNode: Clone`
+            which is required by `Box<ListNode>: Clone`
+help: consider annotating `ListNode` with `#[derive(Clone)]`
+    |
+  2 + #[derive(Clone)]
+  3 | pub struct ListNode {
+    |
+
+error[E0599]: no variant, associated function, or constant named `EXIT` found for enum `Opcodes` in the current scope
+  --> src/slothvm.rs:40:26
+   |
+ 3 | pub enum Opcodes {
+   | ---------------- variant, associated function, or constant `EXIT` not found for this enum
+...
+40 |                 Opcodes::EXIT => {
+   |                          ^^^^ variant, associated function, or constant not found in `Opcodes`
+   |
+help: there is a variant with a similar name
+   |
+40 -                 Opcodes::EXIT => {
+40 +                 Opcodes::Exit => {
+   |
+
+error[E0599]: no variant, associated function, or constant named `ADD` found for enum `Opcodes` in the current scope
+  --> src/slothvm.rs:47:26
+   |
+ 3 | pub enum Opcodes {
+   | ---------------- variant, associated function, or constant `ADD` not found for this enum
+...
+47 |                 Opcodes::ADD => {
+   |                          ^^^ variant, associated function, or constant not found in `Opcodes`
+   |
+help: there is a variant with a similar name
+   |
+47 -                 Opcodes::ADD => {
+47 +                 Opcodes::Add => {
+   |
+
+error[E0599]: no variant, associated function, or constant named `SUB` found for enum `Opcodes` in the current scope
+  --> src/slothvm.rs:53:26
+   |
+ 3 | pub enum Opcodes {
+   | ---------------- variant, associated function, or constant `SUB` not found for this enum
+...
+53 |                 Opcodes::SUB => {
+   |                          ^^^ variant, associated function, or constant not found in `Opcodes`
+   |
+help: there is a variant with a similar name
+   |
+53 -                 Opcodes::SUB => {
+53 +                 Opcodes::Sub => {
+   |
+
+error[E0599]: no variant, associated function, or constant named `MULT` found for enum `Opcodes` in the current scope
+  --> src/slothvm.rs:59:26
+   |
+ 3 | pub enum Opcodes {
+   | ---------------- variant, associated function, or constant `MULT` not found for this enum
+...
+59 |                 Opcodes::MULT => {
+   |                          ^^^^ variant, associated function, or constant not found in `Opcodes`
+   |
+help: there is a variant with a similar name
+   |
+59 -                 Opcodes::MULT => {
+59 +                 Opcodes::Mult => {
+   |
+
+error[E0599]: no variant, associated function, or constant named `DIV` found for enum `Opcodes` in the current scope
+  --> src/slothvm.rs:65:26
+   |
+ 3 | pub enum Opcodes {
+   | ---------------- variant, associated function, or constant `DIV` not found for this enum
+...
+65 |                 Opcodes::DIV => {
+   |                          ^^^ variant, associated function, or constant not found in `Opcodes`
+   |
+help: there is a variant with a similar name (notice the capitalization)
+   |
+65 -                 Opcodes::DIV => {
+65 +                 Opcodes::Div => {
+   |
+
+error[E0599]: no variant, associated function, or constant named `COMP` found for enum `Opcodes` in the current scope
+  --> src/slothvm.rs:74:26
+   |
+ 3 | pub enum Opcodes {
+   | ---------------- variant, associated function, or constant `COMP` not found for this enum
+...
+74 |                 Opcodes::COMP => {
+   |                          ^^^^ variant, associated function, or constant not found in `Opcodes`
+   |
+help: there is a variant with a similar name
+   |
+74 -                 Opcodes::COMP => {
+74 +                 Opcodes::Comp => {
+   |
+
+error[E0599]: no variant, associated function, or constant named `INP` found for enum `Opcodes` in the current scope
+  --> src/slothvm.rs:90:26
+   |
+ 3 | pub enum Opcodes {
+   | ---------------- variant, associated function, or constant `INP` not found for this enum
+...
+90 |                 Opcodes::INP => {
+   |                          ^^^ variant, associated function, or constant not found in `Opcodes`
+   |
+help: there is a variant with a similar name
+   |
+90 -                 Opcodes::INP => {
+90 +                 Opcodes::Inp => {
+   |
+
+error[E0599]: no variant, associated function, or constant named `OUT` found for enum `Opcodes` in the current scope
+   --> src/slothvm.rs:108:26
+    |
+  3 | pub enum Opcodes {
+    | ---------------- variant, associated function, or constant `OUT` not found for this enum
+...
+108 |                 Opcodes::OUT => {
+    |                          ^^^ variant, associated function, or constant not found in `Opcodes`
+    |
+help: there is a variant with a similar name
+    |
+108 -                 Opcodes::OUT => {
+108 +                 Opcodes::Out => {
+    |
+
+error[E0599]: no variant, associated function, or constant named `GOTO` found for enum `Opcodes` in the current scope
+   --> src/slothvm.rs:122:26
+    |
+  3 | pub enum Opcodes {
+    | ---------------- variant, associated function, or constant `GOTO` not found for this enum
+...
+122 |                 Opcodes::GOTO => {
+    |                          ^^^^ variant, associated function, or constant not found in `Opcodes`
+    |
+help: there is a variant with a similar name
+    |
+122 -                 Opcodes::GOTO => {
+122 +                 Opcodes::Goto => {
+    |
+
+error[E0599]: no variant, associated function, or constant named `PUSH` found for enum `Opcodes` in the current scope
+   --> src/slothvm.rs:129:26
+    |
+  3 | pub enum Opcodes {
+    | ---------------- variant, associated function, or constant `PUSH` not found for this enum
+...
+129 |                 Opcodes::PUSH => {
+    |                          ^^^^ variant, associated function, or constant not found in `Opcodes`
+    |
+help: there is a variant with a similar name
+    |
+129 -                 Opcodes::PUSH => {
+129 +                 Opcodes::Push => {
+    |
+
+error[E0599]: no variant, associated function, or constant named `DUP` found for enum `Opcodes` in the current scope
+   --> src/slothvm.rs:133:26
+    |
+  3 | pub enum Opcodes {
+    | ---------------- variant, associated function, or constant `DUP` not found for this enum
+...
+133 |                 Opcodes::DUP => {
+    |                          ^^^ variant, associated function, or constant not found in `Opcodes`
+    |
+help: there is a variant with a similar name
+    |
+133 -                 Opcodes::DUP => {
+133 +                 Opcodes::Dup => {
+    |
+
+error[E0308]: `match` arms have incompatible types
+  --> src/slothvm.rs:86:30
+   |
+79 |                       let res = match program.codes[pc] {
+   |  _______________________________-
+80 | |                         CompCodes::Eq as u8 => a == b,
+81 | |                         CompCodes::Neq as u8 => a != b,
+82 | |                         CompCodes::Lt as u8 => a < b,
+...  |
+85 | |                         CompCodes::Ge as u8 => a >= b,
+   | |                                                ------ this and all prior arms are found to be of type `bool`
+86 | |                         _ => throw::op_err("comparison", program.codes[pc]),
+   | |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`
+87 | |                     };
+   | |_____________________- `match` arms have incompatible types
+
+error[E0277]: the `?` operator can only be used on `Option`s, not `Result`s, in a function that returns `Option`
+  --> src/parser.rs:11:75
+   |
+ 5 | pub fn parse(filename: &str) -> Option<slothvm::SlothProgram> {
+   | ------------------------------------------------------------- this function returns an `Option`
+...
+11 |         let line = line.map_err(|_| throw::math_err("Error reading line"))?;
+   |                                                                           ^ use `.ok()?` if you want to discard the `Result<!, ()>` error information
+
+error[E0599]: no method named `read_exact` found for struct `BufReader<R>` in the current scope
+   --> src/parser.rs:48:19
+    |
+ 48 |         if reader.read_exact(&mut buf).is_err() { break; }
+    |                   ^^^^^^^^^^ method not found in `BufReader<&File>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `BufReader<&File>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+Some errors have detailed explanations: E0277, E0308, E0433, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `SlothLang` (lib) due to 26 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `SlothLang` (lib test) due to 26 previous errors

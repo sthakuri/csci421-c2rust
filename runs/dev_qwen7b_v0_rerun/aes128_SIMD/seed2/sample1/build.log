@@ -1,0 +1,566 @@
+1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:21:97
+   |
+21 |         temp_state[2][c] = g_mult(col[0], 0x0D) ^ g_mult(col[1], 0x09) ^ g_mult(col[2], 0x0E) ^ g_mult(col[3], 0x0B);
+   |                                                                                                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:22:28
+   |
+22 |         temp_state[3][c] = g_mult(col[0], 0x0B) ^ g_mult(col[1], 0x0D) ^ g_mult(col[2], 0x09) ^ g_mult(col[3], 0x0E);
+   |                            ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:22:51
+   |
+22 |         temp_state[3][c] = g_mult(col[0], 0x0B) ^ g_mult(col[1], 0x0D) ^ g_mult(col[2], 0x09) ^ g_mult(col[3], 0x0E);
+   |                                                   ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:22:74
+   |
+22 |         temp_state[3][c] = g_mult(col[0], 0x0B) ^ g_mult(col[1], 0x0D) ^ g_mult(col[2], 0x09) ^ g_mult(col[3], 0x0E);
+   |                                                                          ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:22:97
+   |
+22 |         temp_state[3][c] = g_mult(col[0], 0x0B) ^ g_mult(col[1], 0x0D) ^ g_mult(col[2], 0x09) ^ g_mult(col[3], 0x0E);
+   |                                                                                                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+ --> src/cipher.rs:5:5
+  |
+5 |     add(&mut state, &array_to_state(&w[0]));
+  |     ^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::keys::add;
+  |
+
+error[E0425]: cannot find function `sub` in this scope
+ --> src/cipher.rs:7:9
+  |
+7 |         sub(&mut state);
+  |         ^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::sub;
+  |
+
+error[E0425]: cannot find function `shift` in this scope
+ --> src/cipher.rs:8:9
+  |
+8 |         shift(&mut state);
+  |         ^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::aes::shift;
+  |
+
+error[E0425]: cannot find function `columns` in this scope
+ --> src/cipher.rs:9:9
+  |
+9 |         columns(&mut state);
+  |         ^^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::matrix::columns;
+  |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:10:9
+   |
+10 |         add(&mut state, &array_to_state(&w[round * 4 * NB]));
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:12:5
+   |
+12 |     sub(&mut state);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:13:5
+   |
+13 |     shift(&mut state);
+   |     ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:14:5
+   |
+14 |     add(&mut state, &array_to_state(&w[NR * 4 * NB]));
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:20:5
+   |
+20 |     add(&mut state, &array_to_state(&w[NR * 4 * NB]));
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:22:9
+   |
+22 |         inv_shift(&mut state);
+   |         ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:23:9
+   |
+23 |         inv_sub(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:24:9
+   |
+24 |         add(&mut state, &array_to_state(&w[round * 4 * NB]));
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_columns` in this scope
+  --> src/cipher.rs:25:9
+   |
+25 |         inv_columns(&mut state);
+   |         ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::matrix::inv_columns;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:27:5
+   |
+27 |     inv_shift(&mut state);
+   |     ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:28:5
+   |
+28 |     inv_sub(&mut state);
+   |     ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:29:5
+   |
+29 |     add(&mut state, &array_to_state(&w[0]));
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0599]: no associated function or constant named `from_ptr` found for struct `__m128i` in the current scope
+  --> src/keys.rs:18:46
+   |
+18 |         let temp = _mm_loadu_si128((__m128i::from_ptr(&w[i - 4 * NB])));
+   |                                              ^^^^^^^^ associated function or constant not found in `__m128i`
+   |
+help: there is an associated function `from` with a similar name
+   |
+18 -         let temp = _mm_loadu_si128((__m128i::from_ptr(&w[i - 4 * NB])));
+18 +         let temp = _mm_loadu_si128((__m128i::from(&w[i - 4 * NB])));
+   |
+
+error[E0061]: this function takes 1 argument but 2 arguments were supplied
+    --> src/keys.rs:19:47
+     |
+  19 |         let mut temp_arr: [u8; 16] = unsafe { std::mem::transmute_copy(&temp, &[] as &[u8; 16]) };
+     |                                               ^^^^^^^^^^^^^^^^^^^^^^^^ ----- unexpected argument #1
+     |
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:1147:21
+     |
+1147 | pub const unsafe fn transmute_copy<Src: ?Sized, Dst>(src: &Src) -> Dst {
+     |                     ^^^^^^^^^^^^^^
+help: remove the extra argument
+     |
+  19 -         let mut temp_arr: [u8; 16] = unsafe { std::mem::transmute_copy(&temp, &[] as &[u8; 16]) };
+  19 +         let mut temp_arr: [u8; 16] = unsafe { std::mem::transmute_copy(&[] as &[u8; 16]) };
+     |
+
+error[E0599]: no associated function or constant named `from_ptr` found for struct `__m128i` in the current scope
+  --> src/keys.rs:28:51
+   |
+28 |         let prev_temp = _mm_loadu_si128((__m128i::from_ptr(&w[i - 4 * NB * (NK + 1)])));
+   |                                                   ^^^^^^^^ associated function or constant not found in `__m128i`
+   |
+help: there is an associated function `from` with a similar name
+   |
+28 -         let prev_temp = _mm_loadu_si128((__m128i::from_ptr(&w[i - 4 * NB * (NK + 1)])));
+28 +         let prev_temp = _mm_loadu_si128((__m128i::from(&w[i - 4 * NB * (NK + 1)])));
+   |
+
+error[E0599]: no associated function or constant named `from_ptr` found for struct `__m128i` in the current scope
+  --> src/keys.rs:29:69
+   |
+29 |         let sum = _mm_add_epi8(prev_temp, _mm_loadu_si128((__m128i::from_ptr(&temp_arr))));
+   |                                                                     ^^^^^^^^ associated function or constant not found in `__m128i`
+   |
+help: there is an associated function `from` with a similar name
+   |
+29 -         let sum = _mm_add_epi8(prev_temp, _mm_loadu_si128((__m128i::from_ptr(&temp_arr))));
+29 +         let sum = _mm_add_epi8(prev_temp, _mm_loadu_si128((__m128i::from(&temp_arr))));
+   |
+
+error[E0599]: no associated function or constant named `from_mut_ptr` found for struct `__m128i` in the current scope
+  --> src/keys.rs:30:36
+   |
+30 |         _mm_storeu_si128((__m128i::from_mut_ptr(&w[i])), sum);
+   |                                    ^^^^^^^^^^^^ associated function or constant not found in `__m128i`
+
+error[E0599]: no method named `copy_within` found for struct `String` in the current scope
+  --> src/base64.rs:31:16
+   |
+31 |         output.copy_within(0..4, i * 4, i * 4);
+   |                ^^^^^^^^^^^ method not found in `String`
+
+error[E0369]: no implementation for `__m128i ^ __m128i`
+   --> src/base64.rs:84:60
+    |
+ 84 |         let col_sse = g_mult_sse(col, _mm_set1_epi8(0x02)) ^
+    |                       ------------------------------------ ^
+    |                       |
+    |                       __m128i
+ 85 |                       g_mult_sse(col, _mm_set1_epi8(0x03)) ^
+    |                       ------------------------------------ __m128i
+    |
+note: `__m128i` does not implement `BitXor`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/macros.rs:106:9
+    |
+106 |           pub struct $name($v [$elem_type; $len]);
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `__m128i` is defined in another crate
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/mod.rs:8:1
+    |
+  8 | / types! {
+  9 | |     #![stable(feature = "simd_x86", since = "1.27.0")]
+ 10 | |
+ 11 | |     /// 128-bit wide integer vector type, x86-specific
+...   |
+284 | |     pub struct __m256d(4 x f64);
+285 | | }
+    | |_- in this macro invocation
+    = note: this error originates in the macro `types` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0608]: cannot index into a value of type `fn(usize) -> u8 {sbox}`
+  --> src/cipher_utils.rs:28:31
+   |
+28 |             state[i][j] = sbox[state[i][j] as usize];
+   |                               ^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `fn(usize) -> u8 {rsbox}`
+  --> src/cipher_utils.rs:36:32
+   |
+36 |             state[i][j] = rsbox[state[i][j] as usize];
+   |                                ^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:41:25
+   |
+41 |   const SBOX: [u8; 256] = [
+   |  _____________---------___^
+   | |             |
+   | |             expected because of the type of the constant
+42 | |     0x63, 0x7C, 0x77, 0x7B, 0xF2, 0x6B, 0x6F, 0xC5, 0x30, 0x01, 0x67, 0x2B, 0xFE, 0xD7, 0xAB, 0x76,
+43 | |     // ... rest of the sbox values
+44 | | ];
+   | |_^ expected an array with a size of 256, found one with a size of 16
+   |
+help: consider specifying the actual array length
+   |
+41 - const SBOX: [u8; 256] = [
+41 + const SBOX: [u8; 16] = [
+   |
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:46:26
+   |
+46 |   const RSBOX: [u8; 256] = [
+   |  ______________---------___^
+   | |              |
+   | |              expected because of the type of the constant
+47 | |     0x52, 0x09, 0x6A, 0xD5, 0x30, 0x36, 0xA5, 0x38, 0xBF, 0x40, 0xA3, 0x9E, 0x81, 0xF3, 0xD7, 0xFB,
+48 | |     // ... rest of the rsbox values
+49 | | ];
+   | |_^ expected an array with a size of 256, found one with a size of 16
+   |
+help: consider specifying the actual array length
+   |
+46 - const RSBOX: [u8; 256] = [
+46 + const RSBOX: [u8; 16] = [
+   |
+
+error[E0308]: mismatched types
+  --> src/padding.rs:18:26
+   |
+18 |     for i in input_len - pad_value..input_len {
+   |                          ^^^^^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot subtract `u8` from `usize`
+   --> src/padding.rs:18:24
+    |
+ 18 |     for i in input_len - pad_value..input_len {
+    |                        ^ no implementation for `usize - u8`
+    |
+    = help: the trait `Sub<u8>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/padding.rs:23:17
+   |
+23 |     input_len - pad_value
+   |                 ^^^^^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot subtract `u8` from `usize`
+   --> src/padding.rs:23:15
+    |
+ 23 |     input_len - pad_value
+    |               ^ no implementation for `usize - u8`
+    |
+    = help: the trait `Sub<u8>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:5:37
+   |
+ 5 |     add(&mut state, &array_to_state(&w[0]));
+   |                      -------------- ^^^^^ expected `&[u8; 16]`, found `&u8`
+   |                      |
+   |                      arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 16]`
+              found reference `&u8`
+note: function defined here
+  --> src/cipher.rs:33:4
+   |
+33 | fn array_to_state(arr: &[u8; 4 * NB]) -> [[u8; NB]; 4] {
+   |    ^^^^^^^^^^^^^^ ------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:10:41
+   |
+10 |         add(&mut state, &array_to_state(&w[round * 4 * NB]));
+   |                          -------------- ^^^^^^^^^^^^^^^^^^ expected `&[u8; 16]`, found `&u8`
+   |                          |
+   |                          arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 16]`
+              found reference `&u8`
+note: function defined here
+  --> src/cipher.rs:33:4
+   |
+33 | fn array_to_state(arr: &[u8; 4 * NB]) -> [[u8; NB]; 4] {
+   |    ^^^^^^^^^^^^^^ ------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:14:37
+   |
+14 |     add(&mut state, &array_to_state(&w[NR * 4 * NB]));
+   |                      -------------- ^^^^^^^^^^^^^^^ expected `&[u8; 16]`, found `&u8`
+   |                      |
+   |                      arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 16]`
+              found reference `&u8`
+note: function defined here
+  --> src/cipher.rs:33:4
+   |
+33 | fn array_to_state(arr: &[u8; 4 * NB]) -> [[u8; NB]; 4] {
+   |    ^^^^^^^^^^^^^^ ------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:20:37
+   |
+20 |     add(&mut state, &array_to_state(&w[NR * 4 * NB]));
+   |                      -------------- ^^^^^^^^^^^^^^^ expected `&[u8; 16]`, found `&u8`
+   |                      |
+   |                      arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 16]`
+              found reference `&u8`
+note: function defined here
+  --> src/cipher.rs:33:4
+   |
+33 | fn array_to_state(arr: &[u8; 4 * NB]) -> [[u8; NB]; 4] {
+   |    ^^^^^^^^^^^^^^ ------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:24:41
+   |
+24 |         add(&mut state, &array_to_state(&w[round * 4 * NB]));
+   |                          -------------- ^^^^^^^^^^^^^^^^^^ expected `&[u8; 16]`, found `&u8`
+   |                          |
+   |                          arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 16]`
+              found reference `&u8`
+note: function defined here
+  --> src/cipher.rs:33:4
+   |
+33 | fn array_to_state(arr: &[u8; 4 * NB]) -> [[u8; NB]; 4] {
+   |    ^^^^^^^^^^^^^^ ------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:29:37
+   |
+29 |     add(&mut state, &array_to_state(&w[0]));
+   |                      -------------- ^^^^^ expected `&[u8; 16]`, found `&u8`
+   |                      |
+   |                      arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 16]`
+              found reference `&u8`
+note: function defined here
+  --> src/cipher.rs:33:4
+   |
+33 | fn array_to_state(arr: &[u8; 4 * NB]) -> [[u8; NB]; 4] {
+   |    ^^^^^^^^^^^^^^ ------------------
+
+error[E0384]: cannot assign to immutable argument `second`
+  --> src/base64.rs:59:9
+   |
+59 |         second >>= 1;
+   |         ^^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+44 | pub fn g_mult_sse_byte(first: u8, mut second: u8) -> u8 {
+   |                                   +++
+
+error[E0384]: cannot assign to immutable argument `second`
+  --> src/cipher_utils.rs:19:9
+   |
+19 |         second >>= 1;
+   |         ^^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+ 4 | pub fn g_mult(first: u8, mut second: u8) -> u8 {
+   |                          +++
+
+Some errors have detailed explanations: E0061, E0277, E0308, E0369, E0384, E0425, E0599, E0608.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `aes128_SIMD` (lib) due to 101 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 101 previous errors

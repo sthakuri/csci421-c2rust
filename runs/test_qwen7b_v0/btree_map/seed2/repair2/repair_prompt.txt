@@ -1,0 +1,129 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find value `successor` in this scope
+   --> src/btree.rs:152:135
+    |
+152 | ...d_right.as_mut().unwrap(), successor_key_hash(&successor), successor_key(&successor), successor_key_len(&successor)).take() {
+    |                                                   ^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `successor` in this scope
+   --> src/btree.rs:152:162
+    |
+152 | ...successor_key_hash(&successor), successor_key(&successor), successor_key_len(&successor)).take() {
+    |                                                   ^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `successor` in this scope
+   --> src/btree.rs:152:193
+    |
+152 | ... successor_key(&successor), successor_key_len(&successor)).take() {
+    |                                                   ^^^^^^^^^ not found in this scope
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:152:147
+    |
+152 | ...r) = Node::delete_node(current.child_right.as_mut().unwrap(), successor_key_hash(&successor), successor_key(&successor), success...
+    |         ----------------- arguments to this function are incorrect                               ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Vec<u8>`, found `&[u8]`
+    |
+    = note: expected struct `Vec<u8>`
+            found reference `&[u8]`
+note: associated function defined here
+   --> src/btree.rs:125:12
+    |
+125 |     pub fn delete_node(root: &mut Arc<Node>, key_hash: u32, key: Vec<u8>, key_len: usize) -> Option<Arc<Node>> {
+    |            ^^^^^^^^^^^                                      ------------
+help: try using a conversion method
+    |
+152 |                             if let Some(mut successor) = Node::delete_node(current.child_right.as_mut().unwrap(), successor_key_hash(&successor), successor_key(&successor).to_vec(), successor_key_len(&successor)).take() {
+    |                                                                                                                                                                            +++++++++
+
+
+error[E0308]: mismatched types
+    --> src/btree.rs:215:29
+     |
+ 215 |     let ptr = Box::into_raw(vec![0; size]) as *mut T;
+     |               ------------- ^^^^^^^^^^^^^ expected `Box<_>`, found `Vec<{integer}>`
+     |               |
+     |               arguments to this function are incorrect
+     |
+     = note: expected struct `Box<_>`
+                found struct `Vec<{integer}>`
+     = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+note: associated function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:1495:12
+     |
+1495 |     pub fn into_raw(b: Self) -> *mut T {
+     |            ^^^^^^^^
+help: store this in the heap by calling `Box::new`
+    -->  /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/macros.rs:48:9
+     |
+  48 |         Box::new($crate::vec::from_elem($elem, $n))
+     |         +++++++++                                 +
+
+
+error[E0308]: mismatched types
+   --> src/btree.rs:216:14
+    |
+214 | pub fn btree_malloc<T: Any>(size: usize) -> T {
+    |                     -                       - expected `T` because of return type
+    |                     |
+    |                     expected this type parameter
+215 |     let ptr = Box::into_raw(vec![0; size]) as *mut T;
+216 |     unsafe { Box::from_raw(ptr) }
+    |              ^^^^^^^^^^^^^^^^^^ expected type parameter `T`, found `Box<T>`
+    |
+    = note: expected type parameter `T`
+                       found struct `Box<T>`
+help: consider using an impl return type
+    |
+214 - pub fn btree_malloc<T: Any>(size: usize) -> T {
+214 + pub fn btree_malloc<T: Any>(size: usize) -> impl Any {
+    |
+help: consider unboxing the value
+    |
+216 |     unsafe { *Box::from_raw(ptr) }
+    |              +
+
+
+error[E0631]: type mismatch in function arguments
+    --> src/btree.rs:222:60
+     |
+ 221 | fn successor_key_hash(node: &Node) -> u32 {
+     | ----------------------------------------- found signature defined here
+ 222 |     node.child_left.as_ref().map_or_else(|| node.key_hash, successor_key_hash)
+     |                              -----------                   ^^^^^^^^^^^^^^^^^^ expected due to this
+     |                              |
+     |                              required by a bound introduced by this call
+     |
+     = note: expected function signature `fn(&Arc<Node>) -> _`
+                found function signature `fn(&Node) -> _`
+note: required by a bound in `Option::<T>::map_or_else`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1274:12
+     |
+ 613 | impl<T> Option<T> {
+...
+1271 |     pub const fn map_or_else<U, D, F>(self, default: D, f: F) -> U
+...
+1274 |         F: [const] FnOnce(T) -> U + [const] Destruct,
+     |            ^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Option::<T>::map_or_else`
+help: consider wrapping the function in a closure
+     |
+ 222 |     node.child_left.as_ref().map_or_else(|| node.key_hash, |arg0: &Arc<Node>| successor_key_hash(/* &Node */))
+     |                                                            ++++++++++++++++++                   +++++++++++++
+
+
+error[E0631]: type mismatch in function arguments
+    --> src/btree.rs:225:74
+     |
+ 224 | fn successor_key(node: &Node) -> &[u8] {
+     | -------------------------------------- found signature defined here
+ 225 |     node.child_left.as_ref().map_or_else(|| &node.p_key[..node.key_len], successor_key)
+     |                              -----------                                 ^^^^^^^^^^^^^ expected due to this
+     |                              |
+     |                              required by a bound introduced b
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

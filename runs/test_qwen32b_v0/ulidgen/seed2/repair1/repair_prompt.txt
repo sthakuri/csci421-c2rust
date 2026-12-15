@@ -1,0 +1,14 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0433]: cannot find module or crate `getrandom` in this scope
+  --> src/ulid.rs:53:5
+   |
+53 |     getrandom::getrandom(&mut rnd).expect("Failed to generate random bytes");
+   |     ^^^^^^^^^ use of unresolved module or unlinked crate `getrandom`
+   |
+   = help: if you wanted to use a crate named `getrandom`, use `cargo add getrandom` to add it to your `Cargo.toml`
+
+For more information about this error, try `rustc --explain E0433`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,124 @@
+   Compiling libvcd v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libvcd_s2_r2)
+error[E0425]: cannot find function `isexpression` in this scope
+  --> src/vcd.rs:57:23
+   |
+57 |             } else if isexpression(chars.clone().next().unwrap_or(' ')) {
+   |                       ^^^^^^^^^^^^ not found in this scope
+
+error[E0599]: no method named `rewind` found for struct `BufReader<R>` in the current scope
+   --> src/vcd.rs:58:24
+    |
+ 58 |                 reader.rewind()?;
+    |                        ^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/seek.rs:77:8
+    |
+ 77 |     fn rewind(&mut self) -> Result<()> {
+    |        ------ the method is available for `BufReader<File>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `read` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:167:5
+    |
+167 |     fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Seek` which provides `rewind` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Seek;
+    |
+
+error[E0277]: can't compare `[u8; 32]` with `str`
+  --> src/vcd.rs:76:45
+   |
+76 |         self.signals.iter().find(|s| s.name == *signal_name)
+   |                                             ^^ no implementation for `[u8; 32] == str`
+   |
+   = help: the trait `PartialEq<str>` is not implemented for `[u8; 32]`
+   = help: the following other types implement trait `PartialEq<Rhs>`:
+             `&[T]` implements `PartialEq<Cow<'_, [U]>>`
+             `&[T]` implements `PartialEq<Vec<U, A>>`
+             `&[T]` implements `PartialEq<[U; N]>`
+             `&[u8; N]` implements `PartialEq<ByteStr>`
+             `&[u8; N]` implements `PartialEq<ByteString>`
+             `&[u8]` implements `PartialEq<ByteStr>`
+             `&[u8]` implements `PartialEq<ByteString>`
+             `&mut [T]` implements `PartialEq<Cow<'_, [U]>>`
+           and 13 others
+help: convert the array to a `&[u8]` slice instead
+   |
+76 |         self.signals.iter().find(|s| s.name == &*signal_name[..])
+   |                                                +            ++++
+
+error[E0277]: `?` couldn't convert the error to `std::io::Error`
+   --> src/vcd.rs:112:45
+    |
+111 | fn parse_instruction(line: &[u8], vcd: &mut VCD, state: &mut State) -> Result<(), std::io::Error> {
+    |                                                                        -------------------------- expected `std::io::Error` because of this
+112 |     let line_str = std::str::from_utf8(line)?;
+    |                    -------------------------^ the trait `From<Utf8Error>` is not implemented for `std::io::Error`
+    |                    |
+    |                    this can't be annotated with `?` because it has type `Result<_, Utf8Error>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:171:42
+    |
+171 |             let index = get_signal_index(signal.name)?;
+    |                         ---------------- ^^^^^^^^^^^ expected `&str`, found `[u8; 32]`
+    |                         |
+    |                         arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/vcd.rs:295:4
+    |
+295 | fn get_signal_index(s: &str) -> Result<usize, std::io::Error> {
+    |    ^^^^^^^^^^^^^^^^ -------
+
+error[E0277]: `?` couldn't convert the error to `std::io::Error`
+   --> src/vcd.rs:249:45
+    |
+248 | fn parse_timestamp(line: &[u8]) -> Result<Timestamp, std::io::Error> {
+    |                                    --------------------------------- expected `std::io::Error` because of this
+249 |     let line_str = std::str::from_utf8(line)?;
+    |                    -------------------------^ the trait `From<Utf8Error>` is not implemented for `std::io::Error`
+    |                    |
+    |                    this can't be annotated with `?` because it has type `Result<_, Utf8Error>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+
+error[E0277]: `?` couldn't convert the error to `std::io::Error`
+   --> src/vcd.rs:261:45
+    |
+260 | fn parse_assignment(line: &[u8], vcd: &mut VCD, timestamp: &Timestamp) -> Result<(), std::io::Error> {
+    |                                                                           -------------------------- expected `std::io::Error` because of this
+261 |     let line_str = std::str::from_utf8(line)?;
+    |                    -------------------------^ the trait `From<Utf8Error>` is not implemented for `std::io::Error`
+    |                    |
+    |                    this can't be annotated with `?` because it has type `Result<_, Utf8Error>`
+    |
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libvcd` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libvcd` (lib test) due to 7 previous errors

@@ -1,0 +1,344 @@
+   Compiling SlothLang v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/SlothLang_s1_c2)
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:100:21
+    |
+100 |                     TypeCode::Int as u8 => {
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+100 -                     TypeCode::Int as u8 => {
+100 +                     val if val == TypeCode::Int as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+ 99 +                 const VAL: /* Type */ = TypeCode::Int as u8;
+100 |                 match input_type {
+101 ~                     VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:109:21
+    |
+109 |                     TypeCode::Chr as u8 => {
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+109 -                     TypeCode::Chr as u8 => {
+109 +                     val if val == TypeCode::Chr as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+ 99 +                 const VAL: /* Type */ = TypeCode::Chr as u8;
+100 |                 match input_type {
+101 |                     TypeCode::Int as u8 => {
+...
+109 |                     },
+110 ~                     VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:125:21
+    |
+125 |                     TypeCode::Int as u8 => {
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+125 -                     TypeCode::Int as u8 => {
+125 +                     val if val == TypeCode::Int as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+124 +                 const VAL: /* Type */ = TypeCode::Int as u8;
+125 |                 match output_type {
+126 ~                     VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:129:21
+    |
+129 |                     TypeCode::Chr as u8 => {
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+129 -                     TypeCode::Chr as u8 => {
+129 +                     val if val == TypeCode::Chr as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+124 +                 const VAL: /* Type */ = TypeCode::Chr as u8;
+125 |                 match output_type {
+126 |                     TypeCode::Int as u8 => {
+...
+129 |                     },
+130 ~                     VAL => {
+    |
+
+error[E0433]: cannot find type `Stack` in this scope
+  --> src/slothvm.rs:39:21
+   |
+39 |     let mut stack = Stack::new();
+   |                     ^^^^^ use of undeclared type `Stack`
+   |
+help: consider importing this struct
+   |
+ 1 + use crate::stack::Stack;
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:102:25
+    |
+102 |                         io::stdin().read_line(&mut input).expect("Failed to read line");
+    |                         ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+102 -                         io::stdin().read_line(&mut input).expect("Failed to read line");
+102 +                         i8::stdin().read_line(&mut input).expect("Failed to read line");
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/slothvm.rs:111:25
+    |
+111 |                         io::stdin().read_line(&mut input).expect("Failed to read line");
+    |                         ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+111 -                         io::stdin().read_line(&mut input).expect("Failed to read line");
+111 +                         i8::stdin().read_line(&mut input).expect("Failed to read line");
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+ --> src/parser.rs:5:40
+  |
+5 | pub fn parse(filename: &str) -> Option<slothvm::SlothProgram> {
+  |                                        ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+  |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+ --> src/lib.rs:1:1
+  |
+1 + mod slothvm;
+  |
+help: consider importing this module
+  |
+1 + use crate::slothvm;
+  |
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+  --> src/parser.rs:27:43
+   |
+27 |                     byte_code[code_num] = slothvm::Opcodes::Exit as u8;
+   |                                           ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+   |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod slothvm;
+   |
+help: consider importing this enum
+   |
+ 1 + use crate::slothvm::Opcodes;
+   |
+help: if you import `Opcodes`, refer to it directly
+   |
+27 -                     byte_code[code_num] = slothvm::Opcodes::Exit as u8;
+27 +                     byte_code[code_num] = Opcodes::Exit as u8;
+   |
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+  --> src/parser.rs:41:43
+   |
+41 |                     byte_code[code_num] = slothvm::Opcodes::Exit as u8;
+   |                                           ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+   |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod slothvm;
+   |
+help: consider importing this enum
+   |
+ 1 + use crate::slothvm::Opcodes;
+   |
+help: if you import `Opcodes`, refer to it directly
+   |
+41 -                     byte_code[code_num] = slothvm::Opcodes::Exit as u8;
+41 +                     byte_code[code_num] = Opcodes::Exit as u8;
+   |
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+  --> src/parser.rs:55:10
+   |
+55 |     Some(slothvm::SlothProgram { codes: byte_code, pc: 0 })
+   |          ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+   |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod slothvm;
+   |
+help: consider importing this module
+   |
+ 1 + use crate::slothvm;
+   |
+
+error[E0433]: cannot find module or crate `slothvm` in this scope
+  --> src/parser.rs:58:38
+   |
+58 | pub fn free_program(_program: Option<slothvm::SlothProgram>) {}
+   |                                      ^^^^^^^ use of unresolved module or unlinked crate `slothvm`
+   |
+help: to make use of source file src/slothvm.rs, use `mod slothvm` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod slothvm;
+   |
+help: consider importing this module
+   |
+ 1 + use crate::slothvm;
+   |
+
+error[E0599]: the method `clone` exists for enum `Option<Box<ListNode>>`, but its trait bounds were not satisfied
+   --> src/stack.rs:26:36
+    |
+ 26 |               self.bottom = self.top.clone();
+    |                                      ^^^^^ method cannot be called on `Option<Box<ListNode>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<ListNode>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<ListNode>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<ListNode>: Clone`
+            which is required by `Option<Box<ListNode>>: Clone`
+
+error[E0277]: the trait bound `Opcodes: TryFrom<u8>` is not satisfied
+  --> src/slothvm.rs:46:22
+   |
+46 |         match opcode.try_into() {
+   |                      ^^^^^^^^ unsatisfied trait bound
+   |
+help: the trait `From<u8>` is not implemented for `Opcodes`
+  --> src/slothvm.rs:6:1
+   |
+ 6 | pub enum Opcodes {
+   | ^^^^^^^^^^^^^^^^
+   = note: required for `u8` to implement `Into<Opcodes>`
+   = note: required for `Opcodes` to implement `TryFrom<u8>`
+   = note: required for `u8` to implement `TryInto<Opcodes>`
+
+error[E0277]: the trait bound `CompCodes: TryFrom<u8>` is not satisfied
+  --> src/slothvm.rs:86:30
+   |
+86 |                 match cmp_op.try_into() {
+   |                              ^^^^^^^^ unsatisfied trait bound
+   |
+help: the trait `From<u8>` is not implemented for `CompCodes`
+  --> src/slothvm.rs:19:1
+   |
+19 | pub enum CompCodes {
+   | ^^^^^^^^^^^^^^^^^^
+   = note: required for `u8` to implement `Into<CompCodes>`
+   = note: required for `CompCodes` to implement `TryFrom<u8>`
+   = note: required for `u8` to implement `TryInto<CompCodes>`
+
+error[E0599]: no method named `read_line` found for struct `BufReader<R>` in the current scope
+   --> src/parser.rs:63:15
+    |
+ 63 |     if reader.read_line(&mut buffer).is_ok() {
+    |               ^^^^^^^^^ method not found in `BufReader<&File>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/buf_read.rs:342:8
+    |
+342 |     fn read_line(&mut self, buf: &mut String) -> Result<usize> {
+    |        --------- the method is available for `BufReader<&File>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `BufRead` which provides `read_line` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::BufRead;
+    |
+
+error[E0599]: no method named `read_line` found for struct `BufReader<R>` in the current scope
+   --> src/parser.rs:74:18
+    |
+ 74 |     while reader.read_line(&mut buffer).is_ok() {
+    |                  ^^^^^^^^^ method not found in `BufReader<&File>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/buf_read.rs:342:8
+    |
+342 |     fn read_line(&mut self, buf: &mut String) -> Result<usize> {
+    |        --------- the method is available for `BufReader<&File>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `BufRead` which provides `read_line` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::BufRead;
+    |
+
+error[E0507]: cannot move out of `*current` which is behind a shared reference
+    --> src/stack.rs:53:9
+     |
+  53 |         current.map(|node| node.data)
+     |         ^^^^^^^ --------------------- `*current` moved due to this method call
+     |         |
+     |         move occurs because `*current` has type `Option<Box<ListNode>>`, which does not implement the `Copy` trait
+     |
+note: `std::option::Option::<T>::map` takes ownership of the receiver `self`, which moves `*current`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1160:28
+     |
+1160 |     pub const fn map<U, F>(self, f: F) -> Option<U>
+     |                            ^^^^
+note: if `ListNode` implemented `Clone`, you could clone the value
+    --> src/stack.rs:4:1
+     |
+   4 | pub struct ListNode {
+     | ^^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+  53 |         current.map(|node| node.data)
+     |         ------- you could clone this value
+help: consider calling `.as_ref()` to borrow the value's contents
+     |
+  53 |         current.as_ref().map(|node| node.data)
+     |                +++++++++
+help: consider calling `.as_mut()` to mutably borrow the value's contents
+     |
+  53 |         current.as_mut().map(|node| node.data)
+     |                +++++++++
+help: you could `clone` the value and consume it, if the `ListNode: Clone` trait bound could be satisfied
+     |
+  53 |         <Option<Box<ListNode>> as Clone>::clone(&current).map(|node| node.data)
+     |         +++++++++++++++++++++++++++++++++++++++++       +
+
+Some errors have detailed explanations: E0277, E0433, E0507, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `SlothLang` (lib test) due to 18 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `SlothLang` (lib) due to 18 previous errors

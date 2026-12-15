@@ -1,0 +1,78 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/totp_s0_c1)
+error[E0425]: cannot find function `unpack64` in module `std`
+  --> src/totp.rs:25:10
+   |
+25 |     std::unpack64(counter, &mut data);
+   |          ^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `unpack64` in module `std`
+  --> src/totp.rs:42:10
+   |
+42 |     std::unpack64((len * 8) as u64, &mut buf[len + 1..len + 9]);
+   |          ^^^^^^^^ not found in `std`
+
+error[E0425]: cannot find function `pack32` in module `std`
+  --> src/totp.rs:51:25
+   |
+51 |             w[t] = std::pack32(&buf[i * 64 + t * 4]);
+   |                         ^^^^^^ not found in `std`
+
+error[E0308]: mismatched types
+  --> src/totp.rs:19:32
+   |
+19 |     unpack32((x >> 32) as u32, &mut a[0..4]);
+   |     --------                   ^^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 4]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/totp.rs:9:4
+   |
+ 9 | fn unpack32(x: u32, a: &mut [u8; 4]) {
+   |    ^^^^^^^^         ---------------
+
+error[E0308]: mismatched types
+  --> src/totp.rs:20:24
+   |
+20 |     unpack32(x as u32, &mut a[4..8]);
+   |     --------           ^^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 4]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/totp.rs:9:4
+   |
+ 9 | fn unpack32(x: u32, a: &mut [u8; 4]) {
+   |    ^^^^^^^^         ---------------
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:74:29
+   |
+74 |             let t_value = a.rotate_left(5) + f + e + 0x5A827999 + w[t];
+   |                             ^^^^^^^^^^^
+   |
+help: you must specify a type for this binding, like `i32`
+   |
+58 |         let mut a: i32 = h[0];
+   |                  +++++
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:77:19
+   |
+77 |             c = a.rotate_left(30);
+   |                   ^^^^^^^^^^^
+   |
+help: you must specify a type for this binding, like `i32`
+   |
+58 |         let mut a: i32 = h[0];
+   |                  +++++
+
+Some errors have detailed explanations: E0308, E0425, E0689.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `totp` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 7 previous errors

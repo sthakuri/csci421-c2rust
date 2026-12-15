@@ -1,0 +1,41 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s0_c1/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s0_c1)
+error[E0308]: mismatched types
+  --> src/bin/test.rs:12:14
+   |
+12 |         buf: String::new(),
+   |              ^^^^^^^^^^^^^ expected `Vec<u8>`, found `String`
+   |
+   = note: expected struct `Vec<u8>`
+              found struct `String`
+help: call `Into::into` on this expression to convert `String` into `Vec<u8>`
+   |
+12 |         buf: String::new().into(),
+   |                           +++++++
+
+error[E0277]: can't compare `&str` with `Option<String>`
+  --> src/bin/test.rs:22:9
+   |
+22 |         assert_eq!(*expected, arg, "Decoded argument does not match expected");
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no implementation for `&str == Option<String>`
+   |
+   = help: the trait `PartialEq<Option<String>>` is not implemented for `&str`
+   = help: the following other types implement trait `PartialEq<Rhs>`:
+             `&str` implements `PartialEq<ByteStr>`
+             `&str` implements `PartialEq<ByteString>`
+             `&str` implements `PartialEq<Cow<'_, str>>`
+             `&str` implements `PartialEq<OsString>`
+             `&str` implements `PartialEq<String>`
+             `str` implements `PartialEq<ByteStr>`
+             `str` implements `PartialEq<ByteString>`
+             `str` implements `PartialEq<Cow<'_, str>>`
+           and 6 others
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `amp` (test "test") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (bin "test" test) due to 2 previous errors

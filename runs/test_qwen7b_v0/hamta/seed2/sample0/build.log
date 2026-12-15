@@ -1,0 +1,317 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hamta_s2_c0)
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:89:22
+   |
+89 |                 self.sub.bitmap = 1 << original_next_symbol;
+   |                      ^^^ unknown field
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:90:22
+   |
+90 |                 self.sub.children = new_children;
+   |                      ^^^ unknown field
+
+error[E0599]: no method named `take` found for type parameter `T` in the current scope
+   --> src/hamta.rs:120:57
+    |
+ 29 | impl<T, U> HamtNode<T, U> {
+    |      - method `take` not found for this type parameter
+...
+120 |                 *removed_kv = KeyValue::new(Some(kv.key.take()), Some(kv.value.take()));
+    |                                                         ^^^^ method cannot be called on `T` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `T` with one of them:
+    |
+ 29 | impl<T: Iterator, U> HamtNode<T, U> {
+    |       ++++++++++
+ 29 | impl<T: std::io::Read, U> HamtNode<T, U> {
+    |       +++++++++++++++
+
+error[E0599]: no method named `take` found for type parameter `U` in the current scope
+   --> src/hamta.rs:120:80
+    |
+ 29 | impl<T, U> HamtNode<T, U> {
+    |         - method `take` not found for this type parameter
+...
+120 |                 *removed_kv = KeyValue::new(Some(kv.key.take()), Some(kv.value.take()));
+    |                                                                                ^^^^ method cannot be called on `U` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+    |
+ 29 | impl<T, U: Iterator> HamtNode<T, U> {
+    |          ++++++++++
+ 29 | impl<T, U: std::io::Read> HamtNode<T, U> {
+    |          +++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+   --> src/hamta.rs:202:60
+    |
+180 | impl<T, U> Hamt<T, U> {
+    |      -  - expected this type parameter
+    |      |
+    |      expected this type parameter
+...
+202 |             self.root.replace(Box::new(HamtNode::Leaf(Some(KeyValue::new(key.clone(), value.clone())))));
+    |                                                            ^^^^^^^^^^^^^
+    |
+note: expected type parameter `T`, found `&T`
+   --> src/hamta.rs:202:74
+    |
+202 |             self.root.replace(Box::new(HamtNode::Leaf(Some(KeyValue::new(key.clone(), value.clone())))));
+    |                                                                          ^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `T` does not implement `Clone`, so `&T` was cloned instead
+   --> src/hamta.rs:202:74
+    |
+202 |             self.root.replace(Box::new(HamtNode::Leaf(Some(KeyValue::new(key.clone(), value.clone())))));
+    |                                                                          ^^^
+note: expected type parameter `U`, found `&U`
+   --> src/hamta.rs:202:87
+    |
+202 |             self.root.replace(Box::new(HamtNode::Leaf(Some(KeyValue::new(key.clone(), value.clone())))));
+    |                                                                                       ^^^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `U` does not implement `Clone`, so `&U` was cloned instead
+   --> src/hamta.rs:202:87
+    |
+202 |             self.root.replace(Box::new(HamtNode::Leaf(Some(KeyValue::new(key.clone(), value.clone())))));
+    |                                                                                       ^^^^^
+note: associated function defined here
+   --> src/hamta.rs:19:12
+    |
+ 19 |     pub fn new(key: T, value: U) -> Self {
+    |            ^^^ ------  --------
+
+error[E0308]: arguments to this method are incorrect
+   --> src/hamta.rs:207:41
+    |
+180 | impl<T, U> Hamt<T, U> {
+    |      -  - expected this type parameter
+    |      |
+    |      expected this type parameter
+...
+207 |             self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn, conflic...
+    |                                         ^^^^^^^^^^^^^^^^
+    |
+note: expected type parameter `T`, found `&T`
+   --> src/hamta.rs:207:67
+    |
+207 | ...   self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn, conflict_kv);
+    |                                                             ^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `T` does not implement `Clone`, so `&T` was cloned instead
+   --> src/hamta.rs:207:67
+    |
+207 | ...   self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn, conflict_kv);
+    |                                                             ^^^
+help: the return type of this call is `&T` due to the type of the argument passed
+   --> src/hamta.rs:207:13
+    |
+207 | ...   self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn, conflict_kv);
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-----------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                                             |
+    |                                                             this argument influences the return type of `hamt_node_insert`
+note: expected type parameter `U`, found `&U`
+   --> src/hamta.rs:207:80
+    |
+207 | ...   self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn, conflict_kv);
+    |                                                                          ^^^^^^^^^^^^^
+    = note: expected type parameter `_`
+                    found reference `&_`
+note: `U` does not implement `Clone`, so `&U` was cloned instead
+   --> src/hamta.rs:207:80
+    |
+207 | ...   self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn, conflict_kv);
+    |                                                                          ^^^^^
+help: the return type of this call is `&U` due to the type of the argument passed
+   --> src/hamta.rs:207:13
+    |
+207 | ...   self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn, conflict_kv);
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-------------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                                                          |
+    |                                                                          this argument influences the return type of `hamt_node_insert`
+note: method defined here
+   --> src/hamta.rs:68:8
+    |
+ 68 |     fn hamt_node_insert(
+    |        ^^^^^^^^^^^^^^^^
+...
+ 72 |         key: T,
+    |         ------
+ 73 |         value: U,
+    |         --------
+
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+   --> src/hamta.rs:233:127
+    |
+180 | impl<T, U> Hamt<T, U> {
+    |      - method `clone` not found for this type parameter
+...
+233 |                 removed_kv.key = Some(self.root.as_ref().unwrap().hamt_node_search(hash, 0, key, self.equals_fn).unwrap().key.clone());
+    |                                                                                                                               ^^^^^ method not found in `T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+180 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+   --> src/hamta.rs:234:131
+    |
+180 | ...T, U> Hamt<T, U> {
+    |       - method `clone` not found for this type parameter
+...
+234 | ...           removed_kv.value = Some(self.root.as_ref().unwrap().hamt_node_search(hash, 0, key, self.equals_fn).unwrap().value.clone());
+    |                                                                                                                                 ^^^^^ method not found in `U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+180 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:241:12
+    |
+241 |         if removed {
+    |            ^^^^^^^ expected `bool`, found `Option<KeyValue<T, U>>`
+    |
+    = note: expected type `bool`
+               found enum `Option<KeyValue<T, U>>`
+help: use `Option::is_some` to test if the `Option` has a value
+    |
+241 |         if removed.is_some() {
+    |                   ++++++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:244:9
+    |
+226 |     ) -> bool {
+    |          ---- expected `bool` because of return type
+...
+244 |         removed
+    |         ^^^^^^^ expected `bool`, found `Option<KeyValue<T, U>>`
+    |
+    = note: expected type `bool`
+               found enum `Option<KeyValue<T, U>>`
+help: use `Option::is_some` to test if the `Option` has a value
+    |
+244 |         removed.is_some()
+    |                ++++++++++
+
+error[E0599]: the method `to_string` exists for reference `&T`, but its trait bounds were not satisfied
+   --> src/hamta.rs:275:17
+    |
+275 |     let s = key.to_string().as_bytes();
+    |                 ^^^^^^^^^ method cannot be called on `&T` due to unsatisfied trait bounds
+    |
+    = note: the following trait bounds were not satisfied:
+            `T: std::fmt::Display`
+            which is required by `T: ToString`
+            `&T: std::fmt::Display`
+            which is required by `&T: ToString`
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `to_string`, perhaps you need to restrict type parameter `T` with it:
+    |
+274 | pub fn hamt_str_hash<T: ToString>(key: &T) -> u32 {
+    |                       ++++++++++
+
+error[E0369]: binary operation `==` cannot be applied to type `&T`
+   --> src/hamta.rs:285:7
+    |
+285 |     a == b
+    |     - ^^ - &T
+    |     |
+    |     &T
+    |
+help: consider restricting type parameter `T` with trait `PartialEq`
+    |
+284 | pub fn hamt_int_equals<T: std::cmp::PartialEq>(a: &T, b: &T) -> bool {
+    |                         +++++++++++++++++++++
+
+error[E0369]: binary operation `==` cannot be applied to type `&T`
+   --> src/hamta.rs:289:7
+    |
+289 |     a == b
+    |     - ^^ - &T
+    |     |
+    |     &T
+    |
+help: consider restricting type parameter `T` with trait `PartialEq`
+    |
+288 | pub fn hamt_str_equals<T: std::cmp::PartialEq>(a: &T, b: &T) -> bool {
+    |                         +++++++++++++++++++++
+
+error[E0004]: non-exhaustive patterns: `&HamtNode::Leaf(None)` not covered
+   --> src/hamta.rs:152:15
+    |
+152 |         match self {
+    |               ^^^^ pattern `&HamtNode::Leaf(None)` not covered
+    |
+note: `HamtNode<T, U>` defined here
+   --> src/hamta.rs:24:10
+    |
+ 24 | pub enum HamtNode<T, U> {
+    |          ^^^^^^^^
+ 25 |     Leaf(Option<KeyValue<T, U>>),
+    |     ---- not covered
+    = note: the matched value is of type `&HamtNode<T, U>`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+163 ~             },
+164 +             &HamtNode::Leaf(None) => todo!()
+    |
+
+error[E0382]: use of partially moved value: `self`
+    --> src/hamta.rs:251:14
+     |
+ 249 |             self.root.unwrap().hamt_node_destroy();
+     |                       -------- `self.root` partially moved due to this method call
+ 250 |         }
+ 251 |         drop(self);
+     |              ^^^^ value used here after partial move
+     |
+note: `std::option::Option::<T>::unwrap` takes ownership of the receiver `self`, which moves `self.root`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1013:25
+     |
+1013 |     pub const fn unwrap(self) -> T {
+     |                         ^^^^
+     = note: partial move occurs because `self.root` has type `Option<Box<HamtNode<T, U>>>`, which does not implement the `Copy` trait
+help: consider calling `.as_ref()` to borrow the value's contents
+     |
+ 249 |             self.root.as_ref().unwrap().hamt_node_destroy();
+     |                      +++++++++
+help: consider calling `.as_mut()` to mutably borrow the value's contents
+     |
+ 249 |             self.root.as_mut().unwrap().hamt_node_destroy();
+     |                      +++++++++
+help: you could `clone` the value and consume it, if the `HamtNode<T, U>: Clone` trait bound could be satisfied
+     |
+ 249 |             self.root.clone().unwrap().hamt_node_destroy();
+     |                      ++++++++
+
+error[E0384]: cannot assign twice to immutable variable `right`
+   --> src/hamta.rs:306:9
+    |
+304 |     let right = 32 - left_plus_chunk;
+    |         ----- first assignment to `right`
+305 |     if left_plus_chunk > 32 {
+306 |         right = 0;
+    |         ^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+304 |     let mut right = 32 - left_plus_chunk;
+    |         +++
+
+Some errors have detailed explanations: E0004, E0308, E0369, E0382, E0384, E0599, E0609.
+For more information about an error, try `rustc --explain E0004`.
+error: could not compile `hamta` (lib) due to 16 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib test) due to 16 previous errors

@@ -1,0 +1,159 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hamta_s2_c2)
+error: 1 positional argument in format string, but no arguments were given
+   --> src/hamta.rs:145:47
+    |
+145 |             HamtNode::Leaf(None) => println!("{}"),
+    |                                               ^^
+
+error: 1 positional argument in format string, but no arguments were given
+   --> src/hamta.rs:247:23
+    |
+247 |             println!("{}");
+    |                       ^^
+
+error[E0277]: the trait bound `KeyValue<T, U>: Default` is not satisfied
+   --> src/hamta.rs:62:80
+    |
+ 62 |                     let mut children = vec![HamtNode::Leaf(Some(std::mem::take(kv)))];
+    |                                                                 -------------- ^^ unsatisfied trait bound
+    |                                                                 |
+    |                                                                 required by a bound introduced by this call
+    |
+help: the trait `Default` is not implemented for `KeyValue<T, U>`
+   --> src/hamta.rs:14:1
+    |
+ 14 | pub struct KeyValue<T, U> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `std::mem::take`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:896:22
+    |
+896 | pub const fn take<T: [const] Default>(dest: &mut T) -> T {
+    |                      ^^^^^^^^^^^^^^^ required by this bound in `take`
+
+error[E0277]: the trait bound `KeyValue<T, U>: Default` is not satisfied
+   --> src/hamta.rs:103:41
+    |
+103 |                     Some(std::mem::take(kv))
+    |                          -------------- ^^ unsatisfied trait bound
+    |                          |
+    |                          required by a bound introduced by this call
+    |
+help: the trait `Default` is not implemented for `KeyValue<T, U>`
+   --> src/hamta.rs:14:1
+    |
+ 14 | pub struct KeyValue<T, U> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `std::mem::take`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:896:22
+    |
+896 | pub const fn take<T: [const] Default>(dest: &mut T) -> T {
+    |                      ^^^^^^^^^^^^^^^ required by this bound in `take`
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:122:52
+    |
+122 | ...                   *self = HamtNode::Leaf(sub_node.children.pop());
+    |                               -------------- ^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<KeyValue<T, U>>`, found `Option<HamtNode<T, U>>`
+    |                               |
+    |                               arguments to this enum variant are incorrect
+    |
+    = note: expected enum `Option<KeyValue<T, U>>`
+               found enum `Option<HamtNode<T, U>>`
+note: tuple variant defined here
+   --> src/hamta.rs:23:5
+    |
+ 23 |     Leaf(Option<KeyValue<T, U>>),
+    |     ^^^^
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:187:44
+    |
+187 |             *self.root.as_mut().unwrap() = HamtNode::Leaf(Some(KeyValue { key, value }));
+    |             ----------------------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Box<HamtNode<T, U>>`, found `HamtNode<T, U>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected struct `Box<HamtNode<_, _>>`
+                 found enum `HamtNode<_, _>`
+    = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: store this in the heap by calling `Box::new`
+    |
+187 |             *self.root.as_mut().unwrap() = Box::new(HamtNode::Leaf(Some(KeyValue { key, value })));
+    |                                            +++++++++                                             +
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+187 |             **self.root.as_mut().unwrap() = HamtNode::Leaf(Some(KeyValue { key, value }));
+    |             +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:217:20
+    |
+217 |             if let HamtNode::Leaf(Some(kv)) = kv {
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^   -- this expression has type `Box<HamtNode<T, U>>`
+    |                    |
+    |                    expected `Box<HamtNode<T, U>>`, found `HamtNode<_, _>`
+    |
+    = note: expected struct `Box<HamtNode<T, U>>`
+                 found enum `HamtNode<_, _>`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+217 |             if let HamtNode::Leaf(Some(kv)) = *kv {
+    |                                               +
+
+error[E0277]: `T` doesn't implement `Debug`
+   --> src/hamta.rs:281:21
+    |
+281 |     format!("{:?}", a) == format!("{:?}", b)
+    |              ----   ^ `T` cannot be formatted using `{:?}` because it doesn't implement `Debug`
+    |              |
+    |              required by this formatting parameter
+    |
+    = note: required for `&T` to implement `Debug`
+help: consider further restricting type parameter `T` with trait `Debug`
+    |
+279 |     T: PartialEq<str> + std::fmt::Debug,
+    |                       +++++++++++++++++
+
+error[E0277]: `T` doesn't implement `Debug`
+   --> src/hamta.rs:281:43
+    |
+281 |     format!("{:?}", a) == format!("{:?}", b)
+    |                                    ----   ^ `T` cannot be formatted using `{:?}` because it doesn't implement `Debug`
+    |                                    |
+    |                                    required by this formatting parameter
+    |
+    = note: required for `&T` to implement `Debug`
+help: consider further restricting type parameter `T` with trait `Debug`
+    |
+279 |     T: PartialEq<str> + std::fmt::Debug,
+    |                       +++++++++++++++++
+
+error[E0716]: temporary value dropped while borrowed
+   --> src/hamta.rs:258:21
+    |
+258 |     let key_bytes = format!("{:?}", key).as_bytes();
+    |                     ^^^^^^^^^^^^^^^^^^^^           - temporary value is freed at the end of this statement
+    |                     |
+    |                     creates a temporary value which is freed while still in use
+259 |     hamt_fnv1_hash(key_bytes)
+    |                    --------- borrow later used here
+    |
+    = note: consider using a `let` binding to create a longer lived value
+
+error[E0716]: temporary value dropped while borrowed
+   --> src/hamta.rs:266:21
+    |
+266 |     let key_bytes = format!("{}", key).as_bytes();
+    |                     ^^^^^^^^^^^^^^^^^^           - temporary value is freed at the end of this statement
+    |                     |
+    |                     creates a temporary value which is freed while still in use
+267 |     hamt_fnv1_hash(key_bytes)
+    |                    --------- borrow later used here
+    |
+    = note: consider using a `let` binding to create a longer lived value
+
+Some errors have detailed explanations: E0277, E0308, E0716.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hamta` (lib) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib test) due to 11 previous errors

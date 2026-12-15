@@ -1,0 +1,226 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: cannot find macro `check` in this scope
+  --> src/cuckoohash.rs:30:9
+   |
+30 |         check!(initial_size >= 2);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/cuckoohash.rs:2:5
+   |
+ 2 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+  --> src/cuckoohash.rs:34:9
+   |
+34 |         check!(initial_size != crate::hash::POWER as usize);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/cuckoohash.rs:2:5
+   |
+ 2 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+  --> src/cuckoohash.rs:35:9
+   |
+35 |         check!(initial_size != crate::hash::ALTERNATIVE_POWER as usize);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/cuckoohash.rs:2:5
+   |
+ 2 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:122:9
+    |
+122 |         check!(entry.key.is_some() && crate::hash::compare_keys(entry.key.unwrap(), key) == std::cmp::Ordering::Equal);
+    |         ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:2:5
+    |
+  2 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:146:9
+    |
+146 |         check!(new_size > 0);
+    |         ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:2:5
+    |
+  2 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:147:9
+    |
+147 |         check!((new_size as f32) * LOAD_FACTOR + EPS > self.cur_size as f32);
+    |         ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:2:5
+    |
+  2 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:225:13
+    |
+225 |             check!(crate::hash::compare_keys(entry.key.unwrap(), key) != std::cmp::Ordering::Equal);
+    |             ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:2:5
+    |
+  2 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:234:9
+    |
+234 |         check!(key.is_some() && data.is_some() && entry.key.is_some());
+    |         ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:2:5
+    |
+  2 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:23:9
+   |
+23 |         check!(initial_size != 0);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:2:5
+   |
+ 2 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:27:9
+   |
+27 |         check!(initial_size != crate::hash::POWER as usize);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:2:5
+   |
+ 2 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:28:9
+   |
+28 |         check!(initial_size != crate::hash::REHASHER as usize);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:2:5
+   |
+ 2 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:45:9
+   |
+45 |         check!(key != crate::hash::EMPTY_KEY.unwrap_or(""));
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:2:5
+   |
+ 2 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:66:9
+   |
+66 |         check!(((self.cur_size as f32) / self.max_size as f32) < LOAD_FACTOR + EPS);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:2:5
+   |
+ 2 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:85:9
+   |
+85 |         check!(self.arr[index].key.is_none());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:2:5
+   |
+ 2 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:98:9
+   |
+98 |         check!(cell.key.is_some());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:2:5
+   |
+ 2 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:56:55
+   |
+56 |             logger.insert_log(LogType::CuckooHash, 4, "Table fillness is above the load factor and it needs to be resized.");
+   |                    ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                    |
+   |                    arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.rs:37:12
+   |
+37 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments) {
+   |            ^^^^^^^^^^                                         ----------------------
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:83:59
+   |
+83 |                 logger.insert_log(LogType::CuckooHash, 5, "A cycle has been detected and the table needs to be recreated.");
+   |                        ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                        |
+   |                        arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.r
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,151 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/FastHamming_s2_c1)
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:10:30
+   |
+10 |             hecc_encode_impl(&input[input.len() - insize..], &mut output);
+   |             ---------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 15]`, found `&[u8]`
+   |             |
+   |             arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 15]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/fast_hamming.rs:28:4
+   |
+28 | fn hecc_encode_impl(input: &[u8; 15], output: &mut Vec<u8>) {
+   |    ^^^^^^^^^^^^^^^^ ----------------
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:16:30
+   |
+16 |             hecc_encode_impl(&buf, &mut output);
+   |             ---------------- ^^^^ expected `&[u8; 15]`, found `&Vec<u8>`
+   |             |
+   |             arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 15]`
+              found reference `&Vec<u8>`
+note: function defined here
+  --> src/fast_hamming.rs:28:4
+   |
+28 | fn hecc_encode_impl(input: &[u8; 15], output: &mut Vec<u8>) {
+   |    ^^^^^^^^^^^^^^^^ ----------------
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:58:22
+   |
+58 |     output.push(p1 | (p2 << 7));
+   |                      ^^^^^^^^^ expected `u8`, found `u32`
+
+error[E0277]: no implementation for `u8 | u32`
+   --> src/fast_hamming.rs:58:20
+    |
+ 58 |     output.push(p1 | (p2 << 7));
+    |                    ^ no implementation for `u8 | u32`
+    |
+    = help: the trait `BitOr<u32>` is not implemented for `u8`
+help: the following other types implement trait `BitOr<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `BitOr<u8>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `BitOr<&u8>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `BitOr`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:278:9
+    |
+278 |         const impl BitOr for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `BitOr`
+...
+291 | bitor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------ in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:67:30
+   |
+67 |         if !hecc_decode_impl(&input[input.len() - insize..], &mut output) {
+   |             ---------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 16]`, found `&[u8]`
+   |             |
+   |             arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 16]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/fast_hamming.rs:90:4
+   |
+90 | fn hecc_decode_impl(input: &[u8; 16], output: &mut Vec<u8>) -> bool {
+   |    ^^^^^^^^^^^^^^^^ ----------------
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:79:30
+   |
+79 |         if !hecc_decode_impl(&buf, &mut output) {
+   |             ---------------- ^^^^ expected `&[u8; 16]`, found `&Vec<u8>`
+   |             |
+   |             arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 16]`
+              found reference `&Vec<u8>`
+note: function defined here
+  --> src/fast_hamming.rs:90:4
+   |
+90 | fn hecc_decode_impl(input: &[u8; 16], output: &mut Vec<u8>) -> bool {
+   |    ^^^^^^^^^^^^^^^^ ----------------
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:138:23
+    |
+138 |         let pm = p1 - p1.trailing_zeros() - 2;
+    |                       ^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+
+error[E0277]: cannot subtract `u32` from `u8`
+   --> src/fast_hamming.rs:138:21
+    |
+138 |         let pm = p1 - p1.trailing_zeros() - 2;
+    |                     ^ no implementation for `u8 - u32`
+    |
+    = help: the trait `Sub<u32>` is not implemented for `u8`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Sub<u8>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `Sub<&u8>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `Sub`
+    = note: this error originates in the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:149:5
+    |
+148 | pub fn log2uint8(x: u8) -> u8 {
+    |                            -- expected `u8` because of return type
+149 |     31 - x.leading_zeros()
+    |     ^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+    |
+help: you can convert a `u32` to a `u8` and panic if the converted value doesn't fit
+    |
+149 |     (31 - x.leading_zeros()).try_into().unwrap()
+    |     +                      +++++++++++++++++++++
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `FastHamming` (lib) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib test) due to 9 previous errors

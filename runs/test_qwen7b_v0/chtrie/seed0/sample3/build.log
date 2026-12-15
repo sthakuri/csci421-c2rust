@@ -1,0 +1,73 @@
+   Compiling chtrie v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/chtrie_s0_c3)
+error[E0308]: mismatched types
+  --> src/chtrie.rs:54:13
+   |
+54 |             ecap,
+   |             ^^^^ expected `i32`, found `usize`
+   |
+help: you can convert a `usize` to an `i32` and panic if the converted value doesn't fit
+   |
+54 |             ecap: ecap.try_into().unwrap(),
+   |             +++++     ++++++++++++++++++++
+
+error[E0277]: the trait bound `Box<ChtrieEdge>: Clone` is not satisfied
+    --> src/chtrie.rs:41:29
+     |
+  41 |         let mut etab = vec![None; ecap as usize];
+     |                        -----^^^^----------------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `Box<ChtrieEdge>`
+     |                        required by a bound introduced by this call
+     |
+     = note: required for `Box<ChtrieEdge>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<ChtrieEdge>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  41 |         let mut etab = vec![&None; ecap as usize];
+     |                             +
+
+error[E0308]: mismatched types
+  --> src/chtrie.rs:63:20
+   |
+63 |             if let Some(edge) = edge {
+   |                    ^^^^^^^^^^   ---- this expression has type `&mut Box<ChtrieEdge>`
+   |                    |
+   |                    expected `Box<ChtrieEdge>`, found `Option<_>`
+   |
+   = note: expected struct `Box<ChtrieEdge>`
+                found enum `Option<_>`
+
+error[E0614]: type `i32` cannot be dereferenced
+  --> src/chtrie.rs:83:17
+   |
+83 |                 *self.idxptr -= 1;
+   |                 ^^^^^^^^^^^^ can't be dereferenced
+
+error[E0614]: type `i32` cannot be dereferenced
+  --> src/chtrie.rs:84:30
+   |
+84 |                 self.idxpool[*self.idxptr]
+   |                              ^^^^^^^^^^^^ can't be dereferenced
+
+error[E0308]: mismatched types
+   --> src/chtrie.rs:104:20
+    |
+104 |             if let Some(edge) = edge {
+    |                    ^^^^^^^^^^   ---- this expression has type `&mut Box<ChtrieEdge>`
+    |                    |
+    |                    expected `Box<ChtrieEdge>`, found `Option<_>`
+    |
+    = note: expected struct `Box<ChtrieEdge>`
+                 found enum `Option<_>`
+
+Some errors have detailed explanations: E0277, E0308, E0614.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `chtrie` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `chtrie` (lib test) due to 6 previous errors

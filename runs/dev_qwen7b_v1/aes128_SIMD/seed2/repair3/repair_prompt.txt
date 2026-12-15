@@ -1,0 +1,197 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:25:26
+   |
+25 |         let rcon_value = RCON[i / NK];
+   |                          ^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:8:22
+  |
+8 |         let col_02 = g_mult(g_mult_02, col[0]) ^ g_mult(g_mult_03, col[1]) ^ col[2] ^ col[3];
+  |                      ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:8:50
+  |
+8 |         let col_02 = g_mult(g_mult_02, col[0]) ^ g_mult(g_mult_03, col[1]) ^ col[2] ^ col[3];
+  |                                                  ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:9:22
+  |
+9 |         let col_03 = g_mult(g_mult_03, col[0]) ^ g_mult(g_mult_02, col[1]) ^ col[2] ^ col[3];
+  |                      ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:9:50
+  |
+9 |         let col_03 = g_mult(g_mult_03, col[0]) ^ g_mult(g_mult_02, col[1]) ^ col[2] ^ col[3];
+  |                                                  ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:13:28
+   |
+13 |         temp_state[1][c] = g_mult(g_mult_02, col[0]);
+   |                            ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:14:28
+   |
+14 |         temp_state[2][c] = g_mult(g_mult_03, col[0]);
+   |                            ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:28:22
+   |
+28 |         let col_0e = g_mult(g_mult_0e, col[0]) ^ g_mult(g_mult_0b, col[1]) ^ g_mult(g_mult_0d, col[2]) ^ g_mult(g_mult_09, col[3]);
+   |                      ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:28:50
+   |
+28 |         let col_0e = g_mult(g_mult_0e, col[0]) ^ g_mult(g_mult_0b, col[1]) ^ g_mult(g_mult_0d, col[2]) ^ g_mult(g_mult_09, col[3]);
+   |                                                  ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:28:78
+   |
+28 |         let col_0e = g_mult(g_mult_0e, col[0]) ^ g_mult(g_mult_0b, col[1]) ^ g_mult(g_mult_0d, col[2]) ^ g_mult(g_mult_09, col[3]);
+   |                                                                              ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:28:106
+   |
+28 |         let col_0e = g_mult(g_mult_0e, col[0]) ^ g_mult(g_mult_0b, col[1]) ^ g_mult(g_mult_0d, col[2]) ^ g_mult(g_mult_09, col[3]);
+   |                                                                                                          ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:29:22
+   |
+29 |         let col_0b = g_mult(g_mult_09, col[0]) ^ g_mult(g_mult_0e, col[1]) ^ g_mult(g_mult_0b, col[2]) ^ g_mult(g_mult_0d, col[3]);
+   |                      ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:29:50
+   |
+29 |         let col_0b = g_mult(g_mult_09, col[0]) ^ g_mult(g_mult_0e, col[1]) ^ g_mult(g_mult_0b, col[2]) ^ g_mult(g_mult_0d, col[3]);
+   |                                                  ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:29:78
+   |
+29 |         let col_0b = g_mult(g_mult_09, col[0]) ^ g_mult(g_mult_0e, col[1]) ^ g_mult(g_mult_0b, col[2]) ^ g_mult(g_mult_0d, col[3]);
+   |                                                                              ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:29:106
+   |
+29 |         let col_0b = g_mult(g_mult_09, col[0]) ^ g_mult(g_mult_0e, col[1]) ^ g_mult(g_mult_0b, col[2]) ^ g_mult(g_mult_0d, col[3]);
+   |                                                                                                          ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:30:22
+   |
+30 |         let col_0d = g_mult(g_mult_0d, col[0]) ^ g_mult(g_mult_09, col[1]) ^ g_mult(g_mult_0e, col[2]) ^ g_mult(g_mult_0b, col[3]);
+   |                      ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:30:50
+   |
+30 |   
+... (more errors truncated)
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

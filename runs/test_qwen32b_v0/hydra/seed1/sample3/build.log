@@ -1,0 +1,421 @@
+ **file != b',' && **file != b'\n' {
+    |                                      ^^ no implementation for `[u8] == u8`
+    |
+    = help: the trait `PartialEq<u8>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: can't compare `[u8]` with `u8`
+   --> src/hydra.rs:34:56
+    |
+ 34 |     while !file.is_empty() && **file != b',' && **file != b'\n' {
+    |                                                        ^^ no implementation for `[u8] == u8`
+    |
+    = help: the trait `PartialEq<u8>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: can't compare `[u8]` with `u8`
+   --> src/hydra.rs:39:34
+    |
+ 39 |     if file.is_empty() || **file != b',' {
+    |                                  ^^ no implementation for `[u8] == u8`
+    |
+    = help: the trait `PartialEq<u8>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0614]: type `u8` cannot be dereferenced
+  --> src/hydra.rs:40:103
+   |
+40 |         eprintln!("Found incorrect end after {}, found: {}", field, if file.is_empty() { '0' } else { *file[0] as char });
+   |                                                                                                       ^^^^^^^^ can't be dereferenced
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:92:20
+   |
+92 |             return child;
+   |                    ^^^^^ expected `Command`, found `Box<Command>`
+   |
+   = note: expected struct `Command`
+              found struct `Box<Command>`
+note: return type inferred to be `hydra::Command` here
+  --> src/hydra.rs:92:20
+   |
+92 |             return child;
+   |                    ^^^^^
+help: consider unboxing the value
+   |
+92 |             return *child;
+   |                    +
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:94:9
+   |
+94 |         child
+   |         ^^^^^ expected `Command`, found `Box<Command>`
+   |
+   = note: expected struct `Command`
+              found struct `Box<Command>`
+note: return type inferred to be `hydra::Command` here
+  --> src/hydra.rs:92:20
+   |
+92 |             return child;
+   |                    ^^^^^
+help: consider unboxing the value
+   |
+94 |         *child
+   |         +
+
+error[E0599]: `&mut Box<hydra::Command>` is not an iterator
+   --> src/hydra.rs:119:35
+    |
+ 12 |   pub struct Command {
+    |   ------------------ doesn't satisfy `hydra::Command: Iterator`
+...
+119 |               new_child.next = next.take();
+    |                                     ^^^^
+    |                                     |
+    |                                     this is an associated function, not a method
+    |                                     `&mut Box<hydra::Command>` is not an iterator
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<hydra::Command>: Iterator`
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+    = note: the following trait bounds were not satisfied:
+            `Box<hydra::Command>: Iterator`
+            which is required by `&mut Box<hydra::Command>: Iterator`
+            `&mut Box<hydra::Command>: Iterator`
+            which is required by `&mut &mut Box<hydra::Command>: Iterator`
+            `hydra::Command: Iterator`
+            which is required by `Box<hydra::Command>: Iterator`
+            `hydra::Command: Iterator`
+            which is required by `&mut hydra::Command: Iterator`
+note: the trait `Iterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `take`, perhaps you need to implement one of them:
+            candidate #1: `std::io::Read`
+    = note: the trait `Iterator` defines an item `take`, but is explicitly unimplemented
+help: use associated function syntax instead
+    |
+119 -             new_child.next = next.take();
+119 +             new_child.next = Box::<hydra::Command>::take(next);
+    |
+
+error[E0599]: no method named `as_raw_fd` found for struct `StdinLock<'a>` in the current scope
+   --> src/hydra.rs:133:54
+    |
+133 |     let mut old_attr = Termios::from_fd(stdin.lock().as_raw_fd()).expect("Failed to get terminal attributes");
+    |                                                      ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `StdinLock<'static>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+133 -     let mut old_attr = Termios::from_fd(stdin.lock().as_raw_fd()).expect("Failed to get terminal attributes");
+133 +     let mut old_attr = Termios::from_fd(stdin.lock().as_fd()).expect("Failed to get terminal attributes");
+    |
+
+error[E0599]: no method named `as_raw_fd` found for struct `StdinLock<'a>` in the current scope
+   --> src/hydra.rs:137:37
+    |
+137 |     termios::tcsetattr(stdin.lock().as_raw_fd(), termios::TCSANOW, &new_attr).expect("Failed to set terminal attributes");
+    |                                     ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `StdinLock<'static>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+137 -     termios::tcsetattr(stdin.lock().as_raw_fd(), termios::TCSANOW, &new_attr).expect("Failed to set terminal attributes");
+137 +     termios::tcsetattr(stdin.lock().as_fd(), termios::TCSANOW, &new_attr).expect("Failed to set terminal attributes");
+    |
+
+error[E0599]: no method named `read_exact` found for struct `Stdin` in the current scope
+   --> src/hydra.rs:140:17
+    |
+140 |     io::stdin().read_exact(&mut buffer).expect("Failed to read character");
+    |                 ^^^^^^^^^^ method not found in `Stdin`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `Stdin` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0599]: no method named `as_raw_fd` found for struct `StdinLock<'a>` in the current scope
+   --> src/hydra.rs:142:37
+    |
+142 |     termios::tcsetattr(stdin.lock().as_raw_fd(), termios::TCSADRAIN, &old_attr).expect("Failed to restore terminal attributes");
+    |                                     ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `StdinLock<'static>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+142 -     termios::tcsetattr(stdin.lock().as_raw_fd(), termios::TCSADRAIN, &old_attr).expect("Failed to restore terminal attributes");
+142 +     termios::tcsetattr(stdin.lock().as_fd(), termios::TCSADRAIN, &old_attr).expect("Failed to restore terminal attributes");
+    |
+
+error[E0604]: only `u8` can be cast as `char`, not `{integer}`
+   --> src/hydra.rs:144:5
+    |
+144 |     buffer[0] as char
+    |     ^^^^^^^^^^^^^^^^^ invalid cast
+    |
+help: consider using `char::from_u32` instead (via a `u32`)
+   --> src/hydra.rs:144:5
+    |
+144 |     buffer[0] as char
+    |     ^^^^^^^^^^^^^^^^^
+
+error[E0433]: cannot find module or crate `term_size` in this scope
+   --> src/hydra.rs:153:25
+    |
+153 |     let terminal_size = term_size::dimensions().unwrap_or((80, 24));
+    |                         ^^^^^^^^^ use of unresolved module or unlinked crate `term_size`
+    |
+    = help: if you wanted to use a crate named `term_size`, use `cargo add term_size` to add it to your `Cargo.toml`
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:159:18
+    |
+159 |         writeln!(stderr, "{}{}:{}{}", BLUE, c.name, COLOR_OFF, COLOR_OFF).expect("Failed to write to stderr");
+    |         ---------^^^^^^-------------------------------------------------- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:159:18
+    |
+159 |         writeln!(stderr, "{}{}:{}{}", BLUE, c.name, COLOR_OFF, COLOR_OFF).expect("Failed to write to stderr");
+    |                  ^^^^^^
+help: use parentheses to call this function
+    |
+159 |         writeln!(stderr(), "{}{}:{}{}", BLUE, c.name, COLOR_OFF, COLOR_OFF).expect("Failed to write to stderr");
+    |                        ++
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:181:20
+    |
+181 | ...   write!(stderr, "{}{}{} {}➔{} {}+{:<width$}{}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, BLUE, cmd.name, COLOR_OFF, width = max_line_width).ex...
+    |       -------^^^^^^----------------------------------------------------------------------------------------------------------------------------------- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:181:20
+    |
+181 | ...   write!(stderr, "{}{}{} {}➔{} {}+{:<width$}{}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, BLUE, cmd.name, COLOR_OFF, widt...
+    |              ^^^^^^
+help: use parentheses to call this function
+    |
+181 |             write!(stderr(), "{}{}{} {}➔{} {}+{:<width$}{}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, BLUE, cmd.name, COLOR_OFF, width = max_line_width).expect("Failed to write to stderr");
+    |                          ++
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:183:20
+    |
+183 | ...   write!(stderr, "{}{}{} {}➔{}  {:<width$}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, cmd.name, width = max_line_width).ex...
+    |       -------^^^^^^-------------------------------------------------------------------------------------------------------------- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:183:20
+    |
+183 | ...   write!(stderr, "{}{}{} {}➔{}  {:<width$}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, cmd.name, width = max_line_width).e...
+    |              ^^^^^^
+help: use parentheses to call this function
+    |
+183 |             write!(stderr(), "{}{}{} {}➔{}  {:<width$}", YELLOW, cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, cmd.name, width = max_line_width).expect("Failed to write to stderr");
+    |                          ++
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:187:22
+    |
+187 |             writeln!(stderr).expect("Failed to write to stderr");
+    |             ---------^^^^^^- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:187:22
+    |
+187 |             writeln!(stderr).expect("Failed to write to stderr");
+    |                      ^^^^^^
+help: use parentheses to call this function
+    |
+187 |             writeln!(stderr()).expect("Failed to write to stderr");
+    |                            ++
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:194:14
+    |
+194 |     writeln!(stderr).expect("Failed to write to stderr");
+    |     ---------^^^^^^- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:194:14
+    |
+194 |     writeln!(stderr).expect("Failed to write to stderr");
+    |              ^^^^^^
+help: use parentheses to call this function
+    |
+194 |     writeln!(stderr()).expect("Failed to write to stderr");
+    |                    ++
+
+error[E0599]: cannot write into `fn() -> Stderr {stderr}`
+   --> src/hydra.rs:210:16
+    |
+210 |         write!(stderr, "\x1b[F\x1b[0G\x1b[2K").expect("Failed to clear line");
+    |         -------^^^^^^------------------------- method not found in `fn() -> Stderr {stderr}`
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/hydra.rs:210:16
+    |
+210 |         write!(stderr, "\x1b[F\x1b[0G\x1b[2K").expect("Failed to clear line");
+    |                ^^^^^^
+help: use parentheses to call this function
+    |
+210 |         write!(stderr(), "\x1b[F\x1b[0G\x1b[2K").expect("Failed to clear line");
+    |                      ++
+
+error[E0277]: can't compare `[u8]` with `u8`
+   --> src/hydra.rs:227:38
+    |
+227 |     while !file.is_empty() && **file != b'\n' {
+    |                                      ^^ no implementation for `[u8] == u8`
+    |
+    = help: the trait `PartialEq<u8>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0432, E0433, E0599, E0604, E0614.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hydra` (lib) due to 24 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 24 previous errors

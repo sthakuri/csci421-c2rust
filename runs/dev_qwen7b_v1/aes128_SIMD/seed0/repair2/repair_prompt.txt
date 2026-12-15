@@ -1,0 +1,187 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: cast cannot be followed by `?`
+  --> src/base64.rs:12:27
+   |
+12 |         let octet_a = i < len as usize ? input[i] : 0;
+   |                           ^^^^^^^^^^^^
+   |
+help: try surrounding the expression in parentheses
+   |
+12 |         let octet_a = i < (len as usize) ? input[i] : 0;
+   |                           +            +
+
+
+error: Rust has no ternary operator
+  --> src/base64.rs:12:40
+   |
+12 |         let octet_a = i < len as usize ? input[i] : 0;
+   |                                        ^^^^^^^^^^^^^^
+   |
+   = help: use an `if-else` expression instead
+
+
+error[E0255]: the name `columns` is defined multiple times
+ --> src/matrix.rs:5:1
+  |
+3 | use crate::matrix::{columns, inv_columns};
+  |                     ------- previous import of the value `columns` here
+4 |
+5 | pub fn columns(state: &mut [[u8; NB]; 4]) {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `columns` redefined here
+  |
+  = note: `columns` must be defined only once in the value namespace of this module
+help: you can use `as` to change the binding name of the import
+  |
+3 | use crate::matrix::{columns as other_columns, inv_columns};
+  |                             ++++++++++++++++
+
+
+error[E0255]: the name `inv_columns` is defined multiple times
+  --> src/matrix.rs:18:1
+   |
+ 3 | use crate::matrix::{columns, inv_columns};
+   |                              ----------- previous import of the value `inv_columns` here
+...
+18 | pub fn inv_columns(state: &mut [[u8; NB]; 4]) {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `inv_columns` redefined here
+   |
+   = note: `inv_columns` must be defined only once in the value namespace of this module
+help: you can use `as` to change the binding name of the import
+   |
+ 3 | use crate::matrix::{columns, inv_columns as other_inv_columns};
+   |                                          ++++++++++++++++++++
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/keys.rs:24:24
+   |
+24 |         let mut temp = _mm_loadu_si128(w.as_ptr().add(i - 4).cast());
+   |                        ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_shuffle_epi32` in this scope
+  --> src/keys.rs:26:20
+   |
+26 |             temp = _mm_shuffle_epi32(temp, _MM_SHUFFLE(3, 0, 1, 2));
+   |                    ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_shuffle_epi32;
+   |
+
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:28:39
+   |
+28 |             w[i - 4] ^= g_mult(g_mult(RCON[i / (4 * NK)], 0xE), _mm_extract_epi8(temp, 0));
+   |                                       ^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `_mm_extract_epi8` in this scope
+  --> src/keys.rs:28:65
+   |
+28 |             w[i - 4] ^= g_mult(g_mult(RCON[i / (4 * NK)], 0xE), _mm_extract_epi8(temp, 0));
+   |                                                                 ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi8;
+   |
+
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:29:39
+   |
+29 |             w[i - 3] ^= g_mult(g_mult(RCON[i / (4 * NK)], 0xB), _mm_extract_epi8(temp, 1));
+   |                                       ^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `_mm_extract_epi8` in this scope
+  --> src/keys.rs:29:65
+   |
+29 |             w[i - 3] ^= g_mult(g_mult(RCON[i / (4 * NK)], 0xB), _mm_extract_epi8(temp, 1));
+   |                                                                 ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi8;
+   |
+
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:30:39
+   |
+30 |             w[i - 2] ^= g_mult(g_mult(RCON[i / (4 * NK)], 0xD), _mm_extract_epi8(temp, 2));
+   |                                       ^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `_mm_extract_epi8` in this scope
+  --> src/keys.rs:30:65
+   |
+30 |             w[i - 2] ^= g_mult(g_mult(RCON[i / (4 * NK)], 0xD), _mm_extract_epi8(temp, 2));
+   |                                                                 ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi8;
+   |
+
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:31:39
+   |
+31 |             w[i - 1] ^= g_mult(g_mult(RCON[i / (4 * NK)], 0x9), _mm_extract_epi8(temp, 3));
+   |                                       ^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `_mm_extract_epi8` in this scope
+  --> src/keys.rs:31:65
+   |
+31 |             w[i - 1] ^= g_mult(g_mult(RCON[i / (4 * NK)], 0x9), _mm_extract_epi8(temp, 3));
+   |                                                                 ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_add_epi32` in this scope
+  --> src/keys.rs:37:16
+   |
+37 |         temp = _mm_add_epi32(temp, _mm_loadu_si128(w.as_ptr().add(i - 4 * NK).cast()));
+   |                ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_add_epi32;
+   |
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/keys.rs:37:36
+   |
+37 |         temp = _mm_add_epi32(temp, _mm_loadu_si128(w.as_ptr().add(i - 4 * NK).cast()));
+   |                                    ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_storeu_si128` in this scope
+  --> src/keys.rs:38:9
+   |
+38 |        
+... (more errors truncated)
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

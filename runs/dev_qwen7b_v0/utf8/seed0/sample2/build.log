@@ -1,0 +1,53 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/utf8_s0_c2)
+error[E0308]: mismatched types
+   --> src/utf8.rs:191:34
+    |
+191 |         if is_utf8_char_boundary(&iter.str[start_offset + byte_len..=start_offset + byte_len]) {
+    |            --------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&str`
+    |            |
+    |            arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&str`
+note: function defined here
+   --> src/utf8.rs:223:4
+    |
+223 | fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^ ------------
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:263:53
+    |
+263 |     let start_char_boundary = is_utf8_char_boundary(&ustr.str[byte_index..=byte_index]);
+    |                               --------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&str`
+    |                               |
+    |                               arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&str`
+note: function defined here
+   --> src/utf8.rs:223:4
+    |
+223 | fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^ ------------
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:264:51
+    |
+264 |     let end_char_boundary = is_utf8_char_boundary(&ustr.str[excl_end_byte_index..=excl_end_byte_index]);
+    |                             --------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&str`
+    |                             |
+    |                             arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&str`
+note: function defined here
+   --> src/utf8.rs:223:4
+    |
+223 | fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^ ------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `utf8` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 3 previous errors

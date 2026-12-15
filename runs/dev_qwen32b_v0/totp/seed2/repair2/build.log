@@ -1,0 +1,94 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/totp_s2_r2)
+error[E0425]: cannot find function `set_zeroes` in module `mem`
+  --> src/totp.rs:34:10
+   |
+34 |     mem::set_zeroes(&mut buf[len..new_len]);
+   |          ^^^^^^^^^^ not found in `mem`
+
+error[E0308]: mismatched types
+   --> src/totp.rs:36:32
+    |
+ 36 |     unpack64((len * 8) as u64, &mut buf[new_len - 8..new_len]);
+    |     --------                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut [u8; 8]`, found `&mut [u8]`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 8]`
+               found mutable reference `&mut [u8]`
+note: function defined here
+   --> src/totp.rs:133:8
+    |
+133 | pub fn unpack64(x: u64, a: &mut [u8; 8]) {
+    |        ^^^^^^^^         ---------------
+
+error[E0308]: mismatched types
+   --> src/totp.rs:136:18
+    |
+136 |     unpack32(hi, &mut a[..4]);
+    |     --------     ^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 4]`
+               found mutable reference `&mut [u8]`
+note: function defined here
+   --> src/totp.rs:144:8
+    |
+144 | pub fn unpack32(x: u32, a: &mut [u8; 4]) {
+    |        ^^^^^^^^         ---------------
+
+error[E0308]: mismatched types
+   --> src/totp.rs:137:18
+    |
+137 |     unpack32(lo, &mut a[4..]);
+    |     --------     ^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 4]`
+               found mutable reference `&mut [u8]`
+note: function defined here
+   --> src/totp.rs:144:8
+    |
+144 | pub fn unpack32(x: u32, a: &mut [u8; 4]) {
+    |        ^^^^^^^^         ---------------
+
+error[E0133]: call to unsafe function `std::slice::from_raw_parts_mut` is unsafe and requires unsafe function or block
+   --> src/totp.rs:164:5
+    |
+164 |     slice::from_raw_parts_mut(&mut buf[64], len).copy_from_slice(data);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `std::slice::from_raw_parts_mut` is unsafe and requires unsafe function or block
+   --> src/totp.rs:172:5
+    |
+172 |     slice::from_raw_parts_mut(&mut buf[64], 20).copy_from_slice(hash);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0502]: cannot borrow `buf` as immutable because it is also borrowed as mutable
+   --> src/totp.rs:165:33
+    |
+165 |     if sha1(&mut buf, 64 + len, buf.len(), hash) != TOTP_OK {
+    |        ---- --------            ^^^ immutable borrow occurs here
+    |        |    |
+    |        |    mutable borrow occurs here
+    |        mutable borrow later used by call
+
+error[E0502]: cannot borrow `buf` as immutable because it is also borrowed as mutable
+   --> src/totp.rs:173:32
+    |
+173 |     if sha1(&mut buf, 64 + 20, buf.len(), hash) != TOTP_OK {
+    |        ---- --------           ^^^ immutable borrow occurs here
+    |        |    |
+    |        |    mutable borrow occurs here
+    |        mutable borrow later used by call
+
+Some errors have detailed explanations: E0133, E0308, E0425, E0502.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `totp` (lib test) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib) due to 8 previous errors

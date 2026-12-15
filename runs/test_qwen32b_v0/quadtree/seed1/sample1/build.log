@@ -1,0 +1,422 @@
+ i64
+               i8
+               isize
+               u128
+               u16
+             and 4 others
+note: required by a bound in `std::cmp::min`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1666:21
+     |
+1666 | pub const fn min<T: [const] Ord + [const] Destruct>(v1: T, v2: T) -> T {
+     |                     ^^^^^^^^^^^ required by this bound in `min`
+
+error[E0277]: the trait bound `f64: Ord` is not satisfied
+    --> src/quadtree.rs:36:25
+     |
+  36 |             self.nw.y = max(self.nw.y, y);
+     |                         ^^^ ---------  - `f64` doesn't satisfy the trait bound
+     |                         |   |
+     |                         |   `f64` doesn't satisfy the trait bound
+     |                         the trait `Ord` is not implemented for `f64`
+     |
+     = help: the following other types implement trait `Ord`:
+               i128
+               i16
+               i32
+               i64
+               i8
+               isize
+               u128
+               u16
+             and 4 others
+note: required by a bound in `std::cmp::max`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1773:21
+     |
+1773 | pub const fn max<T: [const] Ord + [const] Destruct>(v1: T, v2: T) -> T {
+     |                     ^^^^^^^^^^^ required by this bound in `max`
+
+error[E0277]: the trait bound `f64: Ord` is not satisfied
+    --> src/quadtree.rs:37:25
+     |
+  37 |             self.se.x = max(self.se.x, x);
+     |                         ^^^ ---------  - `f64` doesn't satisfy the trait bound
+     |                         |   |
+     |                         |   `f64` doesn't satisfy the trait bound
+     |                         the trait `Ord` is not implemented for `f64`
+     |
+     = help: the following other types implement trait `Ord`:
+               i128
+               i16
+               i32
+               i64
+               i8
+               isize
+               u128
+               u16
+             and 4 others
+note: required by a bound in `std::cmp::max`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1773:21
+     |
+1773 | pub const fn max<T: [const] Ord + [const] Destruct>(v1: T, v2: T) -> T {
+     |                     ^^^^^^^^^^^ required by this bound in `max`
+
+error[E0277]: the trait bound `f64: Ord` is not satisfied
+    --> src/quadtree.rs:38:25
+     |
+  38 |             self.se.y = min(self.se.y, y);
+     |                         ^^^ ---------  - `f64` doesn't satisfy the trait bound
+     |                         |   |
+     |                         |   `f64` doesn't satisfy the trait bound
+     |                         the trait `Ord` is not implemented for `f64`
+     |
+     = help: the following other types implement trait `Ord`:
+               i128
+               i16
+               i32
+               i64
+               i8
+               isize
+               u128
+               u16
+             and 4 others
+note: required by a bound in `std::cmp::min`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1666:21
+     |
+1666 | pub const fn min<T: [const] Ord + [const] Destruct>(v1: T, v2: T) -> T {
+     |                     ^^^^^^^^^^^ required by this bound in `min`
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:67:71
+   |
+67 |             if self.node_contains_(self.nw.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&Box<QuadtreeNode<T>>`, found `Box<QuadtreeNode<_>>`
+   |
+   = note: expected reference `&Box<QuadtreeNode<T>>`
+                 found struct `Box<QuadtreeNode<_>>`
+help: consider borrowing here
+   |
+67 |             if self.node_contains_(self.nw.as_ref().unwrap_or_else(|| &Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                                                                       +
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:67:21
+   |
+67 |             if self.node_contains_(self.nw.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                     ^^^^^^^^^^^^^^ ------------------------------------------------------------------------------- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:58:16
+   |
+58 |         pub fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |                ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+67 -             if self.node_contains_(self.nw.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+67 +             if self.node_contains_(point) {
+   |
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:69:78
+   |
+69 |             } else if self.node_contains_(self.ne.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&Box<QuadtreeNode<T>>`, found `Box<QuadtreeNode<_>>`
+   |
+   = note: expected reference `&Box<QuadtreeNode<T>>`
+                 found struct `Box<QuadtreeNode<_>>`
+help: consider borrowing here
+   |
+69 |             } else if self.node_contains_(self.ne.as_ref().unwrap_or_else(|| &Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                                                                              +
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:69:28
+   |
+69 |             } else if self.node_contains_(self.ne.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                            ^^^^^^^^^^^^^^ ------------------------------------------------------------------------------- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:58:16
+   |
+58 |         pub fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |                ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+69 -             } else if self.node_contains_(self.ne.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+69 +             } else if self.node_contains_(point) {
+   |
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:71:78
+   |
+71 |             } else if self.node_contains_(self.sw.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&Box<QuadtreeNode<T>>`, found `Box<QuadtreeNode<_>>`
+   |
+   = note: expected reference `&Box<QuadtreeNode<T>>`
+                 found struct `Box<QuadtreeNode<_>>`
+help: consider borrowing here
+   |
+71 |             } else if self.node_contains_(self.sw.as_ref().unwrap_or_else(|| &Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                                                                              +
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:71:28
+   |
+71 |             } else if self.node_contains_(self.sw.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                            ^^^^^^^^^^^^^^ ------------------------------------------------------------------------------- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:58:16
+   |
+58 |         pub fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |                ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+71 -             } else if self.node_contains_(self.sw.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+71 +             } else if self.node_contains_(point) {
+   |
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:73:78
+   |
+73 |             } else if self.node_contains_(self.se.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&Box<QuadtreeNode<T>>`, found `Box<QuadtreeNode<_>>`
+   |
+   = note: expected reference `&Box<QuadtreeNode<T>>`
+                 found struct `Box<QuadtreeNode<_>>`
+help: consider borrowing here
+   |
+73 |             } else if self.node_contains_(self.se.as_ref().unwrap_or_else(|| &Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                                                                              +
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:73:28
+   |
+73 |             } else if self.node_contains_(self.se.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                            ^^^^^^^^^^^^^^ ------------------------------------------------------------------------------- unexpected argument #1 of type `&Box<QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:58:16
+   |
+58 |         pub fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |                ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+73 -             } else if self.node_contains_(self.se.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+73 +             } else if self.node_contains_(point) {
+   |
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:184:44
+    |
+184 |                 node.point = Some(Box::new(point.clone()));
+    |                                   -------- ^^^^^^^^^^^^^ expected `QuadtreePoint`, found `&QuadtreePoint`
+    |                                   |
+    |                                   arguments to this function are incorrect
+    |
+note: `QuadtreePoint` does not implement `Clone`, so `&QuadtreePoint` was cloned instead
+   --> src/quadtree.rs:184:44
+    |
+184 |                 node.point = Some(Box::new(point.clone()));
+    |                                            ^^^^^
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:300:12
+    |
+300 |     pub fn new(x: T) -> Self {
+    |            ^^^
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+    |
+  5 +     #[derive(Clone)]
+  6 |     pub struct QuadtreePoint {
+    |
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:190:48
+    |
+190 |                     node.point = Some(Box::new(point.clone()));
+    |                                       -------- ^^^^^^^^^^^^^ expected `QuadtreePoint`, found `&QuadtreePoint`
+    |                                       |
+    |                                       arguments to this function are incorrect
+    |
+note: `QuadtreePoint` does not implement `Clone`, so `&QuadtreePoint` was cloned instead
+   --> src/quadtree.rs:190:48
+    |
+190 |                     node.point = Some(Box::new(point.clone()));
+    |                                                ^^^^^
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:300:12
+    |
+300 |     pub fn new(x: T) -> Self {
+    |            ^^^
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+    |
+  5 +     #[derive(Clone)]
+  6 |     pub struct QuadtreePoint {
+    |
+
+error[E0308]: mismatched types
+   --> src/quadtree.rs:201:34
+    |
+201 |                     self.insert_(quadrant.as_mut(), point, key)
+    |                          ------- ^^^^^^^^^^^^^^^^^ expected `&mut Box<QuadtreeNode<T>>`, found `&mut QuadtreeNode<T>`
+    |                          |
+    |                          arguments to this method are incorrect
+    |
+    = note: expected mutable reference `&mut Box<QuadtreeNode<_>>`
+               found mutable reference `&mut QuadtreeNode<_>`
+note: method defined here
+   --> src/quadtree.rs:182:16
+    |
+182 |         pub fn insert_(&mut self, node: &mut Box<QuadtreeNode<T>>, point: &QuadtreePoint, key: T) -> bool {
+    |                ^^^^^^^            -------------------------------
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:67:21
+   |
+67 |             if self.node_contains_(self.nw.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                     ^^^^^^^^^^^^^^ ------------------------------------------------------------------------------- unexpected argument #1 of type `&Box<quadtree::quadtree::QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:58:16
+   |
+58 |         pub fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |                ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+67 -             if self.node_contains_(self.nw.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+67 +             if self.node_contains_(point) {
+   |
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:69:28
+   |
+69 |             } else if self.node_contains_(self.ne.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                            ^^^^^^^^^^^^^^ ------------------------------------------------------------------------------- unexpected argument #1 of type `&Box<quadtree::quadtree::QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:58:16
+   |
+58 |         pub fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |                ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+69 -             } else if self.node_contains_(self.ne.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+69 +             } else if self.node_contains_(point) {
+   |
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:71:28
+   |
+71 |             } else if self.node_contains_(self.sw.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                            ^^^^^^^^^^^^^^ ------------------------------------------------------------------------------- unexpected argument #1 of type `&Box<quadtree::quadtree::QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:58:16
+   |
+58 |         pub fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |                ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+71 -             } else if self.node_contains_(self.sw.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+71 +             } else if self.node_contains_(point) {
+   |
+
+error[E0061]: this method takes 1 argument but 2 arguments were supplied
+  --> src/quadtree.rs:73:28
+   |
+73 |             } else if self.node_contains_(self.se.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+   |                            ^^^^^^^^^^^^^^ ------------------------------------------------------------------------------- unexpected argument #1 of type `&Box<quadtree::quadtree::QuadtreeNode<T>>`
+   |
+note: method defined here
+  --> src/quadtree.rs:58:16
+   |
+58 |         pub fn node_contains_(&self, point: &QuadtreePoint) -> bool {
+   |                ^^^^^^^^^^^^^^
+help: remove the extra argument
+   |
+73 -             } else if self.node_contains_(self.se.as_ref().unwrap_or_else(|| Box::new(QuadtreeNode::quadtree_node_new())), point) {
+73 +             } else if self.node_contains_(point) {
+   |
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+   --> src/quadtree.rs:239:33
+    |
+239 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                 ^^^^^-------^---------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                 |    |       |
+    |                                 |    |       first mutable borrow occurs here
+    |                                 |    first borrow later used by call
+    |                                 second mutable borrow occurs here
+
+error[E0499]: cannot borrow `self.root` as mutable more than once at a time
+   --> src/quadtree.rs:239:46
+    |
+239 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                 ---- ------- ^^^^^^^^^ second mutable borrow occurs here
+    |                                 |    |
+    |                                 |    first borrow later used by call
+    |                                 first mutable borrow occurs here
+    |
+help: try adding a local storing this argument...
+   --> src/quadtree.rs:239:46
+    |
+239 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                              ^^^^^^^^^^^^^^^^^^
+help: ...and then using that local as the argument to this call
+   --> src/quadtree.rs:239:33
+    |
+239 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0061, E0277, E0308, E0499.
+For more information about an error, try `rustc --explain E0061`.
+error[E0308]: mismatched types
+   --> src/quadtree.rs:184:44
+    |
+184 |                 node.point = Some(Box::new(point.clone()));
+    |                                   -------- ^^^^^^^^^^^^^ expected `QuadtreePoint`, found `&QuadtreePoint`
+    |                                   |
+    |                                   arguments to this function are incorrect
+    |
+note: `quadtree::quadtree::QuadtreePoint` does not implement `Clone`, so `&quadtree::quadtree::QuadtreePoint` was cloned instead
+   --> src/quadtree.rs:184:44
+    |
+184 |                 node.point = Some(Box::new(point.clone()));
+    |                                            ^^^^^
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:300:12
+    |
+300 |     pub fn new(x: T) -> Self {
+    |            ^^^
+help: consider annotating `quadtree::quadtree::QuadtreePoint` with `#[derive(Clone)]`
+    |
+  5 +     #[derive(Clone)]
+  6 |     pub struct QuadtreePoint {
+    |
+
+error: could not compile `quadtree` (lib) due to 17 previous errors
+warning: build failed, waiting for other jobs to finish...
+error[E0308]: mismatched types
+   --> src/quadtree.rs:190:48
+    |
+190 |                     node.point = Some(Box::new(point.clone()));
+    |                                       -------- ^^^^^^^^^^^^^ expected `QuadtreePoint`, found `&QuadtreePoint`
+    |                                       |
+    |                                       arguments to this function are incorrect
+    |
+note: `quadtree::quadtree::QuadtreePoint` does not implement `Clone`, so `&quadtree::quadtree::QuadtreePoint` was cloned instead
+   --> src/quadtree.rs:190:48
+    |
+190 |                     node.point = Some(Box::new(point.clone()));
+    |                                                ^^^^^
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:300:12
+    |
+300 |     pub fn new(x: T) -> Self {
+    |            ^^^
+help: consider annotating `quadtree::quadtree::QuadtreePoint` with `#[derive(Clone)]`
+    |
+  5 +     #[derive(Clone)]
+  6 |     pub struct QuadtreePoint {
+    |
+
+error: could not compile `quadtree` (lib test) due to 17 previous errors

@@ -1,0 +1,55 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test test_001 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+
+running 1 test
+test test_001 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen7b_v0/proj/ljmm_s1_r2/src/bin/test_002.rs` found to be present in multiple build targets:
+  * `bin` target `test_002`
+  * `integration-test` target `test_002`
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen7b_v0/proj/ljmm_s1_r2/src/bin/test_001.rs` found to be present in multiple build targets:
+  * `bin` target `test_001`
+  * `integration-test` target `test_001`
+warning: `ljmm` (manifest) generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/ljmm_s1_r2/debug/build/ljmm/cb0066761fd90053/out/ljmm-cb0066761fd90053)
+     Running unittests src/bin/test_001.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/ljmm_s1_r2/debug/build/ljmm/c3b6f4f1054c486a/out/test_001-c3b6f4f1054c486a)
+     Running unittests src/bin/test_002.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/ljmm_s1_r2/debug/build/ljmm/800ec178d80dec39/out/test_002-800ec178d80dec39)
+error: Unrecognized option: 'child'
+error: test failed, to rerun pass `--bin test_002`
+
+Caused by:
+  process didn't exit successfully: `/tmp/suvash.shah/work/test_qwen7b_v0/target/ljmm_s1_r2/debug/build/ljmm/800ec178d80dec39/out/test_002-800ec178d80dec39` (exit status: 1)
+note: test exited abnormally; to see the full output pass --no-capture to the harness.
+     Running src/bin/test_001.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/ljmm_s1_r2/debug/build/ljmm/d03931fa655f2af7/out/test_001-d03931fa655f2af7)
+     Running src/bin/test_002.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/ljmm_s1_r2/debug/build/ljmm/2ffe7642efd08505/out/test_002-2ffe7642efd08505)
+error: Unrecognized option: 'child'
+error: test failed, to rerun pass `--test test_002`
+
+Caused by:
+  process didn't exit successfully: `/tmp/suvash.shah/work/test_qwen7b_v0/target/ljmm_s1_r2/debug/build/ljmm/2ffe7642efd08505/out/test_002-2ffe7642efd08505` (exit status: 1)
+note: test exited abnormally; to see the full output pass --no-capture to the harness.
+   Doc-tests ljmm
+error: 2 targets failed:
+    `--bin test_002`
+    `--test test_002`

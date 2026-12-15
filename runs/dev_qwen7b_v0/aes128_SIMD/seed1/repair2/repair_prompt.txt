@@ -1,0 +1,231 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: cast cannot be followed by `?`
+  --> src/base64.rs:12:27
+   |
+12 |         let octet_a = i < len as usize ? input[i] as u32 : 0;
+   |                           ^^^^^^^^^^^^
+   |
+help: try surrounding the expression in parentheses
+   |
+12 |         let octet_a = i < (len as usize) ? input[i] as u32 : 0;
+   |                           +            +
+
+
+error: Rust has no ternary operator
+  --> src/base64.rs:12:40
+   |
+12 |         let octet_a = i < len as usize ? input[i] as u32 : 0;
+   |                                        ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: use an `if-else` expression instead
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:20:17
+   |
+20 |                 g_mult(w[i - NK + 0], 0x02),
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:21:17
+   |
+21 |                 g_mult(w[i - NK + 1], 0x03),
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:22:17
+   |
+22 |                 g_mult(w[i - NK + 2], 0x01),
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:23:17
+   |
+23 |                 g_mult(w[i - NK + 3], 0x01)
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:26:27
+   |
+26 |                 temp[0] ^ g_mult(temp[1], 0x01),
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:27
+   |
+27 |                 temp[1] ^ g_mult(temp[2], 0x02),
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:28:27
+   |
+28 |                 temp[2] ^ g_mult(temp[3], 0x03),
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:29:27
+   |
+29 |                 temp[3] ^ g_mult(temp[0], 0x01)
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:32:32
+   |
+32 |                 new_word[0] ^= RCON[i / NK];
+   |                                ^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:33:32
+   |
+33 |                 new_word[1] ^= RCON[i / NK];
+   |                                ^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:34:32
+   |
+34 |                 new_word[2] ^= RCON[i / NK];
+   |                                ^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:35:32
+   |
+35 |                 new_word[3] ^= RCON[i / NK];
+   |                                ^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:52:32
+   |
+52 |                 new_word[0] ^= RCON[i / NK];
+   |                                ^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:53:32
+   |
+53 |                 new_word[1] ^= RCON[i / NK];
+   |                                ^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:54:32
+   |
+54 |                 new_word[2] ^= RCON[i / NK];
+   |                                ^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:55:32
+   |
+55 |                 new_word[3] ^= RCON[i / NK];
+   |                                ^^^^ not found in this scope
+
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:50:26
+   |
+50 | pub fn g_mult_sse(first: __m128i, second: __m128i) -> __m128i {
+   |                          ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:50:43
+   |
+50 | pub fn g_mult_sse(first: __m128i, second: __m128i) -> __m128i {
+   |                                           ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+
+error[E0425]: cannot find type `__m128i` in this scope
+  --> src/base64.rs:50:55
+   |
+50 | pub fn g_mult_sse(first: __m128i, second: __m128i) -> __m128i {
+   |                                                       ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 1 + use std::arch::x86_64::__m128i;
+   |
+
+
+error[E0425]: cannot find function `_mm_setzero_si128` in this scope
+  --> src/base64.rs:51:22
+   |
+51 |     let mut result = _mm_setzero_si128();
+   |                      ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_setzero_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/base64.rs:54:18
+   |
+54 |         result = _mm_xor_si128(result, _mm_and_si128(second, _mm_cmpgt_epi8(a, _mm_setze
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

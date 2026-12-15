@@ -1,0 +1,142 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+    --> src/btree.rs:129:30
+     |
+ 129 |         drop(Arc::try_unwrap(self).expect("Failed to unwrap Arc"));
+     |              --------------- ^^^^ expected `Arc<_, _>`, found `&mut Node`
+     |              |
+     |              arguments to this function are incorrect
+     |
+     = note:         expected struct `Arc<_, _>`
+             found mutable reference `&mut Node`
+note: associated function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/sync.rs:1058:12
+     |
+1058 |     pub fn try_unwrap(this: Self) -> Result<T, Self> {
+     |            ^^^^^^^^^^
+help: call `Into::into` on this expression to convert `&mut Node` into `Arc<_, _>`
+     |
+ 129 |         drop(Arc::try_unwrap(self.into()).expect("Failed to unwrap Arc"));
+     |                                  +++++++
+
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:46:9
+   |
+46 |         self.node.as_mut().unwrap().add_node(n_node);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:75:13
+   |
+75 |             self.node.take().unwrap().free_node();
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:101:13
+    |
+101 |             self.child_right.as_mut().unwrap().add_node(n_node);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:119:9
+    |
+119 |         self.child_left.as_mut().unwrap().add_node(n_node);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:143:37
+    |
+143 |                 if let Some(left) = current.child_left.take() {
+    |                                     ^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:150:38
+    |
+150 |                 if let Some(right) = current.child_right.take() {
+    |                                      ^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+
+error[E0507]: cannot move out of an `Arc`
+    --> src/btree.rs:159:31
+     |
+ 159 |             let replacement = current.child_left.or_else(|| current.child_right);
+     |                               ^^^^^^^^^^^^^^^^^^ ------------------------------- value moved due to this method call
+     |                               |
+     |                               move occurs because value has type `Option<Arc<Node>>`, which does not implement the `Copy` trait
+     |
+note: `std::option::Option::<T>::or_else` takes ownership of the receiver `self`, which moves value
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1645:29
+     |
+1645 |     pub const fn or_else<F>(self, f: F) -> Option<T>
+     |                             ^^^^
+help: consider calling `.as_ref()` to borrow the value's contents
+     |
+ 159 |             let replacement = current.child_left.as_ref().or_else(|| current.child_right);
+     |                                                 +++++++++
+help: consider calling `.as_mut()` to mutably borrow the value's contents
+     |
+ 159 |             let replacement = current.child_left.as_mut().or_else(|| current.child_right);
+     |                                                 +++++++++
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+     |
+ 159 |             let replacement = <Option<Arc<Node>> as Clone>::clone(&current.child_left).or_else(|| current.child_right);
+     |                               +++++++++++++++++++++++++++++++++++++                  +
+
+
+error[E0507]: cannot move out of an `Arc`
+   --> src/btree.rs:159:61
+    |
+159 |             let replacement = current.child_left.or_else(|| current.child_right);
+    |                                                             ^^^^^^^^^^^^^^^^^^^ move occurs because value has type `Option<Arc<Node>>`, which does not implement the `Copy` trait
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+159 |             let replacement = current.child_left.or_else(|| current.child_right.clone());
+    |                                                                                ++++++++
+
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:163:21
+    |
+163 |                     parent.child_left = replacement;
+    |                     ^^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:165:21
+    |
+165 |                     parent.child_right = replacement;
+    |                     ^^^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:180:17
+    |
+180 |                 
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

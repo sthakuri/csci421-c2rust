@@ -1,0 +1,203 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: expected expression, found `as`
+  --> src/base64.rs:38:46
+   |
+38 |     unsafe { _mm_cvtsi128_si32(result_vec) } as u8
+   |                                              ^^ expected expression
+   |
+help: parentheses are required to parse this as an expression
+   |
+38 |     (unsafe { _mm_cvtsi128_si32(result_vec) }) as u8
+   |     +                                        +
+
+
+error: expected expression, found `as`
+ --> src/cipher_utils.rs:8:46
+  |
+8 |     unsafe { _mm_cvtsi128_si32(result_vec) } as u8
+  |                                              ^^ expected expression
+  |
+help: parentheses are required to parse this as an expression
+  |
+8 |     (unsafe { _mm_cvtsi128_si32(result_vec) }) as u8
+  |     +                                        +
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/keys.rs:29:28
+   |
+29 |             let temp_vec = _mm_loadu_si128(temp as *const __m128i);
+   |                            ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_shuffle_epi32` in this scope
+  --> src/keys.rs:30:28
+   |
+30 |             let shuffled = _mm_shuffle_epi32(temp_vec, _MM_SHUFFLE(3, 0, 1, 2));
+   |                            ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_shuffle_epi32;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/keys.rs:31:26
+   |
+31 |             let sboxed = g_mult_sse(shuffled, _mm_set1_epi8(rcon[i / NK]));
+   |                          ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/keys.rs:31:47
+   |
+31 |             let sboxed = g_mult_sse(shuffled, _mm_set1_epi8(rcon[i / NK]));
+   |                                               ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/keys.rs:32:30
+   |
+32 |             let sboxed_vec = _mm_loadu_si128(sboxed.as_ptr() as *const __m128i);
+   |                              ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/keys.rs:33:48
+   |
+33 |             new_word.copy_from_slice(&unsafe { _mm_loadu_si128(sboxed_vec.as_ptr() as *const [u8; 16])[..4] });
+   |                                                ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/keys.rs:35:28
+   |
+35 |             let temp_vec = _mm_loadu_si128(temp as *const __m128i);
+   |                            ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse` in this scope
+  --> src/keys.rs:36:26
+   |
+36 |             let sboxed = g_mult_sse(temp_vec, temp_vec);
+   |                          ^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse;
+   |
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/keys.rs:37:30
+   |
+37 |             let sboxed_vec = _mm_loadu_si128(sboxed.as_ptr() as *const __m128i);
+   |                              ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/keys.rs:38:48
+   |
+38 |             new_word.copy_from_slice(&unsafe { _mm_loadu_si128(sboxed_vec.as_ptr() as *const [u8; 16])[..4] });
+   |                                                ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/keys.rs:42:26
+   |
+42 |         let prev_w_vec = _mm_loadu_si128(prev_w as *const __m128i);
+   |                          ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/keys.rs:43:28
+   |
+43 |         let new_word_vec = _mm_xor_si128(prev_w_vec, _mm_loadu_si128(new_word.as_ptr() as *const __m128i));
+   |                            ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/keys.rs:43:54
+   |
+43 |         let new_word_vec = _mm_xor_si128(prev_w_vec, _mm_loadu_si128(new_word.as_ptr() as *const __m128i));
+   |                                                      ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_storeu_si128` in this scope
+  --> src/keys.rs:44:9
+   |
+44 |         _mm_storeu_si128((w as *mut u8).add(i * 4) as *mut __m128i, new_word_vec);
+   |         ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_storeu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/base64.rs:35:21
+   |
+35 |     let first_vec = _mm_set1_epi8(first);
+   |                     ^^^^^^^^^^^^^ not found in this 
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

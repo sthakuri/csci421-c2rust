@@ -1,0 +1,245 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/coroutine_s0_r2)
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+   --> src/coroutine.rs:123:92
+    |
+123 |         if coro.inner.stack.is_some() && coro.inner.stack.as_ref().unwrap().len() as isize < top.offset_from(dummy as *const _) {
+    |                                                                                            ^ ---- interpreted as generic arguments
+    |                                                                                            |
+    |                                                                                            not interpreted as comparison
+    |
+help: try comparing the cast value
+    |
+123 |         if coro.inner.stack.is_some() && (coro.inner.stack.as_ref().unwrap().len() as isize) < top.offset_from(dummy as *const _) {
+    |                                          +                                                 +
+
+error[E0432]: unresolved imports `nix::unistd::getcontext`, `nix::unistd::makecontext`, `nix::unistd::swapcontext`, `nix::unistd::ucontext_t`
+ --> src/coroutine.rs:5:19
+  |
+5 | use nix::unistd::{getcontext, makecontext, swapcontext, ucontext_t};
+  |                   ^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^ no `ucontext_t` in `unistd`
+  |                   |           |            |
+  |                   |           |            no `swapcontext` in `unistd`
+  |                   |           no `makecontext` in `unistd`
+  |                   no `getcontext` in `unistd`
+
+error[E0308]: mismatched types
+  --> src/coroutine.rs:68:32
+   |
+68 |         let coro = schedule.co[id as usize].as_mut().unwrap();
+   |                                ^^^^^^^^^^^ expected `&i32`, found `usize`
+
+error[E0599]: no method named `as_mut` found for struct `coroutine::Coroutine` in the current scope
+   --> src/coroutine.rs:68:45
+    |
+ 40 | pub struct Coroutine {
+    | -------------------- method `as_mut` not found for this struct
+...
+ 68 |         let coro = schedule.co[id as usize].as_mut().unwrap();
+    |                                             ^^^^^^ method not found in `coroutine::Coroutine`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:375:8
+    |
+375 |     fn as_mut(&mut self) -> &mut T;
+    |        ------
+    |        |
+    |        the method is available for `Box<coroutine::Coroutine>` here
+    |        the method is available for `Box<&mut coroutine::Coroutine>` here
+    |        the method is available for `Box<&coroutine::Coroutine>` here
+    |
+help: one of the expressions' fields has a method of the same name
+    |
+ 68 |         let coro = schedule.co[id as usize].inner.stack.as_mut().unwrap();
+    |                                             ++++++++++++
+help: consider wrapping the receiver expression with the appropriate type
+    |
+ 68 |         let coro = Box::new(schedule.co[id as usize]).as_mut().unwrap();
+    |                    +++++++++                        +
+help: consider wrapping the receiver expression with the appropriate type
+    |
+ 68 |         let coro = Box::new(&mut schedule.co[id as usize]).as_mut().unwrap();
+    |                    +++++++++++++                         +
+help: consider wrapping the receiver expression with the appropriate type
+    |
+ 68 |         let coro = Box::new(&schedule.co[id as usize]).as_mut().unwrap();
+    |                    ++++++++++                        +
+
+error[E0308]: mismatched types
+  --> src/coroutine.rs:71:21
+   |
+71 |         schedule.co[id as usize] = None;
+   |                     ^^^^^^^^^^^ expected `&i32`, found `usize`
+
+error[E0308]: mismatched types
+  --> src/coroutine.rs:71:36
+   |
+71 |         schedule.co[id as usize] = None;
+   |         ------------------------   ^^^^ expected `Coroutine`, found `Option<_>`
+   |         |
+   |         expected due to the type of this binding
+   |
+   = note: expected struct `coroutine::Coroutine`
+                found enum `Option<_>`
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:103:19
+    |
+101 |             new_co.insert(k, v.clone());
+    |             ------           --------- this argument has type `&coroutine::Coroutine`...
+    |             |
+    |             ... which causes `new_co` to have type `HashMap<i32, &coroutine::Coroutine>`
+102 |         }
+103 |         self.co = new_co;
+    |         -------   ^^^^^^ expected `HashMap<i32, Coroutine>`, found `HashMap<i32, &Coroutine>`
+    |         |
+    |         expected due to the type of this binding
+    |
+    = note: expected struct `HashMap<_, Coroutine>`
+               found struct `HashMap<_, &Coroutine>`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/coroutine.rs:128:13
+    |
+128 |             libc::memcpy(coro.inner.stack.as_mut().unwrap().as_mut_ptr(), dummy as *const _ as *const _, coro.inner.size as usize);
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0609]: no field `ctx` on type `Box<CoroutineInner>`
+   --> src/coroutine.rs:159:40
+    |
+159 |             getcontext(&mut coro.inner.ctx);
+    |                                        ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `ctx` on type `Box<CoroutineInner>`
+   --> src/coroutine.rs:160:24
+    |
+160 |             coro.inner.ctx.uc_stack.ss_sp = schedule.stack.as_mut_ptr() as *mut c_void;
+    |                        ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `ctx` on type `Box<CoroutineInner>`
+   --> src/coroutine.rs:161:24
+    |
+161 |             coro.inner.ctx.uc_stack.ss_size = STACK_SIZE as size_t;
+    |                        ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `ctx` on type `Box<CoroutineInner>`
+   --> src/coroutine.rs:162:24
+    |
+162 |             coro.inner.ctx.uc_link = null_mut();
+    |                        ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:165:72
+    |
+165 |             let data_ptr = Box::into_raw(Box::new(ContextData::new(id, ptr))) as *mut ContextData;
+    |                                                   ----------------     ^^^ expected `*mut Schedule`, found `usize`
+    |                                                   |
+    |                                                   arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut Schedule`
+                      found type `usize`
+note: associated function defined here
+   --> src/coroutine.rs:58:8
+    |
+ 58 |     fn new(id: i32, schedule: *mut Schedule) -> Self {
+    |        ^^^          -----------------------
+
+error[E0609]: no field `ctx` on type `Box<CoroutineInner>`
+   --> src/coroutine.rs:167:45
+    |
+167 |                 makecontext(&mut coro.inner.ctx, Some(mainfunc), 1, data_ptr);
+    |                                             ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:167:50
+    |
+167 |                 makecontext(&mut coro.inner.ctx, Some(mainfunc), 1, data_ptr);
+    |                 -----------                      ^^^^^^^^^^^^^^ expected fn pointer, found `Option<extern "C" fn(*mut _) {mainfunc}>`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected fn pointer `extern "C" fn()`
+                     found enum `Option<extern "C" fn(*mut ContextData) {mainfunc}>`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.171/src/unix/linux_like/linux/gnu/b64/x86_64/mod.rs:826:12
+    |
+826 |     pub fn makecontext(ucp: *mut ucontext_t, func: extern "C" fn(), argc: c_int, ...);
+    |            ^^^^^^^^^^^
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:172:39
+    |
+172 |             swapcontext(&mut schedule.main, &mut coro.inner.ctx);
+    |                                       ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `Box<CoroutineInner>`
+   --> src/coroutine.rs:172:61
+    |
+172 |             swapcontext(&mut schedule.main, &mut coro.inner.ctx);
+    |                                                             ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:178:39
+    |
+178 |             swapcontext(&mut schedule.main, &mut coro.inner.ctx);
+    |                                       ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0609]: no field `ctx` on type `Box<CoroutineInner>`
+   --> src/coroutine.rs:178:61
+    |
+178 |             swapcontext(&mut schedule.main, &mut coro.inner.ctx);
+    |                                                             ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `ctx` on type `Box<CoroutineInner>`
+   --> src/coroutine.rs:193:33
+    |
+193 |     swapcontext(&mut coro.inner.ctx, &mut schedule.main);
+    |                                 ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+error[E0609]: no field `main` on type `&mut Schedule`
+   --> src/coroutine.rs:193:52
+    |
+193 |     swapcontext(&mut coro.inner.ctx, &mut schedule.main);
+    |                                                    ^^^^ unknown field
+    |
+    = note: available fields are: `stack`, `nco`, `cap`, `running`, `co`
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+   --> src/coroutine.rs:109:13
+    |
+109 |             self.expand();
+    |             ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+107 |     fn find_next_id(&mut self) -> i32 {
+    |                      +++
+
+Some errors have detailed explanations: E0308, E0432, E0433, E0596, E0599, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `coroutine` (lib) due to 22 previous errors
+warning: build failed, waiting for other jobs to finish...

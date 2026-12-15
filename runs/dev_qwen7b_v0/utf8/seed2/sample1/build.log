@@ -1,0 +1,75 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/utf8_s2_c1)
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/utf8.rs:41:13
+   |
+41 |             libc::free(self.str.as_ptr() as *mut c_char);
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:206:21
+    |
+205 |                   let c_str = CString::from_vec_unchecked(
+    |                               --------------------------- arguments to this function are incorrect
+206 | /                     ustr.str
+207 | |                         .to_bytes()
+208 | |                         .get(offset..char_validity.next_offset)
+209 | |                         .unwrap_or(&[]),
+    | |_______________________________________^ expected `Vec<u8>`, found `&[u8]`
+    |
+    = note: expected struct `Vec<u8>`
+            found reference `&[u8]`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/ffi/c_str.rs:343:19
+    |
+343 |     pub unsafe fn from_vec_unchecked(v: Vec<u8>) -> Self {
+    |                   ^^^^^^^^^^^^^^^^^^
+help: try using a conversion method
+    |
+209 |                         .unwrap_or(&[]).to_vec(),
+    |                                        +++++++++
+
+error[E0133]: call to unsafe function `CString::from_vec_unchecked` is unsafe and requires unsafe function or block
+   --> src/utf8.rs:158:15
+    |
+158 |     let str = CString::from_vec_unchecked(buffer);
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `CString::from_vec_unchecked` is unsafe and requires unsafe function or block
+   --> src/utf8.rs:171:15
+    |
+171 |       let str = CString::from_vec_unchecked(
+    |  _______________^
+172 | |         ustr.str
+173 | |             .to_bytes()
+174 | |             .get(byte_index..byte_index + byte_len)
+175 | |             .unwrap_or(&[])
+176 | |             .to_vec(),
+177 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `CString::from_vec_unchecked` is unsafe and requires unsafe function or block
+   --> src/utf8.rs:257:17
+    |
+257 |       let c_str = CString::from_vec_unchecked(
+    |  _________________^
+258 | |         iter.str
+259 | |             .to_bytes()
+260 | |             .get(iter.offset - byte_len..iter.offset)
+261 | |             .unwrap_or(&[])
+262 | |             .to_vec(),
+263 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+Some errors have detailed explanations: E0133, E0308, E0433.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `utf8` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 5 previous errors

@@ -1,0 +1,86 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/FastHamming_s0_c2)
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:13:26
+   |
+13 |         hecc_encode_impl(chunk, &mut output);
+   |         ---------------- ^^^^^ expected `&[u8; 15]`, found `&[u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 15]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/fast_hamming.rs:30:4
+   |
+30 | fn hecc_encode_impl(input: &[u8; 15], output: &mut Vec<u8>) {
+   |    ^^^^^^^^^^^^^^^^ ----------------
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+  --> src/fast_hamming.rs:46:24
+   |
+46 |             p2 ^= data.parity();
+   |                        ^^^^^^ method not found in `u8`
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:80:30
+    |
+ 80 |         if !hecc_decode_impl(chunk, &mut output) {
+    |             ---------------- ^^^^^ expected `&[u8; 16]`, found `&[u8]`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8; 16]`
+               found reference `&[u8]`
+note: function defined here
+   --> src/fast_hamming.rs:101:4
+    |
+101 | fn hecc_decode_impl(input: &[u8; 16], output: &mut Vec<u8>) -> bool {
+    |    ^^^^^^^^^^^^^^^^ ----------------
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+   --> src/fast_hamming.rs:124:24
+    |
+124 |             p2 ^= data.parity();
+    |                        ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `log2uint8` found for type `u8` in the current scope
+   --> src/fast_hamming.rs:152:46
+    |
+152 |             let mut error_location = p1 - p2.log2uint8() - 2;
+    |                                              ^^^^^^^^^ method not found in `u8`
+
+error[E0277]: the type `[u8]` cannot be indexed by `u8`
+   --> src/fast_hamming.rs:156:20
+    |
+156 |             output[pm] ^= 1 << p2;
+    |                    ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `Vec<u8>` to implement `Index<u8>`
+
+error[E0384]: cannot assign to immutable argument `x`
+   --> src/fast_hamming.rs:175:13
+    |
+175 |             x >>= bit;
+    |             ^^^^^^^^^ cannot assign to immutable argument
+    |
+help: consider making this binding mutable
+    |
+165 | pub fn log2uint8(mut x: u8) -> u8 {
+    |                  +++
+
+Some errors have detailed explanations: E0277, E0308, E0384, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `FastHamming` (lib test) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib) due to 7 previous errors

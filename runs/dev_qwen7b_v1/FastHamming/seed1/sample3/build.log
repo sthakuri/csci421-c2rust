@@ -1,0 +1,206 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/FastHamming_s1_c3)
+error[E0599]: no method named `capacity_mut` found for struct `Vec<_>` in the current scope
+  --> src/fast_hamming.rs:10:26
+   |
+10 |     if reqsize > *output.capacity_mut() {
+   |                          ^^^^^^^^^^^^
+   |
+help: there is a method `capacity` with a similar name
+   |
+10 -     if reqsize > *output.capacity_mut() {
+10 +     if reqsize > *output.capacity() {
+   |
+
+error[E0599]: no method named `capacity_mut` found for struct `Vec<_>` in the current scope
+  --> src/fast_hamming.rs:11:17
+   |
+11 |         *output.capacity_mut() = reqsize;
+   |                 ^^^^^^^^^^^^
+   |
+help: there is a method `capacity` with a similar name
+   |
+11 -         *output.capacity_mut() = reqsize;
+11 +         *output.capacity() = reqsize;
+   |
+
+error[E0308]: arguments to this function are incorrect
+  --> src/fast_hamming.rs:20:9
+   |
+20 |         hecc_encode_impl(&input[outsize..outsize + 15], &mut output[outsize..outsize + 16]);
+   |         ^^^^^^^^^^^^^^^^ -----------------------------  ---------------------------------- expected `&mut [u8; 16]`, found `&mut [{integer}]`
+   |                          |
+   |                          expected `&[u8; 15]`, found `&[u8]`
+   |
+   = note: expected reference `&[u8; 15]`
+              found reference `&[u8]`
+   = note: expected mutable reference `&mut [u8; 16]`
+              found mutable reference `&mut [{integer}]`
+note: function defined here
+  --> src/fast_hamming.rs:36:4
+   |
+36 | fn hecc_encode_impl(input: &[u8; 15], output: &mut [u8; 16]) {
+   |    ^^^^^^^^^^^^^^^^ ----------------  ---------------------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/fast_hamming.rs:28:9
+   |
+28 |         hecc_encode_impl(&buf, &mut output[outsize..outsize + insize + 1]);
+   |         ^^^^^^^^^^^^^^^^       ------------------------------------------ expected `&mut [u8; 16]`, found `&mut [{integer}]`
+   |
+note: expected `&[u8; 15]`, found `&Vec<u8>`
+  --> src/fast_hamming.rs:28:26
+   |
+28 |         hecc_encode_impl(&buf, &mut output[outsize..outsize + insize + 1]);
+   |                          ^^^^
+   = note: expected reference `&[u8; 15]`
+              found reference `&Vec<u8>`
+   = note: expected mutable reference `&mut [u8; 16]`
+              found mutable reference `&mut [{integer}]`
+note: function defined here
+  --> src/fast_hamming.rs:36:4
+   |
+36 | fn hecc_encode_impl(input: &[u8; 15], output: &mut [u8; 16]) {
+   |    ^^^^^^^^^^^^^^^^ ----------------  ---------------------
+
+error[E0277]: cannot add-assign `bool` to `usize`
+   --> src/fast_hamming.rs:70:13
+    |
+ 70 |     reqsize += input.len() % 16 != 0;
+    |             ^^ no implementation for `usize += bool`
+    |
+    = help: the trait `AddAssign<bool>` is not implemented for `usize`
+help: `usize` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&usize>`
+    = note: this error originates in the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: no method named `capacity_mut` found for struct `Vec<_>` in the current scope
+  --> src/fast_hamming.rs:73:26
+   |
+73 |     if reqsize > *output.capacity_mut() {
+   |                          ^^^^^^^^^^^^
+   |
+help: there is a method `capacity` with a similar name
+   |
+73 -     if reqsize > *output.capacity_mut() {
+73 +     if reqsize > *output.capacity() {
+   |
+
+error[E0599]: no method named `capacity_mut` found for struct `Vec<_>` in the current scope
+  --> src/fast_hamming.rs:74:17
+   |
+74 |         *output.capacity_mut() = reqsize;
+   |                 ^^^^^^^^^^^^
+   |
+help: there is a method `capacity` with a similar name
+   |
+74 -         *output.capacity_mut() = reqsize;
+74 +         *output.capacity() = reqsize;
+   |
+
+error[E0308]: arguments to this function are incorrect
+   --> src/fast_hamming.rs:83:13
+    |
+ 83 |         if !hecc_decode_impl(&input[outsize..outsize + 16], &mut output[outsize..outsize + 15]) {
+    |             ^^^^^^^^^^^^^^^^ -----------------------------  ---------------------------------- expected `&mut [u8; 15]`, found `&mut [{integer}]`
+    |                              |
+    |                              expected `&[u8; 16]`, found `&[u8]`
+    |
+    = note: expected reference `&[u8; 16]`
+               found reference `&[u8]`
+    = note: expected mutable reference `&mut [u8; 15]`
+               found mutable reference `&mut [{integer}]`
+note: function defined here
+   --> src/fast_hamming.rs:105:4
+    |
+105 | fn hecc_decode_impl(input: &[u8; 16], output: &mut [u8; 15]) -> bool {
+    |    ^^^^^^^^^^^^^^^^ ----------------  ---------------------
+
+error[E0308]: arguments to this function are incorrect
+   --> src/fast_hamming.rs:93:13
+    |
+ 93 |         if !hecc_decode_impl(&buf, &mut output[outsize..outsize + insize - 1]) {
+    |             ^^^^^^^^^^^^^^^^       ------------------------------------------ expected `&mut [u8; 15]`, found `&mut [{integer}]`
+    |
+note: expected `&[u8; 16]`, found `&Vec<u8>`
+   --> src/fast_hamming.rs:93:30
+    |
+ 93 |         if !hecc_decode_impl(&buf, &mut output[outsize..outsize + insize - 1]) {
+    |                              ^^^^
+    = note: expected reference `&[u8; 16]`
+               found reference `&Vec<u8>`
+    = note: expected mutable reference `&mut [u8; 15]`
+               found mutable reference `&mut [{integer}]`
+note: function defined here
+   --> src/fast_hamming.rs:105:4
+    |
+105 | fn hecc_decode_impl(input: &[u8; 16], output: &mut [u8; 15]) -> bool {
+    |    ^^^^^^^^^^^^^^^^ ----------------  ---------------------
+
+error[E0277]: the type `[u8]` cannot be indexed by `u8`
+   --> src/fast_hamming.rs:148:20
+    |
+148 |             output[pm] ^= 1 << p2;
+    |                    ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `[u8]` to implement `Index<u8>`
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:166:22
+    |
+166 |     x.count_ones() % 2 as u8
+    |                      ^^^^^^^ expected `u32`, found `u8`
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:166:5
+    |
+165 | fn parity(x: u8) -> u8 {
+    |                     -- expected `u8` because of return type
+166 |     x.count_ones() % 2 as u8
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+    |
+help: you can convert a `u32` to a `u8` and panic if the converted value doesn't fit
+    |
+166 |     (x.count_ones() % 2 as u8).try_into().unwrap()
+    |     +                        +++++++++++++++++++++
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `u8`
+   --> src/fast_hamming.rs:166:20
+    |
+166 |     x.count_ones() % 2 as u8
+    |                    ^ no implementation for `u32 % u8`
+    |
+    = help: the trait `Rem<u8>` is not implemented for `u32`
+    = help: the following other types implement trait `Rem<Rhs>`:
+              `&u32` implements `Rem<u32>`
+              `&u32` implements `Rem`
+              `u32` implements `Rem<&u32>`
+              `u32` implements `Rem<NonZero<u32>>`
+              `u32` implements `Rem`
+
+Some errors have detailed explanations: E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `FastHamming` (lib) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib test) due to 13 previous errors

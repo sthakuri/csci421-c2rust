@@ -1,0 +1,22 @@
+   Compiling libqueue v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/libqueue_s2_c1)
+error[E0616]: field `size` of struct `Queue` is private
+  --> src/bin/test.rs:16:18
+   |
+16 |     assert_eq!(q.size, 1);
+   |                  ^^^^ private field
+
+error[E0616]: field `size` of struct `Queue` is private
+  --> src/bin/test.rs:25:18
+   |
+25 |     assert_eq!(q.size, 2);
+   |                  ^^^^ private field
+
+error[E0616]: field `size` of struct `Queue` is private
+  --> src/bin/test.rs:43:18
+   |
+43 |     assert_eq!(q.size, 1);
+   |                  ^^^^ private field
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `libqueue` (bin "test" test) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...

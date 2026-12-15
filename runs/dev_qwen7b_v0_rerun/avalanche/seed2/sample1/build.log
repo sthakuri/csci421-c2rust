@@ -1,0 +1,9 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v1/proj/avalanche_s2_c1/src/bin/matrix_test.rs` found to be present in multiple build targets:
+  * `bin` target `matrix_test`
+  * `integration-test` target `matrix_test`
+warning: `avalanche` (manifest) generated 1 warning
+   Compiling avalanche v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/avalanche_s2_c1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/avalanche_s2_c1/debug/build/avalanche/17e3fb4e83d0de29/out/avalanche-17e3fb4e83d0de29)
+  Executable unittests src/bin/matrix_test.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/avalanche_s2_c1/debug/build/avalanche/72d0eb01aca9490b/out/matrix_test-72d0eb01aca9490b)
+  Executable src/bin/matrix_test.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/avalanche_s2_c1/debug/build/avalanche/3982a65e11486e58/out/matrix_test-3982a65e11486e58)

@@ -1,0 +1,176 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `libc`
+ --> src/ft_printf.rs:6:5
+  |
+6 | use libc;
+  |     ^^^^ no external crate `libc`
+
+
+error[E0425]: cannot find value `c` in this scope
+  --> src/ft_printf.rs:81:21
+   |
+81 |     let hex = match c {
+   |                     ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+81 -     let hex = match c {
+81 +     let hex = match n {
+   |
+
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/ft_printf.rs:87:13
+   |
+87 |         arr[i as usize] = hex[(ptr_val % 16) as usize] as c_char;
+   |             ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+87 -         arr[i as usize] = hex[(ptr_val % 16) as usize] as c_char;
+87 +         arr[n as usize] = hex[(ptr_val % 16) as usize] as c_char;
+   |
+
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/ft_printf.rs:89:9
+   |
+89 |         i += 1;
+   |         ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+89 -         i += 1;
+89 +         n += 1;
+   |
+
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/ft_printf.rs:91:18
+   |
+91 |     for j in (0..i).rev() {
+   |                  ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+91 -     for j in (0..i).rev() {
+91 +     for j in (0..n).rev() {
+   |
+
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:35:46
+   |
+35 |             arr[i as usize] = (temp_n % 10 + b'0') as c_char;
+   |                                              ^^^^ expected `u64`, found `u8`
+
+
+error[E0277]: cannot add `u8` to `u64`
+   --> src/ft_printf.rs:35:44
+    |
+ 35 |             arr[i as usize] = (temp_n % 10 + b'0') as c_char;
+    |                                            ^ no implementation for `u64 + u8`
+    |
+    = help: the trait `Add<u8>` is not implemented for `u64`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Add<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Add<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+  --> src/ft_printf.rs:40:26
+   |
+40 |             if writechar(arr[j as usize] as char, len) == -1 {
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+   |
+help: consider casting from `u8` instead
+  --> src/ft_printf.rs:40:26
+   |
+40 |             if writechar(arr[j as usize] as char, len) == -1 {
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^
+
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:50:26
+   |
+50 |         'c' => writechar(args[0].downcast_ref::<c_char>().unwrap().clone(), len),
+   |                --------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `char`, found `i8`
+   |                |
+   |                arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/ft_printf.rs:64:4
+   |
+64 | fn writechar(c: char, len: &mut i32) -> i32 {
+   |    ^^^^^^^^^ -------
+
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+  --> src/ft_printf.rs:92:22
+   |
+92 |         if writechar(arr[j as usize] as char, len) == -1 {
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+   |
+help: consider casting from `u8` instead
+  --> src/ft_printf.rs:92:22
+   |
+92 |         if writechar(arr[j as usize] as char, len) == -1 {
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^
+
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:114:46
+    |
+114 |             arr[i as usize] = (temp_n % 10 + b'0') as c_char;
+    |                                              ^^^^ expected `i32`, found `u8`
+
+
+error[E0277]: cannot add `u8` to `i32`
+   --> src/ft_printf.rs:114:44
+    |
+114 |             arr[i as usize] = (temp_n % 10 + b'0') as c_char;
+    |                                            ^ no implementation for `i32 + u8`
+    |
+    = help: the trait `Add<u8>` is not implemented for `i32`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Add<i32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Add<&i32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expans
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

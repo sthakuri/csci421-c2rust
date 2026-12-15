@@ -1,0 +1,63 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0384]: cannot assign twice to immutable variable `key`
+  --> src/rhbloom.rs:74:13
+   |
+63 |         let key = RHBLOOM_KEY(key);
+   |             --- first assignment to `key`
+...
+74 |             key = key.wrapping_mul(0x94d049bb133111eb);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+63 |         let mut key = RHBLOOM_KEY(key);
+   |             +++
+
+
+error[E0384]: cannot assign twice to immutable variable `key`
+  --> src/rhbloom.rs:75:13
+   |
+63 |         let key = RHBLOOM_KEY(key);
+   |             --- first assignment to `key`
+...
+75 |             key ^= key >> 31;
+   |             ^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+63 |         let mut key = RHBLOOM_KEY(key);
+   |             +++
+
+
+error[E0384]: cannot assign twice to immutable variable `key`
+   --> src/rhbloom.rs:152:17
+    |
+142 |         let key = RHBLOOM_KEY(key);
+    |             --- first assignment to `key`
+...
+152 |                 key = RHBLOOM_KEY(tmp);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+142 |         let mut key = RHBLOOM_KEY(key);
+    |             +++
+
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+   --> src/rhbloom.rs:167:20
+    |
+167 |             return self.testadd(key, false);
+    |                    ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+164 |     pub fn test(&mut self, key: u64) -> bool {
+    |                  +++
+
+Some errors have detailed explanations: E0384, E0596.
+For more information about an error, try `rustc --explain E0384`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

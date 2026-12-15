@@ -1,0 +1,82 @@
+   Compiling libvcd v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libvcd_s1_c1)
+error: cannot find macro `scan_fmt` in this scope
+   --> src/vcd.rs:258:5
+    |
+258 |     scan_fmt!(&buffer, assignment_format, str -> String, str -> String, |value, signal_id| {
+    |     ^^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/vcd.rs:91:9
+   |
+90 |       pub fn get_value_at_timestamp(&self, timestamp: Timestamp) -> Option<&[u8; VCD_SIGNAL_SIZE]> {
+   |                                                                     ------------------------------ expected `Option<&[u8; 64]>` because of return type
+91 | /         self.value_changes
+92 | |             .iter()
+93 | |             .rev()
+94 | |             .find_map(|change| (change.timestamp <= timestamp).then(|| change.value))
+   | |_____________________________________________________________________________________^ expected `Option<&[u8; 64]>`, found `Option<[u8; 64]>`
+   |
+   = note: expected enum `Option<&_>`
+              found enum `Option<_>`
+help: try using `.as_ref()` to convert `Option<[u8; 64]>` to `Option<&[u8; 64]>`
+   |
+94 |             .find_map(|change| (change.timestamp <= timestamp).then(|| change.value)).as_ref()
+   |                                                                                      +++++++++
+
+error[E0658]: use of unstable library feature `str_as_str`
+   --> src/vcd.rs:113:23
+    |
+113 |     match instruction.as_str() {
+    |                       ^^^^^^
+    |
+    = note: see issue #130366 <https://github.com/rust-lang/rust/issues/130366> for more information
+
+error[E0599]: no method named `map_err` found for enum `Option<T>` in the current scope
+    --> src/vcd.rs:217:18
+     |
+ 210 |             let scale = chars
+ 211 |                 .take_while(|&c| c != '\n')
+ 212 |                 .collect::<String>()
+ 213 |                 .split_once(' ')
+ 214 |                 .and_then(|(scale, unit)| {
+ 215 |                     scale.parse::<usize>().ok().zip(unit.chars().next())
+ 216 |                 })
+ 217 |                 .map_err(|_| io::Error::new(io::ErrorKind::InvalidData, "Invalid timescale"))?;
+     |                  ^^^^^^^
+     |
+help: there is a method `map_or` with a similar name, but with different arguments
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1224:5
+     |
+1224 | /     pub const fn map_or<U, F>(self, default: U, f: F) -> U
+1225 | |     where
+1226 | |         F: [const] FnOnce(T) -> U + [const] Destruct,
+1227 | |         U: [const] Destruct,
+     | |____________________________^
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:247:9
+    |
+247 |         Ok(())
+    |         ^^^^^^ expected `Option<()>`, found `Result<(), _>`
+    |
+    = note: expected enum `Option<()>`
+               found enum `Result<(), _>`
+
+error[E0308]: mismatched types
+   --> src/vcd.rs:292:23
+    |
+292 |         .and_then(|c| (c as u8 - b'!') as usize)
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<_>`, found `usize`
+    |
+    = note: expected enum `Option<_>`
+               found type `usize`
+help: try wrapping the expression in `Some`
+    |
+292 |         .and_then(|c| Some((c as u8 - b'!') as usize))
+    |                       +++++                         +
+
+Some errors have detailed explanations: E0308, E0599, E0658.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `libvcd` (lib test) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libvcd` (lib) due to 6 previous errors

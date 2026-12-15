@@ -1,0 +1,164 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: cannot find macro `CHECK` in this scope
+  --> src/cuckoohash.rs:29:9
+   |
+29 |         CHECK!(initial_size >= 2);
+   |         ^^^^^
+
+
+error: cannot find macro `CHECK` in this scope
+  --> src/cuckoohash.rs:30:9
+   |
+30 |         CHECK!(initial_size != 131 && initial_size != 171);
+   |         ^^^^^
+
+
+error: cannot find macro `CHECK` in this scope
+   --> src/cuckoohash.rs:134:9
+    |
+134 |         CHECK!(new_size > 0);
+    |         ^^^^^
+
+
+error: cannot find macro `CHECK` in this scope
+   --> src/cuckoohash.rs:135:9
+    |
+135 |         CHECK!((new_size as f32) * LOAD_FACTOR > self.cur_size as f32);
+    |         ^^^^^
+
+
+error: cannot find macro `CHECK` in this scope
+   --> src/cuckoohash.rs:182:13
+    |
+182 |             CHECK!(compare_keys(entry.key.as_ref().unwrap(), key) != 0);
+    |             ^^^^^
+
+
+error: cannot find macro `CHECK` in this scope
+   --> src/cuckoohash.rs:190:9
+    |
+190 |         CHECK!(key.len() > 0 && data.len() > 0 && entry.key.is_some() && entry.data.is_some());
+    |         ^^^^^
+
+
+error: cannot find macro `CHECK` in this scope
+  --> src/openhash.rs:26:9
+   |
+26 |         CHECK!(initial_size != 0);
+   |         ^^^^^
+
+
+error: cannot find macro `CHECK` in this scope
+  --> src/openhash.rs:27:9
+   |
+27 |         CHECK!(initial_size != 131 && initial_size != 718841);
+   |         ^^^^^
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:27:51
+   |
+27 |         logger.insert_log(LogType::CuckooHash, 5, format!("Creating a new table with max size = {}", initial_size));
+   |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:43:51
+   |
+43 |         logger.insert_log(LogType::CuckooHash, 4, format!("Inserting key = {}, data = {}", key, data));
+   |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:46:55
+   |
+46 |             logger.insert_log(LogType::CuckooHash, 4, "Table fillness is above the load factor and it needs to be resized.");
+   |                    ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                    |
+   |                    arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.rs:36:12
+   |
+36 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments<'_>) {
+   |            ^^^^^^^^^^                                         --------------------------
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:48:55
+   |
+48 | ...2, format!("Finished with resizing, continuing with key = {}, data = {}", key, data));
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:68:59
+   |
+68 |                 logger.insert_log(LogType::CuckooHash, 5, "A cycle has been detected and the table needs to be recreated.");
+   |                        ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                        |
+   |                        arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.rs:36:12
+   |
+36 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments<'_>) {
+   |            ^^^^^^^^^^                                         --------------------------
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:83:59
+   |
+83 |                 logger.insert_log(LogType::CuckooHash, 5, "A cycle has been detected and the table needs to be recreated.");
+   |                        ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `&str`
+   |                        |
+   |                        arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/log.rs:36:12
+   |
+36 |     pub fn insert_log(&self, log_type: LogType, priority: u8, format: fmt::Arguments<'_>) {
+   |            ^^^^^^^^^^                                         --------------------------
+
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:97:51
+   |
+97 |         logger.insert_log(LogType::CuckooHash, 3, format!("Looking for key = {}", key));
+   |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:102:59
+    |
+102 |                 logger.insert_log(LogType::CuckooHash, 2, format!("The key is found in the first array. Returning data = {}", entry));
+    |                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Arguments<'_>`, found `String`
+
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:103:24
+    |
+ 95 |     pub fn find(&self, key: &str) -> Option<String> {
+    |                                      -------------- expected `Option<String>` because of return type
+...
+103 |                 return entry.clone();
+    |                        ^^^^^^^^^^^^^ expected `Option<String>`, found `String`
+    |
+    = note: expected enum `Option<String>`
+             found struct `String`
+help: try wrapping the expression in `Some`
+    |
+103 |                 return Some(entry.clone());
+    |                        +++++             +
+
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:107:51
+    |
+107 |         logger.insert_log(LogType::CuckooHash, 2, "The key is not found in the first array.");
+    |                ----------                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

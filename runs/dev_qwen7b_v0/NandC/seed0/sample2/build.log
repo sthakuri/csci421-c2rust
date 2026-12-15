@@ -1,0 +1,254 @@
+   Compiling NandC v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/NandC_s0_c2)
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:68:80
+   |
+68 |     result |= ((add_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) as u4) << 0;
+   |                                                                                ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+68 -     result |= ((add_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) as u4) << 0;
+68 +     result |= ((add_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) as U4) << 0;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:69:80
+   |
+69 |     result |= ((add_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) as u4) << 1;
+   |                                                                                ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+69 -     result |= ((add_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) as u4) << 1;
+69 +     result |= ((add_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) as U4) << 1;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:70:80
+   |
+70 |     result |= ((add_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) as u4) << 2;
+   |                                                                                ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+70 -     result |= ((add_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) as u4) << 2;
+70 +     result |= ((add_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) as U4) << 2;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:71:80
+   |
+71 |     result |= ((add_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) as u4) << 3;
+   |                                                                                ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+71 -     result |= ((add_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) as u4) << 3;
+71 +     result |= ((add_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) as U4) << 3;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:78:80
+   |
+78 |     result |= ((sub_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) as u4) << 0;
+   |                                                                                ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+78 -     result |= ((sub_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) as u4) << 0;
+78 +     result |= ((sub_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) as U4) << 0;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:79:80
+   |
+79 |     result |= ((sub_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) as u4) << 1;
+   |                                                                                ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+79 -     result |= ((sub_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) as u4) << 1;
+79 +     result |= ((sub_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) as U4) << 1;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:80:80
+   |
+80 |     result |= ((sub_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) as u4) << 2;
+   |                                                                                ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+80 -     result |= ((sub_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) as u4) << 2;
+80 +     result |= ((sub_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) as U4) << 2;
+   |
+
+error[E0425]: cannot find type `u4` in this scope
+  --> src/nand.rs:81:80
+   |
+81 |     result |= ((sub_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) as u4) << 3;
+   |                                                                                ^^ not found in this scope
+   |
+note: similarly named type alias `U4` defined here
+  --> src/nand.rs:4:1
+   |
+ 4 | pub type U4 = u8;
+   | ^^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists (notice the capitalization)
+   |
+81 -     result |= ((sub_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) as u4) << 3;
+81 +     result |= ((sub_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) as U4) << 3;
+   |
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:68:17
+   |
+68 |     result |= ((add_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) as u4) << 0;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:69:17
+   |
+69 |     result |= ((add_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) as u4) << 1;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:70:17
+   |
+70 |     result |= ((add_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) as u4) << 2;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:71:17
+   |
+71 |     result |= ((add_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) as u4) << 3;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:78:17
+   |
+78 |     result |= ((sub_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) as u4) << 0;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:4
+   |
+39 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:79:17
+   |
+79 |     result |= ((sub_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) as u4) << 1;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:4
+   |
+39 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:80:17
+   |
+80 |     result |= ((sub_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) as u4) << 2;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:4
+   |
+39 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:81:17
+   |
+81 |     result |= ((sub_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) as u4) << 3;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:4
+   |
+39 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `NandC` (lib) due to 16 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `NandC` (lib test) due to 16 previous errors

@@ -1,0 +1,51 @@
+   Compiling btree_map v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/btree_map_s2_c1)
+error[E0599]: no method named `is_none` found for mutable reference `&mut Arc<Node>` in the current scope
+   --> src/btree.rs:157:17
+    |
+157 |         if root.is_none() {
+    |                 ^^^^^^^ method not found in `&mut Arc<Node>`
+    |
+help: some of the expressions' fields have a method of the same name
+    |
+157 |         if root.child_left.is_none() {
+    |                 +++++++++++
+157 |         if root.child_right.is_none() {
+    |                 ++++++++++++
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:52:13
+   |
+52 |             self.node.as_mut().unwrap().add_node(n_node);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:123:17
+    |
+123 |                 self.child_right.as_mut().unwrap().add_node(n_node);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:132:21
+    |
+132 |                     self.child_left.as_mut().unwrap().add_node(n_node);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:139:17
+    |
+139 |                 self.child_left.as_mut().unwrap().add_node(n_node);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+Some errors have detailed explanations: E0596, E0599.
+For more information about an error, try `rustc --explain E0596`.
+error: could not compile `btree_map` (lib test) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `btree_map` (lib) due to 5 previous errors

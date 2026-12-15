@@ -1,0 +1,194 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find type `ucontext_t` in this scope
+ --> src/coroutine.rs:8:29
+  |
+8 |     fn getcontext(ctx: *mut ucontext_t) -> c_int;
+  |                             ^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find type `ucontext_t` in this scope
+ --> src/coroutine.rs:9:31
+  |
+9 |     fn setcontext(ctx: *const ucontext_t) -> c_int;
+  |                               ^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find type `ucontext_t` in this scope
+  --> src/coroutine.rs:10:34
+   |
+10 |     fn swapcontext(old_ctx: *mut ucontext_t, new_ctx: *const ucontext_t) -> c_int;
+   |                                  ^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find type `ucontext_t` in this scope
+  --> src/coroutine.rs:10:62
+   |
+10 |     fn swapcontext(old_ctx: *mut ucontext_t, new_ctx: *const ucontext_t) -> c_int;
+   |                                                              ^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find type `ucontext_t` in this scope
+  --> src/coroutine.rs:11:30
+   |
+11 |     fn makecontext(ctx: *mut ucontext_t, func: unsafe extern "C" fn(), argc: usize, ...);
+   |                              ^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find type `c_void` in this scope
+  --> src/coroutine.rs:12:26
+   |
+12 |     fn memcpy(dest: *mut c_void, src: *const c_void, n: usize) -> *mut c_void;
+   |                          ^^^^^^ not found in this scope
+   |
+help: consider importing one of these items
+   |
+ 1 + use std::ffi::c_void;
+   |
+ 1 + use std::os::raw::c_void;
+   |
+ 1 + use core::ffi::c_void;
+   |
+
+
+error[E0425]: cannot find type `c_void` in this scope
+  --> src/coroutine.rs:12:46
+   |
+12 |     fn memcpy(dest: *mut c_void, src: *const c_void, n: usize) -> *mut c_void;
+   |                                              ^^^^^^ not found in this scope
+   |
+help: consider importing one of these items
+   |
+ 1 + use std::ffi::c_void;
+   |
+ 1 + use std::os::raw::c_void;
+   |
+ 1 + use core::ffi::c_void;
+   |
+
+
+error[E0425]: cannot find type `c_void` in this scope
+  --> src/coroutine.rs:12:72
+   |
+12 |     fn memcpy(dest: *mut c_void, src: *const c_void, n: usize) -> *mut c_void;
+   |                                                                        ^^^^^^ not found in this scope
+   |
+help: consider importing one of these items
+   |
+ 1 + use std::ffi::c_void;
+   |
+ 1 + use std::os::raw::c_void;
+   |
+ 1 + use core::ffi::c_void;
+   |
+
+
+error[E0425]: cannot find type `ucontext_t` in this scope
+  --> src/coroutine.rs:27:14
+   |
+27 |     pub ctx: ucontext_t,
+   |              ^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find type `c_void` in this scope
+  --> src/coroutine.rs:65:69
+   |
+65 |     fn save_stack(&mut self, coroutine: &mut Coroutine, top: *const c_void) {
+   |                                                                     ^^^^^^ not found in this scope
+   |
+help: consider importing one of these items
+   |
+ 1 + use std::ffi::c_void;
+   |
+ 1 + use std::os::raw::c_void;
+   |
+ 1 + use core::ffi::c_void;
+   |
+
+
+error[E0422]: cannot find struct, variant or union type `ucontext_t` in this scope
+  --> src/coroutine.rs:84:18
+   |
+84 |             ctx: ucontext_t { ..std::mem::zeroed() },
+   |                  ^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find type `c_void` in this scope
+   --> src/coroutine.rs:109:69
+    |
+109 |     extern "C" fn save_stack(coroutine: *mut Coroutine, top: *const c_void) {
+    |                                                                     ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+  1 + use std::ffi::c_void;
+    |
+  1 + use std::os::raw::c_void;
+    |
+  1 + use core::ffi::c_void;
+    |
+
+
+error[E0425]: cannot find type `c_void` in this scope
+   --> src/coroutine.rs:174:100
+    |
+174 |                 Coroutine::save_stack(coroutine, schedule.stack.as_ptr().add(STACK_SIZE) as *const c_void);
+    |                                                                                                    ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+  1 + use std::ffi::c_void;
+    |
+  1 + use std::os::raw::c_void;
+    |
+  1 + use core::ffi::c_void;
+    |
+
+
+error[E0425]: cannot find type `c_void` in this scope
+   --> src/coroutine.rs:190:92
+    |
+190 |         Coroutine::save_stack(coroutine, schedule.stack.as_ptr().add(STACK_SIZE) as *const c_void);
+    |                                                                                            ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+  1 + use std::ffi::c_void;
+    |
+  1 + use std::os::raw::c_void;
+    |
+  1 + use core::ffi::c_void;
+    |
+
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:53:22
+     |
+  53 |             co: vec![None; DEFAULT_COROUTINE],
+     |                 -----^^^^--------------------
+     |                 |    |
+     |                 |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |                 required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  53 |             co: vec![&None; DEFAULT_COROUTINE],
+     |                      +
+
+
+error[E0599]: the method `resize` exists for struct `Vec<Option<Box<coroutine::Coroutine>>>`, but its trait bounds were not satisfied
+   --> src/coroutine.rs:58:17
+    |
+ 24
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

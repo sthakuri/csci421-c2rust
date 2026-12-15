@@ -1,0 +1,40 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/FastHamming_s2_c2)
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+  --> src/fast_hamming.rs:42:24
+   |
+42 |             p2 ^= data.parity();
+   |                        ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+   --> src/fast_hamming.rs:104:24
+    |
+104 |             p2 ^= data.parity();
+    |                        ^^^^^^ method not found in `u8`
+
+error[E0599]: no method named `parity` found for type `u8` in the current scope
+   --> src/fast_hamming.rs:116:21
+    |
+116 |         p2 ^= check.parity();
+    |                     ^^^^^^ method not found in `u8`
+
+error[E0308]: `match` arms have incompatible types
+   --> src/fast_hamming.rs:133:14
+    |
+131 | /     match x {
+132 | |         0 => 0,
+    | |              - this is found to be of type `u8`
+133 | |         _ => 31 - x.leading_zeros(),
+    | |              ^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+134 | |     }
+    | |_____- `match` arms have incompatible types
+    |
+help: you can convert a `u32` to a `u8` and panic if the converted value doesn't fit
+    |
+133 |         _ => (31 - x.leading_zeros()).try_into().unwrap(),
+    |              +                      +++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `FastHamming` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib test) due to 4 previous errors

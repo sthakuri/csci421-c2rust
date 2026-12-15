@@ -1,0 +1,66 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/amp.rs:34:9
+   |
+29 |     pub fn decode_arg(&mut self) -> &str {
+   |                                     ---- expected `&str` because of return type
+...
+34 |         arg
+   |         ^^^ expected `&str`, found `String`
+   |
+help: consider borrowing here
+   |
+34 |         &arg
+   |         +
+
+
+error[E0308]: mismatched types
+  --> src/amp.rs:53:33
+   |
+53 |     buf[0] = AMP_VERSION << 4 | argv.len() as u8;
+   |                                 ^^^^^^^^^^^^^^^^ expected `i16`, found `u8`
+
+
+error[E0308]: mismatched types
+  --> src/amp.rs:53:14
+   |
+53 |     buf[0] = AMP_VERSION << 4 | argv.len() as u8;
+   |     ------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `i16`
+   |     |
+   |     expected due to the type of this binding
+
+
+error[E0277]: no implementation for `i16 | u8`
+   --> src/amp.rs:53:31
+    |
+ 53 |     buf[0] = AMP_VERSION << 4 | argv.len() as u8;
+    |                               ^ no implementation for `i16 | u8`
+    |
+    = help: the trait `BitOr<u8>` is not implemented for `i16`
+help: the following other types implement trait `BitOr<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:278:9
+    |
+278 |         const impl BitOr for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ `i16` implements `BitOr`
+...
+291 | bitor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------ in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i16` implements `BitOr<i16>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i16` implements `BitOr<&i16>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i16` implements `BitOr`
+    = note: this error originates in the macro `bitor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,174 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0428]: the name `hotp` is defined multiple times
+   --> src/totp.rs:195:1
+    |
+127 | fn hotp(key: &[u8; 64], counter: u64) -> i32 {
+    | -------------------------------------------- previous definition of the value `hotp` here
+...
+195 | pub fn hotp(key: &[u8; 64], counter: u64) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `hotp` redefined here
+    |
+    = note: `hotp` must be defined only once in the value namespace of this module
+
+
+error[E0428]: the name `sha1` is defined multiple times
+   --> src/totp.rs:199:1
+    |
+ 38 | fn sha1(buf: &mut [u8], len: usize, cap: usize, hash: &mut [u8; 20]) -> i32 {
+    | --------------------------------------------------------------------------- previous definition of the value `sha1` here
+...
+199 | pub fn sha1(buf: &mut [u8], len: usize, cap: usize, hash: &mut [u8; 20]) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `sha1` redefined here
+    |
+    = note: `sha1` must be defined only once in the value namespace of this module
+
+
+error[E0428]: the name `from_base32` is defined multiple times
+   --> src/totp.rs:203:1
+    |
+147 | fn from_base32(s: &str, buf: &mut [u8], cap: usize) -> usize {
+    | ------------------------------------------------------------ previous definition of the value `from_base32` here
+...
+203 | pub fn from_base32(s: &str, buf: &mut [u8], cap: usize) -> usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `from_base32` redefined here
+    |
+    = note: `from_base32` must be defined only once in the value namespace of this module
+
+
+error[E0428]: the name `unpack64` is defined multiple times
+   --> src/totp.rs:207:1
+    |
+ 13 | fn unpack64(x: u64, a: &mut [u8; 8]) {
+    | ------------------------------------ previous definition of the value `unpack64` here
+...
+207 | pub fn unpack64(x: u64, a: &mut [u8; 8]) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `unpack64` redefined here
+    |
+    = note: `unpack64` must be defined only once in the value namespace of this module
+
+
+error[E0428]: the name `pack32` is defined multiple times
+   --> src/totp.rs:211:1
+    |
+ 24 | fn pack32(a: &[u8; 4]) -> u32 {
+    | ----------------------------- previous definition of the value `pack32` here
+...
+211 | pub fn pack32(a: &[u8; 4]) -> u32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `pack32` redefined here
+    |
+    = note: `pack32` must be defined only once in the value namespace of this module
+
+
+error[E0428]: the name `unpack32` is defined multiple times
+   --> src/totp.rs:215:1
+    |
+ 31 | fn unpack32(x: u32, a: &mut [u8; 4]) {
+    | ------------------------------------ previous definition of the value `unpack32` here
+...
+215 | pub fn unpack32(x: u32, a: &mut [u8; 4]) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `unpack32` redefined here
+    |
+    = note: `unpack32` must be defined only once in the value namespace of this module
+
+
+error[E0428]: the name `totp` is defined multiple times
+   --> src/totp.rs:219:1
+    |
+143 | fn totp(key: &[u8; 64], time: u64) -> i32 {
+    | ----------------------------------------- previous definition of the value `totp` here
+...
+219 | pub fn totp(key: &[u8; 64], time: u64) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `totp` redefined here
+    |
+    = note: `totp` must be defined only once in the value namespace of this module
+
+
+error[E0428]: the name `hmac_sha1` is defined multiple times
+   --> src/totp.rs:223:1
+    |
+105 | fn hmac_sha1(key: &[u8; 64], data: &[u8], len: usize, hash: &mut [u8; 20]) -> i32 {
+    | --------------------------------------------------------------------------------- previous definition of the value `hmac_sha1` here
+...
+223 | pub fn hmac_sha1(key: &[u8; 64], data: &[u8], len: usize, hash: &mut [u8; 20]) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `hmac_sha1` redefined here
+    |
+    = note: `hmac_sha1` must be defined only once in the value namespace of this module
+
+
+error[E0428]: the name `rotl` is defined multiple times
+   --> src/totp.rs:227:1
+    |
+  9 | fn rotl(x: u32, n: i32) -> u32 {
+    | ------------------------------ previous definition of the value `rotl` here
+...
+227 | pub fn rotl(x: u32, n: i32) -> u32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `rotl` redefined here
+    |
+    = note: `rotl` must be defined only once in the value namespace of this module
+
+
+error[E0432]: unresolved import `std::slice`
+ --> src/totp.rs:3:5
+  |
+3 | use std::slice;
+  |     ^^^^^-----
+  |          |
+  |          no `slice` in `std`
+  |
+help: consider importing one of these modules instead
+  |
+3 - use std::slice;
+3 + use core::slice;
+  |
+3 | use ::std::slice;
+  |     ++
+
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:83:27
+   |
+83 |             let t_val = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(K[t / 20]).wrapping_add(w[t]);
+   |                           ^^^^^^^^^^^
+   |
+help: you must specify a type for this binding, like `i32`
+   |
+67 |         let mut a: i32 = h[0];
+   |                  +++++
+
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:86:19
+   |
+86 |             c = b.rotate_left(30);
+   |                   ^^^^^^^^^^^
+   |
+help: you must specify a type for this binding, like `i32`
+   |
+68 |         let mut b: i32 = h[1];
+   |                  +++++
+
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:91:21
+   |
+91 |         h[0] = h[0].wrapping_add(a);
+   |                     ^^^^^^^^^^^^
+
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:92:21
+   |
+92 |         h[1] = h[1].wrapping_add(b);
+   |                     ^^^^^^^^^^^^
+
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:93:21
+   |
+93 |         h[2] = h[2].wrapping_add(c);
+
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

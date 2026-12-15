@@ -1,0 +1,4 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/rect_pack_h_s1_r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/rect_pack_h_s1_r2/debug/build/rect_pack_h/666397dfb653e3af/out/rect_pack_h-666397dfb653e3af)
+  Executable unittests src/bin/test.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/rect_pack_h_s1_r2/debug/build/rect_pack_h/ab137e7117a4fbf7/out/test-ab137e7117a4fbf7)

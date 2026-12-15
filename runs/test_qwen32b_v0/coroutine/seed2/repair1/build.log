@@ -1,0 +1,80 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s2_r1)
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:71:18
+     |
+  71 |         co: vec![None; DEFAULT_COROUTINE],
+     |             -----^^^^--------------------
+     |             |    |
+     |             |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |             required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  71 |         co: vec![&None; DEFAULT_COROUTINE],
+     |                  +
+
+error[E0596]: cannot borrow `coroutine.stack` as mutable, as it is behind a `&` reference
+  --> src/coroutine.rs:78:34
+   |
+78 |             if let Some(stack) = coroutine.stack.take() {
+   |                                  ^^^^^^^^^^^^^^^ `coroutine` is a `&` reference, so it cannot be borrowed as mutable
+
+error[E0499]: cannot borrow `*schedule` as mutable more than once at a time
+   --> src/coroutine.rs:123:34
+    |
+118 |     if let Some(ref mut coroutine) = schedule.co[id as usize] {
+    |                                      ----------- first mutable borrow occurs here
+...
+123 |                 (coroutine.func)(schedule, &mut *coroutine.data);
+    |                                  ^^^^^^^^  -------------------- first borrow later used here
+    |                                  |
+    |                                  second mutable borrow occurs here
+
+error[E0502]: cannot borrow `*schedule` as immutable because it is also borrowed as mutable
+   --> src/coroutine.rs:130:17
+    |
+118 |     if let Some(ref mut coroutine) = schedule.co[id as usize] {
+    |                                      ----------- mutable borrow occurs here
+...
+130 |                 schedule.restore_stack(coroutine);
+    |                 ^^^^^^^^               --------- mutable borrow later used here
+    |                 |
+    |                 immutable borrow occurs here
+
+error[E0499]: cannot borrow `*schedule` as mutable more than once at a time
+   --> src/coroutine.rs:133:34
+    |
+118 |     if let Some(ref mut coroutine) = schedule.co[id as usize] {
+    |                                      ----------- first mutable borrow occurs here
+...
+133 |                 (coroutine.func)(schedule, &mut *coroutine.data);
+    |                                  ^^^^^^^^  -------------------- first borrow later used here
+    |                                  |
+    |                                  second mutable borrow occurs here
+
+error[E0499]: cannot borrow `*schedule` as mutable more than once at a time
+   --> src/coroutine.rs:148:9
+    |
+147 |     if let Some(ref mut coroutine) = schedule.co[id as usize] {
+    |                                      ----------- first mutable borrow occurs here
+148 |         schedule.save_stack(coroutine);
+    |         ^^^^^^^^            --------- first borrow later used here
+    |         |
+    |         second mutable borrow occurs here
+
+Some errors have detailed explanations: E0277, E0499, E0502, E0596.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `coroutine` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...

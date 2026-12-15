@@ -1,0 +1,244 @@
+   Compiling fft v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/fft_s1_c2)
+error[E0277]: cannot divide `f32` by `usize`
+   --> src/fft.rs:55:31
+    |
+ 55 |         let angle = -2.0 * PI / n;
+    |                               ^ no implementation for `f32 / usize`
+    |
+    = help: the trait `Div<usize>` is not implemented for `f32`
+help: the following other types implement trait `Div<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f32` implements `Div<f32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `f32` implements `Div<&f32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f32` implements `Div`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:511:9
+    |
+511 |         const impl Div for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f32` implements `Div`
+...
+524 | div_impl_float! { f16 f32 f64 f128 }
+    | ------------------------------------ in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `div_impl_float` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/fft.rs:97:31
+   |
+97 |     let shift = usize::BITS - logsize;
+   |                               ^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot subtract `usize` from `u32`
+   --> src/fft.rs:97:29
+    |
+ 97 |     let shift = usize::BITS - logsize;
+    |                             ^ no implementation for `u32 - usize`
+    |
+    = help: the trait `Sub<usize>` is not implemented for `u32`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub<u32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub<&u32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0689]: can't call method `reverse_bits` on ambiguous numeric type `{integer}`
+   --> src/fft.rs:100:28
+    |
+ 99 |     for n in 0..size {
+    |         - you must specify a type for this binding, like `i32`
+100 |         let reversed_n = n.reverse_bits() >> (usize::BITS - logsize);
+    |                            ^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/fft.rs:100:61
+    |
+100 |         let reversed_n = n.reverse_bits() >> (usize::BITS - logsize);
+    |                                                             ^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot subtract `usize` from `u32`
+   --> src/fft.rs:100:59
+    |
+100 |         let reversed_n = n.reverse_bits() >> (usize::BITS - logsize);
+    |                                                           ^ no implementation for `u32 - usize`
+    |
+    = help: the trait `Sub<usize>` is not implemented for `u32`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub<u32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub<&u32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: no associated function or constant named `new` found for struct `FftComplex` in the current scope
+   --> src/fft.rs:119:41
+    |
+  6 | pub struct FftComplex {
+    | --------------------- associated function or constant `new` not found for this struct
+...
+119 |                 let mut t = FftComplex::new(0.0, 0.0);
+    |                                         ^^^ associated function or constant not found in `FftComplex`
+
+error[E0599]: no associated function or constant named `new` found for struct `FftComplex` in the current scope
+   --> src/fft.rs:120:41
+    |
+  6 | pub struct FftComplex {
+    | --------------------- associated function or constant `new` not found for this struct
+...
+120 |                 let mut u = FftComplex::new(0.0, 0.0);
+    |                                         ^^^ associated function or constant not found in `FftComplex`
+
+error[E0425]: cannot find function, tuple struct or tuple variant `FFT_COMPLEX_COPY` in this scope
+   --> src/fft.rs:123:21
+    |
+123 |                     FFT_COMPLEX_COPY(&mut t, &x[p + half + i * step]);
+    |                     ^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `FFT_COMPLEX_COPY` in this scope
+   --> src/fft.rs:124:21
+    |
+124 |                     FFT_COMPLEX_COPY(&mut u, &x[p + i * step]);
+    |                     ^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `FFT_COMPLEX_ADD` in this scope
+   --> src/fft.rs:126:21
+    |
+126 |                     FFT_COMPLEX_ADD(&mut x[p + i * step], &u, &t);
+    |                     ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `FFT_COMPLEX_SUB` in this scope
+   --> src/fft.rs:127:21
+    |
+127 |                     FFT_COMPLEX_SUB(&mut x[p + half + i * step], &u, &t);
+    |                     ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `FFT_COMPLEX_SELFMUL` in this scope
+   --> src/fft.rs:133:21
+    |
+133 |                     FFT_COMPLEX_SELFMUL(&mut unit, &unit_recip(half));
+    |                     ^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `FFT_COMPLEX_MUL` in this scope
+   --> src/fft.rs:134:21
+    |
+134 |                     FFT_COMPLEX_MUL(&mut t, &unit, &x[p + half + i * step]);
+    |                     ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `FFT_COMPLEX_COPY` in this scope
+   --> src/fft.rs:135:21
+    |
+135 |                     FFT_COMPLEX_COPY(&mut u, &x[p + (i + 1) * step]);
+    |                     ^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `FFT_COMPLEX_ADD` in this scope
+   --> src/fft.rs:136:21
+    |
+136 |                     FFT_COMPLEX_ADD(&mut x[p + (i + 1) * step], &u, &t);
+    |                     ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function, tuple struct or tuple variant `FFT_COMPLEX_SUB` in this scope
+   --> src/fft.rs:137:21
+    |
+137 |                     FFT_COMPLEX_SUB(&mut x[p + half + (i + 1) * step], &u, &t);
+    |                     ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+   --> src/fft.rs:155:31
+    |
+155 |     let shift = usize::BITS - logsize;
+    |                               ^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot subtract `usize` from `u32`
+   --> src/fft.rs:155:29
+    |
+155 |     let shift = usize::BITS - logsize;
+    |                             ^ no implementation for `u32 - usize`
+    |
+    = help: the trait `Sub<usize>` is not implemented for `u32`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub<u32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub<&u32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: cannot divide `f32` by `usize`
+   --> src/fft.rs:165:27
+    |
+165 |     let angle = -2.0 * PI / n;
+    |                           ^ no implementation for `f32 / usize`
+    |
+    = help: the trait `Div<usize>` is not implemented for `f32`
+help: the following other types implement trait `Div<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f32` implements `Div<f32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `f32` implements `Div<&f32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f32` implements `Div`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:511:9
+    |
+511 |         const impl Div for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f32` implements `Div`
+...
+524 | div_impl_float! { f16 f32 f64 f128 }
+    | ------------------------------------ in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `div_impl_float` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0599, E0689.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `fft` (lib) due to 20 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fft` (lib test) due to 20 previous errors

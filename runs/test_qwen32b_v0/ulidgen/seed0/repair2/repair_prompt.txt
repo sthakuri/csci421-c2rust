@@ -1,0 +1,47 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `getrandom`
+ --> src/ulid.rs:2:5
+  |
+2 | use getrandom::getrandom;
+  |     ^^^^^^^^^ use of unresolved module or unlinked crate `getrandom`
+  |
+  = help: if you wanted to use a crate named `getrandom`, use `cargo add getrandom` to add it to your `Cargo.toml`
+
+
+error[E0425]: cannot find value `stdout` in this scope
+  --> src/ulidgen.rs:53:8
+   |
+53 |     if stdout.flush().is_err() {
+   |        ^^^^^^ not found in this scope
+   |
+help: consider importing one of these functions
+   |
+ 2 + use crate::ulidgen::io::stdout;
+   |
+ 2 + use std::io::stdout;
+   |
+
+
+error[E0599]: no associated function or constant named `from_str` found for type `isize` in the current scope
+  --> src/ulidgen.rs:18:32
+   |
+18 |                     n = isize::from_str(&args[optind + 1]).unwrap_or(1) as i64;
+   |                                ^^^^^^^^ associated function or constant not found in `isize`
+   |
+   = help: items from traits can only be used if the trait is in scope
+help: trait `FromStr` which provides `from_str` is implemented but not in scope; perhaps you want to import it
+   |
+ 2 + use std::str::FromStr;
+   |
+help: there is an associated function `from` with a similar name
+   |
+18 -                     n = isize::from_str(&args[optind + 1]).unwrap_or(1) as i64;
+18 +                     n = isize::from(&args[optind + 1]).unwrap_or(1) as i64;
+   |
+
+Some errors have detailed explanations: E0425, E0432, E0599.
+For more information about an error, try `rustc --explain E0425`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,157 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0119]: conflicting implementations of trait `From<Utf8Char>` for type `char`
+   --> src/utf8.rs:455:1
+    |
+150 | impl<'a> From<Utf8Char> for char {
+    | -------------------------------- first implementation here
+...
+455 | impl<'a> From<Utf8Char> for char {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ conflicting implementation for `char`
+
+
+error[E0592]: duplicate definitions with name `as_utf8_string`
+   --> src/utf8.rs:138:5
+    |
+138 |     pub fn as_utf8_string(&self) -> Utf8String {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `as_utf8_string`
+...
+443 |     pub fn as_utf8_string(&self) -> Utf8String {
+    |     ------------------------------------------ other definition for `as_utf8_string`
+
+
+error[E0592]: duplicate definitions with name `free`
+   --> src/utf8.rs:144:5
+    |
+144 |     pub fn free(&mut self) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `free`
+...
+449 |     pub fn free(&mut self) {
+    |     ---------------------- other definition for `free`
+
+
+error[E0592]: duplicate definitions with name `slice_utf8_string`
+   --> src/utf8.rs:186:5
+    |
+186 |     pub fn slice_utf8_string(&self, byte_index: usize, byte_len: usize) -> Utf8String {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `slice_utf8_string`
+...
+386 |     pub fn slice_utf8_string(&self, byte_index: usize, byte_len: usize) -> Utf8String {
+    |     --------------------------------------------------------------------------------- other definition for `slice_utf8_string`
+
+
+error[E0592]: duplicate definitions with name `utf8_char_count`
+   --> src/utf8.rs:203:5
+    |
+203 |     pub fn utf8_char_count(&self) -> usize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `utf8_char_count`
+...
+437 |     pub fn utf8_char_count(&self) -> usize {
+    |     -------------------------------------- other definition for `utf8_char_count`
+
+
+error[E0592]: duplicate definitions with name `nth_utf8_char`
+   --> src/utf8.rs:209:5
+    |
+209 |     pub fn nth_utf8_char(&self, char_index: usize) -> Utf8Char {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `nth_utf8_char`
+...
+418 |     pub fn nth_utf8_char(&self, char_index: usize) -> Utf8Char {
+    |     ---------------------------------------------------------- other definition for `nth_utf8_char`
+
+
+error[E0592]: duplicate definitions with name `next_utf8_char`
+   --> src/utf8.rs:228:5
+    |
+228 |     pub fn next_utf8_char(&mut self) -> Option<Utf8Char> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `next_utf8_char`
+...
+403 |     pub fn next_utf8_char(&mut self) -> Option<Utf8Char> {
+    |     ---------------------------------------------------- other definition for `next_utf8_char`
+
+
+error[E0592]: duplicate definitions with name `is_utf8_char_boundary`
+   --> src/utf8.rs:243:5
+    |
+243 |     pub fn is_utf8_char_boundary(&self, byte_index: usize) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `is_utf8_char_boundary`
+...
+366 |     pub fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |     -------------------------------------------------- other definition for `is_utf8_char_boundary`
+
+
+error[E0308]: mismatched types
+  --> src/utf8.rs:50:21
+   |
+50 | /                     (first & 0b00001111) as u32
+51 | |                         | ((second & 0b00111111) as u32) << 6,
+   | |_____________________________________________________________^ expected `char`, found `u32`
+
+
+error[E0308]: mismatched types
+  --> src/utf8.rs:67:21
+   |
+67 | /                     (first & 0b00000111) as u32
+68 | |                         | ((second & 0b00111111) as u32) << 6
+69 | |                         | ((third & 0b00111111) as u32) << 12,
+   | |_____________________________________________________________^ expected `char`, found `u32`
+
+
+error[E0425]: cannot find function `is_utf8_char_boundary` in this scope
+   --> src/utf8.rs:177:17
+    |
+177 |             if !is_utf8_char_boundary(&[byte]) {
+    |                 ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `is_utf8_char_boundary` in this scope
+   --> src/utf8.rs:247:9
+    |
+247 |         is_utf8_char_boundary(&self.str.as_bytes()[byte_index..])
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+help: consider using the method on `Self`
+    |
+247 |         self.is_utf8_char_boundary(&self.str.as_bytes()[byte_index..])
+    |         +++++
+
+
+error[E0382]: borrow of moved value: `s`
+   --> src/utf8.rs:108:23
+    |
+105 |     pub fn new(s: String) -> Self {
+    |                - move occurs because `s` has type `String`, which does not implement the `Copy` trait
+106 |         Self {
+107 |             str: s,
+    |                  - value moved here
+108 |             byte_len: s.len(),
+    |                       ^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+107 |             str: s.clone(),
+    |                   ++++++++
+
+
+error[E0382]: borrow of moved value: `utf8_chars`
+   --> src/utf8.rs:216:31
+    |
+213 |                 let utf8_chars = encode_utf8_char(ch);
+    |                     ---------- move occurs because `utf8_chars` has type `Vec<u8>`, which does not implement the `Copy` trait
+214 |                 return Utf8Char {
+215 |                     str: String::from_utf8(utf8_chars).unwrap(),
+    |                                            ---------- value moved here
+216 |                     byte_len: utf8_chars.len() as u8,
+    |                               ^^^^^^^^^^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+215 |                     str: String::from_utf8(utf8_chars.clone()).unwrap(),
+    |                                                      ++++++++
+
+
+err
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

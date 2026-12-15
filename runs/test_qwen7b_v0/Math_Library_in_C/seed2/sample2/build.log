@@ -1,0 +1,365 @@
+=> f64::INFINITY,
+    |                                     ++
+
+error[E0277]: cannot multiply `{integer}` by `f64`
+   --> src/castom_math.rs:72:39
+    |
+ 72 |     let atan_series = |k| (-x.powi((2 * k + 1) as i32)).powi(k as i32) / ((2 * k + 1) as f64);
+    |                                       ^ no implementation for `{integer} * f64`
+    |
+    = help: the trait `Mul<f64>` is not implemented for `{integer}`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Mul<f64>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: cannot multiply `{integer}` by `f64`
+   --> src/castom_math.rs:72:78
+    |
+ 72 |     let atan_series = |k| (-x.powi((2 * k + 1) as i32)).powi(k as i32) / ((2 * k + 1) as f64);
+    |                                                                              ^ no implementation for `{integer} * f64`
+    |
+    = help: the trait `Mul<f64>` is not implemented for `{integer}`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Mul<f64>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: cannot divide `f64` by `u64`
+   --> src/castom_math.rs:109:58
+    |
+109 |     let exp_series = |n| ((x / n as f64).powi(n as i32)) / factorial(n);
+    |                                                          ^ no implementation for `f64 / u64`
+    |
+    = help: the trait `Div<u64>` is not implemented for `f64`
+help: the following other types implement trait `Div<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Div<f64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Div<&f64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Div`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:511:9
+    |
+511 |         const impl Div for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Div`
+...
+524 | div_impl_float! { f16 f32 f64 f128 }
+    | ------------------------------------ in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `div_impl_float` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0631]: type mismatch in closure arguments
+   --> src/castom_math.rs:110:16
+    |
+109 |     let exp_series = |n| ((x / n as f64).powi(n as i32)) / factorial(n);
+    |                      --- found signature defined here
+110 |     series_sum(exp_series, 1.0, EPS_10)
+    |     ---------- ^^^^^^^^^^ expected due to this
+    |     |
+    |     required by a bound introduced by this call
+    |
+    = note: expected closure signature `fn(f64) -> _`
+               found closure signature `fn(u64) -> _`
+note: required by a bound in `series_sum`
+   --> src/castom_math.rs:16:19
+    |
+ 14 | fn series_sum<F>(f: F, initial_value: f64, tolerance: f64) -> f64
+ 15 | where
+ 16 |     F: Fn(f64) -> f64,
+    |                   ^^^ required by this bound in `series_sum`
+help: consider wrapping the function in a closure
+    |
+110 |     series_sum(|arg0: f64| exp_series(/* u64 */), 1.0, EPS_10)
+    |                +++++++++++           +++++++++++
+
+error[E0277]: cannot multiply `f64` by `u64`
+   --> src/castom_math.rs:123:80
+    |
+123 |         let asin_series = |k| x.powi((2 * k + 1) as i32) / ((2 * k + 1) as f64 * factorial(2 * k + 1));
+    |                                                                                ^ no implementation for `f64 * u64`
+    |
+    = help: the trait `Mul<u64>` is not implemented for `f64`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Mul<f64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Mul<&f64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: cannot multiply `{integer}` by `f64`
+   --> src/castom_math.rs:123:41
+    |
+123 |         let asin_series = |k| x.powi((2 * k + 1) as i32) / ((2 * k + 1) as f64 * factorial(2 * k + 1));
+    |                                         ^ no implementation for `{integer} * f64`
+    |
+    = help: the trait `Mul<f64>` is not implemented for `{integer}`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Mul<f64>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: cannot multiply `{integer}` by `f64`
+   --> src/castom_math.rs:123:64
+    |
+123 |         let asin_series = |k| x.powi((2 * k + 1) as i32) / ((2 * k + 1) as f64 * factorial(2 * k + 1));
+    |                                                                ^ no implementation for `{integer} * f64`
+    |
+    = help: the trait `Mul<f64>` is not implemented for `{integer}`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Mul<f64>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: cannot multiply `{integer}` by `f64`
+   --> src/castom_math.rs:123:94
+    |
+123 |         let asin_series = |k| x.powi((2 * k + 1) as i32) / ((2 * k + 1) as f64 * factorial(2 * k + 1));
+    |                                                                                              ^ no implementation for `{integer} * f64`
+    |
+    = help: the trait `Mul<f64>` is not implemented for `{integer}`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Mul<f64>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0425]: cannot find function `castom_ln` in this scope
+   --> src/castom_math.rs:154:56
+    |
+154 |         integer_part * castom_exp((exp - div as f64) * castom_ln(base)) * flag
+    |                                                        ^^^^^^^^^ not found in this scope
+    |
+note: similarly named function `castom_log` defined here
+   --> src/castom_math.rs:166:1
+    |
+166 | pub fn castom_log(x: f64) -> f64 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+154 -         integer_part * castom_exp((exp - div as f64) * castom_ln(base)) * flag
+154 +         integer_part * castom_exp((exp - div as f64) * castom_log(base)) * flag
+    |
+
+error[E0689]: can't call method `powi` on ambiguous numeric type `{float}`
+   --> src/castom_math.rs:170:37
+    |
+170 |         let log_series = |n| (-1.0).powi(n as i32) * (x.powi(-(n as i32 + 1)) - 1.0) / (n as f64);
+    |                                     ^^^^
+
+error[E0277]: cannot divide `f64` by `u64`
+   --> src/castom_math.rs:176:62
+    |
+176 |     let sin_series = |k| x.powi((2 * k + 1) as i32).signum() / factorial(2 * k + 1);
+    |                                                              ^ no implementation for `f64 / u64`
+    |
+    = help: the trait `Div<u64>` is not implemented for `f64`
+help: the following other types implement trait `Div<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Div<f64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Div<&f64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Div`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:511:9
+    |
+511 |         const impl Div for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Div`
+...
+524 | div_impl_float! { f16 f32 f64 f128 }
+    | ------------------------------------ in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `div_impl_float` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: cannot multiply `{integer}` by `f64`
+   --> src/castom_math.rs:176:36
+    |
+176 |     let sin_series = |k| x.powi((2 * k + 1) as i32).signum() / factorial(2 * k + 1);
+    |                                    ^ no implementation for `{integer} * f64`
+    |
+    = help: the trait `Mul<f64>` is not implemented for `{integer}`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Mul<f64>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: cannot multiply `{integer}` by `f64`
+   --> src/castom_math.rs:176:76
+    |
+176 |     let sin_series = |k| x.powi((2 * k + 1) as i32).signum() / factorial(2 * k + 1);
+    |                                                                            ^ no implementation for `{integer} * f64`
+    |
+    = help: the trait `Mul<f64>` is not implemented for `{integer}`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Mul<f64>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: cannot divide `f64` by `u64`
+   --> src/castom_math.rs:181:49
+    |
+181 |     let cos_series = |k| x.powi((2 * k) as i32) / factorial(2 * k);
+    |                                                 ^ no implementation for `f64 / u64`
+    |
+    = help: the trait `Div<u64>` is not implemented for `f64`
+help: the following other types implement trait `Div<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Div<f64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Div<&f64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Div`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:511:9
+    |
+511 |         const impl Div for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Div`
+...
+524 | div_impl_float! { f16 f32 f64 f128 }
+    | ------------------------------------ in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `div_impl_float` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: cannot multiply `{integer}` by `f64`
+   --> src/castom_math.rs:181:36
+    |
+181 |     let cos_series = |k| x.powi((2 * k) as i32) / factorial(2 * k);
+    |                                    ^ no implementation for `{integer} * f64`
+    |
+    = help: the trait `Mul<f64>` is not implemented for `{integer}`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Mul<f64>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: cannot multiply `{integer}` by `f64`
+   --> src/castom_math.rs:181:63
+    |
+181 |     let cos_series = |k| x.powi((2 * k) as i32) / factorial(2 * k);
+    |                                                               ^ no implementation for `{integer} * f64`
+    |
+    = help: the trait `Mul<f64>` is not implemented for `{integer}`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&f64` implements `Mul<f64>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `f64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0631, E0689.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Math_Library_in_C` (lib) due to 23 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Math_Library_in_C` (lib test) due to 23 previous errors

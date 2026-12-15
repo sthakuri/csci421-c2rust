@@ -1,0 +1,229 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hydra_s2_c3)
+error[E0432]: unresolved import `termios`
+ --> src/hydra.rs:4:5
+  |
+4 | use termios::{self, Termios, ECHO, ICANON};
+  |     ^^^^^^^ use of unresolved module or unlinked crate `termios`
+  |
+  = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find `stderr` in `io`
+   --> src/hydra.rs:192:26
+    |
+192 |             writeln!(io::stderr!()).unwrap();
+    |                          ^^^^^^ could not find `stderr` in `io`
+    |
+help: io::stderr is not a macro, but a function, try to remove `!`
+    |
+192 -             writeln!(io::stderr!()).unwrap();
+192 +             writeln!(io::stderr()).unwrap();
+    |
+
+error[E0433]: cannot find `stderr` in `io`
+   --> src/hydra.rs:199:18
+    |
+199 |     writeln!(io::stderr!()).unwrap();
+    |                  ^^^^^^ could not find `stderr` in `io`
+    |
+help: io::stderr is not a macro, but a function, try to remove `!`
+    |
+199 -     writeln!(io::stderr!()).unwrap();
+199 +     writeln!(io::stderr()).unwrap();
+    |
+
+error[E0425]: cannot find value `EXIT_FAILURE` in this scope
+  --> src/hydra.rs:50:28
+   |
+50 |         std::process::exit(EXIT_FAILURE);
+   |                            ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `EXIT_FAILURE` in this scope
+   --> src/hydra.rs:242:28
+    |
+242 |         std::process::exit(EXIT_FAILURE);
+    |                            ^^^^^^^^^^^^ not found in this scope
+
+error[E0606]: casting `&u8` as `char` is invalid
+  --> src/hydra.rs:49:69
+   |
+49 |         eprintln!("Found incorrect end after {}, found: {}", field, file.get(0).unwrap_or(&0) as char);
+   |                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: dereference the expression
+   |
+49 |         eprintln!("Found incorrect end after {}, found: {}", field, *file.get(0).unwrap_or(&0) as char);
+   |                                                                     +
+
+error[E0599]: no method named `as_raw_fd` found for struct `StdinLock<'a>` in the current scope
+   --> src/hydra.rs:123:57
+    |
+123 |     let mut old_termios = Termios::from_fd(stdin.lock().as_raw_fd()).expect("Failed to get termios settings");
+    |                                                         ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `StdinLock<'static>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+123 -     let mut old_termios = Termios::from_fd(stdin.lock().as_raw_fd()).expect("Failed to get termios settings");
+123 +     let mut old_termios = Termios::from_fd(stdin.lock().as_fd()).expect("Failed to get termios settings");
+    |
+
+error[E0599]: no method named `as_raw_fd` found for struct `StdinLock<'a>` in the current scope
+   --> src/hydra.rs:130:37
+    |
+130 |     termios::tcsetattr(stdin.lock().as_raw_fd(), termios::TCSANOW, &new_termios).expect("Failed to set termios settings");
+    |                                     ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `StdinLock<'static>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+130 -     termios::tcsetattr(stdin.lock().as_raw_fd(), termios::TCSANOW, &new_termios).expect("Failed to set termios settings");
+130 +     termios::tcsetattr(stdin.lock().as_fd(), termios::TCSANOW, &new_termios).expect("Failed to set termios settings");
+    |
+
+error[E0599]: no method named `as_raw_fd` found for struct `StdinLock<'a>` in the current scope
+   --> src/hydra.rs:135:37
+    |
+135 |     termios::tcsetattr(stdin.lock().as_raw_fd(), termios::TCSADRAIN, &old_termios).expect("Failed to restore termios settings");
+    |                                     ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `StdinLock<'static>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+135 -     termios::tcsetattr(stdin.lock().as_raw_fd(), termios::TCSADRAIN, &old_termios).expect("Failed to restore termios settings");
+135 +     termios::tcsetattr(stdin.lock().as_fd(), termios::TCSADRAIN, &old_termios).expect("Failed to restore termios settings");
+    |
+
+error[E0599]: no method named `as_raw_fd` found for struct `Stderr` in the current scope
+   --> src/hydra.rs:141:52
+    |
+141 |     let terminal_size = termios::size(io::stderr().as_raw_fd()).expect("Failed to get terminal size");
+    |                                                    ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+    |
+ 70 |     fn as_raw_fd(&self) -> RawFd;
+    |        --------- the method is available for `Stderr` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::fd::AsRawFd;
+    |
+help: there is a method `as_fd` with a similar name
+    |
+141 -     let terminal_size = termios::size(io::stderr().as_raw_fd()).expect("Failed to get terminal size");
+141 +     let terminal_size = termios::size(io::stderr().as_fd()).expect("Failed to get terminal size");
+    |
+
+error[E0277]: `&Box<hydra::Command>` is not an iterator
+    --> src/hydra.rs:151:44
+     |
+ 151 |     let max_line_width = c.children.iter().flatten().map(|child| child.name.len()).max().unwrap_or(0) + RIGHT_MARGIN;
+     |                                            ^^^^^^^ `&Box<hydra::Command>` is not an iterator
+     |
+     = help: the trait `Iterator` is not implemented for `&Box<hydra::Command>`
+help: the trait `Iterator` is implemented for `Box<I, A>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed/iter.rs:19:1
+     |
+  19 | impl<I: Iterator + ?Sized, A: Allocator> Iterator for Box<I, A> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = note: required for `&Box<hydra::Command>` to implement `IntoIterator`
+note: required by a bound in `flatten`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:1620:21
+     |
+  42 | pub const trait Iterator {
+...
+1617 |     fn flatten(self) -> Flatten<Self>
+...
+1620 |         Self::Item: IntoIterator,
+     |                     ^^^^^^^^^^^^ required by this bound in `Iterator::flatten`
+
+error[E0599]: the method `map` exists for struct `Flatten<std::option::Iter<'_, Box<hydra::Command>>>`, but its trait bounds were not satisfied
+   --> src/hydra.rs:151:54
+    |
+151 |     let max_line_width = c.children.iter().flatten().map(|child| child.name.len()).max().unwrap_or(0) + RIGHT_MARGIN;
+    |                                                      ^^^ method cannot be called due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/flatten.rs:184:1
+    |
+184 | pub struct Flatten<I: Iterator<Item: IntoIterator>> {
+    | --------------------------------------------------- doesn't satisfy `_: Iterator`
+    |
+    = note: the following trait bounds were not satisfied:
+            `<&Box<hydra::Command> as IntoIterator>::IntoIter = _`
+            which is required by `Flatten<std::option::Iter<'_, Box<hydra::Command>>>: Iterator`
+            `<&Box<hydra::Command> as IntoIterator>::Item = _`
+            which is required by `Flatten<std::option::Iter<'_, Box<hydra::Command>>>: Iterator`
+            `&Box<hydra::Command>: IntoIterator`
+            which is required by `Flatten<std::option::Iter<'_, Box<hydra::Command>>>: Iterator`
+            `Flatten<std::option::Iter<'_, Box<hydra::Command>>>: Iterator`
+            which is required by `&mut Flatten<std::option::Iter<'_, Box<hydra::Command>>>: Iterator`
+
+error[E0499]: cannot borrow `current.next` as mutable more than once at a time
+   --> src/hydra.rs:112:30
+    |
+109 |     while let Some(next) = &mut current.next {
+    |                            ----------------- first mutable borrow occurs here
+...
+112 |             new_child.next = current.next.take();
+    |                              ^^^^^^^^^^^^
+    |                              |
+    |                              second mutable borrow occurs here
+    |                              first borrow later used here
+
+error[E0506]: cannot assign to `current.next` because it is borrowed
+   --> src/hydra.rs:113:13
+    |
+109 |     while let Some(next) = &mut current.next {
+    |                            ----------------- `current.next` is borrowed here
+...
+113 |             current.next = Some(new_child);
+    |             ^^^^^^^^^^^^
+    |             |
+    |             `current.next` is assigned to here but it was already borrowed
+    |             borrow later used here
+
+error[E0506]: cannot assign to `current.next` because it is borrowed
+   --> src/hydra.rs:118:5
+    |
+109 |     while let Some(next) = &mut current.next {
+    |                            ----------------- `current.next` is borrowed here
+...
+118 |     current.next = Some(Box::new(child));
+    |     ^^^^^^^^^^^^
+    |     |
+    |     `current.next` is assigned to here but it was already borrowed
+    |     borrow later used here
+
+Some errors have detailed explanations: E0277, E0425, E0432, E0433, E0499, E0506, E0599, E0606.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hydra` (lib) due to 15 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 15 previous errors

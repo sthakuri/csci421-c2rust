@@ -1,0 +1,20 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test crud_test ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/libqueue_s2_c2/debug/build/libqueue/4e97071b0c72625c/out/libqueue-4e97071b0c72625c)
+     Running unittests src/bin/test.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/libqueue_s2_c2/debug/build/libqueue/fa4a0932c6369960/out/test-fa4a0932c6369960)
+   Doc-tests libqueue

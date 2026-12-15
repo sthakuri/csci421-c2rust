@@ -1,0 +1,20 @@
+{
+ "finish_reason": "stop",
+ "prompt_tokens": 6574,
+ "completion_tokens": 3710,
+ "latency_s": 162.65,
+ "missing_files": [
+  "check.rs",
+  "defs.rs"
+ ],
+ "build_ok": false,
+ "compiles": false,
+ "n_errors": 37,
+ "build_s": 0.1,
+ "build_timeout": false,
+ "unsafe": 0,
+ "leftover_unimplemented": 0,
+ "tests_passed": 0,
+ "tests_failed": 0,
+ "test_pass": false
+}

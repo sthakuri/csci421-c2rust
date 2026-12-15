@@ -1,0 +1,223 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find type `CString` in this scope
+   --> src/utf8.rs:14:14
+    |
+ 14 |     pub str: CString,
+    |              ^^^^^^^ not found in this scope
+    |
+note: similarly named struct `String` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:353:1
+    |
+353 | pub struct String {
+    | ^^^^^^^^^^^^^^^^^
+help: a struct with a similar name exists
+    |
+ 14 -     pub str: CString,
+ 14 +     pub str: String,
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+
+error[E0425]: cannot find type `CString` in this scope
+   --> src/utf8.rs:20:14
+    |
+ 20 |     pub str: CString,
+    |              ^^^^^^^ not found in this scope
+    |
+note: similarly named struct `String` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:353:1
+    |
+353 | pub struct String {
+    | ^^^^^^^^^^^^^^^^^
+help: a struct with a similar name exists
+    |
+ 20 -     pub str: CString,
+ 20 +     pub str: String,
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+
+error[E0425]: cannot find type `CString` in this scope
+   --> src/utf8.rs:32:14
+    |
+ 32 |     pub str: CString,
+    |              ^^^^^^^ not found in this scope
+    |
+note: similarly named struct `String` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:353:1
+    |
+353 | pub struct String {
+    | ^^^^^^^^^^^^^^^^^
+help: a struct with a similar name exists
+    |
+ 32 -     pub str: CString,
+ 32 +     pub str: String,
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+
+error[E0433]: cannot find type `CString` in this scope
+  --> src/utf8.rs:96:18
+   |
+96 |             str: CString::new(bytes)?,
+   |                  ^^^^^^^ use of undeclared type `CString`
+   |
+help: a struct with a similar name exists
+   |
+96 -             str: CString::new(bytes)?,
+96 +             str: String::new(bytes)?,
+   |
+help: consider importing this struct
+   |
+ 1 + use std::ffi::CString;
+   |
+
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:118:18
+    |
+118 |             str: CString::new(s).expect("Failed to create CString"),
+    |                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+118 -             str: CString::new(s).expect("Failed to create CString"),
+118 +             str: String::new(s).expect("Failed to create CString"),
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+
+error[E0425]: cannot find type `CString` in this scope
+   --> src/utf8.rs:155:39
+    |
+155 |     pub fn get_mut(&mut self) -> &mut CString {
+    |                                       ^^^^^^^ not found in this scope
+    |
+note: similarly named struct `String` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:353:1
+    |
+353 | pub struct String {
+    | ^^^^^^^^^^^^^^^^^
+help: a struct with a similar name exists
+    |
+155 -     pub fn get_mut(&mut self) -> &mut CString {
+155 +     pub fn get_mut(&mut self) -> &mut String {
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:186:26
+    |
+186 |         Utf8String::from(CString::new(bytes).expect("Failed to create CString"))
+    |                          ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+186 -         Utf8String::from(CString::new(bytes).expect("Failed to create CString"))
+186 +         Utf8String::from(String::new(bytes).expect("Failed to create CString"))
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:189:18
+    |
+189 |             str: CString::default(),
+    |                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+189 -             str: CString::default(),
+189 +             str: String::default(),
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:198:18
+    |
+198 |             str: CString::default(),
+    |                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+198 -             str: CString::default(),
+198 +             str: String::default(),
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:282:18
+    |
+282 |             str: CString::from_raw(curr_boundary),
+    |                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+282 -             str: CString::from_raw(curr_boundary),
+282 +             str: String::from_raw(curr_boundary),
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:309:18
+    |
+309 |             str: CString::default(),
+    |                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+309 -             str: CString::default(),
+309 +             str: String::default(),
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/utf8.rs:322:18
+    |
+322 |             str: CString::default(),
+    |                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+322 -             str: CString::default(),
+322 +            
+... (more errors truncated)
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

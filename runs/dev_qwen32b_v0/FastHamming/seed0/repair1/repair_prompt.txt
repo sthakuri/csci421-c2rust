@@ -1,0 +1,156 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:23:60
+   |
+23 |         hecc_encode_impl(&inbuf[..15].try_into().unwrap(), outbuf);
+   |         ----------------                                   ^^^^^^ expected `&mut [u8; 16]`, found `&mut [u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 16]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/fast_hamming.rs:40:4
+   |
+40 | fn hecc_encode_impl(input: &[u8; 15], output: &mut [u8; 16]) {
+   |    ^^^^^^^^^^^^^^^^                   ---------------------
+
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:32:32
+   |
+32 |         hecc_encode_impl(&buf, outbuf);
+   |         ----------------       ^^^^^^ expected `&mut [u8; 16]`, found `&mut [u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 16]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/fast_hamming.rs:40:4
+   |
+40 | fn hecc_encode_impl(input: &[u8; 15], output: &mut [u8; 16]) {
+   |    ^^^^^^^^^^^^^^^^                   ---------------------
+
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:69:32
+   |
+69 |     output[15] = (p1 & 0x7F) | ((p2 & 1) << 7);
+   |                                ^^^^^^^^^^^^^^^ expected `usize`, found `u32`
+
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:69:18
+   |
+69 |     output[15] = (p1 & 0x7F) | ((p2 & 1) << 7);
+   |     ----------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `usize`
+   |     |
+   |     expected due to the type of this binding
+
+
+error[E0277]: no implementation for `usize | u32`
+   --> src/fast_hamming.rs:69:30
+    |
+ 69 |     output[15] = (p1 & 0x7F) | ((p2 & 1) << 7);
+    |                              ^ no implementation for `usize | u32`
+    |
+    = help: the trait `BitOr<u32>` is not implemented for `usize`
+help: the following other types implement trait `BitOr<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:278:9
+    |
+278 |         const impl BitOr for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `BitOr`
+...
+291 | bitor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------ in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `BitOr<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `BitOr<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `BitOr`
+    = note: this error originates in the macro `bitor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:92:64
+    |
+ 92 |         if !hecc_decode_impl(&inbuf[..16].try_into().unwrap(), outbuf) {
+    |             ----------------                                   ^^^^^^ expected `&mut [u8; 15]`, found `&mut [{integer}]`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 15]`
+               found mutable reference `&mut [{integer}]`
+note: function defined here
+   --> src/fast_hamming.rs:113:4
+    |
+113 | fn hecc_decode_impl(input: &[u8; 16], output: &mut [u8; 15]) -> bool {
+    |    ^^^^^^^^^^^^^^^^                   ---------------------
+
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:103:36
+    |
+103 |         if !hecc_decode_impl(&buf, &mut buf[..15]) {
+    |             ----------------       ^^^^^^^^^^^^^^ expected `&mut [u8; 15]`, found `&mut [u8]`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8; 15]`
+               found mutable reference `&mut [u8]`
+note: function defined here
+   --> src/fast_hamming.rs:113:4
+    |
+113 | fn hecc_decode_impl(input: &[u8; 16], output: &mut [u8; 15]) -> bool {
+    |    ^^^^^^^^^^^^^^^^                   ---------------------
+
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:142:11
+    |
+142 |     p1 ^= check & 0x7F;
+    |           ^^^^^^^^^^^^ expected `usize`, found `u8`
+
+
+error[E0277]: no implementation for `usize ^= u8`
+   --> src/fast_hamming.rs:142:8
+    |
+142 |     p1 ^= check & 0x7F;
+    |        ^^ no implementation for `usize ^= u8`
+    |
+    = help: the trait `BitXorAssign<u8>` is not implemented for `usize`
+help: `usize` implements trait `BitXorAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:896:9
+    |
+896 |         const impl BitXorAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitXorAssign`
+...
+907 | bitxor_assign_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | -------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitXorAssign<&usize>`
+    = note: this error originates in the macro `bitxor_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:158:43
+    |
+158 |             let p2_value = p1 - log2uint8(p1) - 2;
+    |                                 --------- ^^ expected `u8`, found `usize`
+    |                                 |
+    |                                 argu
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

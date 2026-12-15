@@ -1,0 +1,235 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: cast cannot be followed by `?`
+  --> src/base64.rs:12:27
+   |
+12 |         let octet_a = i < len as usize ? input[i] as u32 : 0;
+   |                           ^^^^^^^^^^^^
+   |
+help: try surrounding the expression in parentheses
+   |
+12 |         let octet_a = i < (len as usize) ? input[i] as u32 : 0;
+   |                           +            +
+
+
+error: Rust has no ternary operator
+  --> src/base64.rs:12:40
+   |
+12 |         let octet_a = i < len as usize ? input[i] as u32 : 0;
+   |                                        ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: use an `if-else` expression instead
+
+
+error[E0425]: cannot find value `Nk` in this scope
+  --> src/keys.rs:17:24
+   |
+17 |         let t = if i % Nk == 0 {
+   |                        ^^ not found in this scope
+   |
+note: similarly named constant `NK` defined here
+  --> src/aes.rs:3:1
+   |
+ 3 | pub const NK: usize = 4;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists (notice the capitalization)
+   |
+17 -         let t = if i % Nk == 0 {
+17 +         let t = if i % NK == 0 {
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:19:17
+   |
+19 |                 g_mult(w[i - Nk + 0], 0x02),
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find value `Nk` in this scope
+  --> src/keys.rs:19:30
+   |
+19 |                 g_mult(w[i - Nk + 0], 0x02),
+   |                              ^^ not found in this scope
+   |
+note: similarly named constant `NK` defined here
+  --> src/aes.rs:3:1
+   |
+ 3 | pub const NK: usize = 4;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists (notice the capitalization)
+   |
+19 -                 g_mult(w[i - Nk + 0], 0x02),
+19 +                 g_mult(w[i - NK + 0], 0x02),
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:20:17
+   |
+20 |                 g_mult(w[i - Nk + 1], 0x03),
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find value `Nk` in this scope
+  --> src/keys.rs:20:30
+   |
+20 |                 g_mult(w[i - Nk + 1], 0x03),
+   |                              ^^ not found in this scope
+   |
+note: similarly named constant `NK` defined here
+  --> src/aes.rs:3:1
+   |
+ 3 | pub const NK: usize = 4;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists (notice the capitalization)
+   |
+20 -                 g_mult(w[i - Nk + 1], 0x03),
+20 +                 g_mult(w[i - NK + 1], 0x03),
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:21:17
+   |
+21 |                 g_mult(w[i - Nk + 2], 0x01),
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find value `Nk` in this scope
+  --> src/keys.rs:21:30
+   |
+21 |                 g_mult(w[i - Nk + 2], 0x01),
+   |                              ^^ not found in this scope
+   |
+note: similarly named constant `NK` defined here
+  --> src/aes.rs:3:1
+   |
+ 3 | pub const NK: usize = 4;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists (notice the capitalization)
+   |
+21 -                 g_mult(w[i - Nk + 2], 0x01),
+21 +                 g_mult(w[i - NK + 2], 0x01),
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:22:17
+   |
+22 |                 g_mult(w[i - Nk + 3], 0x01)
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find value `Nk` in this scope
+  --> src/keys.rs:22:30
+   |
+22 |                 g_mult(w[i - Nk + 3], 0x01)
+   |                              ^^ not found in this scope
+   |
+note: similarly named constant `NK` defined here
+  --> src/aes.rs:3:1
+   |
+ 3 | pub const NK: usize = 4;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists (notice the capitalization)
+   |
+22 -                 g_mult(w[i - Nk + 3], 0x01)
+22 +                 g_mult(w[i - NK + 3], 0x01)
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:25:27
+   |
+25 |                 temp[0] ^ g_mult(temp[1], 0x01),
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:26:27
+   |
+26 |                 temp[1] ^ g_mult(temp[2], 0x02),
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:27
+   |
+27 |                 temp[2] ^ g_mult(temp[3], 0x03),
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:28:27
+   |
+28 |                 temp[3] ^ g_mult(temp[0], 0x01)
+   |                           ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+
+error[E0425]: cannot find value `Nk` in this scope
+  --> src/keys.rs:30:20
+   |
+30 |             if i % Nk == 4 {
+   |                    ^^ not found in this scope
+   |
+note: similarly named constant `NK` defined here
+  --> src/aes.rs:3:1
+   |
+ 3 | pub const NK: usize = 4;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists (notice the capitalization)
+   |
+30 -             if i % Nk == 4 {
+30 +             if i % NK == 4 {
+   |
+
+
+error[E0425]: cannot find value `RCON` in this scope
+  --> src/keys.rs:31:32
+   |
+
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

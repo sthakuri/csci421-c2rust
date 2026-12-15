@@ -1,0 +1,448 @@
+Translate the C project below into safe Rust by completing the provided Rust interface files.
+
+Rules:
+- Keep every public item of the interface exactly as given: names, signatures, struct and enum definitions, and `use`/`mod` lines. The tests depend on them.
+- Replace every `unimplemented!()` with a working implementation that matches the C behaviour.
+- Do not use `unsafe` anywhere.
+- Use only the Rust standard library and the crates already listed in Cargo.toml: (none).
+- You may add private helper functions, constants and `use` lines.
+- Output every interface file IN FULL. Put each file in its own ```rust code block, directly after a line of the form:
+### FILE: src/<file_name>.rs
+
+## C source files
+### examples/simple.c
+```c
+
+#define RECT_PACK_H_IMPL
+#include "rect_pack.h"
+
+#include <stdio.h>
+
+int main() {
+
+    rect_r rects[100];
+
+    for(int i = 0; i < sizeof(rects)/sizeof(rect_r); i++) {
+        rects[i].id = i;
+        rects[i].w = i;
+        rects[i].h = i;
+    }
+
+    if(rect_pack(512, 512, true, rects, sizeof(rects)/sizeof(rect_r))) {
+        printf("packed\n");
+    } else {
+        printf("unable to pack\n");
+    }
+
+    return 0;
+}
+```
+
+### rect_pack.h
+```c
+#ifndef RECT_PACK_H
+#define RECT_PACK_H
+
+#include <stdbool.h>
+#include <stddef.h>
+
+typedef struct rect_out_info rect_out_info;
+struct rect_out_info {
+    int x, y;
+    bool packed;
+    int page;
+};
+
+typedef struct rect_r rect_r;
+struct rect_r {
+    int id;
+    int w, h;
+    rect_out_info info;
+};
+
+// rect packing based on bin tree method
+bool rect_pack(int max_w, int max_h, bool paging, rect_r* rects, int rects_size);
+
+#endif
+
+#ifdef RECT_PACK_H_IMPL
+
+#include <math.h>
+#include <stdlib.h>
+
+typedef struct pack_ctx pack_ctx;
+struct pack_ctx {
+    rect_r* r;
+    int n;
+    int max_w, max_h;
+    int page;
+    int next;
+    int last;
+};
+
+typedef struct pack_res pack_res;
+struct pack_res {
+    bool all_fit;
+    bool none_fit;
+};
+
+typedef struct bnode bnode;
+struct bnode {
+    int x, y, w, h;
+    bool used;
+    bnode* right;
+    bnode* down;
+};
+
+bnode* create_bnode_empty() {
+    bnode* n = (bnode*)malloc(sizeof(bnode));
+    n->right = n->down = NULL;
+    return n;
+}
+
+bnode* create_bnode(int x, int y, int w, int h) {
+    bnode* n = create_bnode_empty();
+
+    if(!n) {
+        return n;
+    }
+
+    n->x = x;
+    n->y = y;
+    n->w = w;
+    n->h = h;
+
+    n->used = false;
+    n->right = NULL;
+    n->down = NULL;
+
+    return n;
+}
+
+void destroy_bnode(bnode* node) {
+    if(!node) {
+        return;
+    }
+
+    destroy_bnode(node->right);
+    destroy_bnode(node->down);
+
+    free(node);
+}
+
+rect_out_info empty_rect_r() {
+    rect_out_info info = {.x = 0, .y = 0, .packed = false, .page = 0};
+    return info;
+}
+
+int compare_rect_r_max_side(const void* r1, const void* r2) {
+#define __MAX(a, b) ((a) > (b) ? (a) : (b))
+#define __MIN(a, b) ((a) < (b) ? (a) : (b))
+
+    int diff =
+        __MAX(((rect_r*)r2)->w, ((rect_r*)r2)->h) - __MAX(((rect_r*)r1)->w, ((rect_r*)r1)->h);
+
+    if(diff == 0) {
+        diff =
+            __MIN(((rect_r*)r2)->w, ((rect_r*)r2)->h) - __MIN(((rect_r*)r1)->w, ((rect_r*)r1)->h);
+    }
+
+    return diff;
+
+#undef __MAX
+#undef __MIN
+}
+
+bnode* find_bin_tree(bnode* node, int w, int h) {
+    if(node->used) {
+        bnode* right = find_bin_tree(node->right, w, h);
+        return right ? right : find_bin_tree(node->down, w, h);
+    } else if((w <= node->w) && (h <= node->h)) {
+        return node;
+    } else {
+        return NULL;
+    }
+}
+
+bnode* split_bin_tree(bnode* node, int w, int h) {
+    node->used = true;
+    node->down = create_bnode(node->x, node->y + h, node->w, node->h - h);
+    node->right = create_bnode(node->x + w, node->y, node->w - w, h);
+    return node;
+}
+
+bnode* grow_right(bnode* root, rect_r* r) {
+    bnode* old = create_bnode_empty();
+    *old = *root;
+
+    root->used = true;
+    root->x = 0;
+    root->y = 0;
+    root->w = old->w + r->w;
+    root->h = old->h;
+    root->down = old;
+    root->right = create_bnode(old->w, 0, r->w, old->h);
+
+    bnode* node = find_bin_tree(root, r->w, r->h);
+    if(node) {
+        return split_bin_tree(node, r->w, r->h);
+    } else {
+        return NULL;
+    }
+}
+
+bnode* grow_down(bnode* root, rect_r* r) {
+    bnode* old = create_bnode_empty();
+    *old = *root;
+
+    root->used = true;
+    root->x = 0;
+    root->y = 0;
+    root->w = old->w;
+    root->h = old->h + r->h;
+    root->down = create_bnode(0, old->h, old->w, r->h);
+    root->right = old;
+
+    bnode* node = find_bin_tree(root, r->w, r->h);
+    if (node) {
+        return split_bin_tree(node, r->w, r->h);
+    } else {
+        return NULL;
+    }
+}
+
+bnode* grow_bin_tree(bnode* root, rect_r* r, int max_w, int max_h) {
+    bool can_grow_down = (r->w <= root->w) && ((r->h + root->h) <= max_h);
+    bool can_grow_right = (r->h <= root->h) && ((r->w + root->w) <= max_w);
+
+    bool should_grow_right = can_grow_right && (root->h >= (root->w + r->w));
+    bool should_grow_down = can_grow_down && (root->w >= (root->h + r->h));
+
+    if(should_grow_right) {
+        return grow_right(root, r);
+    } else if(should_grow_down) {
+        return grow_down(root, r);
+    }
+
+    if(can_grow_right) {
+        return grow_right(root, r);
+    } else if (can_grow_down) {
+        return grow_down(root, r);
+    }
+
+    return NULL;
+}
+
+
+pack_res pack_bin_tree(pack_ctx* ctx) {
+    pack_res res;
+    res.all_fit = true;
+    res.none_fit = true;
+
+    rect_r* r = ctx->r;
+
+    int root_w = r[ctx->next].w;
+    int root_h = r[ctx->next].h;
+
+    bnode* root = create_bnode(0, 0, 
+                                root_w <= ctx->max_w ? root_w : ctx->max_w,
+                                root_h <= ctx->max_h ? root_h : ctx->max_h);
+
+    bool contiguous = true;
+    int last = ctx->last;
+
+    for(int i = ctx->next; i <= ctx->last; i++) {
+        
+        if(!r[i].info.packed) {
+            bnode* node = find_bin_tree(root, r[i].w, r[i].h);
+
+            if(node) {
+                r[i].info.x = node->x;
+                r[i].info.y = node->y;
+                r[i].info.packed = true;
+                r[i].info.page = ctx->page;
+
+                split_bin_tree(node, r[i].w, r[i].h);
+                res.none_fit = false;
+
+            } else {
+                bnode* expanded = grow_bin_tree(root, &r[i], ctx->max_w, ctx->max_h);
+                if(expanded) {
+                    r[i].info.x = expanded->x;
+                    r[i].info.y = expanded->y;
+                    r[i].info.packed = true;
+                    r[i].info.page = ctx->page;
+                    res.none_fit = false;
+                } else {
+                    r[i].info.packed = false;
+                    res.all_fit = false;
+                    contiguous = false;
+                    last = i;
+                }
+            }
+        }
+
+        if(contiguous) {
+            ctx->next = i + 1;
+        }
+    }
+
+    ctx->last = last;
+
+    destroy_bnode(root);
+    return res;
+}
+
+bool rect_pack(int max_w, int max_h, bool paging, rect_r* rects, int rects_size) {
+    if(rects_size == 0) {
+        return true;
+    }
+
+    // Sort nodes by the max side
+    qsort(rects, rects_size, sizeof(rect_r), compare_rect_r_max_side);
+
+    // building context variable
+    pack_ctx ctx;
+    ctx.max_w = max_w;
+    ctx.max_h = max_h;
+    ctx.r = rects;
+    ctx.n = rects_size;
+    ctx.page = 0;
+    ctx.next = 0;
+    ctx.last = rects_size - 1;
+
+    bool ok = false;
+    bool all_packed = false;
+
+    for(int i = 0; i < ctx.n; i++) {
+        rects[i].info = empty_rect_r();
+    }
+
+    while(!ok) {
+        pack_res res = pack_bin_tree(&ctx);
+        ok = res.all_fit;
+        all_packed = all_packed || ok;
+
+        if(!paging || res.none_fit) {
+            break;
+        }
+
+        ctx.page++;
+    }
+
+    return all_packed;
+}
+
+#endif
+```
+
+
+## Rust interface files to complete
+### FILE: src/rect_pack.rs
+```rust
+use std::cmp::Ordering;
+/// Output information for a packed rectangle
+#[derive(Debug, Clone, Copy)]
+pub struct RectOutInfo {
+    /// X coordinate in the packed layout
+    pub x: i32,
+    /// Y coordinate in the packed layout
+    pub y: i32,
+    /// Whether the rectangle was successfully packed
+    pub packed: bool,
+    /// The page number where the rectangle was packed (for multi-page packing)
+    pub page: i32,
+}
+impl Default for RectOutInfo {
+    fn default() -> Self {
+        Self {
+            x: 0,
+            y: 0,
+            packed: false,
+            page: 0,
+        }
+    }
+}
+/// A rectangle to be packed
+#[derive(Debug, Clone)]
+pub struct Rect {
+    /// Unique identifier for the rectangle
+    pub id: i32,
+    /// Width of the rectangle
+    pub w: i32,
+    /// Height of the rectangle
+    pub h: i32,
+    /// Output information after packing
+    pub info: RectOutInfo,
+}
+impl Rect {
+    /// Create a new rectangle with the given dimensions
+    pub fn new(id: i32, width: i32, height: i32) -> Self {
+        unimplemented!()
+    }
+}
+/// Rectangle packer using a binary tree algorithm
+pub struct RectPacker;
+impl RectPacker {
+    /// Pack rectangles into a bin of the given maximum dimensions
+    ///
+    /// # Arguments
+    ///
+    /// * `max_w` - Maximum width of the packing area
+    /// * `max_h` - Maximum height of the packing area
+    /// * `paging` - Whether to allow multiple pages for packing
+    /// * `rects` - Mutable slice of rectangles to pack
+    ///
+    /// # Returns
+    ///
+    /// `true` if all rectangles were successfully packed, `false` otherwise
+    pub fn pack(max_w: i32, max_h: i32, paging: bool, rects: &mut [Rect]) -> bool {
+        unimplemented!()
+    }
+}
+/// A node in the binary tree used for rectangle packing
+struct BinNode {
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+    used: bool,
+    right: Option<Box<BinNode>>,
+    down: Option<Box<BinNode>>,
+}
+impl BinNode {
+    /// Create a new bin node with the given dimensions
+    fn new(x: i32, y: i32, w: i32, h: i32) -> Self {
+        Self {
+            x,
+            y,
+            w,
+            h,
+            used: false,
+            right: None,
+            down: None,
+        }
+    }
+    /// Find a node in the tree that can fit a rectangle of the given dimensions
+    fn find(&self, w: i32, h: i32) -> Option<&BinNode> {
+        unimplemented!()
+    }
+    /// Split this node after placing a rectangle of the given dimensions
+    fn split(&mut self, w: i32, h: i32) -> &Self {
+        unimplemented!()
+    }
+    /// Grow the bin to the right to accommodate a rectangle
+    fn grow_right(&mut self, rect: &Rect, max_w: i32, max_h: i32) -> Option<&BinNode> {
+        unimplemented!()
+    }
+    /// Grow the bin downward to accommodate a rectangle
+    fn grow_down(&mut self, rect: &Rect, max_w: i32, max_h: i32) -> Option<&BinNode> {
+        unimplemented!()
+    }
+    /// Grow the bin in the optimal direction to fit a rectangle
+    fn grow(&mut self, rect: &Rect, max_w: i32, max_h: i32) -> Option<&BinNode> {
+        unimplemented!()
+    }
+}
+```
+

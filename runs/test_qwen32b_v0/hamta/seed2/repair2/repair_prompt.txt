@@ -1,0 +1,147 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: the method `clone` exists for mutable reference `&mut KeyValue<T, U>`, but its trait bounds were not satisfied
+  --> src/hamta.rs:56:42
+   |
+14 | pub struct KeyValue<T, U> {
+   | ------------------------- doesn't satisfy `KeyValue<T, U>: Clone`
+...
+56 |                     let conflict_kv = kv.clone();
+   |                                          ^^^^^ method cannot be called on `&mut KeyValue<T, U>` due to unsatisfied trait bounds
+   |
+note: the following trait bounds were not satisfied:
+      `T: Clone`
+      `U: Clone`
+  --> src/hamta.rs:14:21
+   |
+13 | #[derive(Debug, Clone)]
+   |                 ----- in this derive macro expansion
+14 | pub struct KeyValue<T, U> {
+   |                     ^  ^ type parameter would need to implement `Clone`
+   |                     |
+   |                     type parameter would need to implement `Clone`
+   = help: consider manually implementing the trait to avoid undesired bounds
+help: consider restricting the type parameters to satisfy the trait bounds
+   |
+14 | pub struct KeyValue<T, U> where T: Clone, U: Clone {
+   |                           ++++++++++++++++++++++++
+
+
+error[E0599]: the method `clone` exists for mutable reference `&mut KeyValue<T, U>`, but its trait bounds were not satisfied
+  --> src/hamta.rs:63:72
+   |
+14 | pub struct KeyValue<T, U> {
+   | ------------------------- doesn't satisfy `KeyValue<T, U>: Clone`
+...
+63 |                     let mut new_children = vec![HamtNode::Leaf(Some(kv.clone()))];
+   |                                                                        ^^^^^ method cannot be called on `&mut KeyValue<T, U>` due to unsatisfied trait bounds
+   |
+note: the following trait bounds were not satisfied:
+      `T: Clone`
+      `U: Clone`
+  --> src/hamta.rs:14:21
+   |
+13 | #[derive(Debug, Clone)]
+   |                 ----- in this derive macro expansion
+14 | pub struct KeyValue<T, U> {
+   |                     ^  ^ type parameter would need to implement `Clone`
+   |                     |
+   |                     type parameter would need to implement `Clone`
+   = help: consider manually implementing the trait to avoid undesired bounds
+help: consider restricting the type parameters to satisfy the trait bounds
+   |
+14 | pub struct KeyValue<T, U> where T: Clone, U: Clone {
+   |                           ++++++++++++++++++++++++
+
+
+error[E0599]: the method `clone` exists for mutable reference `&mut KeyValue<T, U>`, but its trait bounds were not satisfied
+  --> src/hamta.rs:97:41
+   |
+14 | pub struct KeyValue<T, U> {
+   | ------------------------- doesn't satisfy `KeyValue<T, U>: Clone`
+...
+97 |                     let removed_kv = kv.clone();
+   |                                         ^^^^^ method cannot be called on `&mut KeyValue<T, U>` due to unsatisfied trait bounds
+   |
+note: the following trait bounds were not satisfied:
+      `T: Clone`
+      `U: Clone`
+  --> src/hamta.rs:14:21
+   |
+13 | #[derive(Debug, Clone)]
+   |                 ----- in this derive macro expansion
+14 | pub struct KeyValue<T, U> {
+   |                     ^  ^ type parameter would need to implement `Clone`
+   |                     |
+   |                     type parameter would need to implement `Clone`
+   = help: consider manually implementing the trait to avoid undesired bounds
+help: consider restricting the type parameters to satisfy the trait bounds
+   |
+14 | pub struct KeyValue<T, U> where T: Clone, U: Clone {
+   |                           ++++++++++++++++++++++++
+
+
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+   --> src/hamta.rs:225:41
+    |
+176 | impl<T, U> Hamt<T, U> {
+    |      - method `clone` not found for this type parameter
+...
+225 |                 removed_kv.key = kv.key.clone();
+    |                                         ^^^^^ method not found in `T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+176 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+   --> src/hamta.rs:226:45
+    |
+176 | impl<T, U> Hamt<T, U> {
+    |         - method `clone` not found for this type parameter
+...
+226 |                 removed_kv.value = kv.value.clone();
+    |                                             ^^^^^ method not found in `U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+176 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+
+error[E0282]: type annotations needed
+   --> src/hamta.rs:264:25
+    |
+264 |     hamt_fnv1_hash(&key.into().to_le_bytes())
+    |                         ^^^^
+    |
+help: try using a fully qualified path to specify the expected types
+    |
+264 -     hamt_fnv1_hash(&key.into().to_le_bytes())
+264 +     hamt_fnv1_hash(&<&T as Into<T>>::into(key).to_le_bytes())
+    |
+
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:300:5
+    |
+289 | pub fn hamt_get_symbol(hash: u32, lvl: i32) -> i32 {
+    |                                                --- expected `i32` because of return type
+...
+300 |     symbol
+    |     ^^^^^^ expected `i32`, found `u32`
+    |
+help: you can convert a `u32` to an `i32` and panic if the converted value doesn't fit
+    |
+300 |     symbol.try_into().unwrap()
+    |           ++++++++++++++++++++
+
+Some errors have detailed explanations: E0282, E0308, E0599.
+For more information about an error, try `rustc --explain E0282`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

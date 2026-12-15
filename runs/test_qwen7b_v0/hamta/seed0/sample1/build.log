@@ -1,0 +1,415 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hamta_s0_c1)
+error[E0308]: mismatched types
+  --> src/hamta.rs:40:42
+   |
+40 |                 if index >= 0 && index < sub.children.len() as i32 {
+   |                                  -----   ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `i32`
+   |                                  |
+   |                                  expected because this is `u32`
+   |
+help: you can convert an `i32` to a `u32` and panic if the converted value doesn't fit
+   |
+40 |                 if index >= 0 && index < (sub.children.len() as i32).try_into().unwrap() {
+   |                                          +                         +++++++++++++++++++++
+
+error[E0599]: no method named `take` found for type parameter `T` in the current scope
+  --> src/hamta.rs:61:55
+   |
+27 | impl<T, U> HamtNode<T, U> {
+   |      - method `take` not found for this type parameter
+...
+61 |                     (false, Some(KeyValue::new(kv.key.take().unwrap(), kv.value.take().unwrap())))
+   |                                                       ^^^^ method cannot be called on `T` due to unsatisfied trait bounds
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `T` with one of them:
+   |
+27 | impl<T: Iterator, U> HamtNode<T, U> {
+   |       ++++++++++
+27 | impl<T: std::io::Read, U> HamtNode<T, U> {
+   |       +++++++++++++++
+
+error[E0599]: no method named `take` found for type parameter `U` in the current scope
+  --> src/hamta.rs:61:81
+   |
+27 | impl<T, U> HamtNode<T, U> {
+   |         - method `take` not found for this type parameter
+...
+61 |                     (false, Some(KeyValue::new(kv.key.take().unwrap(), kv.value.take().unwrap())))
+   |                                                                                 ^^^^ method cannot be called on `U` due to unsatisfied trait bounds
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+   |
+27 | impl<T, U: Iterator> HamtNode<T, U> {
+   |          ++++++++++
+27 | impl<T, U: std::io::Read> HamtNode<T, U> {
+   |          +++++++++++++++
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:67:26
+   |
+67 |                     self.sub.children = new_children;
+   |                          ^^^ unknown field
+
+error[E0609]: no field `sub` on type `&mut HamtNode<T, U>`
+  --> src/hamta.rs:68:26
+   |
+68 |                     self.sub.bitmap = bitmap;
+   |                          ^^^ unknown field
+
+error[E0308]: mismatched types
+  --> src/hamta.rs:79:42
+   |
+79 |                 if index >= 0 && index < sub.children.len() as i32 {
+   |                                  -----   ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `i32`
+   |                                  |
+   |                                  expected because this is `u32`
+   |
+help: you can convert an `i32` to a `u32` and panic if the converted value doesn't fit
+   |
+79 |                 if index >= 0 && index < (sub.children.len() as i32).try_into().unwrap() {
+   |                                          +                         +++++++++++++++++++++
+
+error[E0599]: no method named `take` found for type parameter `T` in the current scope
+   --> src/hamta.rs:113:51
+    |
+ 27 | impl<T, U> HamtNode<T, U> {
+    |      - method `take` not found for this type parameter
+...
+113 |                     let kv = KeyValue::new(kv.key.take().unwrap(), kv.value.take().unwrap());
+    |                                                   ^^^^ method cannot be called on `T` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `T` with one of them:
+    |
+ 27 | impl<T: Iterator, U> HamtNode<T, U> {
+    |       ++++++++++
+ 27 | impl<T: std::io::Read, U> HamtNode<T, U> {
+    |       +++++++++++++++
+
+error[E0599]: no method named `take` found for type parameter `U` in the current scope
+   --> src/hamta.rs:113:77
+    |
+ 27 | impl<T, U> HamtNode<T, U> {
+    |         - method `take` not found for this type parameter
+...
+113 |                     let kv = KeyValue::new(kv.key.take().unwrap(), kv.value.take().unwrap());
+    |                                                                             ^^^^ method cannot be called on `U` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+    |
+ 27 | impl<T, U: Iterator> HamtNode<T, U> {
+    |          ++++++++++
+ 27 | impl<T, U: std::io::Read> HamtNode<T, U> {
+    |          +++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:124:42
+    |
+124 |                 if index >= 0 && index < sub.children.len() as i32 {
+    |                                  -----   ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `i32`
+    |                                  |
+    |                                  expected because this is `u32`
+    |
+help: you can convert an `i32` to a `u32` and panic if the converted value doesn't fit
+    |
+124 |                 if index >= 0 && index < (sub.children.len() as i32).try_into().unwrap() {
+    |                                          +                         +++++++++++++++++++++
+
+error[E0599]: `&mut T` is not an iterator
+   --> src/hamta.rs:218:82
+    |
+218 |             *self.root.as_mut().unwrap() = HamtNode::Leaf(Some(KeyValue::new(key.take().unwrap(), value.take().unwrap())));
+    |                                                                                  ^^^^ `&mut T` is not an iterator
+    |
+    = note: the following trait bounds were not satisfied:
+            `T: Iterator`
+            which is required by `&mut T: Iterator`
+            `&mut T: Iterator`
+            which is required by `&mut &mut T: Iterator`
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `T` with one of them:
+    |
+196 | impl<T: Iterator, U> Hamt<T, U> {
+    |       ++++++++++
+196 | impl<T: std::io::Read, U> Hamt<T, U> {
+    |       +++++++++++++++
+
+error[E0599]: `&mut U` is not an iterator
+   --> src/hamta.rs:218:105
+    |
+218 |             *self.root.as_mut().unwrap() = HamtNode::Leaf(Some(KeyValue::new(key.take().unwrap(), value.take().unwrap())));
+    |                                                                                                         ^^^^ `&mut U` is not an iterator
+    |
+    = note: the following trait bounds were not satisfied:
+            `U: Iterator`
+            which is required by `&mut U: Iterator`
+            `&mut U: Iterator`
+            which is required by `&mut &mut U: Iterator`
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+    |
+196 | impl<T, U: Iterator> Hamt<T, U> {
+    |          ++++++++++
+196 | impl<T, U: std::io::Read> Hamt<T, U> {
+    |          +++++++++++++++
+
+error[E0599]: `&mut T` is not an iterator
+   --> src/hamta.rs:225:17
+    |
+225 |             key.take().unwrap(),
+    |                 ^^^^ `&mut T` is not an iterator
+    |
+    = note: the following trait bounds were not satisfied:
+            `T: Iterator`
+            which is required by `&mut T: Iterator`
+            `&mut T: Iterator`
+            which is required by `&mut &mut T: Iterator`
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `T` with one of them:
+    |
+196 | impl<T: Iterator, U> Hamt<T, U> {
+    |       ++++++++++
+196 | impl<T: std::io::Read, U> Hamt<T, U> {
+    |       +++++++++++++++
+
+error[E0599]: `&mut U` is not an iterator
+   --> src/hamta.rs:226:19
+    |
+226 |             value.take().unwrap(),
+    |                   ^^^^ `&mut U` is not an iterator
+    |
+    = note: the following trait bounds were not satisfied:
+            `U: Iterator`
+            which is required by `&mut U: Iterator`
+            `&mut U: Iterator`
+            which is required by `&mut &mut U: Iterator`
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+    |
+196 | impl<T, U: Iterator> Hamt<T, U> {
+    |          ++++++++++
+196 | impl<T, U: std::io::Read> Hamt<T, U> {
+    |          +++++++++++++++
+
+error[E0599]: no method named `take` found for type parameter `T` in the current scope
+   --> src/hamta.rs:234:49
+    |
+196 | impl<T, U> Hamt<T, U> {
+    |      - method `take` not found for this type parameter
+...
+234 |             *conflict_kv = KeyValue::new(kv.key.take().unwrap(), kv.value.take().unwrap());
+    |                                                 ^^^^ method cannot be called on `T` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `T` with one of them:
+    |
+196 | impl<T: Iterator, U> Hamt<T, U> {
+    |       ++++++++++
+196 | impl<T: std::io::Read, U> Hamt<T, U> {
+    |       +++++++++++++++
+
+error[E0599]: no method named `take` found for type parameter `U` in the current scope
+   --> src/hamta.rs:234:75
+    |
+196 | impl<T, U> Hamt<T, U> {
+    |         - method `take` not found for this type parameter
+...
+234 |             *conflict_kv = KeyValue::new(kv.key.take().unwrap(), kv.value.take().unwrap());
+    |                                                                           ^^^^ method cannot be called on `U` due to unsatisfied trait bounds
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following traits define an item `take`, perhaps you need to restrict type parameter `U` with one of them:
+    |
+196 | impl<T, U: Iterator> Hamt<T, U> {
+    |          ++++++++++
+196 | impl<T, U: std::io::Read> Hamt<T, U> {
+    |          +++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:255:34
+    |
+255 |                 removed_kv.key = Box::new(root_kv.key);
+    |                 --------------   ^^^^^^^^^^^^^^^^^^^^^ expected `&mut T`, found `Box<T>`
+    |                 |
+    |                 expected due to the type of this binding
+    |
+    = note: expected mutable reference `&mut T`
+                          found struct `Box<T>`
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:256:36
+    |
+256 |                 removed_kv.value = Box::new(root_kv.value);
+    |                 ----------------   ^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut U`, found `Box<U>`
+    |                 |
+    |                 expected due to the type of this binding
+    |
+    = note: expected mutable reference `&mut U`
+                          found struct `Box<U>`
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:257:48
+    |
+257 |                 *self.root.as_mut().unwrap() = HamtNode::Leaf(None);
+    |                 ----------------------------   ^^^^^^^^^^^^^^^^^^^^ expected `Box<HamtNode<T, U>>`, found `HamtNode<_, _>`
+    |                 |
+    |                 expected due to the type of this binding
+    |
+    = note: expected struct `Box<HamtNode<T, U>>`
+                 found enum `HamtNode<_, _>`
+    = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: store this in the heap by calling `Box::new`
+    |
+257 |                 *self.root.as_mut().unwrap() = Box::new(HamtNode::Leaf(None));
+    |                                                +++++++++                    +
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+257 |                 **self.root.as_mut().unwrap() = HamtNode::Leaf(None);
+    |                 +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:264:30
+    |
+264 |             removed_kv.key = Box::new(kv.key);
+    |             --------------   ^^^^^^^^^^^^^^^^ expected `&mut T`, found `Box<T>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected mutable reference `&mut T`
+                          found struct `Box<T>`
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:265:32
+    |
+265 |             removed_kv.value = Box::new(kv.value);
+    |             ----------------   ^^^^^^^^^^^^^^^^^^ expected `&mut U`, found `Box<U>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected mutable reference `&mut U`
+                          found struct `Box<U>`
+
+error[E0599]: no method named `hasher` found for reference `&T` in the current scope
+   --> src/hamta.rs:291:9
+    |
+291 |     key.hasher().finish() as u32
+    |         ^^^^^^
+    |
+help: there is a method `hash` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/hash/mod.rs:198:5
+    |
+198 |     fn hash<H: Hasher>(&self, state: &mut H);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `to_string_lossy` found for reference `&str` in the current scope
+   --> src/hamta.rs:295:18
+    |
+295 |     key.as_ref().to_string_lossy().chars().fold(FNV_BASE, |hash, c| {
+    |                  ^^^^^^^^^^^^^^^
+    |
+help: there is a method `to_string` with a similar name
+    |
+295 -     key.as_ref().to_string_lossy().chars().fold(FNV_BASE, |hash, c| {
+295 +     key.as_ref().to_string().chars().fold(FNV_BASE, |hash, c| {
+    |
+
+error[E0282]: type annotations needed
+   --> src/hamta.rs:309:32
+    |
+309 |     key.iter().fold(FNV_BASE, |hash, &byte| {
+    |                                ^^^^
+310 |         hash.wrapping_mul(FNV_PRIME).wrapping_add(byte as u32)
+    |         ---- type must be known at this point
+    |
+help: consider giving this closure parameter an explicit type
+    |
+309 |     key.iter().fold(FNV_BASE, |hash: /* Type */, &byte| {
+    |                                    ++++++++++++
+
+error[E0308]: mismatched types
+    --> src/hamta.rs:309:21
+     |
+ 308 | pub fn hamt_fnv1_hash(key: &[u8]) -> u32 {
+     |                                      --- this return type influences the call expression's return type
+ 309 |     key.iter().fold(FNV_BASE, |hash, &byte| {
+     |                ---- ^^^^^^^^ expected `u32`, found `u64`
+     |                |
+     |                arguments to this method are incorrect
+     |
+help: the return type of this call is `u64` due to the type of the argument passed
+    --> src/hamta.rs:309:5
+     |
+ 309 |       key.iter().fold(FNV_BASE, |hash, &byte| {
+     |       ^               -------- this argument influences the return type of `fold`
+     |  _____|
+     | |
+ 310 | |         hash.wrapping_mul(FNV_PRIME).wrapping_add(byte as u32)
+ 311 | |     })
+     | |______^
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:2660:8
+     |
+2660 |     fn fold<B, F>(mut self, init: B, mut f: F) -> B
+     |        ^^^^
+help: you can convert a `u64` to a `u32` and panic if the converted value doesn't fit
+     |
+ 309 |     key.iter().fold(FNV_BASE.try_into().unwrap(), |hash, &byte| {
+     |                             ++++++++++++++++++++
+
+error[E0004]: non-exhaustive patterns: `&HamtNode::Leaf(None)` not covered
+   --> src/hamta.rs:168:15
+    |
+168 |         match self {
+    |               ^^^^ pattern `&HamtNode::Leaf(None)` not covered
+    |
+note: `HamtNode<T, U>` defined here
+   --> src/hamta.rs:22:10
+    |
+ 22 | pub enum HamtNode<T, U> {
+    |          ^^^^^^^^
+ 23 |     Leaf(Option<KeyValue<T, U>>),
+    |     ---- not covered
+    = note: the matched value is of type `&HamtNode<T, U>`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+179 ~             },
+180 ~             &HamtNode::Leaf(None) => todo!(),
+    |
+
+error[E0382]: use of partially moved value: `self`
+   --> src/hamta.rs:276:14
+    |
+273 |         if let Some(root) = self.root {
+    |                     ---- value partially moved here
+...
+276 |         drop(self);
+    |              ^^^^ value used here after partial move
+    |
+    = note: partial move occurs because value has type `Box<HamtNode<T, U>>`, which does not implement the `Copy` trait
+help: borrow this binding in the pattern to avoid moving the value
+    |
+273 |         if let Some(ref root) = self.root {
+    |                     +++
+
+error[E0384]: cannot assign twice to immutable variable `right`
+   --> src/hamta.rs:319:9
+    |
+317 |     let right = 32 - left_plus_chunk;
+    |         ----- first assignment to `right`
+318 |     if left_plus_chunk > 32 {
+319 |         right = 0;
+    |         ^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+317 |     let mut right = 32 - left_plus_chunk;
+    |         +++
+
+Some errors have detailed explanations: E0004, E0282, E0308, E0382, E0384, E0599, E0609.
+For more information about an error, try `rustc --explain E0004`.
+error: could not compile `hamta` (lib) due to 27 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib test) due to 27 previous errors

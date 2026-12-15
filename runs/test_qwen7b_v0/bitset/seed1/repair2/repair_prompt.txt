@@ -1,0 +1,24 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0277]: no implementation for `{integer} ^ bool`
+  --> src/bitset.rs:44:48
+   |
+44 |         (self.array[byte_idx] & bit_mask) != 0 ^ self.flip
+   |                                                ^ no implementation for `{integer} ^ bool`
+   |
+   = help: the trait `BitXor<bool>` is not implemented for `{integer}`
+   = help: the following other types implement trait `BitXor<Rhs>`:
+             `&i128` implements `BitXor<i128>`
+             `&i128` implements `BitXor`
+             `&i16` implements `BitXor<i16>`
+             `&i16` implements `BitXor`
+             `&i32` implements `BitXor<i32>`
+             `&i32` implements `BitXor`
+             `&i64` implements `BitXor<i64>`
+             `&i64` implements `BitXor`
+           and 40 others
+
+For more information about this error, try `rustc --explain E0277`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

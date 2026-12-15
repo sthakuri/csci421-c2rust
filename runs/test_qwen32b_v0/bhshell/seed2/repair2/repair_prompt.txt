@@ -1,0 +1,67 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0521]: borrowed data escapes outside of function
+   --> src/bhshell.rs:71:9
+    |
+ 60 |   pub fn bhshell_launch(cmd: &mut Command) -> i32 {
+    |                         ---  - let's call the lifetime of this reference `'1`
+    |                         |
+    |                         `cmd` is only valid in the function body
+...
+ 71 | /         thread::spawn(move || {
+ 72 | |             let mut child = ProcessCommand::new(&cmd.args[0])
+ 73 | |                 .args(&cmd.args[1..])
+ 74 | |                 .stdout(Stdio::piped())
+...   |
+ 85 | |             child.wait().expect("Failed to wait on child");
+ 86 | |         });
+    | |          ^
+    | |          |
+    | |__________`cmd` escapes the function body here
+    |            argument requires that `'1` must outlive `'static`
+    |
+note: `'static` lifetime requirement from `spawn` introduced here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/thread/functions.rs:128:15
+    |
+125 | pub fn spawn<F, T>(f: F) -> JoinHandle<T>
+...
+128 |     F: Send + 'static,
+    |               ^^^^^^^ lifetime requirement introduced here
+129 |     T: Send + 'static,
+    |               ^^^^^^^ lifetime requirement introduced here
+
+
+error[E0505]: cannot move out of `cmd` because it is borrowed
+  --> src/bhshell.rs:71:23
+   |
+68 |     if let Some(ref pipe_args) = cmd.pipe_args {
+   |                 ------------- borrow of `cmd.pipe_args.0` occurs here
+...
+71 |         thread::spawn(move || {
+   |                       ^^^^^^^ move out of `cmd` occurs here
+72 |             let mut child = ProcessCommand::new(&cmd.args[0])
+   |                                                  -------- move occurs due to use in closure
+...
+88 |         let mut pipe_child = ProcessCommand::new(&pipe_args[0])
+   |                                                   --------- borrow later used here
+
+
+error[E0382]: borrow of moved value: `cmd`
+   --> src/bhshell.rs:111:21
+    |
+ 60 | pub fn bhshell_launch(cmd: &mut Command) -> i32 {
+    |                       --- move occurs because `cmd` has type `&mut input::Command`, which does not implement the `Copy` trait
+...
+ 71 |         thread::spawn(move || {
+    |                       ------- value moved into closure here
+ 72 |             let mut child = ProcessCommand::new(&cmd.args[0])
+    |                                                  -------- variable moved due to use in closure
+...
+111 |         if let Some(ref redirect_file_name) = cmd.redirect_file_name {
+    |                     ^^^^^^^^^^^^^^^^^^^^^^ value borrowed here after move
+
+Some errors have detailed explanations: E0382, E0505, E0521.
+For more information about an error, try `rustc --explain E0382`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

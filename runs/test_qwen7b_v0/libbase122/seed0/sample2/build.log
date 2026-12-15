@@ -1,0 +1,127 @@
+   Compiling libbase122 v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libbase122_s0_c2)
+error[E0308]: mismatched types
+  --> src/base122.rs:99:54
+   |
+99 |             let bits_to_write = if current_bit_pos + nbits >= 8 {
+   |                                                      ^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot add `u8` to `usize`
+   --> src/base122.rs:99:52
+    |
+ 99 |             let bits_to_write = if current_bit_pos + nbits >= 8 {
+    |                                                    ^ no implementation for `usize + u8`
+    |
+    = help: the trait `Add<u8>` is not implemented for `usize`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: `if` and `else` have incompatible types
+   --> src/base122.rs:102:17
+    |
+ 99 |               let bits_to_write = if current_bit_pos + nbits >= 8 {
+    |  _________________________________-
+100 | |                 8 - current_bit_pos
+    | |                 ------------------- expected because of this
+101 | |             } else {
+102 | |                 nbits
+    | |                 ^^^^^ expected `usize`, found `u8`
+103 | |             };
+    | |_____________- `if` and `else` have incompatible types
+    |
+help: you can convert a `u8` to a `usize`
+    |
+102 |                 nbits.into()
+    |                      +++++++
+
+error[E0599]: no method named `write` found for mutable reference `&mut &mut [u8]` in the current scope
+   --> src/base122.rs:239:19
+    |
+239 |                 w.write(7, bits)?;
+    |                   ^^^^^
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `write_all` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:214:5
+    |
+214 |     fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Write` which provides `write` is implemented but not in scope; perhaps you want to import it
+    |
+  5 + use std::io::Write;
+    |
+
+error[E0599]: no method named `write` found for mutable reference `&mut &mut [u8]` in the current scope
+   --> src/base122.rs:243:19
+    |
+243 |                 w.write(7, bits)?;
+    |                   ^^^^^
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `write_all` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:214:5
+    |
+214 |     fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Write` which provides `write` is implemented but not in scope; perhaps you want to import it
+    |
+  5 + use std::io::Write;
+    |
+
+error[E0599]: no method named `write` found for mutable reference `&mut &mut [u8]` in the current scope
+   --> src/base122.rs:249:19
+    |
+249 |                 w.write(7, byte_val)?;
+    |                   ^^^^^
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `write_all` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:214:5
+    |
+214 |     fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `Write` which provides `write` is implemented but not in scope; perhaps you want to import it
+    |
+  5 + use std::io::Write;
+    |
+
+error[E0384]: cannot assign twice to immutable variable `bits`
+   --> src/base122.rs:166:13
+    |
+164 |     while let (nbits, bits) = reader.read(7) {
+    |                       ---- first assignment to `bits`
+165 |         if nbits < 7 {
+166 |             bits <<= (7 - nbits);
+    |             ^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+164 |     while let (nbits, mut bits) = reader.read(7) {
+    |                       +++
+help: to modify the original value, take a borrow instead
+    |
+164 |     while let (nbits, ref mut bits) = reader.read(7) {
+    |                       +++++++
+
+Some errors have detailed explanations: E0277, E0308, E0384, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libbase122` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libbase122` (lib test) due to 7 previous errors

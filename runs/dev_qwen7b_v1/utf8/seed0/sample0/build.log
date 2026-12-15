@@ -1,0 +1,210 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s0_c0)
+error[E0425]: cannot find type `CStr` in this scope
+   --> src/utf8.rs:129:12
+    |
+129 | impl AsRef<CStr> for Utf8String {
+    |            ^^^^ not found in this scope
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CStr;
+    |
+
+error[E0425]: cannot find type `CStr` in this scope
+   --> src/utf8.rs:130:26
+    |
+130 |     fn as_ref(&self) -> &CStr {
+    |                          ^^^^ not found in this scope
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CStr;
+    |
+
+error[E0425]: cannot find type `CStr` in this scope
+   --> src/utf8.rs:135:12
+    |
+135 | impl AsRef<CStr> for OwnedUtf8String {
+    |            ^^^^ not found in this scope
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CStr;
+    |
+
+error[E0425]: cannot find type `CStr` in this scope
+   --> src/utf8.rs:136:26
+    |
+136 |     fn as_ref(&self) -> &CStr {
+    |                          ^^^^ not found in this scope
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CStr;
+    |
+
+error[E0277]: the trait bound `Utf8String: From<&&str>` is not satisfied
+   --> src/utf8.rs:125:9
+    |
+125 |         Self::from(&owned_str.str.to_str().expect("Failed to convert CString to str"))
+    |         ^^^^ unsatisfied trait bound
+    |
+    = help: consider casting the `&&str` value to `&str`
+help: the trait `From<&&str>` is not implemented for `Utf8String`
+   --> src/utf8.rs:30:1
+    |
+ 30 | pub struct Utf8String {
+    | ^^^^^^^^^^^^^^^^^^^^^
+help: `Utf8String` implements trait `From<T>`
+   --> src/utf8.rs:114:1
+    |
+114 | impl<'a> From<&'a str> for Utf8String {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `From<&str>`
+...
+123 | impl From<OwnedUtf8String> for Utf8String {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `From<OwnedUtf8String>`
+
+error[E0277]: the trait bound `Utf8String: From<CString>` is not satisfied
+   --> src/utf8.rs:185:9
+    |
+185 |         Utf8String::from(CString::new(bytes).expect("Failed to create CString"))
+    |         ^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `From<CString>` is not implemented for `Utf8String`
+   --> src/utf8.rs:30:1
+    |
+ 30 | pub struct Utf8String {
+    | ^^^^^^^^^^^^^^^^^^^^^
+help: `Utf8String` implements trait `From<T>`
+   --> src/utf8.rs:114:1
+    |
+114 | impl<'a> From<&'a str> for Utf8String {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `From<&str>`
+...
+123 | impl From<OwnedUtf8String> for Utf8String {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `From<OwnedUtf8String>`
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:275:65
+    |
+275 |         while !is_utf8_char_boundary(std::slice::from_raw_parts(iter.str, 1)) {
+    |                                      -------------------------- ^^^^^^^^ expected `*const u8`, found `*const i8`
+    |                                      |
+    |                                      arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const u8`
+               found raw pointer `*const i8`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/raw.rs:124:21
+    |
+124 | pub const unsafe fn from_raw_parts<'a, T>(data: *const T, len: usize) -> &'a [T] {
+    |                     ^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:281:36
+    |
+281 |             str: CString::from_raw(curr_boundary),
+    |                  ----------------- ^^^^^^^^^^^^^ types differ in mutability
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut i8`
+               found raw pointer `*const i8`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/ffi/c_str.rs:406:19
+    |
+406 |     pub unsafe fn from_raw(ptr: *mut c_char) -> CString {
+    |                   ^^^^^^^^
+
+error[E0277]: the trait bound `Utf8Char: Default` is not satisfied
+    --> src/utf8.rs:315:31
+     |
+ 315 |     utf8_char_iter_next(iter).unwrap_or_default()
+     |                               ^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `Utf8Char`
+     |
+note: required by a bound in `Option::<T>::unwrap_or_default`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1095:12
+     |
+ 613 | impl<T> Option<T> {
+...
+1093 |     pub const fn unwrap_or_default(self) -> T
+1094 |     where
+1095 |         T: [const] Default,
+     |            ^^^^^^^^^^^^^^^ required by this bound in `Option::<T>::unwrap_or_default`
+help: consider annotating `Utf8Char` with `#[derive(Default)]`
+     |
+  18 + #[derive(Default)]
+  19 | pub struct Utf8Char {
+     |
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:335:30
+    |
+335 |     if is_utf8_char_boundary(ustr.str.as_bytes().get(start_byte_index).unwrap()) &&
+    |        --------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&u8`
+    |        |
+    |        arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&u8`
+note: function defined here
+   --> src/utf8.rs:293:8
+    |
+293 | pub fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^ ------------
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:336:30
+    |
+336 |        is_utf8_char_boundary(ustr.str.as_bytes().get(excl_end_byte_index).unwrap()) {
+    |        --------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&u8`
+    |        |
+    |        arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&u8`
+note: function defined here
+   --> src/utf8.rs:293:8
+    |
+293 | pub fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^ ------------
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:338:31
+    |
+338 |             CString::from_raw(ustr.str.as_ptr().add(start_byte_index))
+    |             ----------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut i8`
+               found raw pointer `*const i8`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/ffi/c_str.rs:406:19
+    |
+406 |     pub unsafe fn from_raw(ptr: *mut c_char) -> CString {
+    |                   ^^^^^^^^
+
+error[E0507]: cannot move out of `self.str` which is behind a mutable reference
+   --> src/utf8.rs:101:9
+    |
+101 |         self.str.into_raw();
+    |         ^^^^^^^^ ---------- `self.str` moved due to this method call
+    |         |
+    |         move occurs because `self.str` has type `CString`, which does not implement the `Copy` trait
+    |
+note: `std::ffi::CString::into_raw` takes ownership of the receiver `self`, which moves `self.str`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/ffi/c_str.rs:459:21
+    |
+459 |     pub fn into_raw(self) -> *mut c_char {
+    |                     ^^^^
+help: consider cloning the value if the performance cost is acceptable
+    |
+101 |         self.str.clone().into_raw();
+    |                 ++++++++
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0507.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `utf8` (lib) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 13 previous errors

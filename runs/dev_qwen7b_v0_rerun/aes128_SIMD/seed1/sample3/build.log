@@ -1,0 +1,625 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/aes128_SIMD_s1_c3)
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:24:17
+   |
+24 |                 g_mult(0x02, temp_bytes[0]),
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:25:17
+   |
+25 |                 g_mult(0x02, temp_bytes[1]),
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:26:17
+   |
+26 |                 g_mult(0x02, temp_bytes[2]),
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:27:17
+   |
+27 |                 g_mult(0x02, temp_bytes[3]),
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:41:17
+   |
+41 |                 g_mult(0x02, temp_bytes[0]),
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:42:17
+   |
+42 |                 g_mult(0x02, temp_bytes[1]),
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:43:17
+   |
+43 |                 g_mult(0x02, temp_bytes[2]),
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/keys.rs:44:17
+   |
+44 |                 g_mult(0x02, temp_bytes[3]),
+   |                 ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/base64.rs:41:5
+   |
+41 |     g_mult(first, second)
+   |     ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/base64.rs:59:13
+   |
+59 |             g_mult(0x02, state[0][c]),
+   |             ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/base64.rs:60:13
+   |
+60 |             g_mult(0x02, state[1][c]),
+   |             ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/base64.rs:61:13
+   |
+61 |             g_mult(0x02, state[2][c]),
+   |             ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/base64.rs:62:13
+   |
+62 |             g_mult(0x02, state[3][c]),
+   |             ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:7:13
+  |
+7 |             g_mult(0x02, state[0][c]),
+  |             ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:8:13
+  |
+8 |             g_mult(0x02, state[1][c]),
+  |             ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:9:13
+  |
+9 |             g_mult(0x02, state[2][c]),
+  |             ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:10:13
+   |
+10 |             g_mult(0x02, state[3][c]),
+   |             ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:24:13
+   |
+24 |             g_mult(0x0e, state[0][c]),
+   |             ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:25:13
+   |
+25 |             g_mult(0x0e, state[1][c]),
+   |             ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:26:13
+   |
+26 |             g_mult(0x0e, state[2][c]),
+   |             ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:27:13
+   |
+27 |             g_mult(0x0e, state[3][c]),
+   |             ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+ --> src/cipher.rs:5:5
+  |
+5 |     add(&mut state, &array_to_matrix(&w[..4 * NB]));
+  |     ^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::keys::add;
+  |
+
+error[E0425]: cannot find function `sub` in this scope
+ --> src/cipher.rs:7:9
+  |
+7 |         sub(&mut state);
+  |         ^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::sub;
+  |
+
+error[E0425]: cannot find function `shift` in this scope
+ --> src/cipher.rs:8:9
+  |
+8 |         shift(&mut state);
+  |         ^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::aes::shift;
+  |
+
+error[E0425]: cannot find function `columns` in this scope
+  --> src/cipher.rs:9:9
+   |
+ 9 |         columns(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+note: function `crate::base64::columns` exists but is inaccessible
+  --> src/base64.rs:55:1
+   |
+55 | fn columns(state: &mut [[u8; NB]; 4]) {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+help: consider importing this function
+   |
+ 1 + use crate::matrix::columns;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:10:9
+   |
+10 |         add(&mut state, &array_to_matrix(&w[round * 4 * NB..(round + 1) * 4 * NB]));
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:12:5
+   |
+12 |     sub(&mut state);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:13:5
+   |
+13 |     shift(&mut state);
+   |     ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:14:5
+   |
+14 |     add(&mut state, &array_to_matrix(&w[NR * 4 * NB..]));
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:20:5
+   |
+20 |     add(&mut state, &array_to_matrix(&w[NR * 4 * NB..]));
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:22:9
+   |
+22 |         inv_shift(&mut state);
+   |         ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:23:9
+   |
+23 |         inv_sub(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:24:9
+   |
+24 |         add(&mut state, &array_to_matrix(&w[round * 4 * NB..(round + 1) * 4 * NB]));
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_columns` in this scope
+  --> src/cipher.rs:25:9
+   |
+25 |         inv_columns(&mut state);
+   |         ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::matrix::inv_columns;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:27:5
+   |
+27 |     inv_shift(&mut state);
+   |     ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:28:5
+   |
+28 |     inv_sub(&mut state);
+   |     ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:29:5
+   |
+29 |     add(&mut state, &array_to_matrix(&w[..4 * NB]));
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0603]: constant `BASE64_TABLE` is private
+  --> src/keys.rs:31:32
+   |
+31 |                 crate::base64::BASE64_TABLE.as_bytes().iter().position(|&x| x == temp_bytes[0]).unwrap() as u8,
+   |                                ^^^^^^^^^^^^ private constant
+   |
+note: the constant `BASE64_TABLE` is defined here
+  --> src/base64.rs:4:1
+   |
+ 4 | const BASE64_TABLE: &'static str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: constant `BASE64_TABLE` is private
+  --> src/keys.rs:32:32
+   |
+32 |                 crate::base64::BASE64_TABLE.as_bytes().iter().position(|&x| x == temp_bytes[1]).unwrap() as u8,
+   |                                ^^^^^^^^^^^^ private constant
+   |
+note: the constant `BASE64_TABLE` is defined here
+  --> src/base64.rs:4:1
+   |
+ 4 | const BASE64_TABLE: &'static str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: constant `BASE64_TABLE` is private
+  --> src/keys.rs:33:32
+   |
+33 |                 crate::base64::BASE64_TABLE.as_bytes().iter().position(|&x| x == temp_bytes[2]).unwrap() as u8,
+   |                                ^^^^^^^^^^^^ private constant
+   |
+note: the constant `BASE64_TABLE` is defined here
+  --> src/base64.rs:4:1
+   |
+ 4 | const BASE64_TABLE: &'static str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: constant `BASE64_TABLE` is private
+  --> src/keys.rs:34:32
+   |
+34 |                 crate::base64::BASE64_TABLE.as_bytes().iter().position(|&x| x == temp_bytes[3]).unwrap() as u8,
+   |                                ^^^^^^^^^^^^ private constant
+   |
+note: the constant `BASE64_TABLE` is defined here
+  --> src/base64.rs:4:1
+   |
+ 4 | const BASE64_TABLE: &'static str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: constant `BASE64_TABLE` is private
+  --> src/keys.rs:48:32
+   |
+48 |                 crate::base64::BASE64_TABLE.as_bytes().iter().position(|&x| x == temp_bytes[0]).unwrap() as u8,
+   |                                ^^^^^^^^^^^^ private constant
+   |
+note: the constant `BASE64_TABLE` is defined here
+  --> src/base64.rs:4:1
+   |
+ 4 | const BASE64_TABLE: &'static str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: constant `BASE64_TABLE` is private
+  --> src/keys.rs:49:32
+   |
+49 |                 crate::base64::BASE64_TABLE.as_bytes().iter().position(|&x| x == temp_bytes[1]).unwrap() as u8,
+   |                                ^^^^^^^^^^^^ private constant
+   |
+note: the constant `BASE64_TABLE` is defined here
+  --> src/base64.rs:4:1
+   |
+ 4 | const BASE64_TABLE: &'static str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: constant `BASE64_TABLE` is private
+  --> src/keys.rs:50:32
+   |
+50 |                 crate::base64::BASE64_TABLE.as_bytes().iter().position(|&x| x == temp_bytes[2]).unwrap() as u8,
+   |                                ^^^^^^^^^^^^ private constant
+   |
+note: the constant `BASE64_TABLE` is defined here
+  --> src/base64.rs:4:1
+   |
+ 4 | const BASE64_TABLE: &'static str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: constant `BASE64_TABLE` is private
+  --> src/keys.rs:51:32
+   |
+51 |                 crate::base64::BASE64_TABLE.as_bytes().iter().position(|&x| x == temp_bytes[3]).unwrap() as u8,
+   |                                ^^^^^^^^^^^^ private constant
+   |
+note: the constant `BASE64_TABLE` is defined here
+  --> src/base64.rs:4:1
+   |
+ 4 | const BASE64_TABLE: &'static str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: constant `BASE64_TABLE` is private
+  --> src/cipher_utils.rs:33:37
+   |
+33 |             row[j] = crate::base64::BASE64_TABLE.as_bytes()[row[j] as usize] as u8;
+   |                                     ^^^^^^^^^^^^ private constant
+   |
+note: the constant `BASE64_TABLE` is defined here
+  --> src/base64.rs:4:1
+   |
+ 4 | const BASE64_TABLE: &'static str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: constant `BASE64_TABLE` is private
+  --> src/cipher_utils.rs:43:37
+   |
+43 |             row[j] = crate::base64::BASE64_TABLE.as_bytes().iter().position(|&x| x == row[j]).unwrap() as u8;
+   |                                     ^^^^^^^^^^^^ private constant
+   |
+note: the constant `BASE64_TABLE` is defined here
+  --> src/base64.rs:4:1
+   |
+ 4 | const BASE64_TABLE: &'static str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/keys.rs:22:39
+   |
+22 |             let temp_bytes: [u8; 4] = temp.to_le_bytes();
+   |                             -------   ^^^^^^^^^^^^^^^^^^ expected an array with a size of 4, found one with a size of 1
+   |                             |
+   |                             expected due to this
+
+error[E0308]: mismatched types
+  --> src/keys.rs:39:39
+   |
+39 |             let temp_bytes: [u8; 4] = temp.to_le_bytes();
+   |                             -------   ^^^^^^^^^^^^^^^^^^ expected an array with a size of 4, found one with a size of 1
+   |                             |
+   |                             expected due to this
+
+error[E0308]: mismatched types
+  --> src/keys.rs:54:20
+   |
+54 |             w[i] = temp;
+   |             ----   ^^^^ expected `u8`, found `u32`
+   |             |
+   |             expected due to the type of this binding
+
+error[E0599]: no method named `to_le_bytes` found for struct `__m128i` in the current scope
+  --> src/base64.rs:45:27
+   |
+45 |     g_mult_sse_byte(first.to_le_bytes()[0], second.to_le_bytes()[0]).into()
+   |                           ^^^^^^^^^^^ method not found in `__m128i`
+
+error[E0599]: no method named `to_le_bytes` found for struct `__m128i` in the current scope
+  --> src/base64.rs:45:52
+   |
+45 |     g_mult_sse_byte(first.to_le_bytes()[0], second.to_le_bytes()[0]).into()
+   |                                                    ^^^^^^^^^^^ method not found in `__m128i`
+
+error[E0277]: the trait bound `__m128i: From<u8>` is not satisfied
+  --> src/base64.rs:45:70
+   |
+45 |     g_mult_sse_byte(first.to_le_bytes()[0], second.to_le_bytes()[0]).into()
+   |                                                                      ^^^^ the trait `From<u8>` is not implemented for `__m128i`
+   |
+   = help: `__m128i` implements trait `From<T>`:
+             From<Simd<i16, 8>>
+             From<Simd<i32, 4>>
+             From<Simd<i64, 2>>
+             From<Simd<i8, 16>>
+             From<Simd<u16, 8>>
+             From<Simd<u32, 4>>
+             From<Simd<u64, 2>>
+             From<Simd<u8, 16>>
+             From<core::core_arch::simd::Simd<i64, 2>>
+   = note: required for `u8` to implement `Into<__m128i>`
+
+error[E0384]: cannot assign to immutable argument `first`
+  --> src/cipher_utils.rs:16:9
+   |
+16 |         first <<= 1;
+   |         ^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+ 3 | pub fn g_mult(mut first: u8, second: u8) -> u8 {
+   |               +++
+
+error[E0384]: cannot assign to immutable argument `first`
+  --> src/cipher_utils.rs:19:13
+   |
+19 |             first ^= 0x1b;
+   |             ^^^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+ 3 | pub fn g_mult(mut first: u8, second: u8) -> u8 {
+   |               +++
+
+error[E0384]: cannot assign to immutable argument `second`
+  --> src/cipher_utils.rs:22:9
+   |
+22 |         second >>= 1;
+   |         ^^^^^^^^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+ 3 | pub fn g_mult(first: u8, mut second: u8) -> u8 {
+   |                          +++
+
+Some errors have detailed explanations: E0277, E0308, E0384, E0425, E0599, E0603.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `aes128_SIMD` (lib) due to 56 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 56 previous errors

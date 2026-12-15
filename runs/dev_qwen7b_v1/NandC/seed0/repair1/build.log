@@ -1,0 +1,423 @@
+   Compiling NandC v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/NandC_s0_r1)
+error[E0603]: function `nand` is private
+ --> src/bin/tests.rs:9:26
+  |
+9 |         assert_eq!(nand::nand(true, true), false);
+  |                          ^^^^ private function
+  |
+note: the function `nand` is defined here
+ --> src/nand.rs:7:1
+  |
+7 | fn nand(a: bool, b: bool) -> bool {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `nand` is private
+  --> src/bin/tests.rs:10:26
+   |
+10 |         assert_eq!(nand::nand(true, false), true);
+   |                          ^^^^ private function
+   |
+note: the function `nand` is defined here
+  --> src/nand.rs:7:1
+   |
+ 7 | fn nand(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `nand` is private
+  --> src/bin/tests.rs:11:26
+   |
+11 |         assert_eq!(nand::nand(false, true), true);
+   |                          ^^^^ private function
+   |
+note: the function `nand` is defined here
+  --> src/nand.rs:7:1
+   |
+ 7 | fn nand(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `nand` is private
+  --> src/bin/tests.rs:12:26
+   |
+12 |         assert_eq!(nand::nand(false, false), true);
+   |                          ^^^^ private function
+   |
+note: the function `nand` is defined here
+  --> src/nand.rs:7:1
+   |
+ 7 | fn nand(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `not` is private
+  --> src/bin/tests.rs:17:26
+   |
+17 |         assert_eq!(nand::not(true), false);
+   |                          ^^^ private function
+   |
+note: the function `not` is defined here
+  --> src/nand.rs:11:1
+   |
+11 | fn not(a: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `not` is private
+  --> src/bin/tests.rs:18:26
+   |
+18 |         assert_eq!(nand::not(false), true);
+   |                          ^^^ private function
+   |
+note: the function `not` is defined here
+  --> src/nand.rs:11:1
+   |
+11 | fn not(a: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `or` is private
+  --> src/bin/tests.rs:23:26
+   |
+23 |         assert_eq!(nand::or(true, true), true);
+   |                          ^^ private function
+   |
+note: the function `or` is defined here
+  --> src/nand.rs:15:1
+   |
+15 | fn or(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `or` is private
+  --> src/bin/tests.rs:24:26
+   |
+24 |         assert_eq!(nand::or(true, false), true);
+   |                          ^^ private function
+   |
+note: the function `or` is defined here
+  --> src/nand.rs:15:1
+   |
+15 | fn or(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `or` is private
+  --> src/bin/tests.rs:25:26
+   |
+25 |         assert_eq!(nand::or(false, true), true);
+   |                          ^^ private function
+   |
+note: the function `or` is defined here
+  --> src/nand.rs:15:1
+   |
+15 | fn or(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `or` is private
+  --> src/bin/tests.rs:26:26
+   |
+26 |         assert_eq!(nand::or(false, false), false);
+   |                          ^^ private function
+   |
+note: the function `or` is defined here
+  --> src/nand.rs:15:1
+   |
+15 | fn or(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `and` is private
+  --> src/bin/tests.rs:31:26
+   |
+31 |         assert_eq!(nand::and(true, true), true);
+   |                          ^^^ private function
+   |
+note: the function `and` is defined here
+  --> src/nand.rs:19:1
+   |
+19 | fn and(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `and` is private
+  --> src/bin/tests.rs:32:26
+   |
+32 |         assert_eq!(nand::and(true, false), false);
+   |                          ^^^ private function
+   |
+note: the function `and` is defined here
+  --> src/nand.rs:19:1
+   |
+19 | fn and(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `and` is private
+  --> src/bin/tests.rs:33:26
+   |
+33 |         assert_eq!(nand::and(false, true), false);
+   |                          ^^^ private function
+   |
+note: the function `and` is defined here
+  --> src/nand.rs:19:1
+   |
+19 | fn and(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `and` is private
+  --> src/bin/tests.rs:34:26
+   |
+34 |         assert_eq!(nand::and(false, false), false);
+   |                          ^^^ private function
+   |
+note: the function `and` is defined here
+  --> src/nand.rs:19:1
+   |
+19 | fn and(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `xor` is private
+  --> src/bin/tests.rs:39:26
+   |
+39 |         assert_eq!(nand::xor(true, true), false);
+   |                          ^^^ private function
+   |
+note: the function `xor` is defined here
+  --> src/nand.rs:23:1
+   |
+23 | fn xor(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `xor` is private
+  --> src/bin/tests.rs:40:26
+   |
+40 |         assert_eq!(nand::xor(true, false), true);
+   |                          ^^^ private function
+   |
+note: the function `xor` is defined here
+  --> src/nand.rs:23:1
+   |
+23 | fn xor(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `xor` is private
+  --> src/bin/tests.rs:41:26
+   |
+41 |         assert_eq!(nand::xor(false, true), true);
+   |                          ^^^ private function
+   |
+note: the function `xor` is defined here
+  --> src/nand.rs:23:1
+   |
+23 | fn xor(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `xor` is private
+  --> src/bin/tests.rs:42:26
+   |
+42 |         assert_eq!(nand::xor(false, false), false);
+   |                          ^^^ private function
+   |
+note: the function `xor` is defined here
+  --> src/nand.rs:23:1
+   |
+23 | fn xor(a: bool, b: bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `add_bit` is private
+  --> src/bin/tests.rs:48:26
+   |
+48 |         assert_eq!(nand::add_bit(false, false, false, &mut carry), false);
+   |                          ^^^^^^^ private function
+   |
+note: the function `add_bit` is defined here
+  --> src/nand.rs:27:1
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `add_bit` is private
+  --> src/bin/tests.rs:51:26
+   |
+51 |         assert_eq!(nand::add_bit(true, false, false, &mut carry), true);
+   |                          ^^^^^^^ private function
+   |
+note: the function `add_bit` is defined here
+  --> src/nand.rs:27:1
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `add_bit` is private
+  --> src/bin/tests.rs:54:26
+   |
+54 |         assert_eq!(nand::add_bit(true, true, false, &mut carry), false);
+   |                          ^^^^^^^ private function
+   |
+note: the function `add_bit` is defined here
+  --> src/nand.rs:27:1
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `add_bit` is private
+  --> src/bin/tests.rs:57:26
+   |
+57 |         assert_eq!(nand::add_bit(true, true, true, &mut carry), true);
+   |                          ^^^^^^^ private function
+   |
+note: the function `add_bit` is defined here
+  --> src/nand.rs:27:1
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `sub_bit` is private
+  --> src/bin/tests.rs:64:26
+   |
+64 |         assert_eq!(nand::sub_bit(false, false, false, &mut carry), false);
+   |                          ^^^^^^^ private function
+   |
+note: the function `sub_bit` is defined here
+  --> src/nand.rs:49:1
+   |
+49 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `sub_bit` is private
+  --> src/bin/tests.rs:67:26
+   |
+67 |         assert_eq!(nand::sub_bit(true, false, false, &mut carry), true);
+   |                          ^^^^^^^ private function
+   |
+note: the function `sub_bit` is defined here
+  --> src/nand.rs:49:1
+   |
+49 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `sub_bit` is private
+  --> src/bin/tests.rs:70:26
+   |
+70 |         assert_eq!(nand::sub_bit(true, true, false, &mut carry), false);
+   |                          ^^^^^^^ private function
+   |
+note: the function `sub_bit` is defined here
+  --> src/nand.rs:49:1
+   |
+49 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `sub_bit` is private
+  --> src/bin/tests.rs:73:26
+   |
+73 |         assert_eq!(nand::sub_bit(false, true, false, &mut carry), true);
+   |                          ^^^^^^^ private function
+   |
+note: the function `sub_bit` is defined here
+  --> src/nand.rs:49:1
+   |
+49 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `add_u4` is private
+  --> src/bin/tests.rs:79:26
+   |
+79 |         assert_eq!(nand::add_u4(0b0000, 0b0000), 0b0000);
+   |                          ^^^^^^ private function
+   |
+note: the function `add_u4` is defined here
+  --> src/nand.rs:72:1
+   |
+72 | fn add_u4(a: U4, b: U4) -> U4 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `add_u4` is private
+  --> src/bin/tests.rs:80:26
+   |
+80 |         assert_eq!(nand::add_u4(0b0001, 0b0001), 0b0010);
+   |                          ^^^^^^ private function
+   |
+note: the function `add_u4` is defined here
+  --> src/nand.rs:72:1
+   |
+72 | fn add_u4(a: U4, b: U4) -> U4 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `add_u4` is private
+  --> src/bin/tests.rs:81:26
+   |
+81 |         assert_eq!(nand::add_u4(0b1111, 0b0001), 0b0000); // Overflow
+   |                          ^^^^^^ private function
+   |
+note: the function `add_u4` is defined here
+  --> src/nand.rs:72:1
+   |
+72 | fn add_u4(a: U4, b: U4) -> U4 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `sub_u4` is private
+  --> src/bin/tests.rs:86:26
+   |
+86 |         assert_eq!(nand::sub_u4(0b0000, 0b0000), 0b0000);
+   |                          ^^^^^^ private function
+   |
+note: the function `sub_u4` is defined here
+  --> src/nand.rs:84:1
+   |
+84 | fn sub_u4(a: U4, b: U4) -> U4 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `sub_u4` is private
+  --> src/bin/tests.rs:87:26
+   |
+87 |         assert_eq!(nand::sub_u4(0b0010, 0b0001), 0b0001);
+   |                          ^^^^^^ private function
+   |
+note: the function `sub_u4` is defined here
+  --> src/nand.rs:84:1
+   |
+84 | fn sub_u4(a: U4, b: U4) -> U4 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `sub_u4` is private
+  --> src/bin/tests.rs:88:26
+   |
+88 |         assert_eq!(nand::sub_u4(0b0000, 0b0001), 0b1111); // Underflow
+   |                          ^^^^^^ private function
+   |
+note: the function `sub_u4` is defined here
+  --> src/nand.rs:84:1
+   |
+84 | fn sub_u4(a: U4, b: U4) -> U4 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `bll` is private
+  --> src/bin/tests.rs:93:26
+   |
+93 |         assert_eq!(nand::bll(true), "true");
+   |                          ^^^ private function
+   |
+note: the function `bll` is defined here
+  --> src/nand.rs:57:1
+   |
+57 | fn bll(x: bool) -> &'static str {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `bll` is private
+  --> src/bin/tests.rs:94:26
+   |
+94 |         assert_eq!(nand::bll(false), "false");
+   |                          ^^^ private function
+   |
+note: the function `bll` is defined here
+  --> src/nand.rs:57:1
+   |
+57 | fn bll(x: bool) -> &'static str {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `print_add_bit` is private
+   --> src/bin/tests.rs:101:15
+    |
+101 |         nand::print_add_bit(true, true, false);
+    |               ^^^^^^^^^^^^^ private function
+    |
+note: the function `print_add_bit` is defined here
+   --> src/nand.rs:61:1
+    |
+ 61 | fn print_add_bit(a: bool, b: bool, carry: bool) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0603`.
+error: could not compile `NandC` (bin "tests" test) due to 35 previous errors

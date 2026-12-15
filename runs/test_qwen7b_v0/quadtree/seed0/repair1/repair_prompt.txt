@@ -1,0 +1,146 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/quadtree.rs:26:61
+   |
+26 |             let mut nw = self.nw.as_mut().unwrap_or_else(|| Box::new(QuadtreePoint::default()));
+   |                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut Box<QuadtreePoint>`, found `Box<QuadtreePoint>`
+   |
+   = note: expected mutable reference `&mut Box<_>`
+                         found struct `Box<_>`
+help: consider mutably borrowing here
+   |
+26 |             let mut nw = self.nw.as_mut().unwrap_or_else(|| &mut Box::new(QuadtreePoint::default()));
+   |                                                             ++++
+
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:27:61
+   |
+27 |             let mut se = self.se.as_mut().unwrap_or_else(|| Box::new(QuadtreePoint::default()));
+   |                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut Box<QuadtreePoint>`, found `Box<QuadtreePoint>`
+   |
+   = note: expected mutable reference `&mut Box<_>`
+                         found struct `Box<_>`
+help: consider mutably borrowing here
+   |
+27 |             let mut se = self.se.as_mut().unwrap_or_else(|| &mut Box::new(QuadtreePoint::default()));
+   |                                                             ++++
+
+
+error[E0599]: the method `clone` exists for struct `Box<QuadtreePoint>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:70:53
+    |
+  3 |       pub struct QuadtreePoint {
+    |       ------------------------ doesn't satisfy `QuadtreePoint: Clone`
+...
+ 70 |                       if ne.node_contains_(Some(point.clone())) {
+    |                                                       ^^^^^ method cannot be called on `Box<QuadtreePoint>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreePoint>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `QuadtreePoint: Clone`
+            which is required by `Box<QuadtreePoint>: Clone`
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+    |
+  3 +     #[derive(Clone)]
+  4 |     pub struct QuadtreePoint {
+    |
+
+
+error[E0599]: the method `clone` exists for struct `Box<QuadtreePoint>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:75:53
+    |
+  3 |       pub struct QuadtreePoint {
+    |       ------------------------ doesn't satisfy `QuadtreePoint: Clone`
+...
+ 75 |                       if nw.node_contains_(Some(point.clone())) {
+    |                                                       ^^^^^ method cannot be called on `Box<QuadtreePoint>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreePoint>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `QuadtreePoint: Clone`
+            which is required by `Box<QuadtreePoint>: Clone`
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+    |
+  3 +     #[derive(Clone)]
+  4 |     pub struct QuadtreePoint {
+    |
+
+
+error[E0599]: the method `clone` exists for struct `Box<QuadtreePoint>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:80:53
+    |
+  3 |       pub struct QuadtreePoint {
+    |       ------------------------ doesn't satisfy `QuadtreePoint: Clone`
+...
+ 80 |                       if se.node_contains_(Some(point.clone())) {
+    |                                                       ^^^^^ method cannot be called on `Box<QuadtreePoint>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreePoint>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `QuadtreePoint: Clone`
+            which is required by `Box<QuadtreePoint>: Clone`
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+    |
+  3 +     #[derive(Clone)]
+  4 |     pub struct QuadtreePoint {
+    |
+
+
+error[E0599]: the method `clone` exists for struct `Box<QuadtreePoint>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:85:53
+    |
+  3 |       pub struct QuadtreePoint {
+    |       ------------------------ doesn't satisfy `QuadtreePoint: Clone`
+...
+ 85 |                       if sw.node_contains_(Some(point.clone())) {
+    |                                                       ^^^^^ method cannot be called on `Box<QuadtreePoint>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreePoint>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `QuadtreePoint: Clone`
+            which is required by `Box<QuadtreePoint>: Clone`
+help: consider annotating `QuadtreePoint` with `#[derive(Clone)]`
+    |
+  3 +     #[derive(Clone)]
+  4 |     pub struct QuadtreePoint {
+    |
+
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+  --> src/quadtree.rs:97:13
+   |
+97 |     
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

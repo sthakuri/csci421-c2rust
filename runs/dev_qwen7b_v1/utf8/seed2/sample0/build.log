@@ -1,0 +1,31 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s2_c0)
+error[E0308]: mismatched types
+   --> src/utf8.rs:242:38
+    |
+242 |     let str = String::from_utf8(vec![iter.str[iter.pos..iter.pos + byte_len].to_vec()])
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `Vec<u8>`
+    |
+    = note: expected type `u8`
+             found struct `Vec<u8>`
+
+error[E0382]: borrow of moved value: `buffer`
+   --> src/utf8.rs:293:19
+    |
+274 |     let mut buffer = Vec::with_capacity(bytes.len() * 3 + 1);
+    |         ---------- move occurs because `buffer` has type `Vec<u8>`, which does not implement the `Copy` trait
+...
+292 |         str: String::from_utf8(buffer).unwrap(),
+    |                                ------ value moved here
+293 |         byte_len: buffer.len() - 1,
+    |                   ^^^^^^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+292 |         str: String::from_utf8(buffer.clone()).unwrap(),
+    |                                      ++++++++
+
+Some errors have detailed explanations: E0308, E0382.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `utf8` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 2 previous errors

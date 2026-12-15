@@ -1,0 +1,66 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/FastHamming_s2_r2)
+error[E0425]: cannot find value `j` in this scope
+  --> src/fast_hamming.rs:86:11
+   |
+86 |     while j < insize {
+   |           ^ not found in this scope
+
+error[E0425]: cannot find value `j` in this scope
+  --> src/fast_hamming.rs:87:22
+   |
+87 |         if power2 == j + 3 {
+   |                      ^ not found in this scope
+
+error[E0425]: cannot find value `j` in this scope
+  --> src/fast_hamming.rs:92:12
+   |
+92 |         if j % 8 == 0 {
+   |            ^ not found in this scope
+
+error[E0425]: cannot find value `j` in this scope
+  --> src/fast_hamming.rs:93:27
+   |
+93 |             data = input[(j / 8) as usize];
+   |                           ^ not found in this scope
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/fast_hamming.rs:97:18
+   |
+97 |         if input[i / 8] & (1 << (7 - (i % 8))) == 1 {
+   |                  ^ not found in this scope
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/fast_hamming.rs:97:39
+   |
+97 |         if input[i / 8] & (1 << (7 - (i % 8))) == 1 {
+   |                                       ^ not found in this scope
+
+error[E0425]: cannot find value `j` in this scope
+  --> src/fast_hamming.rs:98:25
+   |
+98 |             p1 = p1 ^ ((j + 3) as u8);
+   |                         ^ not found in this scope
+
+error[E0425]: cannot find value `i` in this scope
+   --> src/fast_hamming.rs:102:9
+    |
+102 |         i += 1;
+    |         ^ not found in this scope
+
+error[E0425]: cannot find value `j` in this scope
+   --> src/fast_hamming.rs:103:9
+    |
+103 |         j += 1;
+    |         ^ not found in this scope
+
+error[E0599]: no method named `push` found for mutable reference `&mut [u8]` in the current scope
+  --> src/fast_hamming.rs:81:16
+   |
+81 |         output.push(*byte);
+   |                ^^^^ method not found in `&mut [u8]`
+
+Some errors have detailed explanations: E0425, E0599.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `FastHamming` (lib) due to 10 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib test) due to 10 previous errors

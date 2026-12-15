@@ -1,0 +1,144 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0689]: can't call method `count_ones` on ambiguous numeric type `{integer}`
+  --> src/hamta.rs:40:80
+   |
+40 |                     let child_position = sub_node.bitmap & ((1 << symbol) - 1).count_ones() as u32;
+   |                                                                                ^^^^^^^^^^
+
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:55:34
+    |
+ 55 |                     (false, Some(old_kv))
+    |                             ---- ^^^^^^ expected `KeyValue<T, U>`, found `&KeyValue<T, U>`
+    |                             |
+    |                             arguments to this enum variant are incorrect
+    |
+    = note: expected struct `KeyValue<_, _>`
+            found reference `&KeyValue<_, _>`
+note: `KeyValue<T, U>` does not implement `Clone`, so `&KeyValue<T, U>` was cloned instead
+   --> src/hamta.rs:53:34
+    |
+ 53 |                     let old_kv = kv.clone();
+    |                                  ^^
+help: the type constructed contains `&KeyValue<T, U>` due to the type of the argument passed
+   --> src/hamta.rs:55:29
+    |
+ 55 |                     (false, Some(old_kv))
+    |                             ^^^^^------^
+    |                                  |
+    |                                  this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider annotating `KeyValue<T, U>` with `#[derive(Clone)]`
+    |
+ 13 + #[derive(Clone)]
+ 14 | pub struct KeyValue<T, U> {
+    |
+
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:59:69
+    |
+ 59 |                     let mut new_children = vec![HamtNode::Leaf(Some(kv.clone()))];
+    |                                                                ---- ^^^^^^^^^^ expected `KeyValue<_, _>`, found `&KeyValue<T, U>`
+    |                                                                |
+    |                                                                arguments to this enum variant are incorrect
+    |
+    = note: expected struct `KeyValue<_, _>`
+            found reference `&KeyValue<T, U>`
+note: `KeyValue<_, _>` does not implement `Clone`, so `&KeyValue<T, U>` was cloned instead
+   --> src/hamta.rs:59:69
+    |
+ 59 |                     let mut new_children = vec![HamtNode::Leaf(Some(kv.clone()))];
+    |                                                                     ^^
+help: the type constructed contains `&KeyValue<T, U>` due to the type of the argument passed
+   --> src/hamta.rs:59:64
+    |
+ 59 |                     let mut new_children = vec![HamtNode::Leaf(Some(kv.clone()))];
+    |                                                                ^^^^^----------^
+    |                                                                     |
+    |                                                                     this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider annotating `KeyValue<_, _>` with `#[derive(Clone)]`
+    |
+ 13 + #[derive(Clone)]
+ 14 | pub struct KeyValue<T, U> {
+    |
+
+
+error[E0689]: can't call method `count_ones` on ambiguous numeric type `{integer}`
+  --> src/hamta.rs:71:80
+   |
+71 |                     let child_position = sub_node.bitmap & ((1 << symbol) - 1).count_ones() as u32;
+   |                                                                                ^^^^^^^^^^
+
+
+error[E0689]: can't call method `count_ones` on ambiguous numeric type `{integer}`
+  --> src/hamta.rs:74:81
+   |
+74 |                     let children_before = sub_node.bitmap & ((1 << symbol) - 1).count_ones() as u32;
+   |                                                                                 ^^^^^^^^^^
+
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:89:26
+    |
+ 89 |                     Some(old_kv)
+    |                     ---- ^^^^^^ expected `KeyValue<T, U>`, found `&KeyValue<T, U>`
+    |                     |
+    |                     arguments to this enum variant are incorrect
+    |
+    = note: expected struct `KeyValue<_, _>`
+            found reference `&KeyValue<_, _>`
+note: `KeyValue<T, U>` does not implement `Clone`, so `&KeyValue<T, U>` was cloned instead
+   --> src/hamta.rs:87:34
+    |
+ 87 |                     let old_kv = kv.clone();
+    |                                  ^^
+help: the type constructed contains `&KeyValue<T, U>` due to the type of the argument passed
+   --> src/hamta.rs:89:21
+    |
+ 89 |                     Some(old_kv)
+    |                     ^^^^^------^
+    |                          |
+    |                          this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+help: consider annotating `KeyValue<T, U>` with `#[derive(Clone)]`
+    |
+ 13 + #[derive(Clone)]
+ 14 | pub struct KeyValue<T, U> {
+    |
+
+
+error[E0689]: can't call method `count_ones` on ambiguous numeric type `{integer}`
+  --> src/hamta.rs:98:80
+   |
+98 |                     let child_position = sub_node.bitmap & ((1 << symbol) - 1).count_ones() as u32;
+   |                                                                                ^^^^^^^^^^
+
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:172:75
+    |
+155 | impl<T, U> Hamt<T, U> {
+    |      - expected this type parameter
+...
+172 |             self.root = Some(Box::new(HamtNode::Leaf(Some(KeyValue { key: key.clone(), value: value.clone() }))));
+    |                                                                      
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

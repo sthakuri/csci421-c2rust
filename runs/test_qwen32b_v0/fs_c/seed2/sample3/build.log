@@ -1,0 +1,136 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/fs_c_s2_c3)
+error[E0599]: no associated function or constant named `from_raw_fd` found for struct `OwnedFd` in the current scope
+  --> src/fs.rs:35:19
+   |
+35 |     Some(OwnedFd::from_raw_fd(file.as_raw_fd()))
+   |                   ^^^^^^^^^^^ associated function or constant not found in `OwnedFd`
+   |
+   = help: items from traits can only be used if the trait is in scope
+help: there is a method `as_raw_fd` with a similar name, but with different arguments
+  --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:5
+   |
+70 |     fn as_raw_fd(&self) -> RawFd;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `FromRawFd` which provides `from_raw_fd` is implemented but not in scope; perhaps you want to import it
+   |
+ 1 + use std::os::fd::FromRawFd;
+   |
+
+error[E0277]: the trait bound `OwnedFd: AsRef<OsStr>` is not satisfied
+    --> src/fs.rs:52:29
+     |
+  52 |     fs::metadata(Path::new(&fd))
+     |                  ---------  ^^ the trait `AsRef<OsStr>` is not implemented for `OwnedFd`
+     |                  |
+     |                  required by a bound introduced by this call
+     |
+     = note: required for `&OwnedFd` to implement `AsRef<OsStr>`
+note: required by a bound in `Path::new`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/path.rs:2413:25
+     |
+2378 | impl Path {
+...
+2413 |     pub const fn new<S: [const] AsRef<OsStr> + ?Sized>(s: &S) -> &Path {
+     |                         ^^^^^^^^^^^^^^^^^^^^ required by this bound in `Path::new`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/fs.rs:69:9
+   |
+69 |         libc::ftruncate(fd.as_raw_fd(), length as i64);
+   |         ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/fs.rs:92:14
+   |
+92 |     unsafe { libc::fchown(fd.as_raw_fd(), uid as i32, gid as i32) };
+   |              ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+    --> src/fs.rs:154:32
+     |
+ 154 |     let data = &data[..len.min(data.len()) as usize];
+     |                            --- ^^^^^^^^^^ expected `u64`, found `usize`
+     |                            |
+     |                            arguments to this method are incorrect
+     |
+help: the return type of this call is `usize` due to the type of the argument passed
+    --> src/fs.rs:154:24
+     |
+ 154 |     let data = &data[..len.min(data.len()) as usize];
+     |                        ^^^^^^^^----------^
+     |                                |
+     |                                this argument influences the return type of `min`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1136:8
+     |
+1136 |     fn min(self, other: Self) -> Self
+     |        ^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+ 154 |     let data = &data[..len.min(data.len().try_into().unwrap()) as usize];
+     |                                          ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/fs.rs:161:16
+    |
+161 |     fs_fnwrite(&mut file, data, data.len() as u64)
+    |     ---------- ^^^^^^^^^ expected `&OwnedFd`, found `&mut File`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note:      expected reference `&OwnedFd`
+            found mutable reference `&mut File`
+note: function defined here
+   --> src/fs.rs:164:8
+    |
+164 | pub fn fs_fnwrite(fd: &OwnedFd, data: &[u8], len: u64) -> io::Result<u64> {
+    |        ^^^^^^^^^^ ------------
+
+error[E0308]: mismatched types
+    --> src/fs.rs:166:50
+     |
+ 166 |     let written = file.write_all(&data[..len.min(data.len()) as usize])?;
+     |                                              --- ^^^^^^^^^^ expected `u64`, found `usize`
+     |                                              |
+     |                                              arguments to this method are incorrect
+     |
+help: the return type of this call is `usize` due to the type of the argument passed
+    --> src/fs.rs:166:42
+     |
+ 166 |     let written = file.write_all(&data[..len.min(data.len()) as usize])?;
+     |                                          ^^^^^^^^----------^
+     |                                                  |
+     |                                                  this argument influences the return type of `min`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1136:8
+     |
+1136 |     fn min(self, other: Self) -> Self
+     |        ^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+ 166 |     let written = file.write_all(&data[..len.min(data.len().try_into().unwrap()) as usize])?;
+     |                                                            ++++++++++++++++++++
+
+error[E0605]: non-primitive cast: `()` as `u64`
+   --> src/fs.rs:167:8
+    |
+167 |     Ok(written as u64)
+    |        ^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/fs.rs:175:13
+    |
+175 |             libc::chmod(path, mode);
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0277, E0308, E0433, E0599, E0605.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `fs-c` (lib) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib test) due to 9 previous errors

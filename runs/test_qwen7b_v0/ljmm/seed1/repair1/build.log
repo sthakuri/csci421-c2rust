@@ -1,0 +1,29 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen7b_v0/proj/ljmm_s1_r1/src/bin/test_001.rs` found to be present in multiple build targets:
+  * `bin` target `test_001`
+  * `integration-test` target `test_001`
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen7b_v0/proj/ljmm_s1_r1/src/bin/test_002.rs` found to be present in multiple build targets:
+  * `bin` target `test_002`
+  * `integration-test` target `test_002`
+warning: `ljmm` (manifest) generated 2 warnings
+   Compiling ljmm v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/ljmm_s1_r1)
+error: prefix `let` is unknown
+ --> src/ljmm.rs:2:6
+  |
+2 | Now, let's fix the issues and complete the Rust version:
+  |      ^^^ unknown prefix
+  |
+  = note: prefixed identifiers and literals are reserved since Rust 2021
+help: consider inserting whitespace here
+  |
+2 | Now, let 's fix the issues and complete the Rust version:
+  |         +
+
+error: expected one of `!` or `[`, found `#`
+ --> src/ljmm.rs:1:2
+  |
+1 | ### FILE: src/ljmm.rs
+  |  ^ expected one of `!` or `[`
+
+error: could not compile `ljmm` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ljmm` (lib test) due to 2 previous errors

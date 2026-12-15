@@ -1,0 +1,145 @@
+   Compiling chtrie v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/chtrie_s1_c1)
+error[E0277]: the trait bound `Box<ChtrieEdge>: Clone` is not satisfied
+    --> src/chtrie.rs:39:29
+     |
+  39 |             etab: vec![vec![None; ecap]; ecap],
+     |                        -----^^^^-------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `Box<ChtrieEdge>`
+     |                        required by a bound introduced by this call
+     |
+     = note: required for `Box<ChtrieEdge>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<ChtrieEdge>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  39 |             etab: vec![vec![&None; ecap]; ecap],
+     |                             +
+
+error[E0277]: the trait bound `ChtrieEdge: Clone` is not satisfied
+    --> src/chtrie.rs:39:24
+     |
+  39 |             etab: vec![vec![None; ecap]; ecap],
+     |                   -----^^^^^^^^^^^^^^^^-------
+     |                   |    |
+     |                   |    unsatisfied trait bound
+     |                   required by a bound introduced by this call
+     |
+help: the trait `Clone` is not implemented for `ChtrieEdge`
+    --> src/chtrie.rs:7:1
+     |
+   7 | pub struct ChtrieEdge {
+     | ^^^^^^^^^^^^^^^^^^^^^
+     = note: required for `Box<ChtrieEdge>` to implement `Clone`
+     = note: 2 redundant requirements hidden
+     = note: required for `Vec<Option<Box<ChtrieEdge>>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+
+error[E0277]: a value of type `VecDeque<i32>` cannot be built from an iterator over elements of type `usize`
+    --> src/chtrie.rs:40:23
+     |
+  40 |             idxpool: (1..n).collect(),
+     |                       ^^^^  ------- required by a bound introduced by this call
+     |                       |
+     |                       value of type `VecDeque<i32>` cannot be built from `std::iter::Iterator<Item=usize>`
+     |
+help: the trait `FromIterator<usize>` is not implemented for `VecDeque<i32>`
+      but trait `FromIterator<i32>` is implemented for it
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/collections/vec_deque/mod.rs:3958:1
+     |
+3958 | impl<T> FromIterator<T> for VecDeque<T> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = help: for that trait implementation, expected `i32`, found `usize`
+note: required by a bound in `collect`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:2073:19
+     |
+  42 | pub const trait Iterator {
+...
+2073 |     fn collect<B: FromIterator<Self::Item>>(self) -> B
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::collect`
+
+error[E0308]: mismatched types
+  --> src/chtrie.rs:81:16
+   |
+81 |         if let Some(ref mut edges) = self.etab[h] {
+   |                ^^^^^^^^^^^^^^^^^^^   ------------ this expression has type `Vec<Option<Box<ChtrieEdge>>>`
+   |                |
+   |                expected `Vec<Option<Box<ChtrieEdge>>>`, found `Option<_>`
+   |
+   = note: expected struct `Vec<Option<Box<ChtrieEdge>>>`
+                found enum `Option<_>`
+
+error[E0308]: mismatched types
+  --> src/chtrie.rs:96:25
+   |
+96 |                   *edge = self.idxpool.pop_front().unwrap_or_else(|| {
+   |  _________________-----___^
+   | |                 |
+   | |                 expected due to the type of this binding
+97 | |                     unreachable!("There should always be space in idxpool")
+98 | |                 });
+   | |__________________^ expected `Box<ChtrieEdge>`, found `i32`
+   |
+   = note: expected struct `Box<ChtrieEdge>`
+                found type `i32`
+
+error[E0308]: mismatched types
+    --> src/chtrie.rs:101:69
+     |
+ 101 |             p = &mut edge.next.as_mut().map(|e| &mut **e).unwrap_or(&mut self.etab[h][0]);
+     |                                                           --------- ^^^^^^^^^^^^^^^^^^^^ expected `&mut ChtrieEdge`, found `&mut Option<Box<ChtrieEdge>>`
+     |                                                           |
+     |                                                           arguments to this method are incorrect
+     |
+     = note: expected mutable reference `&mut ChtrieEdge`
+                found mutable reference `&mut Option<Box<ChtrieEdge>>`
+help: the return type of this call is `&mut Option<Box<ChtrieEdge>>` due to the type of the argument passed
+    --> src/chtrie.rs:101:22
+     |
+ 101 |             p = &mut edge.next.as_mut().map(|e| &mut **e).unwrap_or(&mut self.etab[h][0]);
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------------------^
+     |                                                                     |
+     |                                                                     this argument influences the return type of `unwrap_or`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1038:18
+     |
+1038 |     pub const fn unwrap_or(self, default: T) -> T
+     |                  ^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/chtrie.rs:101:17
+    |
+ 93 |         let mut p = &mut self.etab[h][0];
+    |                     -------------------- expected due to this value
+...
+101 |             p = &mut edge.next.as_mut().map(|e| &mut **e).unwrap_or(&mut self.etab[h][0]);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut Option<Box<ChtrieEdge>>`, found `&mut &mut ChtrieEdge`
+    |
+    = note: expected mutable reference `&mut Option<Box<ChtrieEdge>>`
+               found mutable reference `&mut &mut ChtrieEdge`
+
+error[E0596]: cannot borrow `opt` as mutable, as it is not declared as mutable
+   --> src/chtrie.rs:107:60
+    |
+107 |             for mut edge in row.drain(..).filter_map(|opt| opt.take()) {
+    |                                                            ^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+107 |             for mut edge in row.drain(..).filter_map(|mut opt| opt.take()) {
+    |                                                       +++
+
+Some errors have detailed explanations: E0277, E0308, E0596.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `chtrie` (lib test) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `chtrie` (lib) due to 8 previous errors

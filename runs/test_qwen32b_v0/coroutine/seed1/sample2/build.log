@@ -1,0 +1,44 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s1_c2)
+error[E0432]: unresolved import `nix::unistd::tkill`
+ --> src/coroutine.rs:6:27
+  |
+6 | use nix::unistd::{getpid, tkill};
+  |                           ^^^^^ no `tkill` in `unistd`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/coroutine.rs:60:23
+   |
+60 |     let sp = unsafe { libc::getsp() };
+   |                       ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `lock` found for struct `std::sync::MutexGuard<'_, Schedule>` in the current scope
+  --> src/coroutine.rs:87:39
+   |
+87 |     (coroutine.context.func)(schedule.lock().deref_mut(), coroutine.context.data.as_mut());
+   |                                       ^^^^ private field, not a method
+
+error[E0599]: no method named `lock` found for struct `std::sync::MutexGuard<'_, Schedule>` in the current scope
+  --> src/coroutine.rs:88:33
+   |
+88 |     let mut schedule = schedule.lock().unwrap();
+   |                                 ^^^^ private field, not a method
+
+error[E0599]: no method named `clone` found for mutable reference `&mut Schedule` in the current scope
+   --> src/coroutine.rs:150:81
+    |
+150 |                     let schedule = Arc::downgrade(&Arc::new(Mutex::new(schedule.clone())));
+    |                                                                                 ^^^^^ method not found in `&mut Schedule`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+Some errors have detailed explanations: E0432, E0433, E0599.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `coroutine` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...

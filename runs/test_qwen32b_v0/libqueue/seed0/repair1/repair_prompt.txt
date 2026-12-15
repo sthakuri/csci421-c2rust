@@ -1,0 +1,26 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0616]: field `size` of struct `Queue` is private
+  --> src/bin/test.rs:16:18
+   |
+16 |     assert_eq!(q.size, 1);
+   |                  ^^^^ private field
+
+
+error[E0616]: field `size` of struct `Queue` is private
+  --> src/bin/test.rs:25:18
+   |
+25 |     assert_eq!(q.size, 2);
+   |                  ^^^^ private field
+
+
+error[E0616]: field `size` of struct `Queue` is private
+  --> src/bin/test.rs:43:18
+   |
+43 |     assert_eq!(q.size, 1);
+   |                  ^^^^ private field
+
+For more information about this error, try `rustc --explain E0616`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,272 @@
+Translate the C project below into safe Rust by completing the provided Rust interface files.
+
+Rules:
+- Keep every public item of the interface exactly as given: names, signatures, struct and enum definitions, and `use`/`mod` lines. The tests depend on them.
+- Replace every `unimplemented!()` with a working implementation that matches the C behaviour.
+- Do not use `unsafe` anywhere.
+- Use only the Rust standard library and the crates already listed in Cargo.toml: (none).
+- You may add private helper functions, constants and `use` lines.
+- Output every interface file IN FULL. Put each file in its own ```rust code block, directly after a line of the form:
+### FILE: src/<file_name>.rs
+
+## C source files
+### include/queue.h
+```c
+/**
+ * @file queue.h
+ * @brief Entry header file to the library.
+ *
+ * @author Saurav Pal (resyfer)
+ * @bug No known bugs
+ */
+
+#ifndef __LIBQUEUE_H
+#define __LIBQUEUE_H
+
+/* libc */
+#include <stdbool.h>
+#include <sys/types.h>
+
+/**
+ * @mainpage
+ * A queue data structure to which elements of any data type can be pushed
+ * and popped from in a first in first out basis.
+ */
+
+/**
+ * @brief Nodes in the queue.
+ *
+ * The building blocks of queue
+ */
+typedef struct queue_node_t {
+	void* value; /*!< Value stored in the node */
+	struct queue_node_t* next; /*!< Next node in the linked list */
+} queue_node_t;
+
+/**
+ * @brief Queue instance
+ *
+ * Implemented as a singly linked list, such that elements get pushed behind
+ * the tail, while elements get popped from head.
+ */
+typedef struct {
+	u_int32_t size; /*!< Size of the queue */
+	queue_node_t* head; /*!< First node in the linked list */
+	queue_node_t* tail; /*!< Last node in the linked list */
+} queue_t;
+
+/**
+ * @brief Initialize a queue
+ *
+ * @param queue A queue instance to initialize
+ */
+void queue_new(queue_t *queue);
+
+/* CRUD */
+
+/**
+ * @brief Push elements to the back of the queue.
+ *
+ * @param queue Queue instance
+ * @param value Value to push
+ */
+void queue_push(queue_t *queue, void *value);
+
+/**
+ * @brief Pop elements from the front of the queue.
+ *
+ * @param queue Queue instance
+ * @return void* Value of the element popped.
+ */
+void* queue_pop(queue_t *queue);
+
+/**
+ * @brief Peek the front element of the queue.
+ *
+ * @param queue Queue Instance
+ * @return void* Front element
+ */
+void* queue_front(queue_t *queue);
+
+/**
+ * @brief Peek the last element of the queue.
+ *
+ * @param queue Queue instance.
+ * @return void* Last element
+ */
+void* queue_back(queue_t *queue);
+
+/**
+ * @brief Check if queue is empty
+ *
+ * @param queue
+ * @return true If queue is empty
+ * @return false If queue is not empty
+ */
+bool queue_empty(queue_t *queue);
+
+/**
+ * @brief Free the queue's elements.
+ *
+ * @warning This does not free the queue data structure itself
+ * 			but the elemental blocks it uses. Also it does not
+ * 			free the elements added to the queue.
+ *
+ * @param queue Queue instance
+ */
+void queue_free(queue_t *queue);
+
+#endif
+```
+
+### src/queue.c
+```c
+#include <stdlib.h>
+#include <stdio.h>
+
+#include <include/queue.h>
+
+void
+queue_new(queue_t *queue)
+{
+	queue->head = NULL;
+	queue->tail = NULL;
+	queue->size = 0;
+}
+
+bool
+queue_empty(queue_t *queue)
+{
+	return queue->size == 0;
+}
+
+void
+queue_push(queue_t *queue, void *value)
+{
+	queue_node_t *new_node = malloc(sizeof(queue_node_t));
+	new_node->value = value;
+	new_node->next = NULL;
+
+	if(queue_empty(queue)) {
+		queue->tail = new_node;
+		queue->head = new_node;
+	} else {
+		queue->tail->next = new_node;
+		queue->tail = new_node;
+	}
+
+	queue->size++;
+}
+
+void *
+queue_pop(queue_t *queue)
+{
+	if(!queue || queue_empty(queue)) {
+		return NULL;
+	}
+
+	queue_node_t *elem = queue->head;
+	queue->head = queue->head->next;
+	void *value = elem->value;
+
+	if(queue->size == 1) {
+		queue->tail = NULL;
+	}
+
+	queue->size--;
+
+	free(elem);
+
+	return value;
+}
+
+void *
+queue_front(queue_t *queue)
+{
+	if(!queue) {
+		return NULL;
+	}
+
+	if(queue_empty(queue)) {
+		return NULL;
+	}
+
+	return queue->head->value;
+}
+
+void *
+queue_back(queue_t *queue)
+{
+	if(!queue) {
+		return NULL;
+	}
+
+	if(queue_empty(queue)) {
+		return NULL;
+	}
+
+	return queue->tail->value;
+}
+
+void
+queue_free(queue_t *queue)
+{
+	queue_node_t *temp = queue->head;
+	queue_node_t *temp2;
+	while(temp) {
+		temp2 = temp;
+		temp = temp->next;
+		free(temp2);
+	}
+}
+```
+
+
+## Rust interface files to complete
+### FILE: src/queue.rs
+```rust
+struct QueueNode<T> {
+    value: T,
+    next: Option<Box<QueueNode<T>>>,
+}
+pub struct Queue<T> {
+    pub head: Option<Box<QueueNode<T>>>,
+    pub tail: Option<*mut QueueNode<T>>, // Tail for efficient appending
+    pub size: usize,
+}
+impl<T> Queue<T> {
+    /// Creates a new, empty queue.
+    pub fn new() -> Self {
+        Queue {
+            head: None,
+            tail: None,
+            size: 0,
+        }
+    }
+    /// Checks if the queue is empty.
+    pub fn is_empty(&self) -> bool {
+        unimplemented!()
+    }
+    /// Adds a value to the back of the queue.
+    pub fn push(&mut self, value: T) {
+        unimplemented!()
+    }
+    /// Removes and returns the value at the front of the queue.
+    pub fn pop(&mut self) -> Option<T> {
+        unimplemented!()
+    }
+    /// Returns a reference to the value at the front of the queue.
+    pub fn front(&self) -> Option<&T> {
+        unimplemented!()
+    }
+    /// Returns a reference to the value at the back of the queue.
+    pub fn back(&self) -> Option<&T> {
+        unimplemented!()
+    }
+    /// Frees all nodes in the queue.
+    pub fn free(&mut self) {
+        unimplemented!()
+    }
+}
+```
+

@@ -1,0 +1,482 @@
+              ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/base64.rs:37:36
+     |
+  37 |     let second_vec = _mm_set1_epi8(second);
+     |                      ------------- ^^^^^^ expected `i8`, found `u8`
+     |                      |
+     |                      arguments to this function are incorrect
+     |
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:1220:14
+     |
+1220 | pub const fn _mm_set1_epi8(a: i8) -> __m128i {
+     |              ^^^^^^^^^^^^^
+help: you can convert a `u8` to an `i8` and panic if the converted value doesn't fit
+     |
+  37 |     let second_vec = _mm_set1_epi8(second.try_into().unwrap());
+     |                                          ++++++++++++++++++++
+
+error[E0425]: cannot find function `_mm_mullo_epi8` in this scope
+   --> src/base64.rs:48:39
+    |
+ 48 |         result = _mm_add_epi8(result, _mm_mullo_epi8(bit, first));
+    |                                       ^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named function `_mm_mullo_epi16` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:338:1
+    |
+338 | pub const fn _mm_mullo_epi16(a: __m128i, b: __m128i) -> __m128i {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 48 -         result = _mm_add_epi8(result, _mm_mullo_epi8(bit, first));
+ 48 +         result = _mm_add_epi8(result, _mm_mullo_epi16(bit, first));
+    |
+
+error[E0425]: cannot find function `_mm_srli_epi8` in this scope
+   --> src/base64.rs:52:18
+    |
+ 52 |         second = _mm_srli_epi8(second, 1);
+    |                  ^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named function `_mm_srli_epi16` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:770:1
+    |
+770 | pub const fn _mm_srli_epi16<const IMM8: i32>(a: __m128i) -> __m128i {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 52 -         second = _mm_srli_epi8(second, 1);
+ 52 +         second = _mm_srli_epi16(second, 1);
+    |
+
+error[E0308]: mismatched types
+  --> src/base64.rs:59:27
+   |
+59 |       let sbox: [u8; 256] = [
+   |  _______________---------___^
+   | |               |
+   | |               expected due to this
+60 | |         // ... (same as in the C code)
+61 | |     ];
+   | |_____^ expected an array with a size of 256, found one with a size of 0
+   |
+   = note: expected array `[u8; 256]`
+              found array `[_; 0]`
+help: consider specifying the actual array length
+   |
+59 -     let sbox: [u8; 256] = [
+59 +     let sbox: [u8; 0] = [
+   |
+
+error[E0308]: mismatched types
+    --> src/base64.rs:71:46
+     |
+  71 |             let sboxed_value = _mm_set1_epi8(sbox[row_bytes as usize]);
+     |                                ------------- ^^^^^^^^^^^^^^^^^^^^^^^^ expected `i8`, found `u8`
+     |                                |
+     |                                arguments to this function are incorrect
+     |
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:1220:14
+     |
+1220 | pub const fn _mm_set1_epi8(a: i8) -> __m128i {
+     |              ^^^^^^^^^^^^^
+help: you can convert a `u8` to an `i8` and panic if the converted value doesn't fit
+     |
+  71 |             let sboxed_value = _mm_set1_epi8(sbox[row_bytes as usize].try_into().unwrap());
+     |                                                                      ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/cipher_utils.rs:6:35
+     |
+   6 |     let first_vec = _mm_set1_epi8(first);
+     |                     ------------- ^^^^^ expected `i8`, found `u8`
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:1220:14
+     |
+1220 | pub const fn _mm_set1_epi8(a: i8) -> __m128i {
+     |              ^^^^^^^^^^^^^
+help: you can convert a `u8` to an `i8` and panic if the converted value doesn't fit
+     |
+   6 |     let first_vec = _mm_set1_epi8(first.try_into().unwrap());
+     |                                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/cipher_utils.rs:7:36
+     |
+   7 |     let second_vec = _mm_set1_epi8(second);
+     |                      ------------- ^^^^^^ expected `i8`, found `u8`
+     |                      |
+     |                      arguments to this function are incorrect
+     |
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:1220:14
+     |
+1220 | pub const fn _mm_set1_epi8(a: i8) -> __m128i {
+     |              ^^^^^^^^^^^^^
+help: you can convert a `u8` to an `i8` and panic if the converted value doesn't fit
+     |
+   7 |     let second_vec = _mm_set1_epi8(second.try_into().unwrap());
+     |                                          ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:13:27
+   |
+13 |       let sbox: [u8; 256] = [
+   |  _______________---------___^
+   | |               |
+   | |               expected due to this
+14 | |         // ... (same as in the C code)
+15 | |     ];
+   | |_____^ expected an array with a size of 256, found one with a size of 0
+   |
+   = note: expected array `[u8; 256]`
+              found array `[_; 0]`
+help: consider specifying the actual array length
+   |
+13 -     let sbox: [u8; 256] = [
+13 +     let sbox: [u8; 0] = [
+   |
+
+error[E0308]: mismatched types
+    --> src/cipher_utils.rs:20:124
+     |
+  20 | ...128(row_ptr as *const __m128i), _mm_set1_epi8(sbox[*row_ptr as usize])));
+     |                                    ------------- ^^^^^^^^^^^^^^^^^^^^^^^ expected `i8`, found `u8`
+     |                                    |
+     |                                    arguments to this function are incorrect
+     |
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:1220:14
+     |
+1220 | pub const fn _mm_set1_epi8(a: i8) -> __m128i {
+     |              ^^^^^^^^^^^^^
+help: you can convert a `u8` to an `i8` and panic if the converted value doesn't fit
+     |
+  20 |             _mm_storeu_si128(row_ptr as *mut __m128i, g_mult_sse(_mm_loadu_si128(row_ptr as *const __m128i), _mm_set1_epi8(sbox[*row_ptr as usize].try_into().unwrap())));
+     |                                                                                                                                                   ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:26:28
+   |
+26 |       let rsbox: [u8; 256] = [
+   |  ________________---------___^
+   | |                |
+   | |                expected due to this
+27 | |         // ... (same as in the C code)
+28 | |     ];
+   | |_____^ expected an array with a size of 256, found one with a size of 0
+   |
+   = note: expected array `[u8; 256]`
+              found array `[_; 0]`
+help: consider specifying the actual array length
+   |
+26 -     let rsbox: [u8; 256] = [
+26 +     let rsbox: [u8; 0] = [
+   |
+
+error[E0308]: mismatched types
+    --> src/cipher_utils.rs:33:124
+     |
+  33 | ...28(row_ptr as *const __m128i), _mm_set1_epi8(rsbox[*row_ptr as usize])));
+     |                                   ------------- ^^^^^^^^^^^^^^^^^^^^^^^^ expected `i8`, found `u8`
+     |                                   |
+     |                                   arguments to this function are incorrect
+     |
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:1220:14
+     |
+1220 | pub const fn _mm_set1_epi8(a: i8) -> __m128i {
+     |              ^^^^^^^^^^^^^
+help: you can convert a `u8` to an `i8` and panic if the converted value doesn't fit
+     |
+  33 |             _mm_storeu_si128(row_ptr as *mut __m128i, g_mult_sse(_mm_loadu_si128(row_ptr as *const __m128i), _mm_set1_epi8(rsbox[*row_ptr as usize].try_into().unwrap())));
+     |                                                                                                                                                    ++++++++++++++++++++
+
+error[E0308]: mismatched types
+ --> src/matrix.rs:6:27
+  |
+6 |       let sbox: [u8; 256] = [
+  |  _______________---------___^
+  | |               |
+  | |               expected due to this
+7 | |         // ... (same as in the C code)
+8 | |     ];
+  | |_____^ expected an array with a size of 256, found one with a size of 0
+  |
+  = note: expected array `[u8; 256]`
+             found array `[_; 0]`
+help: consider specifying the actual array length
+  |
+6 -     let sbox: [u8; 256] = [
+6 +     let sbox: [u8; 0] = [
+  |
+
+error[E0308]: mismatched types
+    --> src/matrix.rs:18:46
+     |
+  18 |             let sboxed_value = _mm_set1_epi8(sbox[row_bytes as usize]);
+     |                                ------------- ^^^^^^^^^^^^^^^^^^^^^^^^ expected `i8`, found `u8`
+     |                                |
+     |                                arguments to this function are incorrect
+     |
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:1220:14
+     |
+1220 | pub const fn _mm_set1_epi8(a: i8) -> __m128i {
+     |              ^^^^^^^^^^^^^
+help: you can convert a `u8` to an `i8` and panic if the converted value doesn't fit
+     |
+  18 |             let sboxed_value = _mm_set1_epi8(sbox[row_bytes as usize].try_into().unwrap());
+     |                                                                      ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/matrix.rs:36:28
+   |
+36 |       let rsbox: [u8; 256] = [
+   |  ________________---------___^
+   | |                |
+   | |                expected due to this
+37 | |         // ... (same as in the C code)
+38 | |     ];
+   | |_____^ expected an array with a size of 256, found one with a size of 0
+   |
+   = note: expected array `[u8; 256]`
+              found array `[_; 0]`
+help: consider specifying the actual array length
+   |
+36 -     let rsbox: [u8; 256] = [
+36 +     let rsbox: [u8; 0] = [
+   |
+
+error[E0308]: mismatched types
+    --> src/matrix.rs:48:47
+     |
+  48 |             let rsboxed_value = _mm_set1_epi8(rsbox[row_bytes as usize]);
+     |                                 ------------- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `i8`, found `u8`
+     |                                 |
+     |                                 arguments to this function are incorrect
+     |
+note: function defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs:1220:14
+     |
+1220 | pub const fn _mm_set1_epi8(a: i8) -> __m128i {
+     |              ^^^^^^^^^^^^^
+help: you can convert a `u8` to an `i8` and panic if the converted value doesn't fit
+     |
+  48 |             let rsboxed_value = _mm_set1_epi8(rsbox[row_bytes as usize].try_into().unwrap());
+     |                                                                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/padding.rs:22:26
+   |
+22 |     for i in input_len - pad_value..input_len {
+   |                          ^^^^^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot subtract `u8` from `usize`
+   --> src/padding.rs:22:24
+    |
+ 22 |     for i in input_len - pad_value..input_len {
+    |                        ^ no implementation for `usize - u8`
+    |
+    = help: the trait `Sub<u8>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/padding.rs:27:17
+   |
+27 |     input_len - pad_value
+   |                 ^^^^^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot subtract `u8` from `usize`
+   --> src/padding.rs:27:15
+    |
+ 27 |     input_len - pad_value
+    |               ^ no implementation for `usize - u8`
+    |
+    = help: the trait `Sub<u8>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+ --> src/cipher.rs:9:21
+  |
+9 |     add(&mut state, &w[0..4 * NB]);
+  |     ---             ^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+  |     |
+  |     arguments to this function are incorrect
+  |
+  = note: expected reference `&[[u8; 4]; 4]`
+             found reference `&[u8]`
+note: function defined here
+ --> src/keys.rs:5:8
+  |
+5 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+  |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:14:25
+   |
+14 |         add(&mut state, &w[round * 4 * NB..(round + 1) * 4 * NB]);
+   |         ---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:5:8
+   |
+ 5 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:18:21
+   |
+18 |     add(&mut state, &w[NR * 4 * NB..(NR + 1) * 4 * NB]);
+   |     ---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:5:8
+   |
+ 5 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:30:21
+   |
+30 |     add(&mut state, &w[NR * 4 * NB..(NR + 1) * 4 * NB]);
+   |     ---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:5:8
+   |
+ 5 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:34:25
+   |
+34 |         add(&mut state, &w[round * 4 * NB..(round + 1) * 4 * NB]);
+   |         ---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:5:8
+   |
+ 5 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:39:21
+   |
+39 |     add(&mut state, &w[0..4 * NB]);
+   |     ---             ^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:5:8
+   |
+ 5 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:47:27
+   |
+47 |       let sbox: [u8; 256] = [
+   |  _______________---------___^
+   | |               |
+   | |               expected due to this
+48 | |         // ... (same as in the C code)
+49 | |     ];
+   | |_____^ expected an array with a size of 256, found one with a size of 0
+   |
+   = note: expected array `[u8; 256]`
+              found array `[_; 0]`
+help: consider specifying the actual array length
+   |
+47 -     let sbox: [u8; 256] = [
+47 +     let sbox: [u8; 0] = [
+   |
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:60:28
+   |
+60 |       let rsbox: [u8; 256] = [
+   |  ________________---------___^
+   | |                |
+   | |                expected due to this
+61 | |         // ... (same as in the C code)
+62 | |     ];
+   | |_____^ expected an array with a size of 256, found one with a size of 0
+   |
+   = note: expected array `[u8; 256]`
+              found array `[_; 0]`
+help: consider specifying the actual array length
+   |
+60 -     let rsbox: [u8; 256] = [
+60 +     let rsbox: [u8; 0] = [
+   |
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0599, E0603, E0608, E0658.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `aes128_SIMD` (lib test) due to 58 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib) due to 58 previous errors

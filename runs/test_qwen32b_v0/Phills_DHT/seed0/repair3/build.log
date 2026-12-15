@@ -1,0 +1,4 @@
+   Compiling Phills_DHT v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/Phills_DHT_s0_r3)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/Phills_DHT_s0_r3/debug/build/Phills_DHT/a5e1f201ce3ca22c/out/Phills_DHT-a5e1f201ce3ca22c)
+  Executable unittests src/bin/test.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/Phills_DHT_s0_r3/debug/build/Phills_DHT/156368aadec9db12/out/test-156368aadec9db12)

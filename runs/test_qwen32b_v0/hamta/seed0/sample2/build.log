@@ -1,0 +1,202 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hamta_s0_c2)
+error[E0277]: the trait bound `KeyValue<T, U>: Default` is not satisfied
+   --> src/hamta.rs:67:84
+    |
+ 67 |                     let mut new_children = vec![HamtNode::Leaf(Some(std::mem::take(kv)))];
+    |                                                                     -------------- ^^ unsatisfied trait bound
+    |                                                                     |
+    |                                                                     required by a bound introduced by this call
+    |
+help: the trait `Default` is not implemented for `KeyValue<T, U>`
+   --> src/hamta.rs:14:1
+    |
+ 14 | pub struct KeyValue<T, U> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `std::mem::take`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:896:22
+    |
+896 | pub const fn take<T: [const] Default>(dest: &mut T) -> T {
+    |                      ^^^^^^^^^^^^^^^ required by this bound in `take`
+
+error[E0277]: the `?` operator can only be used in a method that returns `Result` or `Option` (or another type that implements `FromResidual`)
+  --> src/hamta.rs:91:101
+   |
+53 |     pub fn hamt_node_insert(&mut self, hash: u32, lvl: i32, key: T, value: U, hash_fn: HashFn<T>, equals_fn: EqualsFn<T>) -> (bool, Option<KeyValue<T, U>>) {
+   |     ------------------------------------------------------------------------------------------------------------------------------------------------------- this function should return `Result` or `Option` to accept `?`
+...
+91 |                     let (inserted, conflict_kv) = sub_node.children.get_mut(child_position as usize)?.hamt_node_insert(hash, lvl + 1, key, value, hash_fn, equ...
+   |                                                                                                     ^ cannot use the `?` operator in a method that returns `(bool, Option<KeyValue<T, U>>)`
+
+error[E0599]: the method `clone` exists for struct `Vec<HamtNode<T, U>>`, but its trait bounds were not satisfied
+   --> src/hamta.rs:94:62
+    |
+ 23 |   pub enum HamtNode<T, U> {
+    |   ----------------------- doesn't satisfy `HamtNode<T, U>: Clone`
+...
+ 94 |                       let mut new_children = sub_node.children.clone();
+    |                                                                ^^^^^ method cannot be called on `Vec<HamtNode<T, U>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<HamtNode<T, U>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `HamtNode<T, U>: Clone`
+            which is required by `Vec<HamtNode<T, U>>: Clone`
+help: consider annotating `HamtNode<T, U>` with `#[derive(Clone)]`
+    |
+ 23 + #[derive(Clone)]
+ 24 | pub enum HamtNode<T, U> {
+    |
+
+error[E0277]: the trait bound `KeyValue<T, U>: Default` is not satisfied
+   --> src/hamta.rs:110:41
+    |
+110 |                     Some(std::mem::take(kv))
+    |                          -------------- ^^ unsatisfied trait bound
+    |                          |
+    |                          required by a bound introduced by this call
+    |
+help: the trait `Default` is not implemented for `KeyValue<T, U>`
+   --> src/hamta.rs:14:1
+    |
+ 14 | pub struct KeyValue<T, U> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `std::mem::take`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/mem/mod.rs:896:22
+    |
+896 | pub const fn take<T: [const] Default>(dest: &mut T) -> T {
+    |                      ^^^^^^^^^^^^^^^ required by this bound in `take`
+
+error[E0599]: no method named `clone` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:209:79
+    |
+209 |             self.root = Some(Box::new(HamtNode::Leaf(Some(KeyValue { key: key.clone(), value: value.clone() }))));
+    |                                                                               ^^^^^ method not found in `&mut T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+190 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:209:101
+    |
+209 |             self.root = Some(Box::new(HamtNode::Leaf(Some(KeyValue { key: key.clone(), value: value.clone() }))));
+    |                                                                                                     ^^^^^ method not found in `&mut U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+190 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:214:73
+    |
+214 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |                                                                         ^^^^^ method not found in `&mut T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+190 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:214:88
+    |
+214 |         match self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn) {
+    |                                                                                        ^^^^^ method not found in `&mut U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+190 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:245:20
+    |
+245 |             if let HamtNode::Leaf(Some(kv)) = self.root.as_ref().unwrap() {
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^   --------------------------- this expression has type `&Box<HamtNode<T, U>>`
+    |                    |
+    |                    expected `Box<HamtNode<T, U>>`, found `HamtNode<_, _>`
+    |
+    = note: expected struct `Box<HamtNode<T, U>>`
+                 found enum `HamtNode<_, _>`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+245 |             if let HamtNode::Leaf(Some(kv)) = &**self.root.as_ref().unwrap() {
+    |                                               +++
+
+error[E0004]: non-exhaustive patterns: `&HamtNode::Leaf(None)` not covered
+  --> src/hamta.rs:30:15
+   |
+30 |         match self {
+   |               ^^^^ pattern `&HamtNode::Leaf(None)` not covered
+   |
+note: `HamtNode<T, U>` defined here
+  --> src/hamta.rs:23:10
+   |
+23 | pub enum HamtNode<T, U> {
+   |          ^^^^^^^^
+24 |     Leaf(Option<KeyValue<T, U>>),
+   |     ---- not covered
+   = note: the matched value is of type `&HamtNode<T, U>`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+   |
+49 ~             },
+50 ~             &HamtNode::Leaf(None) => todo!(),
+   |
+
+error[E0004]: non-exhaustive patterns: `HamtNode::Leaf(None)` not covered
+   --> src/hamta.rs:142:15
+    |
+142 |         match self {
+    |               ^^^^ pattern `HamtNode::Leaf(None)` not covered
+    |
+note: `HamtNode<T, U>` defined here
+   --> src/hamta.rs:23:10
+    |
+ 23 | pub enum HamtNode<T, U> {
+    |          ^^^^^^^^
+ 24 |     Leaf(Option<KeyValue<T, U>>),
+    |     ---- not covered
+    = note: the matched value is of type `HamtNode<T, U>`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+151 ~             },
+152 ~             HamtNode::Leaf(None) => todo!(),
+    |
+
+error[E0004]: non-exhaustive patterns: `&HamtNode::Leaf(None)` not covered
+   --> src/hamta.rs:156:15
+    |
+156 |         match self {
+    |               ^^^^ pattern `&HamtNode::Leaf(None)` not covered
+    |
+note: `HamtNode<T, U>` defined here
+   --> src/hamta.rs:23:10
+    |
+ 23 | pub enum HamtNode<T, U> {
+    |          ^^^^^^^^
+ 24 |     Leaf(Option<KeyValue<T, U>>),
+    |     ---- not covered
+    = note: the matched value is of type `&HamtNode<T, U>`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+171 ~             },
+172 ~             &HamtNode::Leaf(None) => todo!(),
+    |
+
+Some errors have detailed explanations: E0004, E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0004`.
+error: could not compile `hamta` (lib) due to 12 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib test) due to 12 previous errors

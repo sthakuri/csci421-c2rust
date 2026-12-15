@@ -1,0 +1,65 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/bhshell_s1_r2)
+error[E0425]: cannot find value `BUF_SIZE` in this scope
+  --> src/input.rs:19:44
+   |
+19 |     let mut buffer = String::with_capacity(BUF_SIZE);
+   |                                            ^^^^^^^^ not found in this scope
+   |
+help: consider importing this constant
+   |
+ 1 + use crate::bhshell::BUF_SIZE;
+   |
+
+error[E0282]: type annotations needed for `Option<_>`
+  --> src/input.rs:31:9
+   |
+31 |     let mut current_arg = None;
+   |         ^^^^^^^^^^^^^^^   ---- type must be known at this point
+   |
+help: consider giving `current_arg` an explicit type, where the type for type parameter `T` is specified
+   |
+31 |     let mut current_arg: Option<T> = None;
+   |                        +++++++++++
+
+error[E0599]: no method named `flush` found for struct `Stdout` in the current scope
+   --> src/bhshell.rs:18:27
+    |
+ 18 |         std::io::stdout().flush().unwrap();
+    |                           ^^^^^ method not found in `Stdout`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:178:8
+    |
+178 |     fn flush(&mut self) -> Result<()>;
+    |        ----- the method is available for `Stdout` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `flush` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+
+error[E0308]: mismatched types
+    --> src/bhshell.rs:159:37
+     |
+ 159 |     ["cd", "help", "exit"].contains(cmd)
+     |                            -------- ^^^ expected `&&str`, found `&str`
+     |                            |
+     |                            arguments to this method are incorrect
+     |
+     = note: expected reference `&&_`
+                found reference `&_`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:2602:12
+     |
+2602 |     pub fn contains(&self, x: &T) -> bool
+     |            ^^^^^^^^
+help: consider borrowing here
+     |
+ 159 |     ["cd", "help", "exit"].contains(&cmd)
+     |                                     +
+
+Some errors have detailed explanations: E0282, E0308, E0425, E0599.
+For more information about an error, try `rustc --explain E0282`.
+error: could not compile `bhshell` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib test) due to 4 previous errors

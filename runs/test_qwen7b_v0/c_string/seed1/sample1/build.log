@@ -1,0 +1,37 @@
+   Compiling c_string v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/c_string_s1_c1)
+error[E0433]: cannot find module or crate `string` in this scope
+  --> src/string_t.rs:52:33
+   |
+52 |         StringT::new_from_bytes(string::from_utf8(&str.bytes).unwrap())
+   |                                 ^^^^^^ use of unresolved module or unlinked crate `string`
+   |
+   = help: if you wanted to use a crate named `string`, use `cargo add string` to add it to your `Cargo.toml`
+help: a struct with a similar name exists (notice the capitalization)
+   |
+52 -         StringT::new_from_bytes(string::from_utf8(&str.bytes).unwrap())
+52 +         StringT::new_from_bytes(String::from_utf8(&str.bytes).unwrap())
+   |
+
+error[E0599]: no method named `string_substr` found for reference `&StringT` in the current scope
+   --> src/string_t.rs:142:14
+    |
+142 |         self.string_substr(pos, len)
+    |              ^^^^^^^^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `StringT`
+   --> src/string_t.rs:62:5
+    |
+ 62 |     pub fn string_substr(str: &StringT, pos: usize, len: usize) -> StringT {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+142 -         self.string_substr(pos, len)
+142 +         StringT::string_substr(&self, pos, len)
+    |
+
+Some errors have detailed explanations: E0433, E0599.
+For more information about an error, try `rustc --explain E0433`.
+error: could not compile `c_string` (lib test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `c_string` (lib) due to 2 previous errors

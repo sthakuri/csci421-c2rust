@@ -1,0 +1,138 @@
+   Compiling proj_42_Kocaeli_Printf v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/proj_42_Kocaeli_Printf_s2_c2)
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/ft_printf.rs:19:26
+    |
+ 19 |         arr[i] = DECIMAL[(num % 10) as usize];
+    |                          ^^^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:24:22
+   |
+24 |         if writechar(arr[j], len) == -1 {
+   |            --------- ^^^^^^ expected `char`, found integer
+   |            |
+   |            arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/ft_printf.rs:69:8
+   |
+69 | pub fn writechar(c: char, len: &mut i32) -> i32 {
+   |        ^^^^^^^^^ -------
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/ft_printf.rs:91:26
+    |
+ 91 |         arr[i] = HEXALOW[(nb % 16) as usize];
+    |                          ^^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:96:22
+   |
+96 |         if writechar(arr[j], len) == -1 {
+   |            --------- ^^^^^^ expected `char`, found integer
+   |            |
+   |            arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/ft_printf.rs:69:8
+   |
+69 | pub fn writechar(c: char, len: &mut i32) -> i32 {
+   |        ^^^^^^^^^ -------
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/ft_printf.rs:121:26
+    |
+121 |         arr[i] = DECIMAL[(num % 10) as usize];
+    |                          ^^^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:126:22
+    |
+126 |         if writechar(arr[j], len) == -1 {
+    |            --------- ^^^^^^ expected `char`, found integer
+    |            |
+    |            arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/ft_printf.rs:69:8
+    |
+ 69 | pub fn writechar(c: char, len: &mut i32) -> i32 {
+    |        ^^^^^^^^^ -------
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/ft_printf.rs:152:22
+    |
+152 |         arr[i] = hex[(num % 16) as usize];
+    |                      ^^^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:157:22
+    |
+157 |         if writechar(arr[j], len) == -1 {
+    |            --------- ^^^^^^ expected `char`, found integer
+    |            |
+    |            arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/ft_printf.rs:69:8
+    |
+ 69 | pub fn writechar(c: char, len: &mut i32) -> i32 {
+    |        ^^^^^^^^^ -------
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `proj_42_Kocaeli_Printf` (lib test) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `proj_42_Kocaeli_Printf` (lib) due to 8 previous errors

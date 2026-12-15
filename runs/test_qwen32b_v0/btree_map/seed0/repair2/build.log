@@ -1,0 +1,38 @@
+   Compiling btree_map v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/btree_map_s0_r2)
+error[E0506]: cannot assign to `temp` because it is borrowed
+    --> src/btree.rs:174:21
+     |
+ 173 |                 while let Some(ref left) = temp.borrow().child_left {
+     |                                            -------------
+     |                                            |
+     |                                            `temp` is borrowed here
+     |                                            a temporary with access to the borrow is created here ...
+ 174 |                     temp = left.clone();
+     |                     ^^^^ `temp` is assigned to here but it was already borrowed
+ 175 |                 }
+     |                 - ... and the borrow might be used here, when that temporary is dropped and runs the destructor for type `Ref<'_, Node>`
+     |
+     = note: borrow occurs due to deref coercion to `RefCell<Node>`
+note: deref defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/rc.rs:2536:5
+     |
+2536 |     type Target = T;
+     |     ^^^^^^^^^^^
+help: consider adding semicolon after the expression so its temporaries are dropped sooner, before the local variables declared by the block are dropped
+     |
+ 175 |                 };
+     |                  +
+
+error[E0596]: cannot borrow data in dereference of `Ref<'_, Node>` as mutable
+   --> src/btree.rs:182:67
+    |
+182 | ...   root.borrow_mut().child_right = Node::delete_node(root.borrow().child_right.take().unwrap(), temp.borrow().key_hash, temp.bor...
+    |                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Ref<'_, Node>`
+
+Some errors have detailed explanations: E0506, E0596.
+For more information about an error, try `rustc --explain E0506`.
+error: could not compile `btree_map` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `btree_map` (lib test) due to 2 previous errors

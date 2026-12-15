@@ -1,0 +1,395 @@
+   Compiling aes128_SIMD v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/aes128_SIMD_s1_r1)
+error: cast cannot be followed by `?`
+  --> src/base64.rs:12:27
+   |
+12 |         let octet_a = i < len as usize ? input[i] as u32 : 0;
+   |                           ^^^^^^^^^^^^
+   |
+help: try surrounding the expression in parentheses
+   |
+12 |         let octet_a = i < (len as usize) ? input[i] as u32 : 0;
+   |                           +            +
+
+error: Rust has no ternary operator
+  --> src/base64.rs:12:40
+   |
+12 |         let octet_a = i < len as usize ? input[i] as u32 : 0;
+   |                                        ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: use an `if-else` expression instead
+
+error[E0425]: cannot find function `shift` in module `crate::matrix`
+  --> src/cipher.rs:14:24
+   |
+14 |         crate::matrix::shift(&mut state);
+   |                        ^^^^^ not found in `crate::matrix`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+help: if you import `shift`, refer to it directly
+   |
+14 -         crate::matrix::shift(&mut state);
+14 +         shift(&mut state);
+   |
+
+error[E0425]: cannot find function `shift` in module `crate::matrix`
+  --> src/cipher.rs:20:20
+   |
+20 |     crate::matrix::shift(&mut state);
+   |                    ^^^^^ not found in `crate::matrix`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+help: if you import `shift`, refer to it directly
+   |
+20 -     crate::matrix::shift(&mut state);
+20 +     shift(&mut state);
+   |
+
+error[E0308]: mismatched types
+  --> src/keys.rs:62:29
+   |
+62 |         w[i * 4] = new_t0 ^ w[(i - NK) * 4];
+   |                             ^^^^^^^^^^^^^^^ expected `usize`, found `u8`
+
+error[E0308]: mismatched types
+  --> src/keys.rs:62:20
+   |
+62 |         w[i * 4] = new_t0 ^ w[(i - NK) * 4];
+   |         --------   ^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `usize`
+   |         |
+   |         expected due to the type of this binding
+
+error[E0277]: no implementation for `usize ^ u8`
+   --> src/keys.rs:62:27
+    |
+ 62 |         w[i * 4] = new_t0 ^ w[(i - NK) * 4];
+    |                           ^ no implementation for `usize ^ u8`
+    |
+    = help: the trait `BitXor<u8>` is not implemented for `usize`
+help: the following other types implement trait `BitXor<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `BitXor<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `BitXor<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `BitXor`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:382:9
+    |
+382 |         const impl BitXor for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `BitXor`
+...
+395 | bitxor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitxor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/keys.rs:63:33
+   |
+63 |         w[i * 4 + 1] = new_t1 ^ w[(i - NK) * 4 + 1];
+   |                                 ^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u8`
+
+error[E0308]: mismatched types
+  --> src/keys.rs:63:24
+   |
+63 |         w[i * 4 + 1] = new_t1 ^ w[(i - NK) * 4 + 1];
+   |         ------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `usize`
+   |         |
+   |         expected due to the type of this binding
+
+error[E0277]: no implementation for `usize ^ u8`
+   --> src/keys.rs:63:31
+    |
+ 63 |         w[i * 4 + 1] = new_t1 ^ w[(i - NK) * 4 + 1];
+    |                               ^ no implementation for `usize ^ u8`
+    |
+    = help: the trait `BitXor<u8>` is not implemented for `usize`
+help: the following other types implement trait `BitXor<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `BitXor<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `BitXor<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `BitXor`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:382:9
+    |
+382 |         const impl BitXor for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `BitXor`
+...
+395 | bitxor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitxor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/keys.rs:64:33
+   |
+64 |         w[i * 4 + 2] = new_t2 ^ w[(i - NK) * 4 + 2];
+   |                                 ^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u8`
+
+error[E0308]: mismatched types
+  --> src/keys.rs:64:24
+   |
+64 |         w[i * 4 + 2] = new_t2 ^ w[(i - NK) * 4 + 2];
+   |         ------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `usize`
+   |         |
+   |         expected due to the type of this binding
+
+error[E0277]: no implementation for `usize ^ u8`
+   --> src/keys.rs:64:31
+    |
+ 64 |         w[i * 4 + 2] = new_t2 ^ w[(i - NK) * 4 + 2];
+    |                               ^ no implementation for `usize ^ u8`
+    |
+    = help: the trait `BitXor<u8>` is not implemented for `usize`
+help: the following other types implement trait `BitXor<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `BitXor<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `BitXor<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `BitXor`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:382:9
+    |
+382 |         const impl BitXor for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `BitXor`
+...
+395 | bitxor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitxor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/keys.rs:65:33
+   |
+65 |         w[i * 4 + 3] = new_t3 ^ w[(i - NK) * 4 + 3];
+   |                                 ^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u8`
+
+error[E0308]: mismatched types
+  --> src/keys.rs:65:24
+   |
+65 |         w[i * 4 + 3] = new_t3 ^ w[(i - NK) * 4 + 3];
+   |         ------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `usize`
+   |         |
+   |         expected due to the type of this binding
+
+error[E0277]: no implementation for `usize ^ u8`
+   --> src/keys.rs:65:31
+    |
+ 65 |         w[i * 4 + 3] = new_t3 ^ w[(i - NK) * 4 + 3];
+    |                               ^ no implementation for `usize ^ u8`
+    |
+    = help: the trait `BitXor<u8>` is not implemented for `usize`
+help: the following other types implement trait `BitXor<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `BitXor<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `BitXor<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `BitXor`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:382:9
+    |
+382 |         const impl BitXor for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `BitXor`
+...
+395 | bitxor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `bitxor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:18:12
+   |
+18 |         if hi_bit_set {
+   |            ^^^^^^^^^^ expected `bool`, found `u8`
+
+error[E0308]: mismatched types
+  --> src/padding.rs:19:26
+   |
+19 |     for i in input_len - pad_value..input_len {
+   |                          ^^^^^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot subtract `u8` from `usize`
+   --> src/padding.rs:19:24
+    |
+ 19 |     for i in input_len - pad_value..input_len {
+    |                        ^ no implementation for `usize - u8`
+    |
+    = help: the trait `Sub<u8>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/padding.rs:25:17
+   |
+25 |     input_len - pad_value
+   |                 ^^^^^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot subtract `u8` from `usize`
+   --> src/padding.rs:25:15
+    |
+ 25 |     input_len - pad_value
+    |               ^ no implementation for `usize - u8`
+    |
+    = help: the trait `Sub<u8>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:11:34
+   |
+11 |     crate::keys::add(&mut state, &w[0..NB * NB]);
+   |     ----------------             ^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:3:8
+   |
+ 3 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:17:38
+   |
+17 |         crate::keys::add(&mut state, &w[round * NB * NB..(round + 1) * NB * NB]);
+   |         ----------------             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:3:8
+   |
+ 3 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:22:34
+   |
+22 |     crate::keys::add(&mut state, &w[NR * NB * NB..(NR + 1) * NB * NB]);
+   |     ----------------             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:3:8
+   |
+ 3 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:37:34
+   |
+37 |     crate::keys::add(&mut state, &w[NR * NB * NB..(NR + 1) * NB * NB]);
+   |     ----------------             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:3:8
+   |
+ 3 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:43:38
+   |
+43 |         crate::keys::add(&mut state, &w[round * NB * NB..(round + 1) * NB * NB]);
+   |         ----------------             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:3:8
+   |
+ 3 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+error[E0308]: mismatched types
+  --> src/cipher.rs:49:34
+   |
+49 |     crate::keys::add(&mut state, &w[0..NB * NB]);
+   |     ----------------             ^^^^^^^^^^^^^^ expected `&[[u8; 4]; 4]`, found `&[u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&[[u8; 4]; 4]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/keys.rs:3:8
+   |
+ 3 | pub fn add(state: &mut [[u8; NB]; 4], round_key: &[[u8; NB]; 4]) {
+   |        ^^^                            -------------------------
+
+Some errors have detailed explanations: E0277, E0308, E0425.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `aes128_SIMD` (lib) due to 27 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 27 previous errors

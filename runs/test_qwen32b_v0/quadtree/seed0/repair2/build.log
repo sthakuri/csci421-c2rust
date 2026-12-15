@@ -1,0 +1,44 @@
+   Compiling quadtree v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/quadtree_s0_r2)
+error[E0596]: cannot borrow `*quadrant` as mutable, as it is behind a `&` reference
+   --> src/quadtree.rs:192:34
+    |
+191 |                 if let Some(quadrant) = node.get_quadrant_(point) {
+    |                             -------- consider changing this binding's type to be: `&mut Box<QuadtreeNode<T>>`
+192 |                     self.insert_(quadrant.as_mut(), point, key)
+    |                                  ^^^^^^^^ `quadrant` is a `&` reference, so it cannot be borrowed as mutable
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+   --> src/quadtree.rs:225:33
+    |
+225 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                 ^^^^^-------^---------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                 |    |       |
+    |                                 |    |       first mutable borrow occurs here
+    |                                 |    first borrow later used by call
+    |                                 second mutable borrow occurs here
+
+error[E0499]: cannot borrow `self.root` as mutable more than once at a time
+   --> src/quadtree.rs:225:46
+    |
+225 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                 ---- ------- ^^^^^^^^^ second mutable borrow occurs here
+    |                                 |    |
+    |                                 |    first borrow later used by call
+    |                                 first mutable borrow occurs here
+    |
+help: try adding a local storing this argument...
+   --> src/quadtree.rs:225:46
+    |
+225 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                              ^^^^^^^^^^^^^^^^^^
+help: ...and then using that local as the argument to this call
+   --> src/quadtree.rs:225:33
+    |
+225 |             let insert_status = self.insert_(self.root.as_mut().unwrap(), &point, key);
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0499, E0596.
+For more information about an error, try `rustc --explain E0499`.
+error: could not compile `quadtree` (lib test) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `quadtree` (lib) due to 3 previous errors

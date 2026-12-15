@@ -1,0 +1,226 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hydra_s2_c3)
+error: 4 positional arguments in format string, but there are 3 arguments
+  --> src/hydra.rs:83:24
+   |
+83 |             eprintln!("{}{}:{}{}", BLUE, name, COLOR_OFF);
+   |                        ^^^^ ^^^^   ----  ----  ---------
+
+error: named argument never used
+   --> src/hydra.rs:105:33
+    |
+ 97 |                     "{}{} {}➔{} {}+{:width$}{:>width$}",
+    |                     ----------------------------------- formatting specifier missing
+...
+105 |                     color_off = COLOR_OFF,
+    |                                 ^^^^^^^^^ named argument never used
+
+error: argument never used
+   --> src/hydra.rs:116:21
+    |
+110 |                     "{}{} {}➔{}  {:width$}",
+    |                     ----------------------- formatting specifier missing
+...
+116 |                     cmd.name,
+    |                     ^^^^^^^^ argument never used
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:33:16
+   |
+33 |         if let Some(command) = self.command.as_str() {
+   |                ^^^^^^^^^^^^^   --------------------- this expression has type `&str`
+   |                |
+   |                expected `str`, found `Option<_>`
+   |
+   = note: expected type `str`
+              found enum `Option<_>`
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:57:34
+   |
+54 |             let mut last_child = current_child;
+   |                                  ------------- expected due to this value
+...
+57 |                     last_child = *last_child.next.unwrap();
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Box<Command>`, found `Command`
+   |
+   = note: expected struct `Box<Command>`
+              found struct `Command`
+   = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: store this in the heap by calling `Box::new`
+   |
+57 |                     last_child = Box::new(*last_child.next.unwrap());
+   |                                  +++++++++                         +
+help: consider dereferencing here to assign to the mutably borrowed value
+   |
+57 |                     *last_child = *last_child.next.unwrap();
+   |                     +
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:65:43
+    |
+ 65 |             self.children = Some(Box::new(current_child));
+    |                                  -------- ^^^^^^^^^^^^^ expected `Command`, found `Box<Command>`
+    |                                  |
+    |                                  arguments to this function are incorrect
+    |
+    = note: expected struct `Command`
+               found struct `Box<Command>`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:300:12
+    |
+300 |     pub fn new(x: T) -> Self {
+    |            ^^^
+help: consider unboxing the value
+    |
+ 65 |             self.children = Some(Box::new(*current_child));
+    |                                           +
+
+error[E0277]: can't compare `&u8` with `u8`
+   --> src/hydra.rs:142:15
+    |
+142 |         if ch == b',' || ch == b'\n' || ch == 0 {
+    |               ^^ no implementation for `&u8 == u8`
+    |
+    = help: the trait `PartialEq<u8>` is not implemented for `&u8`
+help: consider dereferencing here
+    |
+142 |         if *ch == b',' || ch == b'\n' || ch == 0 {
+    |            +
+
+error[E0277]: can't compare `&u8` with `u8`
+   --> src/hydra.rs:142:29
+    |
+142 |         if ch == b',' || ch == b'\n' || ch == 0 {
+    |                             ^^ no implementation for `&u8 == u8`
+    |
+    = help: the trait `PartialEq<u8>` is not implemented for `&u8`
+help: consider dereferencing here
+    |
+142 |         if ch == b',' || *ch == b'\n' || ch == 0 {
+    |                          +
+
+error[E0277]: can't compare `&u8` with `{integer}`
+   --> src/hydra.rs:142:44
+    |
+142 |         if ch == b',' || ch == b'\n' || ch == 0 {
+    |                                            ^^ no implementation for `&u8 == {integer}`
+    |
+    = help: the trait `PartialEq<{integer}>` is not implemented for `&u8`
+help: consider dereferencing here
+    |
+142 |         if ch == b',' || ch == b'\n' || *ch == 0 {
+    |                                         +
+
+error[E0606]: casting `&u8` as `char` is invalid
+   --> src/hydra.rs:145:21
+    |
+145 |         result.push(ch as char);
+    |                     ^^^^^^^^^^
+    |
+help: dereference the expression
+    |
+145 |         result.push(*ch as char);
+    |                     +
+
+error[E0277]: the trait bound `hydra::Command: Clone` is not satisfied
+    --> src/hydra.rs:175:45
+     |
+ 175 |         current = cmd.find_command(getch()).cloned();
+     |                                             ^^^^^^ unsatisfied trait bound
+     |
+help: the trait `Clone` is not implemented for `hydra::Command`
+    --> src/hydra.rs:13:1
+     |
+  13 | pub struct Command {
+     | ^^^^^^^^^^^^^^^^^^
+note: required by a bound in `Option::<&T>::cloned`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2164:12
+     |
+2119 | impl<T> Option<&T> {
+...
+2162 |     pub fn cloned(self) -> Option<T>
+2163 |     where
+2164 |         T: Clone,
+     |            ^^^^^ required by this bound in `Option::<&T>::cloned`
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:175:19
+    |
+169 |     let mut current = Some(c);
+    |                       ------- expected due to this value
+...
+175 |         current = cmd.find_command(getch()).cloned();
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<&Command>`, found `Option<Command>`
+    |
+    = note: expected enum `Option<&Command>`
+               found enum `Option<Command>`
+help: try using `.as_ref()` to convert `Option<hydra::Command>` to `Option<&hydra::Command>`
+    |
+175 |         current = cmd.find_command(getch()).cloned().as_ref();
+    |                                                     +++++++++
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:202:23
+    |
+202 |             current = next_cmd.map(|cmd| cmd);
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected enum `Option<&mut Command>`
+               found enum `Option<&Command>`
+
+error[E0433]: cannot find module or crate `rpassword` in this scope
+   --> src/hydra.rs:216:5
+    |
+216 |     rpassword::prompt_password_stdout("\n").expect("Error reading password")
+    |     ^^^^^^^^^ use of unresolved module or unlinked crate `rpassword`
+    |
+    = help: if you wanted to use a crate named `rpassword`, use `cargo add rpassword` to add it to your `Cargo.toml`
+
+error[E0277]: can't compare `&u8` with `u8`
+   --> src/hydra.rs:239:15
+    |
+239 |         if ch == b'\n' || ch == 0 {
+    |               ^^ no implementation for `&u8 == u8`
+    |
+    = help: the trait `PartialEq<u8>` is not implemented for `&u8`
+help: consider dereferencing here
+    |
+239 |         if *ch == b'\n' || ch == 0 {
+    |            +
+
+error[E0277]: can't compare `&u8` with `{integer}`
+   --> src/hydra.rs:239:30
+    |
+239 |         if ch == b'\n' || ch == 0 {
+    |                              ^^ no implementation for `&u8 == {integer}`
+    |
+    = help: the trait `PartialEq<{integer}>` is not implemented for `&u8`
+help: consider dereferencing here
+    |
+239 |         if ch == b'\n' || *ch == 0 {
+    |                           +
+
+error[E0606]: casting `&u8` as `char` is invalid
+   --> src/hydra.rs:242:21
+    |
+242 |         result.push(ch as char);
+    |                     ^^^^^^^^^^
+    |
+help: dereference the expression
+    |
+242 |         result.push(*ch as char);
+    |                     +
+
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:255:11
+    |
+255 |     match termion::terminal_size() {
+    |           ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0277, E0308, E0433, E0606.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hydra` (lib) due to 18 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 18 previous errors

@@ -1,0 +1,161 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s2_c2)
+error[E0433]: cannot find `io` in `std`
+  --> src/totp.rs:38:10
+   |
+38 |     std::io::Write::write_all(&mut std::io::Cursor::new(&mut data), &counter.to_be_bytes()).unwrap();
+   |          ^^ could not find `io` in `std`
+   |
+help: consider importing one of these traits
+   |
+ 2 + use core::fmt::Write;
+   |
+ 2 + use ::std::fmt::Write;
+   |
+ 2 + use ::std::io::Write;
+   |
+help: if you import `Write`, refer to it directly
+   |
+38 -     std::io::Write::write_all(&mut std::io::Cursor::new(&mut data), &counter.to_be_bytes()).unwrap();
+38 +     Write::write_all(&mut std::io::Cursor::new(&mut data), &counter.to_be_bytes()).unwrap();
+   |
+
+error[E0433]: cannot find `io` in `std`
+  --> src/totp.rs:38:41
+   |
+38 |     std::io::Write::write_all(&mut std::io::Cursor::new(&mut data), &counter.to_be_bytes()).unwrap();
+   |                                         ^^ could not find `io` in `std`
+   |
+help: consider importing this struct
+   |
+ 2 + use ::std::io::Cursor;
+   |
+help: if you import `Cursor`, refer to it directly
+   |
+38 -     std::io::Write::write_all(&mut std::io::Cursor::new(&mut data), &counter.to_be_bytes()).unwrap();
+38 +     std::io::Write::write_all(&mut Cursor::new(&mut data), &counter.to_be_bytes()).unwrap();
+   |
+
+error[E0425]: cannot find value `TOTP_OK` in this scope
+   --> src/totp.rs:126:5
+    |
+126 |     TOTP_OK
+    |     ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `TOTP_EBOUNDS` in this scope
+   --> src/totp.rs:155:16
+    |
+155 |         return TOTP_EBOUNDS;
+    |                ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `TOTP_EBOUNDS` in this scope
+   --> src/totp.rs:163:16
+    |
+163 |         return TOTP_EBOUNDS;
+    |                ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `TOTP_OK` in this scope
+   --> src/totp.rs:166:5
+    |
+166 |     TOTP_OK
+    |     ^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+  --> src/totp.rs:27:32
+   |
+27 |     unpack32((x >> 32) as u32, &mut a[0..4]);
+   |     --------                   ^^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 4]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/totp.rs:12:4
+   |
+12 | fn unpack32(x: u32, a: &mut [u8; 4]) {
+   |    ^^^^^^^^         ---------------
+
+error[E0308]: mismatched types
+  --> src/totp.rs:28:24
+   |
+28 |     unpack32(x as u32, &mut a[4..8]);
+   |     --------           ^^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 4]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/totp.rs:12:4
+   |
+12 | fn unpack32(x: u32, a: &mut [u8; 4]) {
+   |    ^^^^^^^^         ---------------
+
+error[E0308]: mismatched types
+  --> src/totp.rs:41:12
+   |
+41 |     if let Err(_) = hmac_sha1(key, &data, 8, &mut hash) {
+   |            ^^^^^^   ----------------------------------- this expression has type `i32`
+   |            |
+   |            expected `i32`, found `Result<_, _>`
+   |
+   = note: expected type `i32`
+              found enum `Result<_, _>`
+
+error[E0308]: mismatched types
+  --> src/totp.rs:47:5
+   |
+36 | pub fn hotp(key: &[u8; 64], counter: u64) -> i32 {
+   |                                              --- expected `i32` because of return type
+...
+47 |     (truncated_hash & 0x7fffffff) % 1000000
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `i32`, found `u32`
+   |
+help: you can convert a `u32` to an `i32` and panic if the converted value doesn't fit
+   |
+47 |     ((truncated_hash & 0x7fffffff) % 1000000).try_into().unwrap()
+   |     +                                       +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/totp.rs:139:14
+    |
+139 |         sha1(key, key.len(), key.len(), &mut key_hash);
+    |         ---- ^^^ types differ in mutability
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [u8]`
+                       found reference `&[u8; 64]`
+note: function defined here
+   --> src/totp.rs:50:8
+    |
+ 50 | pub fn sha1(buf: &mut [u8], len: usize, cap: usize, hash: &mut [u8; 20]) -> i32 {
+    |        ^^^^ --------------
+
+error[E0308]: mismatched types
+   --> src/totp.rs:154:12
+    |
+154 |     if let Err(_) = sha1(inner_data.as_mut_slice(), inner_data.len(), inner_data.len(), &mut inner_hash) {
+    |            ^^^^^^   ------------------------------------------------------------------------------------ this expression has type `i32`
+    |            |
+    |            expected `i32`, found `Result<_, _>`
+    |
+    = note: expected type `i32`
+               found enum `Result<_, _>`
+
+error[E0308]: mismatched types
+   --> src/totp.rs:162:12
+    |
+162 |     if let Err(_) = sha1(outer_data.as_mut_slice(), outer_data.len(), outer_data.len(), hash) {
+    |            ^^^^^^   ------------------------------------------------------------------------- this expression has type `i32`
+    |            |
+    |            expected `i32`, found `Result<_, _>`
+    |
+    = note: expected type `i32`
+               found enum `Result<_, _>`
+
+Some errors have detailed explanations: E0308, E0425, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `totp` (lib) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 13 previous errors

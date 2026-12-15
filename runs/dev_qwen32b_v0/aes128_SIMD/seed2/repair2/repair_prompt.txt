@@ -1,0 +1,199 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0425]: cannot find value `NB` in module `super`
+  --> src/base64.rs:39:46
+   |
+39 | pub fn columns_sse(_state: &mut [[u8; super::NB]; 4]) {
+   |                                              ^^ not found in `super`
+   |
+help: consider importing this constant
+   |
+ 1 + use crate::aes::NB;
+   |
+help: if you import `NB`, refer to it directly
+   |
+39 - pub fn columns_sse(_state: &mut [[u8; super::NB]; 4]) {
+39 + pub fn columns_sse(_state: &mut [[u8; NB]; 4]) {
+   |
+
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:11:26
+   |
+11 |     add(&mut state, &[[w[i]; NB]; 4]);
+   |                          ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+11 -     add(&mut state, &[[w[i]; NB]; 4]);
+11 +     add(&mut state, &[[w[w]; NB]; 4]);
+   |
+
+
+error[E0425]: cannot find function `shift` in module `super`
+  --> src/cipher.rs:14:16
+   |
+14 |         super::shift(&mut state);
+   |                ^^^^^ not found in `super`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+help: if you import `shift`, refer to it directly
+   |
+14 -         super::shift(&mut state);
+14 +         shift(&mut state);
+   |
+
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:16:47
+   |
+16 |         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+   |                                               ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+16 -         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+16 +         add(&mut state, &[[w[round * 4 * NB + w]; NB]; 4]);
+   |
+
+
+error[E0425]: cannot find function `shift` in module `super`
+  --> src/cipher.rs:19:12
+   |
+19 |     super::shift(&mut state);
+   |            ^^^^^ not found in `super`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+help: if you import `shift`, refer to it directly
+   |
+19 -     super::shift(&mut state);
+19 +     shift(&mut state);
+   |
+
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:20:40
+   |
+20 |     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+   |                                        ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+20 -     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+20 +     add(&mut state, &[[w[NR * 4 * NB + w]; NB]; 4]);
+   |
+
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:31:40
+   |
+31 |     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+   |                                        ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+31 -     add(&mut state, &[[w[NR * 4 * NB + i]; NB]; 4]);
+31 +     add(&mut state, &[[w[NR * 4 * NB + w]; NB]; 4]);
+   |
+
+
+error[E0425]: cannot find function `inv_shift` in module `super`
+  --> src/cipher.rs:33:16
+   |
+33 |         super::inv_shift(&mut state);
+   |                ^^^^^^^^^ not found in `super`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+help: if you import `inv_shift`, refer to it directly
+   |
+33 -         super::inv_shift(&mut state);
+33 +         inv_shift(&mut state);
+   |
+
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:35:47
+   |
+35 |         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+   |                                               ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+35 -         add(&mut state, &[[w[round * 4 * NB + i]; NB]; 4]);
+35 +         add(&mut state, &[[w[round * 4 * NB + w]; NB]; 4]);
+   |
+
+
+error[E0425]: cannot find function `inv_shift` in module `super`
+  --> src/cipher.rs:38:12
+   |
+38 |     super::inv_shift(&mut state);
+   |            ^^^^^^^^^ not found in `super`
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+help: if you import `inv_shift`, refer to it directly
+   |
+38 -     super::inv_shift(&mut state);
+38 +     inv_shift(&mut state);
+   |
+
+
+error[E0425]: cannot find value `i` in this scope
+  --> src/cipher.rs:40:26
+   |
+40 |     add(&mut state, &[[w[i]; NB]; 4]);
+   |                          ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+40 -     add(&mut state, &[[w[i]; NB]; 4]);
+40 +     add(&mut state, &[[w[w]; NB]; 4]);
+   |
+
+
+error[E0308]: mismatched types
+  --> src/keys.rs:26:17
+   |
+26 |             sub(&mut [temp]);
+   |             --- ^^^^^^^^^^^ expected an array with a size of 4, found one with a size of 1
+   |             |
+   |             arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/cipher_utils.rs:27:8
+   |
+27 | pub fn sub(state: &mut [[u8; NB]; 4]) {
+   |        ^^^ -------------------------
+
+
+error[E0308]: mismatched types
+  --> src/keys.rs:29:17
+   |
+29 |             sub(&mut [temp]);
+   |             --- ^^^^^^^^^^^ expected an array with a size of 4, found one with a size of 1
+   |             |
+   |             arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/cipher_utils.rs:27:8
+   |
+27 | pub fn sub(state: &mut [[u8; NB]; 4]) {
+   |        ^^^ -------------------------
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

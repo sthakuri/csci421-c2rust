@@ -1,0 +1,85 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s2_r2/src/bin/test_001.rs` found to be present in multiple build targets:
+  * `bin` target `test_001`
+  * `integration-test` target `test_001`
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s2_r2/src/bin/test_002.rs` found to be present in multiple build targets:
+  * `bin` target `test_002`
+  * `integration-test` target `test_002`
+warning: `ljmm` (manifest) generated 2 warnings
+   Compiling ljmm v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s2_r2)
+error[E0432]: unresolved import `libc`
+ --> src/ljmm.rs:1:5
+  |
+1 | use libc::{mmap, munmap, sbrk, sysconf, PROT_READ, PROT_WRITE, MAP_PRIVATE, MAP_ANONYMOUS, _SC_PAGESIZE};
+  |     ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `lazy_static` in this scope
+  --> src/ljmm.rs:13:1
+   |
+13 | lazy_static::lazy_static! {
+   | ^^^^^^^^^^^ use of unresolved module or unlinked crate `lazy_static`
+
+error[E0433]: cannot find module or crate `once_cell` in this scope
+   --> src/ljmm.rs:253:14
+    |
+253 | static INIT: once_cell::sync::Lazy<()> = once_cell::sync::Lazy::new(|| {
+    |              ^^^^^^^^^ use of unresolved module or unlinked crate `once_cell`
+    |
+    = help: if you wanted to use a crate named `once_cell`, use `cargo add once_cell` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `once_cell` in this scope
+   --> src/ljmm.rs:253:42
+    |
+253 | static INIT: once_cell::sync::Lazy<()> = once_cell::sync::Lazy::new(|| {
+    |                                          ^^^^^^^^^ use of unresolved module or unlinked crate `once_cell`
+    |
+    = help: if you wanted to use a crate named `once_cell`, use `cargo add once_cell` to add it to your `Cargo.toml`
+
+error[E0425]: cannot find value `LJMM` in this scope
+  --> src/ljmm.rs:43:20
+   |
+43 |     let mut ljmm = LJMM.lock().unwrap();
+   |                    ^^^^ not found in this scope
+
+error[E0425]: cannot find value `LJMM` in this scope
+  --> src/ljmm.rs:85:20
+   |
+85 |     let mut ljmm = LJMM.lock().unwrap();
+   |                    ^^^^ not found in this scope
+
+error[E0425]: cannot find value `LJMM` in this scope
+   --> src/ljmm.rs:167:20
+    |
+167 |     let mut ljmm = LJMM.lock().unwrap();
+    |                    ^^^^ not found in this scope
+
+error[E0425]: cannot find value `LJMM` in this scope
+   --> src/ljmm.rs:213:20
+    |
+213 |     let mut ljmm = LJMM.lock().unwrap();
+    |                    ^^^^ not found in this scope
+
+error[E0425]: cannot find value `LJMM` in this scope
+   --> src/ljmm.rs:224:20
+    |
+224 |     let mut ljmm = LJMM.lock().unwrap();
+    |                    ^^^^ not found in this scope
+
+error[E0425]: cannot find value `LJMM` in this scope
+   --> src/ljmm.rs:234:20
+    |
+234 |     let mut ljmm = LJMM.lock().unwrap();
+    |                    ^^^^ not found in this scope
+
+error[E0425]: cannot find function `at_exit` in module `std::thread`
+   --> src/ljmm.rs:258:26
+    |
+258 |             std::thread::at_exit(|| {
+    |                          ^^^^^^^ not found in `std::thread`
+
+Some errors have detailed explanations: E0425, E0432, E0433.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `ljmm` (lib) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ljmm` (lib test) due to 11 previous errors

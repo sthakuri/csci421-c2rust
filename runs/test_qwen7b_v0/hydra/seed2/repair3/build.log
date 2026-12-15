@@ -1,0 +1,149 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hydra_s2_r3)
+error: multiple unused formatting arguments
+   --> src/hydra.rs:184:92
+    |
+183 |                 "{}{} {}➔{} {}+{:width$}{},",
+    |                 ---------------------------- multiple missing formatting specifiers
+184 |                 YELLOW, child_cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, BLUE, max_line_width, child_cmd.name, COLOR_OFF
+    |                                                                                            ^^^^^^^^^^^^^^  ^^^^^^^^^ argument never used
+    |                                                                                            |
+    |                                                                                            argument never used
+    |
+    = note: consider adding 2 format specifiers
+
+error: multiple unused formatting arguments
+   --> src/hydra.rs:189:70
+    |
+188 |                 "{}{} {}➔{}   {:width$}",
+    |                 ------------------------ multiple missing formatting specifiers
+189 |                 YELLOW, child_cmd.key, COLOR_OFF, PURPLE, COLOR_OFF, max_line_width, child_cmd.name
+    |                                                                      ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^ argument never used
+    |                                                                      |
+    |                                                                      argument never used
+    |
+    = note: consider adding 2 format specifiers
+
+error[E0432]: unresolved import `termios`
+   --> src/hydra.rs:127:9
+    |
+127 |     use termios;
+    |         ^^^^^^^ no external crate `termios`
+
+error[E0432]: unresolved import `libc`
+   --> src/hydra.rs:128:9
+    |
+128 |     use libc;
+    |         ^^^^ no external crate `libc`
+
+error[E0432]: unresolved import `libc`
+   --> src/hydra.rs:145:9
+    |
+145 |     use libc;
+    |         ^^^^ no external crate `libc`
+
+error[E0308]: mismatched types
+    --> src/hydra.rs:38:25
+     |
+  38 |     if buffer.ends_with(b',') {
+     |               --------- ^^^^ expected `&[u8]`, found `u8`
+     |               |
+     |               arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:2663:12
+     |
+2663 |     pub fn ends_with(&self, needle: &[T]) -> bool
+     |            ^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/hydra.rs:40:32
+     |
+  40 |     } else if buffer.ends_with(b'\n') {
+     |                      --------- ^^^^^ expected `&[u8]`, found `u8`
+     |                      |
+     |                      arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:2663:12
+     |
+2663 |     pub fn ends_with(&self, needle: &[T]) -> bool
+     |            ^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:78:23
+   |
+78 |             current = child;
+   |                       ^^^^^ types differ in mutability
+   |
+   = note: expected mutable reference `&mut Command`
+                      found reference `&Command`
+
+error[E0614]: type `char` cannot be dereferenced
+  --> src/hydra.rs:81:57
+   |
+81 |             child.children = Some(Box::new(Command::new(*key_char, name.to_string(), command.to_string())));
+   |                                                         ^^^^^^^^^ can't be dereferenced
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+   --> src/hydra.rs:86:44
+    |
+ 86 |     if let Some(command) = current.command.get_mut() {
+    |                                            ^^^^^^^-- argument #1 is missing
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/mod.rs:667:18
+    |
+667 |     pub const fn get_mut<I: [const] SliceIndex<str>>(&mut self, i: I) -> Option<&mut I::Output> {
+    |                  ^^^^^^^
+help: provide the argument
+    |
+ 86 |     if let Some(command) = current.command.get_mut(/* i */) {
+    |                                                    +++++++
+
+error[E0061]: this method takes 1 argument but 0 arguments were supplied
+   --> src/hydra.rs:89:38
+    |
+ 89 |     if let Some(name) = current.name.get_mut() {
+    |                                      ^^^^^^^-- argument #1 is missing
+    |
+note: method defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/mod.rs:667:18
+    |
+667 |     pub const fn get_mut<I: [const] SliceIndex<str>>(&mut self, i: I) -> Option<&mut I::Output> {
+    |                  ^^^^^^^
+help: provide the argument
+    |
+ 89 |     if let Some(name) = current.name.get_mut(/* i */) {
+    |                                              +++++++
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:115:38
+    |
+108 |                 let mut last_child = &mut children;
+    |                                      ------------- expected due to this value
+...
+115 |                         last_child = &mut last_child.next.as_mut().unwrap().next;
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut Box<Command>`, found `&mut Option<Box<Command>>`
+    |
+    = note: expected mutable reference `&mut Box<_>`
+               found mutable reference `&mut Option<Box<_>>`
+
+error[E0308]: mismatched types
+    --> src/hydra.rs:232:25
+     |
+ 232 |     if buffer.ends_with(b'\n') {
+     |               --------- ^^^^^ expected `&[u8]`, found `u8`
+     |               |
+     |               arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:2663:12
+     |
+2663 |     pub fn ends_with(&self, needle: &[T]) -> bool
+     |            ^^^^^^^^^
+
+Some errors have detailed explanations: E0061, E0308, E0432, E0614.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `hydra` (lib test) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib) due to 13 previous errors

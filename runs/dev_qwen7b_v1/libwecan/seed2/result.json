@@ -1,0 +1,52 @@
+{
+ "project": "libwecan",
+ "seed": 2,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v1",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 5,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 4442,
+  "completion_tokens": 2231,
+  "llm_s": 36.5,
+  "build_s": 0.1
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 5,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 30639,
+  "completion_tokens": 8994,
+  "llm_s": 136.6,
+  "build_s": 0.4,
+  "rounds_used": 3,
+  "errors_per_round": [
+   16,
+   8,
+   8,
+   10
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 5,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 17768,
+  "completion_tokens": 8689,
+  "llm_s": 142.0,
+  "build_s": 0.4,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

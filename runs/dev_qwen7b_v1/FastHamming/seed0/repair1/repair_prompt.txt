@@ -1,0 +1,96 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:24:27
+   |
+24 |         hecc_encode_block(&input[i * 15..i * 15 + 15], output, out_size);
+   |         ----------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 15]`, found `&[u8]`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected reference `&[u8; 15]`
+              found reference `&[u8]`
+note: function defined here
+  --> src/fast_hamming.rs:34:4
+   |
+34 | fn hecc_encode_block(block: &[u8; 15], output: &mut Vec<u8>, out_size: &mut usize) {
+   |    ^^^^^^^^^^^^^^^^^ ----------------
+
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:88:31
+    |
+ 88 |         if !hecc_decode_block(&input[i * 16..i * 16 + 16], output, out_size) {
+    |             ----------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 16]`, found `&[u8]`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8; 16]`
+               found reference `&[u8]`
+note: function defined here
+   --> src/fast_hamming.rs:104:4
+    |
+104 | fn hecc_decode_block(block: &[u8; 16], output: &mut Vec<u8>, out_size: &mut usize) -> bool {
+    |    ^^^^^^^^^^^^^^^^^ ----------------
+
+
+error[E0277]: the type `[u8]` cannot be indexed by `u8`
+   --> src/fast_hamming.rs:149:20
+    |
+149 |             output[pm] ^= 1 << p2;
+    |                    ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `Vec<u8>` to implement `Index<u8>`
+
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:163:25
+    |
+163 |     byte.count_ones() % 2 as u8
+    |                         ^^^^^^^ expected `u32`, found `u8`
+
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:163:5
+    |
+162 | fn parity(byte: u8) -> u8 {
+    |                        -- expected `u8` because of return type
+163 |     byte.count_ones() % 2 as u8
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+    |
+help: you can convert a `u32` to a `u8` and panic if the converted value doesn't fit
+    |
+163 |     (byte.count_ones() % 2 as u8).try_into().unwrap()
+    |     +                           +++++++++++++++++++++
+
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `u8`
+   --> src/fast_hamming.rs:163:23
+    |
+163 |     byte.count_ones() % 2 as u8
+    |                       ^ no implementation for `u32 % u8`
+    |
+    = help: the trait `Rem<u8>` is not implemented for `u32`
+    = help: the following other types implement trait `Rem<Rhs>`:
+              `&u32` implements `Rem<u32>`
+              `&u32` implements `Rem`
+              `u32` implements `Rem<&u32>`
+              `u32` implements `Rem<NonZero<u32>>`
+              `u32` implements `Rem`
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+```
+Fix the errors by changing your implementation only. The interface (public names, signatures, struct and enum definitions, `use`/`mod` lines) must stay exactly as originally given, because the tests in src/bin depend on it; do not change a type to make an error go away. Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

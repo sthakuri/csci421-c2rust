@@ -1,0 +1,48 @@
+   Compiling murmurhash-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/murmurhash_c_s0_c3)
+error[E0658]: attributes on expressions are experimental
+  --> src/murmurhash.rs:40:9
+   |
+40 |         #[cfg(murmurhash_wants_htole32)]
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #15701 <https://github.com/rust-lang/rust/issues/15701> for more information
+
+error: removing an expression is not supported in this position
+  --> src/murmurhash.rs:40:9
+   |
+40 |         #[cfg(murmurhash_wants_htole32)]
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0277]: the type `[u8]` cannot be indexed by `std::ops::RangeFrom<u32>`
+   --> src/murmurhash.rs:48:21
+    |
+ 48 |     let tail = &key[l * 4..];
+    |                     ^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `std::ops::RangeFrom<u32>`
+help: `std::ops::RangeFrom<usize>` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:234:9
+    |
+234 |         unsafe impl SliceIndex<ByteStr> for $index {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+...
+270 | impl_slice_index!(ops::RangeFrom<usize>);
+    | ---------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:516:1
+    |
+516 | const unsafe impl<T> SliceIndex<[T]> for ops::RangeFrom<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/traits.rs:491:1
+    |
+491 | const unsafe impl SliceIndex<str> for ops::RangeFrom<usize> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<str>`
+    = note: required for `[u8]` to implement `Index<std::ops::RangeFrom<u32>>`
+    = note: this error originates in the macro `impl_slice_index` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0658.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `murmurhash-c` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `murmurhash-c` (lib test) due to 3 previous errors

@@ -1,0 +1,160 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hydra_s2_c2)
+error: argument never used
+   --> src/hydra.rs:182:17
+    |
+173 |                 "{}{}{} {}➔{} {}+{:width$}{},",
+    |                 ------------------------------ formatting specifier missing
+...
+182 |                 COLOR_OFF
+    |                 ^^^^^^^^^ argument never used
+
+error: argument never used
+   --> src/hydra.rs:193:17
+    |
+186 |                 "{}{}{} {}➔{} {:width$}",
+    |                 ------------------------ formatting specifier missing
+...
+193 |                 cmd.name
+    |                 ^^^^^^^^ argument never used
+
+error[E0433]: cannot find module or crate `termion` in this scope
+   --> src/hydra.rs:141:29
+    |
+141 |     let mut terminal_size = termion::size::get(fd).unwrap();
+    |                             ^^^^^^^ use of unresolved module or unlinked crate `termion`
+    |
+    = help: if you wanted to use a crate named `termion`, use `cargo add termion` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/hydra.rs:140:14
+    |
+140 |     let fd = io::stderr().as_raw_fd();
+    |              ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+140 -     let fd = io::stderr().as_raw_fd();
+140 +     let fd = i8::stderr().as_raw_fd();
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+error[E0599]: no method named `drain` found for mutable reference `&mut &[u8]` in the current scope
+  --> src/hydra.rs:39:14
+   |
+39 |         file.drain(..1);
+   |              ^^^^^ method not found in `&mut &[u8]`
+
+error[E0599]: no method named `read_exact` found for struct `Stdin` in the current scope
+   --> src/hydra.rs:133:17
+    |
+133 |     io::stdin().read_exact(&mut buffer).unwrap();
+    |                 ^^^^^^^^^^ method not found in `Stdin`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `Stdin` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0604]: only `u8` can be cast as `char`, not `{integer}`
+   --> src/hydra.rs:134:5
+    |
+134 |     buffer[0] as char
+    |     ^^^^^^^^^^^^^^^^^ invalid cast
+    |
+help: consider using `char::from_u32` instead (via a `u32`)
+   --> src/hydra.rs:134:5
+    |
+134 |     buffer[0] as char
+    |     ^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `drain` found for mutable reference `&mut &[u8]` in the current scope
+   --> src/hydra.rs:243:14
+    |
+243 |         file.drain(..1);
+    |              ^^^^^ method not found in `&mut &[u8]`
+
+error[E0594]: cannot assign to `new_child.next`, as `new_child` is not declared as mutable
+  --> src/hydra.rs:76:17
+   |
+76 |                 new_child.next = node.children.take();
+   |                 ^^^^^^^^^^^^^^ cannot assign
+   |
+help: consider changing this to be mutable
+   |
+75 |                 let mut new_child = Box::new(Command::new(key, name.to_string(), command.to_string()));
+   |                     +++
+
+error[E0499]: cannot borrow `node.children` as mutable more than once at a time
+  --> src/hydra.rs:76:34
+   |
+71 |         if let Some(child) = node.children.as_mut() {
+   |                              ------------- first mutable borrow occurs here
+...
+76 |                 new_child.next = node.children.take();
+   |                                  ^^^^^^^^^^^^^
+   |                                  |
+   |                                  second mutable borrow occurs here
+   |                                  first borrow later used here
+
+error[E0506]: cannot assign to `node.children` because it is borrowed
+  --> src/hydra.rs:77:17
+   |
+71 |         if let Some(child) = node.children.as_mut() {
+   |                              ------------- `node.children` is borrowed here
+...
+77 |                 node.children = Some(new_child);
+   |                 ^^^^^^^^^^^^^
+   |                 |
+   |                 `node.children` is assigned to here but it was already borrowed
+   |                 borrow later used here
+
+error[E0499]: cannot borrow `node.children` as mutable more than once at a time
+  --> src/hydra.rs:80:24
+   |
+71 |         if let Some(child) = node.children.as_mut() {
+   |                              ------------- first mutable borrow occurs here
+...
+80 |                 node = node.children.as_mut().unwrap();
+   |                        ^^^^^^^^^^^^^
+   |                        |
+   |                        second mutable borrow occurs here
+   |                        first borrow later used here
+
+error[E0506]: cannot assign to `node.children` because it is borrowed
+  --> src/hydra.rs:83:13
+   |
+71 |         if let Some(child) = node.children.as_mut() {
+   |                              ------------- `node.children` is borrowed here
+...
+83 |             node.children = Some(Box::new(Command::new(
+   |             ^^^^^^^^^^^^^
+   |             |
+   |             `node.children` is assigned to here but it was already borrowed
+   |             borrow later used here
+
+error[E0594]: cannot assign to `child.next`, as `child` is not declared as mutable
+   --> src/hydra.rs:112:21
+    |
+112 |                     child.next = node.next.take();
+    |                     ^^^^^^^^^^ cannot assign
+    |
+help: consider changing this to be mutable
+    |
+106 | pub fn command_add_child(c: &mut Command, mut child: Command) {
+    |                                           +++
+
+Some errors have detailed explanations: E0433, E0499, E0506, E0594, E0599, E0604.
+For more information about an error, try `rustc --explain E0433`.
+error: could not compile `hydra` (lib test) due to 14 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib) due to 14 previous errors

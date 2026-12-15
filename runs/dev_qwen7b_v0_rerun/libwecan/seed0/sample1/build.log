@@ -1,0 +1,450 @@
+on for `u64 - f64`
+    |
+    = help: the trait `Sub<f64>` is not implemented for `u64`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Sub<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Sub<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `(): From<!>` is not satisfied
+   --> src/libwecan.rs:128:28
+    |
+128 |     encode_physical(frame, phy_value, startbit, len, endianness, factor, offset);
+    |     ---------------        ^^^^^^^^^ the trait `From<!>` is not implemented for `()`
+    |     |
+    |     required by a bound introduced by this call
+    |
+    = help: the following other types implement trait `From<T>`:
+              `(T,)` implements `From<[T; 1]>`
+              `(T, T)` implements `From<[T; 2]>`
+              `(T, T, T)` implements `From<[T; 3]>`
+              `(T, T, T, T)` implements `From<[T; 4]>`
+              `(T, T, T, T, T)` implements `From<[T; 5]>`
+              `(T, T, T, T, T, T)` implements `From<[T; 6]>`
+              `(T, T, T, T, T, T, T)` implements `From<[T; 7]>`
+              `(T, T, T, T, T, T, T, T)` implements `From<[T; 8]>`
+            and 4 others
+    = note: required for `!` to implement `Into<()>`
+note: required by a bound in `encode_physical`
+   --> src/libwecan.rs:120:15
+    |
+119 | fn encode_physical<T: TryInto<u64>>(frame: &mut [u8], phy_value: T, startbit: u16, len: u8, endianness: u8, factor: f64, offset: f6...
+120 |     T::Error: Into<()>,
+    |               ^^^^^^^^ required by this bound in `encode_physical`
+
+error[E0277]: the trait bound `(): From<TryFromIntError>` is not satisfied
+   --> src/libwecan.rs:133:28
+    |
+133 |     encode_physical(frame, phy_value, startbit, len, endianness, factor, offset);
+    |     ---------------        ^^^^^^^^^ the trait `From<TryFromIntError>` is not implemented for `()`
+    |     |
+    |     required by a bound introduced by this call
+    |
+    = help: the following other types implement trait `From<T>`:
+              `(T,)` implements `From<[T; 1]>`
+              `(T, T)` implements `From<[T; 2]>`
+              `(T, T, T)` implements `From<[T; 3]>`
+              `(T, T, T, T)` implements `From<[T; 4]>`
+              `(T, T, T, T, T)` implements `From<[T; 5]>`
+              `(T, T, T, T, T, T)` implements `From<[T; 6]>`
+              `(T, T, T, T, T, T, T)` implements `From<[T; 7]>`
+              `(T, T, T, T, T, T, T, T)` implements `From<[T; 8]>`
+            and 4 others
+    = note: required for `TryFromIntError` to implement `Into<()>`
+note: required by a bound in `encode_physical`
+   --> src/libwecan.rs:120:15
+    |
+119 | fn encode_physical<T: TryInto<u64>>(frame: &mut [u8], phy_value: T, startbit: u16, len: u8, endianness: u8, factor: f64, offset: f6...
+120 |     T::Error: Into<()>,
+    |               ^^^^^^^^ required by this bound in `encode_physical`
+
+error[E0277]: the trait bound `(): From<!>` is not satisfied
+   --> src/libwecan.rs:138:28
+    |
+138 |     encode_physical(frame, phy_value, startbit, len, endianness, factor, offset);
+    |     ---------------        ^^^^^^^^^ the trait `From<!>` is not implemented for `()`
+    |     |
+    |     required by a bound introduced by this call
+    |
+    = help: the following other types implement trait `From<T>`:
+              `(T,)` implements `From<[T; 1]>`
+              `(T, T)` implements `From<[T; 2]>`
+              `(T, T, T)` implements `From<[T; 3]>`
+              `(T, T, T, T)` implements `From<[T; 4]>`
+              `(T, T, T, T, T)` implements `From<[T; 5]>`
+              `(T, T, T, T, T, T)` implements `From<[T; 6]>`
+              `(T, T, T, T, T, T, T)` implements `From<[T; 7]>`
+              `(T, T, T, T, T, T, T, T)` implements `From<[T; 8]>`
+            and 4 others
+    = note: required for `!` to implement `Into<()>`
+note: required by a bound in `encode_physical`
+   --> src/libwecan.rs:120:15
+    |
+119 | fn encode_physical<T: TryInto<u64>>(frame: &mut [u8], phy_value: T, startbit: u16, len: u8, endianness: u8, factor: f64, offset: f6...
+120 |     T::Error: Into<()>,
+    |               ^^^^^^^^ required by this bound in `encode_physical`
+
+error[E0277]: the trait bound `u64: From<f64>` is not satisfied
+   --> src/libwecan.rs:138:5
+    |
+138 |     encode_physical(frame, phy_value, startbit, len, endianness, factor, offset);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<f64>` is not implemented for `u64`
+    |
+    = help: `u64` implements trait `From<T>`:
+              From<bool>
+              From<char>
+              From<std::ascii::Char>
+              From<u16>
+              From<u32>
+              From<u8>
+    = note: required for `f64` to implement `Into<u64>`
+    = note: required for `u64` to implement `TryFrom<f64>`
+
+error[E0277]: the trait bound `(): From<!>` is not satisfied
+   --> src/libwecan.rs:143:28
+    |
+143 |     encode_physical(frame, phy_value, startbit, len, endianness, factor, offset);
+    |     ---------------        ^^^^^^^^^ the trait `From<!>` is not implemented for `()`
+    |     |
+    |     required by a bound introduced by this call
+    |
+    = help: the following other types implement trait `From<T>`:
+              `(T,)` implements `From<[T; 1]>`
+              `(T, T)` implements `From<[T; 2]>`
+              `(T, T, T)` implements `From<[T; 3]>`
+              `(T, T, T, T)` implements `From<[T; 4]>`
+              `(T, T, T, T, T)` implements `From<[T; 5]>`
+              `(T, T, T, T, T, T)` implements `From<[T; 6]>`
+              `(T, T, T, T, T, T, T)` implements `From<[T; 7]>`
+              `(T, T, T, T, T, T, T, T)` implements `From<[T; 8]>`
+            and 4 others
+    = note: required for `!` to implement `Into<()>`
+note: required by a bound in `encode_physical`
+   --> src/libwecan.rs:120:15
+    |
+119 | fn encode_physical<T: TryInto<u64>>(frame: &mut [u8], phy_value: T, startbit: u16, len: u8, endianness: u8, factor: f64, offset: f6...
+120 |     T::Error: Into<()>,
+    |               ^^^^^^^^ required by this bound in `encode_physical`
+
+error[E0277]: the trait bound `u64: From<f32>` is not satisfied
+   --> src/libwecan.rs:143:5
+    |
+143 |     encode_physical(frame, phy_value, startbit, len, endianness, factor, offset);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<f32>` is not implemented for `u64`
+    |
+    = help: `u64` implements trait `From<T>`:
+              From<bool>
+              From<char>
+              From<std::ascii::Char>
+              From<u16>
+              From<u32>
+              From<u8>
+    = note: required for `f32` to implement `Into<u64>`
+    = note: required for `u64` to implement `TryFrom<f32>`
+
+error[E0277]: cannot multiply `u64` by `f64`
+   --> src/libwecan.rs:151:16
+    |
+151 |     (can_value * factor + offset).try_into().unwrap()
+    |                ^ no implementation for `u64 * f64`
+    |
+    = help: the trait `Mul<f64>` is not implemented for `u64`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `u64: From<i64>` is not satisfied
+   --> src/libwecan.rs:156:5
+    |
+156 |     decode_physical(frame, startbit, len, UNSIGNED, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<i64>` is not implemented for `u64`
+    |
+    = help: `u64` implements trait `From<T>`:
+              From<bool>
+              From<char>
+              From<std::ascii::Char>
+              From<u16>
+              From<u32>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:148:20
+    |
+146 | fn decode_physical<T>(frame: &[u8], startbit: u16, len: u8, signedness: u8, endianness: u8, factor: f64, offset: f64) -> T
+147 | where
+148 |     T: From<u64> + From<i64> + From<f64> + From<f32>,
+    |                    ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `u64: From<f64>` is not satisfied
+   --> src/libwecan.rs:156:5
+    |
+156 |     decode_physical(frame, startbit, len, UNSIGNED, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<f64>` is not implemented for `u64`
+    |
+    = help: `u64` implements trait `From<T>`:
+              From<bool>
+              From<char>
+              From<std::ascii::Char>
+              From<u16>
+              From<u32>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:148:32
+    |
+146 | fn decode_physical<T>(frame: &[u8], startbit: u16, len: u8, signedness: u8, endianness: u8, factor: f64, offset: f64) -> T
+147 | where
+148 |     T: From<u64> + From<i64> + From<f64> + From<f32>,
+    |                                ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `u64: From<f32>` is not satisfied
+   --> src/libwecan.rs:156:5
+    |
+156 |     decode_physical(frame, startbit, len, UNSIGNED, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<f32>` is not implemented for `u64`
+    |
+    = help: `u64` implements trait `From<T>`:
+              From<bool>
+              From<char>
+              From<std::ascii::Char>
+              From<u16>
+              From<u32>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:148:44
+    |
+146 | fn decode_physical<T>(frame: &[u8], startbit: u16, len: u8, signedness: u8, endianness: u8, factor: f64, offset: f64) -> T
+147 | where
+148 |     T: From<u64> + From<i64> + From<f64> + From<f32>,
+    |                                            ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `i64: From<u64>` is not satisfied
+   --> src/libwecan.rs:161:5
+    |
+161 |     decode_physical(frame, startbit, len, SIGNED, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<u64>` is not implemented for `i64`
+    |
+    = help: `i64` implements trait `From<T>`:
+              From<bool>
+              From<i16>
+              From<i32>
+              From<i8>
+              From<u16>
+              From<u32>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:148:8
+    |
+146 | fn decode_physical<T>(frame: &[u8], startbit: u16, len: u8, signedness: u8, endianness: u8, factor: f64, offset: f64) -> T
+147 | where
+148 |     T: From<u64> + From<i64> + From<f64> + From<f32>,
+    |        ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `i64: From<f64>` is not satisfied
+   --> src/libwecan.rs:161:5
+    |
+161 |     decode_physical(frame, startbit, len, SIGNED, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<f64>` is not implemented for `i64`
+    |
+    = help: `i64` implements trait `From<T>`:
+              From<bool>
+              From<i16>
+              From<i32>
+              From<i8>
+              From<u16>
+              From<u32>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:148:32
+    |
+146 | fn decode_physical<T>(frame: &[u8], startbit: u16, len: u8, signedness: u8, endianness: u8, factor: f64, offset: f64) -> T
+147 | where
+148 |     T: From<u64> + From<i64> + From<f64> + From<f32>,
+    |                                ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `i64: From<f32>` is not satisfied
+   --> src/libwecan.rs:161:5
+    |
+161 |     decode_physical(frame, startbit, len, SIGNED, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<f32>` is not implemented for `i64`
+    |
+    = help: `i64` implements trait `From<T>`:
+              From<bool>
+              From<i16>
+              From<i32>
+              From<i8>
+              From<u16>
+              From<u32>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:148:44
+    |
+146 | fn decode_physical<T>(frame: &[u8], startbit: u16, len: u8, signedness: u8, endianness: u8, factor: f64, offset: f64) -> T
+147 | where
+148 |     T: From<u64> + From<i64> + From<f64> + From<f32>,
+    |                                            ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `f64: From<u64>` is not satisfied
+   --> src/libwecan.rs:166:5
+    |
+166 |     decode_physical(frame, startbit, len, SIGNED, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<u64>` is not implemented for `f64`
+    |
+    = help: `f64` implements trait `From<T>`:
+              From<bool>
+              From<f16>
+              From<f32>
+              From<i16>
+              From<i32>
+              From<i8>
+              From<u16>
+              From<u32>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:148:8
+    |
+146 | fn decode_physical<T>(frame: &[u8], startbit: u16, len: u8, signedness: u8, endianness: u8, factor: f64, offset: f64) -> T
+147 | where
+148 |     T: From<u64> + From<i64> + From<f64> + From<f32>,
+    |        ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `f64: From<i64>` is not satisfied
+   --> src/libwecan.rs:166:5
+    |
+166 |     decode_physical(frame, startbit, len, SIGNED, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<i64>` is not implemented for `f64`
+    |
+    = help: `f64` implements trait `From<T>`:
+              From<bool>
+              From<f16>
+              From<f32>
+              From<i16>
+              From<i32>
+              From<i8>
+              From<u16>
+              From<u32>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:148:20
+    |
+146 | fn decode_physical<T>(frame: &[u8], startbit: u16, len: u8, signedness: u8, endianness: u8, factor: f64, offset: f64) -> T
+147 | where
+148 |     T: From<u64> + From<i64> + From<f64> + From<f32>,
+    |                    ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `f32: From<u64>` is not satisfied
+   --> src/libwecan.rs:171:5
+    |
+171 |     decode_physical(frame, startbit, len, SIGNED, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<u64>` is not implemented for `f32`
+    |
+    = help: `f32` implements trait `From<T>`:
+              From<bool>
+              From<core::num::bfloat::f16b>
+              From<f16>
+              From<i16>
+              From<i8>
+              From<u16>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:148:8
+    |
+146 | fn decode_physical<T>(frame: &[u8], startbit: u16, len: u8, signedness: u8, endianness: u8, factor: f64, offset: f64) -> T
+147 | where
+148 |     T: From<u64> + From<i64> + From<f64> + From<f32>,
+    |        ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `f32: From<i64>` is not satisfied
+   --> src/libwecan.rs:171:5
+    |
+171 |     decode_physical(frame, startbit, len, SIGNED, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<i64>` is not implemented for `f32`
+    |
+    = help: `f32` implements trait `From<T>`:
+              From<bool>
+              From<core::num::bfloat::f16b>
+              From<f16>
+              From<i16>
+              From<i8>
+              From<u16>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:148:20
+    |
+146 | fn decode_physical<T>(frame: &[u8], startbit: u16, len: u8, signedness: u8, endianness: u8, factor: f64, offset: f64) -> T
+147 | where
+148 |     T: From<u64> + From<i64> + From<f64> + From<f32>,
+    |                    ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `f32: From<f64>` is not satisfied
+   --> src/libwecan.rs:171:5
+    |
+171 |     decode_physical(frame, startbit, len, SIGNED, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<f64>` is not implemented for `f32`
+    |
+    = help: `f32` implements trait `From<T>`:
+              From<bool>
+              From<core::num::bfloat::f16b>
+              From<f16>
+              From<i16>
+              From<i8>
+              From<u16>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:148:32
+    |
+146 | fn decode_physical<T>(frame: &[u8], startbit: u16, len: u8, signedness: u8, endianness: u8, factor: f64, offset: f64) -> T
+147 | where
+148 |     T: From<u64> + From<i64> + From<f64> + From<f32>,
+    |                                ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0384]: cannot assign twice to immutable variable `target`
+  --> src/libwecan.rs:78:9
+   |
+73 |     let target = target & mask;
+   |         ------ first assignment to `target`
+...
+78 |         target |= sign_ext_mask;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+73 |     let mut target = target & mask;
+   |         +++
+
+Some errors have detailed explanations: E0277, E0308, E0384, E0425.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libwecan` (lib) due to 33 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libwecan` (lib test) due to 33 previous errors

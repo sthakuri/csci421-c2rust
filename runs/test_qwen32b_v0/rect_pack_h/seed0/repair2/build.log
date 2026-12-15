@@ -1,0 +1,31 @@
+   Compiling rect_pack_h v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/rect_pack_h_s0_r2)
+error[E0599]: no method named `clone` found for struct `BinNode` in the current scope
+   --> src/rect_pack.rs:196:39
+    |
+131 | struct BinNode {
+    | -------------- method `clone` not found for this struct
+...
+196 |         self.down = Some(Box::new(old.clone()));
+    |                                       ^^^^^ method not found in `BinNode`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+error[E0599]: no method named `clone` found for struct `BinNode` in the current scope
+   --> src/rect_pack.rs:216:40
+    |
+131 | struct BinNode {
+    | -------------- method `clone` not found for this struct
+...
+216 |         self.right = Some(Box::new(old.clone()));
+    |                                        ^^^^^ method not found in `BinNode`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `rect_pack_h` (lib test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rect_pack_h` (lib) due to 2 previous errors

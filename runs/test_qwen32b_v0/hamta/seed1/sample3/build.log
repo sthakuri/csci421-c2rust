@@ -1,0 +1,199 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hamta_s1_c3)
+error: 1 positional argument in format string, but no arguments were given
+   --> src/hamta.rs:185:27
+    |
+185 |                 println!("{}");
+    |                           ^^
+
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+  --> src/hamta.rs:62:57
+   |
+28 | impl<T, U> HamtNode<T, U> {
+   |      - method `clone` not found for this type parameter
+...
+62 |                     let old_kv = KeyValue { key: kv.key.clone(), value: kv.value.clone() };
+   |                                                         ^^^^^ method not found in `T`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+   |
+28 | impl<T: Clone, U> HamtNode<T, U> {
+   |       +++++++
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+  --> src/hamta.rs:62:82
+   |
+28 | impl<T, U> HamtNode<T, U> {
+   |         - method `clone` not found for this type parameter
+...
+62 |                     let old_kv = KeyValue { key: kv.key.clone(), value: kv.value.clone() };
+   |                                                                                  ^^^^^ method not found in `U`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+   |
+28 | impl<T, U: Clone> HamtNode<T, U> {
+   |          +++++++
+
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+  --> src/hamta.rs:72:64
+   |
+28 | impl<T, U> HamtNode<T, U> {
+   |      - method `clone` not found for this type parameter
+...
+72 |                     HamtNode::Leaf(Some(KeyValue { key: kv.key.clone(), value: kv.value.clone() }))
+   |                                                                ^^^^^ method not found in `T`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+   |
+28 | impl<T: Clone, U> HamtNode<T, U> {
+   |       +++++++
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+  --> src/hamta.rs:72:89
+   |
+28 | impl<T, U> HamtNode<T, U> {
+   |         - method `clone` not found for this type parameter
+...
+72 |                     HamtNode::Leaf(Some(KeyValue { key: kv.key.clone(), value: kv.value.clone() }))
+   |                                                                                         ^^^^^ method not found in `U`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+   |
+28 | impl<T, U: Clone> HamtNode<T, U> {
+   |          +++++++
+
+error[E0599]: no method named `clone` found for enum `HamtNode<T, U>` in the current scope
+   --> src/hamta.rs:103:64
+    |
+ 23 | pub enum HamtNode<T, U> {
+    | ----------------------- method `clone` not found for this enum
+...
+103 |                         new_children.push(sub_node.children[i].clone());
+    |                                                                ^^^^^ method not found in `HamtNode<T, U>`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+error[E0599]: no method named `clone` found for enum `HamtNode<T, U>` in the current scope
+   --> src/hamta.rs:109:64
+    |
+ 23 | pub enum HamtNode<T, U> {
+    | ----------------------- method `clone` not found for this enum
+...
+109 |                         new_children.push(sub_node.children[i].clone());
+    |                                                                ^^^^^ method not found in `HamtNode<T, U>`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+   --> src/hamta.rs:123:61
+    |
+ 28 | impl<T, U> HamtNode<T, U> {
+    |      - method `clone` not found for this type parameter
+...
+123 |                     let removed_kv = KeyValue { key: kv.key.clone(), value: kv.value.clone() };
+    |                                                             ^^^^^ method not found in `T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+ 28 | impl<T: Clone, U> HamtNode<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+   --> src/hamta.rs:123:86
+    |
+ 28 | impl<T, U> HamtNode<T, U> {
+    |         - method `clone` not found for this type parameter
+...
+123 |                     let removed_kv = KeyValue { key: kv.key.clone(), value: kv.value.clone() };
+    |                                                                                      ^^^^^ method not found in `U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+ 28 | impl<T, U: Clone> HamtNode<T, U> {
+    |          +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:227:94
+    |
+227 | ...   let (inserted, conflict) = self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, se...
+    |                                                                                            ^^^^^ method not found in `&mut T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+211 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:227:109
+    |
+227 | ...).hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn);
+    |                                                   ^^^^^ method not found in `&mut U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+211 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:252:13
+    |
+251 |         let removed = match self.root.as_mut().unwrap() {
+    |                             --------------------------- this expression has type `&mut Box<HamtNode<T, U>>`
+252 |             HamtNode::Leaf(Some(kv)) => {
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^ expected `Box<HamtNode<T, U>>`, found `HamtNode<_, _>`
+    |
+    = note: expected struct `Box<HamtNode<T, U>>`
+                 found enum `HamtNode<_, _>`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+251 |         let removed = match &**self.root.as_mut().unwrap() {
+    |                             +++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:261:13
+    |
+251 |         let removed = match self.root.as_mut().unwrap() {
+    |                             --------------------------- this expression has type `&mut Box<HamtNode<T, U>>`
+...
+261 |             HamtNode::Leaf(None) => false,
+    |             ^^^^^^^^^^^^^^^^^^^^ expected `Box<HamtNode<T, U>>`, found `HamtNode<_, _>`
+    |
+    = note: expected struct `Box<HamtNode<T, U>>`
+                 found enum `HamtNode<_, _>`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+251 |         let removed = match &**self.root.as_mut().unwrap() {
+    |                             +++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:262:13
+    |
+251 |         let removed = match self.root.as_mut().unwrap() {
+    |                             --------------------------- this expression has type `&mut Box<HamtNode<T, U>>`
+...
+262 |             HamtNode::Sub(_) => self.root.as_mut().unwrap().hamt_node_remove(hash, 0, key, self.equals_fn).is_some(),
+    |             ^^^^^^^^^^^^^^^^ expected `Box<HamtNode<T, U>>`, found `HamtNode<_, _>`
+    |
+    = note: expected struct `Box<HamtNode<T, U>>`
+                 found enum `HamtNode<_, _>`
+help: consider dereferencing to access the inner value using the `Deref` trait
+    |
+251 |         let removed = match &**self.root.as_mut().unwrap() {
+    |                             +++
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `hamta` (lib test) due to 14 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib) due to 14 previous errors

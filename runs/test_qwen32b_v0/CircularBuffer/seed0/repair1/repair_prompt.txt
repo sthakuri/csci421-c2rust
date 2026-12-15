@@ -1,0 +1,74 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: cannot write into `String`
+   --> src/circular_buffer.rs:55:24
+    |
+ 55 |                 write!(output, "{:02X}|", c as u8).unwrap();
+    |                        ^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:214:8
+    |
+214 |     fn write_fmt(&mut self, args: Arguments<'_>) -> Result {
+    |        --------- the method is available for `String` here
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/circular_buffer.rs:55:24
+    |
+ 55 |                 write!(output, "{:02X}|", c as u8).unwrap();
+    |                        ^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `write_fmt` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::fmt::Write;
+    |
+
+
+error[E0599]: cannot write into `String`
+   --> src/circular_buffer.rs:57:24
+    |
+ 57 |                 write!(output, "{}|", c).unwrap();
+    |                        ^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:214:8
+    |
+214 |     fn write_fmt(&mut self, args: Arguments<'_>) -> Result {
+    |        --------- the method is available for `String` here
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/circular_buffer.rs:57:24
+    |
+ 57 |                 write!(output, "{}|", c).unwrap();
+    |                        ^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `write_fmt` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::fmt::Write;
+    |
+
+
+error[E0596]: cannot borrow `*this` as mutable, as it is behind a `&` reference
+  --> src/circular_buffer.rs:29:9
+   |
+29 |         this.inter_read(length, data_out, false)
+   |         ^^^^ `this` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: `CircularBuffer` doesn't implement `Clone`, so this call clones the reference `&CircularBuffer`
+  --> src/circular_buffer.rs:28:29
+   |
+28 |         let mut this = self.clone();
+   |                             ^^^^^^^
+help: consider annotating `CircularBuffer` with `#[derive(Clone)]`
+   |
+ 4 + #[derive(Clone)]
+ 5 | pub struct CircularBuffer {
+   |
+help: consider specifying this binding's type
+   |
+28 |         let mut this: &mut CircularBuffer = self.clone();
+   |                     +++++++++++++++++++++
+
+Some errors have detailed explanations: E0596, E0599.
+For more information about an error, try `rustc --explain E0596`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

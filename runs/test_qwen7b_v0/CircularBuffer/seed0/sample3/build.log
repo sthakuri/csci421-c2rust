@@ -1,0 +1,94 @@
+   Compiling CircularBuffer v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/CircularBuffer_s0_c3)
+error[E0599]: cannot write into `String`
+   --> src/circular_buffer.rs:57:24
+    |
+ 57 |                 write!(str_buffer, "{:02X}|", c).unwrap();
+    |                        ^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:214:8
+    |
+214 |     fn write_fmt(&mut self, args: Arguments<'_>) -> Result {
+    |        --------- the method is available for `String` here
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/circular_buffer.rs:57:24
+    |
+ 57 |                 write!(str_buffer, "{:02X}|", c).unwrap();
+    |                        ^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `write_fmt` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::fmt::Write;
+    |
+
+error[E0277]: the trait bound `char: UpperHex` is not satisfied
+  --> src/circular_buffer.rs:57:47
+   |
+57 |                 write!(str_buffer, "{:02X}|", c).unwrap();
+   |                                     ------    ^ the trait `UpperHex` is not implemented for `char`
+   |                                     |
+   |                                     required by this formatting parameter
+   |
+   = help: the following other types implement trait `UpperHex`:
+             &T
+             &mut T
+             NonZero<T>
+             Saturating<T>
+             Wrapping<T>
+             i128
+             i16
+             i32
+           and 9 others
+
+error[E0599]: cannot write into `String`
+   --> src/circular_buffer.rs:59:24
+    |
+ 59 |                 write!(str_buffer, "{}|", c).unwrap();
+    |                        ^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:214:8
+    |
+214 |     fn write_fmt(&mut self, args: Arguments<'_>) -> Result {
+    |        --------- the method is available for `String` here
+    |
+note: must implement `io::Write`, `fmt::Write`, or have a `write_fmt` method
+   --> src/circular_buffer.rs:59:24
+    |
+ 59 |                 write!(str_buffer, "{}|", c).unwrap();
+    |                        ^^^^^^^^^^
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `write_fmt` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::fmt::Write;
+    |
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+  --> src/circular_buffer.rs:27:9
+   |
+27 |         self.inter_read(length, data_out, false)
+   |         ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+26 |     pub fn read(&mut self, length: usize, data_out: &mut [u8]) -> usize {
+   |                  +++
+
+error[E0384]: cannot assign twice to immutable variable `p_src`
+  --> src/circular_buffer.rs:91:13
+   |
+86 |         let p_src = src;
+   |             ----- first assignment to `p_src`
+...
+91 |             p_src = &src[overflow_len..];
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+86 |         let mut p_src = src;
+   |             +++
+
+Some errors have detailed explanations: E0277, E0384, E0596, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `CircularBuffer` (lib test) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `CircularBuffer` (lib) due to 5 previous errors

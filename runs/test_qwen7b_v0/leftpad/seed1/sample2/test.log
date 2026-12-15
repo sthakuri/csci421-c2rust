@@ -1,0 +1,37 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test tests::test_leftpad ... FAILED
+
+failures:
+
+---- tests::test_leftpad stdout ----
+
+thread 'tests::test_leftpad' (2770995) panicked at src/bin/tests.rs:22:9:
+assertion `left == right` failed
+  left: "     test"
+ right: " . . test"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::test_leftpad
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/leftpad_s1_c2/debug/build/leftpad/1f2e181487ed1c4d/out/leftpad-1f2e181487ed1c4d)
+     Running unittests src/bin/tests.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/leftpad_s1_c2/debug/build/leftpad/f954bdf6453429e7/out/tests-f954bdf6453429e7)
+error: test failed, to rerun pass `--bin tests`
+   Doc-tests leftpad
+error: 1 target failed:
+    `--bin tests`

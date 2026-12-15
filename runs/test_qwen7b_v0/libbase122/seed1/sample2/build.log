@@ -1,0 +1,49 @@
+   Compiling libbase122 v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libbase122_s1_c2)
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:219:45
+    |
+219 |             let illegal_index = (byte_val & 0x1Cu) >> 2;
+    |                                             ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:223:50
+    |
+223 |                 last_byte_val |= next_byte_val & 0x3Fu;
+    |                                                  ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:229:52
+    |
+229 |                 second_byte_val |= next_byte_val & 0x3Fu;
+    |                                                    ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error[E0599]: no method named `read` found for struct `BitWriter<'a>` in the current scope
+   --> src/base122.rs:157:36
+    |
+ 64 | pub struct BitWriter<'a> {
+    | ------------------------ method `read` not found for this struct
+...
+157 |             let next_byte = writer.read(7).1;
+    |                                    ^^^^ method not found in `BitWriter<'_>`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `read`, perhaps you need to implement it:
+            candidate #1: `std::io::Read`
+
+error[E0425]: cannot find function `bitwriter_write` in this scope
+   --> src/base122.rs:174:8
+    |
+174 |     if bitwriter_write(writer, nbits, byte_value)? == -1 {
+    |        ^^^^^^^^^^^^^^^ not found in this scope
+
+Some errors have detailed explanations: E0425, E0599.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `libbase122` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libbase122` (lib test) due to 5 previous errors

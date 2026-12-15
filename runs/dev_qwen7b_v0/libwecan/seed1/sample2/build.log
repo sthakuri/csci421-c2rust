@@ -1,0 +1,274 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v0/proj/libwecan_s1_c2/src/bin/tests.rs` found to be present in multiple build targets:
+  * `bin` target `tests`
+  * `integration-test` target `test`
+warning: `libwecan` (manifest) generated 1 warning
+   Compiling libwecan v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/libwecan_s1_c2)
+error[E0603]: function `type_id` is private
+   --> src/libwecan.rs:192:18
+    |
+192 |     if std::any::type_id::<T>() == std::any::type_id::<i64>() {
+    |                  ^^^^^^^ private function
+    |
+note: the function `type_id` is defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/any.rs:89:31
+    |
+ 89 | use crate::intrinsics::{self, type_id, type_id_vtable};
+    |                               ^^^^^^^
+help: import `type_id` directly
+    |
+192 -     if std::any::type_id::<T>() == std::any::type_id::<i64>() {
+192 +     if core::intrinsics::type_id() == std::any::type_id::<i64>() {
+    |
+
+error[E0603]: function `type_id` is private
+   --> src/libwecan.rs:192:46
+    |
+192 |     if std::any::type_id::<T>() == std::any::type_id::<i64>() {
+    |                                              ^^^^^^^ private function
+    |
+note: the function `type_id` is defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/any.rs:89:31
+    |
+ 89 | use crate::intrinsics::{self, type_id, type_id_vtable};
+    |                               ^^^^^^^
+help: import `type_id` directly
+    |
+192 -     if std::any::type_id::<T>() == std::any::type_id::<i64>() {
+192 +     if std::any::type_id::<T>() == core::intrinsics::type_id() {
+    |
+
+error[E0658]: use of unstable library feature `core_intrinsics`
+   --> src/libwecan.rs:192:8
+    |
+192 |     if std::any::type_id::<T>() == std::any::type_id::<i64>() {
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0658]: use of unstable library feature `core_intrinsics`
+   --> src/libwecan.rs:192:36
+    |
+192 |     if std::any::type_id::<T>() == std::any::type_id::<i64>() {
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0277]: the trait bound `f64: From<u64>` is not satisfied
+   --> src/libwecan.rs:136:28
+    |
+136 |     encode_physical(frame, phy_value, startbit, len, endianness, factor, offset);
+    |     ---------------        ^^^^^^^^^ the trait `From<u64>` is not implemented for `f64`
+    |     |
+    |     required by a bound introduced by this call
+    |
+    = help: `f64` implements trait `From<T>`:
+              From<bool>
+              From<f16>
+              From<f32>
+              From<i16>
+              From<i32>
+              From<i8>
+              From<u16>
+              From<u32>
+              From<u8>
+    = note: required for `u64` to implement `Into<f64>`
+note: required by a bound in `encode_physical`
+   --> src/libwecan.rs:120:8
+    |
+111 | fn encode_physical<T>(
+...
+120 |     T: Into<f64>,
+    |        ^^^^^^^^^ required by this bound in `encode_physical`
+
+error[E0277]: the trait bound `f64: From<i64>` is not satisfied
+   --> src/libwecan.rs:149:28
+    |
+149 |     encode_physical(frame, phy_value, startbit, len, endianness, factor, offset);
+    |     ---------------        ^^^^^^^^^ the trait `From<i64>` is not implemented for `f64`
+    |     |
+    |     required by a bound introduced by this call
+    |
+    = help: `f64` implements trait `From<T>`:
+              From<bool>
+              From<f16>
+              From<f32>
+              From<i16>
+              From<i32>
+              From<i8>
+              From<u16>
+              From<u32>
+              From<u8>
+    = note: required for `i64` to implement `Into<f64>`
+note: required by a bound in `encode_physical`
+   --> src/libwecan.rs:120:8
+    |
+111 | fn encode_physical<T>(
+...
+120 |     T: Into<f64>,
+    |        ^^^^^^^^^ required by this bound in `encode_physical`
+
+error: comptime fns can only be called at compile time
+   --> src/libwecan.rs:192:8
+    |
+192 |     if std::any::type_id::<T>() == std::any::type_id::<i64>() {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: comptime fns can only be called at compile time
+   --> src/libwecan.rs:192:36
+    |
+192 |     if std::any::type_id::<T>() == std::any::type_id::<i64>() {
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: `if` and `else` have incompatible types
+   --> src/libwecan.rs:195:9
+    |
+192 | /     if std::any::type_id::<T>() == std::any::type_id::<i64>() {
+193 | |         decoded_value as i64
+    | |         -------------------- expected because of this
+194 | |     } else {
+195 | |         decoded_value as u64
+    | |         ^^^^^^^^^^^^^^^^^^^^ expected `i64`, found `u64`
+196 | |     }
+    | |_____- `if` and `else` have incompatible types
+    |
+help: you can convert a `u64` to an `i64` and panic if the converted value doesn't fit
+    |
+195 |         (decoded_value as u64).try_into().unwrap()
+    |         +                    +++++++++++++++++++++
+
+error[E0277]: the trait bound `u64: From<i64>` is not satisfied
+   --> src/libwecan.rs:209:5
+    |
+209 |     decode_physical(frame, startbit, len, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<i64>` is not implemented for `u64`
+    |
+    = help: `u64` implements trait `From<T>`:
+              From<bool>
+              From<char>
+              From<std::ascii::Char>
+              From<u16>
+              From<u32>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:187:20
+    |
+178 | fn decode_physical<T>(
+...
+187 |     T: From<u64> + From<i64>,
+    |                    ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `i64: From<u64>` is not satisfied
+   --> src/libwecan.rs:221:5
+    |
+221 |     decode_physical(frame, startbit, len, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<u64>` is not implemented for `i64`
+    |
+    = help: `i64` implements trait `From<T>`:
+              From<bool>
+              From<i16>
+              From<i32>
+              From<i8>
+              From<u16>
+              From<u32>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:187:8
+    |
+178 | fn decode_physical<T>(
+...
+187 |     T: From<u64> + From<i64>,
+    |        ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `f64: From<u64>` is not satisfied
+   --> src/libwecan.rs:233:5
+    |
+233 |     decode_physical(frame, startbit, len, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<u64>` is not implemented for `f64`
+    |
+    = help: `f64` implements trait `From<T>`:
+              From<bool>
+              From<f16>
+              From<f32>
+              From<i16>
+              From<i32>
+              From<i8>
+              From<u16>
+              From<u32>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:187:8
+    |
+178 | fn decode_physical<T>(
+...
+187 |     T: From<u64> + From<i64>,
+    |        ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `f64: From<i64>` is not satisfied
+   --> src/libwecan.rs:233:5
+    |
+233 |     decode_physical(frame, startbit, len, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<i64>` is not implemented for `f64`
+    |
+    = help: `f64` implements trait `From<T>`:
+              From<bool>
+              From<f16>
+              From<f32>
+              From<i16>
+              From<i32>
+              From<i8>
+              From<u16>
+              From<u32>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:187:20
+    |
+178 | fn decode_physical<T>(
+...
+187 |     T: From<u64> + From<i64>,
+    |                    ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `f32: From<u64>` is not satisfied
+   --> src/libwecan.rs:245:5
+    |
+245 |     decode_physical(frame, startbit, len, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<u64>` is not implemented for `f32`
+    |
+    = help: `f32` implements trait `From<T>`:
+              From<bool>
+              From<core::num::bfloat::f16b>
+              From<f16>
+              From<i16>
+              From<i8>
+              From<u16>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:187:8
+    |
+178 | fn decode_physical<T>(
+...
+187 |     T: From<u64> + From<i64>,
+    |        ^^^^^^^^^ required by this bound in `decode_physical`
+
+error[E0277]: the trait bound `f32: From<i64>` is not satisfied
+   --> src/libwecan.rs:245:5
+    |
+245 |     decode_physical(frame, startbit, len, endianness, factor, offset)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<i64>` is not implemented for `f32`
+    |
+    = help: `f32` implements trait `From<T>`:
+              From<bool>
+              From<core::num::bfloat::f16b>
+              From<f16>
+              From<i16>
+              From<i8>
+              From<u16>
+              From<u8>
+note: required by a bound in `decode_physical`
+   --> src/libwecan.rs:187:20
+    |
+178 | fn decode_physical<T>(
+...
+187 |     T: From<u64> + From<i64>,
+    |                    ^^^^^^^^^ required by this bound in `decode_physical`
+
+Some errors have detailed explanations: E0277, E0308, E0603, E0658.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `libwecan` (lib test) due to 15 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libwecan` (lib) due to 15 previous errors

@@ -1,0 +1,9 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen32b_v0/proj/libwecan_s2_c1/src/bin/tests.rs` found to be present in multiple build targets:
+  * `bin` target `tests`
+  * `integration-test` target `test`
+warning: `libwecan` (manifest) generated 1 warning
+   Compiling libwecan v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/libwecan_s2_c1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen32b_v0/target/libwecan_s2_c1/debug/build/libwecan/30feb9fe9fc89bd3/out/libwecan-30feb9fe9fc89bd3)
+  Executable unittests src/bin/tests.rs (/tmp/suvash.shah/work/dev_qwen32b_v0/target/libwecan_s2_c1/debug/build/libwecan/bd5831f27395a9b6/out/tests-bd5831f27395a9b6)
+  Executable src/bin/tests.rs (/tmp/suvash.shah/work/dev_qwen32b_v0/target/libwecan_s2_c1/debug/build/libwecan/bf093ec3c4b79691/out/test-bf093ec3c4b79691)

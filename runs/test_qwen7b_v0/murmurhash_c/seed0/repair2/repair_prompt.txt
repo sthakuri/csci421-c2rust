@@ -1,0 +1,18 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0603]: function `murmurhash` is private
+  --> src/bin/test_murmurhash.rs:1:31
+   |
+ 1 | use murmurhash_c::murmurhash::murmurhash;
+   |                               ^^^^^^^^^^ private function
+   |
+note: the function `murmurhash` is defined here
+  --> src/murmurhash.rs:18:1
+   |
+18 | fn murmurhash(key: &[u8], seed: u32) -> u32 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0603`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

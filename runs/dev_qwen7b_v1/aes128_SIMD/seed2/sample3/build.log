@@ -1,0 +1,612 @@
+^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi16;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi16` in this scope
+  --> src/base64.rs:83:63
+   |
+83 | ...   temp_state[1][c] = _mm_extract_epi16(g_mult_col, 0) ^ _mm_extract_epi16(shifted_col, 1) ^ _mm_extract_epi16(g_mult_col2, 2) ^ ...
+   |                                                             ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi16;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi16` in this scope
+  --> src/base64.rs:83:99
+   |
+83 | ...l, 0) ^ _mm_extract_epi16(shifted_col, 1) ^ _mm_extract_epi16(g_mult_col2, 2) ^ _mm_extract_epi16(shifted_col2, 3);
+   |                                                ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi16;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi16` in this scope
+  --> src/base64.rs:83:135
+   |
+83 | ...l, 1) ^ _mm_extract_epi16(g_mult_col2, 2) ^ _mm_extract_epi16(shifted_col2, 3);
+   |                                                ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi16;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi16` in this scope
+  --> src/base64.rs:84:28
+   |
+84 | ...   temp_state[2][c] = _mm_extract_epi16(shifted_col, 0) ^ _mm_extract_epi16(g_mult_col, 1) ^ _mm_extract_epi16(shifted_col2, 2) ^...
+   |                          ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi16;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi16` in this scope
+  --> src/base64.rs:84:64
+   |
+84 | ...   temp_state[2][c] = _mm_extract_epi16(shifted_col, 0) ^ _mm_extract_epi16(g_mult_col, 1) ^ _mm_extract_epi16(shifted_col2, 2) ^...
+   |                                                              ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi16;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi16` in this scope
+  --> src/base64.rs:84:99
+   |
+84 | ...ol, 0) ^ _mm_extract_epi16(g_mult_col, 1) ^ _mm_extract_epi16(shifted_col2, 2) ^ _mm_extract_epi16(g_mult_col3, 3);
+   |                                                ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi16;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi16` in this scope
+  --> src/base64.rs:84:136
+   |
+84 | ..., 1) ^ _mm_extract_epi16(shifted_col2, 2) ^ _mm_extract_epi16(g_mult_col3, 3);
+   |                                                ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi16;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi16` in this scope
+  --> src/base64.rs:85:28
+   |
+85 | ...   temp_state[3][c] = _mm_extract_epi16(g_mult_col2, 0) ^ _mm_extract_epi16(shifted_col2, 1) ^ _mm_extract_epi16(g_mult_col, 2) ^...
+   |                          ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi16;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi16` in this scope
+  --> src/base64.rs:85:64
+   |
+85 | ...   temp_state[3][c] = _mm_extract_epi16(g_mult_col2, 0) ^ _mm_extract_epi16(shifted_col2, 1) ^ _mm_extract_epi16(g_mult_col, 2) ^...
+   |                                                              ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi16;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi16` in this scope
+  --> src/base64.rs:85:101
+   |
+85 | ..., 0) ^ _mm_extract_epi16(shifted_col2, 1) ^ _mm_extract_epi16(g_mult_col, 2) ^ _mm_extract_epi16(shifted_col3, 3);
+   |                                                ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi16;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi16` in this scope
+  --> src/base64.rs:85:136
+   |
+85 | ...l2, 1) ^ _mm_extract_epi16(g_mult_col, 2) ^ _mm_extract_epi16(shifted_col3, 3);
+   |                                                ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi16;
+   |
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/cipher_utils.rs:27:28
+   |
+27 |         let row = unsafe { _mm_loadu_si128(state_ptr(i)) };
+   |                            ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+error[E0425]: cannot find function `_mm_storeu_si128` in this scope
+  --> src/cipher_utils.rs:29:18
+   |
+29 |         unsafe { _mm_storeu_si128(state_ptr(i), sbox_row) };
+   |                  ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_storeu_si128;
+   |
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/cipher_utils.rs:35:28
+   |
+35 |         let row = unsafe { _mm_loadu_si128(state_ptr(i)) };
+   |                            ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+error[E0425]: cannot find function `_mm_storeu_si128` in this scope
+  --> src/cipher_utils.rs:37:18
+   |
+37 |         unsafe { _mm_storeu_si128(state_ptr(i), rsbox_row) };
+   |                  ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_storeu_si128;
+   |
+
+error[E0425]: cannot find function `_mm_setzero_si128` in this scope
+  --> src/cipher_utils.rs:58:22
+   |
+58 |     let mut result = _mm_setzero_si128();
+   |                      ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_setzero_si128;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi8` in this scope
+  --> src/cipher_utils.rs:60:20
+   |
+60 |         let byte = _mm_extract_epi8(value, i);
+   |                    ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi8;
+   |
+
+error[E0425]: cannot find function `_mm_insert_epi8` in this scope
+  --> src/cipher_utils.rs:62:18
+   |
+62 |         result = _mm_insert_epi8(result, sboxed_byte, i);
+   |                  ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_insert_epi8;
+   |
+
+error[E0425]: cannot find function `_mm_setzero_si128` in this scope
+  --> src/cipher_utils.rs:68:22
+   |
+68 |     let mut result = _mm_setzero_si128();
+   |                      ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_setzero_si128;
+   |
+
+error[E0425]: cannot find function `_mm_extract_epi8` in this scope
+  --> src/cipher_utils.rs:70:20
+   |
+70 |         let byte = _mm_extract_epi8(value, i);
+   |                    ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi8;
+   |
+
+error[E0425]: cannot find function `_mm_insert_epi8` in this scope
+  --> src/cipher_utils.rs:72:18
+   |
+72 |         result = _mm_insert_epi8(result, rsboxed_byte, i);
+   |                  ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_insert_epi8;
+   |
+
+error[E0425]: cannot find function `g_mult` in this scope
+ --> src/matrix.rs:7:32
+  |
+7 |             temp_state[r][c] = g_mult(state[r][c], match c {
+  |                                ^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::cipher_utils::g_mult;
+  |
+
+error[E0425]: cannot find function `g_mult` in this scope
+  --> src/matrix.rs:23:32
+   |
+23 |             temp_state[r][c] = g_mult(state[r][c], match c {
+   |                                ^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::g_mult;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+ --> src/cipher.rs:8:5
+  |
+8 |     add(&mut state, &w[..4 * NB]);
+  |     ^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::keys::add;
+  |
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:10:9
+   |
+10 |         sub(&mut state);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:11:9
+   |
+11 |         shift(&mut state);
+   |         ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `columns` in this scope
+  --> src/cipher.rs:12:9
+   |
+12 |         columns(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::matrix::columns;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:13:9
+   |
+13 |         add(&mut state, &w[round * 4 * NB..(round + 1) * 4 * NB]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `sub` in this scope
+  --> src/cipher.rs:15:5
+   |
+15 |     sub(&mut state);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::sub;
+   |
+
+error[E0425]: cannot find function `shift` in this scope
+  --> src/cipher.rs:16:5
+   |
+16 |     shift(&mut state);
+   |     ^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::shift;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:17:5
+   |
+17 |     add(&mut state, &w[NR * 4 * NB..(NR + 1) * 4 * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:28:5
+   |
+28 |     add(&mut state, &w[NR * 4 * NB..(NR + 1) * 4 * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:30:9
+   |
+30 |         inv_shift(&mut state);
+   |         ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:31:9
+   |
+31 |         inv_sub(&mut state);
+   |         ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:32:9
+   |
+32 |         add(&mut state, &w[round * 4 * NB..(round + 1) * 4 * NB]);
+   |         ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0425]: cannot find function `inv_columns` in this scope
+  --> src/cipher.rs:33:9
+   |
+33 |         inv_columns(&mut state);
+   |         ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::matrix::inv_columns;
+   |
+
+error[E0425]: cannot find function `inv_shift` in this scope
+  --> src/cipher.rs:35:5
+   |
+35 |     inv_shift(&mut state);
+   |     ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::aes::inv_shift;
+   |
+
+error[E0425]: cannot find function `inv_sub` in this scope
+  --> src/cipher.rs:36:5
+   |
+36 |     inv_sub(&mut state);
+   |     ^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::cipher_utils::inv_sub;
+   |
+
+error[E0425]: cannot find function `add` in this scope
+  --> src/cipher.rs:37:5
+   |
+37 |     add(&mut state, &w[..4 * NB]);
+   |     ^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::keys::add;
+   |
+
+error[E0600]: cannot apply unary operator `-` to type `usize`
+  --> src/base64.rs:28:17
+   |
+28 |         output[--j] = b'=';
+   |                 ^^ cannot apply unary operator `-`
+   |
+   = note: unsigned values cannot be negated
+
+error[E0600]: cannot apply unary operator `-` to type `usize`
+  --> src/base64.rs:28:16
+   |
+28 |         output[--j] = b'=';
+   |                ^^^ cannot apply unary operator `-`
+   |
+   = note: unsigned values cannot be negated
+
+error[E0308]: mismatched types
+  --> src/base64.rs:45:12
+   |
+45 |         if hi_bit_set {
+   |            ^^^^^^^^^^ expected `bool`, found `u16`
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:15:12
+   |
+15 |         if hi_bit_set {
+   |            ^^^^^^^^^^ expected `bool`, found `u16`
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:49:25
+   |
+49 |   const SBOX: [u8; 256] = [
+   |  _____________---------___^
+   | |             |
+   | |             expected because of the type of the constant
+50 | |     // ... (same as in the C code)
+51 | | ];
+   | |_^ expected an array with a size of 256, found one with a size of 0
+   |
+   = note: expected array `[u8; 256]`
+              found array `[_; 0]`
+help: consider specifying the actual array length
+   |
+49 - const SBOX: [u8; 256] = [
+49 + const SBOX: [u8; 0] = [
+   |
+
+error[E0308]: mismatched types
+  --> src/cipher_utils.rs:53:26
+   |
+53 |   const RSBOX: [u8; 256] = [
+   |  ______________---------___^
+   | |              |
+   | |              expected because of the type of the constant
+54 | |     // ... (same as in the C code)
+55 | | ];
+   | |_^ expected an array with a size of 256, found one with a size of 0
+   |
+   = note: expected array `[u8; 256]`
+              found array `[_; 0]`
+help: consider specifying the actual array length
+   |
+53 - const RSBOX: [u8; 256] = [
+53 + const RSBOX: [u8; 0] = [
+   |
+
+error[E0061]: this function takes 1 argument but 2 arguments were supplied
+   --> src/padding.rs:8:27
+    |
+  8 |         let padded_data = alloc_zeroed(std::mem::align_of::<u8>(), padded_len);
+    |                           ^^^^^^^^^^^^ --------------------------  ---------- unexpected argument #2 of type `usize`
+    |                                        |
+    |                                        expected `Layout`, found `usize`
+    |
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/alloc.rs:316:15
+    |
+316 | pub unsafe fn alloc_zeroed(layout: Layout) -> *mut u8 {
+    |               ^^^^^^^^^^^^
+help: remove the extra argument
+    |
+  8 -         let padded_data = alloc_zeroed(std::mem::align_of::<u8>(), padded_len);
+  8 +         let padded_data = alloc_zeroed(/* Layout */);
+    |
+
+error[E0308]: mismatched types
+   --> src/padding.rs:11:54
+    |
+ 11 |         ptr::write_bytes(padded_data.add(input_len), pad_value, pad_value);
+    |         ----------------                             ^^^^^^^^^ expected `u8`, found `usize`
+    |         |
+    |         arguments to this function are incorrect
+    |
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:724:21
+    |
+724 | pub const unsafe fn write_bytes<T>(dst: *mut T, val: u8, count: usize) {
+    |                     ^^^^^^^^^^^
+help: you can convert a `usize` to a `u8` and panic if the converted value doesn't fit
+    |
+ 11 |         ptr::write_bytes(padded_data.add(input_len), pad_value.try_into().unwrap(), pad_value);
+    |                                                               ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/padding.rs:25:26
+   |
+25 |     for i in input_len - pad_value..input_len {
+   |                          ^^^^^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot subtract `u8` from `usize`
+   --> src/padding.rs:25:24
+    |
+ 25 |     for i in input_len - pad_value..input_len {
+    |                        ^ no implementation for `usize - u8`
+    |
+    = help: the trait `Sub<u8>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/padding.rs:30:17
+   |
+30 |     input_len - pad_value
+   |                 ^^^^^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot subtract `u8` from `usize`
+   --> src/padding.rs:30:15
+    |
+ 30 |     input_len - pad_value
+    |               ^ no implementation for `usize - u8`
+    |
+    = help: the trait `Sub<u8>` is not implemented for `usize`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0061, E0277, E0308, E0425, E0600.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `aes128_SIMD` (lib) due to 110 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aes128_SIMD` (lib test) due to 110 previous errors

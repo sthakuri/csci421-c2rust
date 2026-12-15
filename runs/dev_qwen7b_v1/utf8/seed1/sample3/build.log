@@ -1,0 +1,133 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s1_c3)
+error[E0428]: the name `is_utf8_char_boundary` is defined multiple times
+   --> src/utf8.rs:114:1
+    |
+110 | fn is_utf8_char_boundary(byte: u8) -> bool {
+    | ------------------------------------------ previous definition of the value `is_utf8_char_boundary` here
+...
+114 | pub fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `is_utf8_char_boundary` redefined here
+    |
+    = note: `is_utf8_char_boundary` must be defined only once in the value namespace of this module
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:167:20
+    |
+167 |     str::from_utf8(&ustr.str).unwrap().chars().count()
+    |     -------------- ^^^^^^^^^ expected `&[u8]`, found `&String`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&String`
+note: function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/str/converts.rs:89:14
+    |
+ 89 | pub const fn from_utf8(v: &[u8]) -> Result<&str, Utf8Error> {
+    |              ^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/utf8.rs:189:33
+     |
+ 189 |     let char_bytes = bytes.take(len - 1).chain(Some(first_byte));
+     |                            ---- ^^^^^^^ expected `usize`, found `u8`
+     |                            |
+     |                            arguments to this method are incorrect
+     |
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:1447:8
+     |
+1447 |     fn take(self, n: usize) -> Take<Self>
+     |        ^^^^
+help: you can convert a `u8` to a `usize`
+     |
+ 189 |     let char_bytes = bytes.take((len - 1).into()).chain(Some(first_byte));
+     |                                 +       ++++++++
+
+error[E0271]: type mismatch resolving `<Option<u8> as IntoIterator>::Item == &u8`
+   --> src/utf8.rs:189:48
+    |
+189 |     let char_bytes = bytes.take(len - 1).chain(Some(first_byte));
+    |                                          ----- ^^^^^^^^^^^^^^^^ expected `&u8`, found `u8`
+    |                                          |
+    |                                          required by a bound introduced by this call
+    |
+note: required by a bound in `std::iter::Iterator::chain`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:513:33
+    |
+ 42 | pub const trait Iterator {
+...
+510 |     fn chain<U>(self, other: U) -> Chain<Self, U::IntoIter>
+...
+513 |         U: [const] IntoIterator<Item = Self::Item>,
+    |                                 ^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::chain`
+
+error[E0599]: the method `collect` exists for struct `std::iter::Chain<std::iter::Take<std::slice::Iter<'_, u8>>, std::option::IntoIter<u8>>`, but its trait bounds were not satisfied
+    --> src/utf8.rs:190:49
+     |
+ 190 |     let char_str = String::from_utf8(char_bytes.collect()).unwrap();
+     |                                                 ^^^^^^^ method cannot be called due to unsatisfied trait bounds
+     |
+    ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2625:1
+     |
+2625 | pub struct IntoIter<A> {
+     | ---------------------- doesn't satisfy `<_ as Iterator>::Item = &u8`
+     |
+    ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/chain.rs:23:1
+     |
+  23 | pub struct Chain<A, B> {
+     | ---------------------- doesn't satisfy `_: Iterator`
+     |
+     = note: the following trait bounds were not satisfied:
+             `<std::option::IntoIter<u8> as Iterator>::Item = &u8`
+             which is required by `std::iter::Chain<std::iter::Take<std::slice::Iter<'_, u8>>, std::option::IntoIter<u8>>: Iterator`
+             `std::iter::Chain<std::iter::Take<std::slice::Iter<'_, u8>>, std::option::IntoIter<u8>>: Iterator`
+             which is required by `&mut std::iter::Chain<std::iter::Take<std::slice::Iter<'_, u8>>, std::option::IntoIter<u8>>: Iterator`
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:192:17
+    |
+192 |     iter.pos += len;
+    |                 ^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot add-assign `u8` to `usize`
+   --> src/utf8.rs:192:14
+    |
+192 |     iter.pos += len;
+    |              ^^ no implementation for `usize += u8`
+    |
+    = help: the trait `AddAssign<u8>` is not implemented for `usize`
+help: `usize` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&usize>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:215:30
+    |
+215 |     if is_utf8_char_boundary(slice_str.as_bytes()) {
+    |        --------------------- ^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `&[u8]`
+    |        |
+    |        arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/utf8.rs:110:4
+    |
+110 | fn is_utf8_char_boundary(byte: u8) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^ --------
+
+Some errors have detailed explanations: E0271, E0277, E0308, E0428, E0599.
+For more information about an error, try `rustc --explain E0271`.
+error: could not compile `utf8` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 8 previous errors

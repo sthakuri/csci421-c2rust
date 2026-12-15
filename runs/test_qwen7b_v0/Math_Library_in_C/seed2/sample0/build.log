@@ -1,0 +1,64 @@
+   Compiling Math_Library_in_C v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Math_Library_in_C_s2_c0)
+error[E0689]: can't call method `abs` on ambiguous numeric type `{float}`
+  --> src/castom_math.rs:71:16
+   |
+71 |     while (cur.abs() > EPS_10) {
+   |                ^^^
+   |
+help: you must specify a type for this binding, like `f32`
+   |
+68 |     let mut cur: f32 = 1.0;
+   |                +++++
+
+error[E0277]: cannot add-assign `()` to `{float}`
+  --> src/castom_math.rs:72:13
+   |
+72 |         sum += (cur *= x / n as f64);
+   |             ^^ no implementation for `{float} += ()`
+   |
+   = help: the trait `AddAssign<()>` is not implemented for `{float}`
+   = help: the following other types implement trait `AddAssign<Rhs>`:
+             `f128` implements `AddAssign<&f128>`
+             `f128` implements `AddAssign`
+             `f16` implements `AddAssign<&f16>`
+             `f16` implements `AddAssign`
+             `f32` implements `AddAssign<&f32>`
+             `f32` implements `AddAssign`
+             `f64` implements `AddAssign<&f64>`
+             `f64` implements `AddAssign`
+           and 24 others
+
+error[E0425]: cannot find function `castom_ln` in this scope
+   --> src/castom_math.rs:128:56
+    |
+128 |         integer_part * castom_exp((exp - div as f64) * castom_ln(abs_base)) * flag
+    |                                                        ^^^^^^^^^ not found in this scope
+    |
+note: similarly named function `castom_log` defined here
+   --> src/castom_math.rs:136:1
+    |
+136 | pub fn castom_log(x: f64) -> f64 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+128 -         integer_part * castom_exp((exp - div as f64) * castom_ln(abs_base)) * flag
+128 +         integer_part * castom_exp((exp - div as f64) * castom_log(abs_base)) * flag
+    |
+
+error[E0599]: no method named `factorial` found for type `{integer}` in the current scope
+   --> src/castom_math.rs:178:37
+    |
+178 |         let factorial = (2 * i + 1).factorial() as f64;
+    |                                     ^^^^^^^^^ method not found in `{integer}`
+
+error[E0599]: no method named `factorial` found for type `{integer}` in the current scope
+   --> src/castom_math.rs:189:33
+    |
+189 |         let factorial = (2 * k).factorial() as f64;
+    |                                 ^^^^^^^^^ method not found in `{integer}`
+
+Some errors have detailed explanations: E0277, E0425, E0599, E0689.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Math_Library_in_C` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Math_Library_in_C` (lib test) due to 5 previous errors

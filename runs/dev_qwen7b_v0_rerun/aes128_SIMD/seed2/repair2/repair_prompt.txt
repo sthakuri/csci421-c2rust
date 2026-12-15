@@ -1,0 +1,224 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: expected one of `!`, `.`, `::`, `;`, `?`, `else`, `{`, or an operator, found `then`
+  --> src/base64.rs:12:35
+   |
+12 |         let octet_a = i + 1 < len then input[i] else 0;
+   |                                   ^^^^ expected one of 8 possible tokens
+   |
+help: there is a keyword `let` with a similar name
+   |
+12 -         let octet_a = i + 1 < len then input[i] else 0;
+12 +         let octet_a = i + 1 < let then input[i] else 0;
+   |
+
+
+error[E0425]: cannot find function `_mm_setzero_si128` in this scope
+ --> src/cipher_utils.rs:7:21
+  |
+7 |     let mut vec_p = _mm_setzero_si128();
+  |                     ^^^^^^^^^^^^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use std::arch::x86_64::_mm_setzero_si128;
+  |
+
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+ --> src/cipher_utils.rs:8:25
+  |
+8 |     let mut vec_first = _mm_set1_epi8(first);
+  |                         ^^^^^^^^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use std::arch::x86_64::_mm_set1_epi8;
+  |
+
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/cipher_utils.rs:11:30
+   |
+11 |             let vec_p_part = _mm_set1_epi8(p);
+   |                              ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/cipher_utils.rs:12:21
+   |
+12 |             vec_p = _mm_xor_si128(vec_p_part, vec_first);
+   |                     ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_extract_epi8` in this scope
+  --> src/cipher_utils.rs:13:17
+   |
+13 |             p = _mm_extract_epi8(vec_p, 0);
+   |                 ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_extract_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_set1_epi8` in this scope
+  --> src/cipher_utils.rs:21:21
+   |
+21 |         vec_first = _mm_set1_epi8(first);
+   |                     ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_set1_epi8;
+   |
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/cipher_utils.rs:28:23
+   |
+28 |         let mut row = _mm_loadu_si128(state[i].as_ptr() as *const __m128i);
+   |                       ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/cipher_utils.rs:30:15
+   |
+30 |         row = _mm_xor_si128(row, sbox_row);
+   |               ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_storeu_si128` in this scope
+  --> src/cipher_utils.rs:31:9
+   |
+31 |         _mm_storeu_si128(state[i].as_mut_ptr() as *mut __m128i, row);
+   |         ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_storeu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/cipher_utils.rs:37:23
+   |
+37 |         let mut row = _mm_loadu_si128(state[i].as_ptr() as *const __m128i);
+   |                       ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_xor_si128` in this scope
+  --> src/cipher_utils.rs:39:15
+   |
+39 |         row = _mm_xor_si128(row, rsbox_row);
+   |               ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_xor_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_storeu_si128` in this scope
+  --> src/cipher_utils.rs:40:9
+   |
+40 |         _mm_storeu_si128(state[i].as_mut_ptr() as *mut __m128i, row);
+   |         ^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_storeu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/cipher_utils.rs:53:5
+   |
+53 |     _mm_loadu_si128(row.as_ptr() as *const __m128i)
+   |     ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `_mm_loadu_si128` in this scope
+  --> src/cipher_utils.rs:65:5
+   |
+65 |     _mm_loadu_si128(row.as_ptr() as *const __m128i)
+   |     ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::arch::x86_64::_mm_loadu_si128;
+   |
+
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+ --> src/matrix.rs:8:32
+  |
+8 |             temp_state[r][c] = g_mult_sse_byte(state[r][c], 0x02) ^
+  |                                ^^^^^^^^^^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::base64::g_mult_sse_byte;
+  |
+
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+ --> src/matrix.rs:9:32
+  |
+9 | ...                   g_mult_sse_byte(state[(r + 1) % 4][c], 0x03) ^
+  |                       ^^^^^^^^^^^^^^^ not found in this scope
+  |
+help: consider importing this function
+  |
+1 + use crate::base64::g_mult_sse_byte;
+  |
+
+
+error[E0425]: cannot find function `g_mult_sse_byte` in this scope
+  --> src/matrix.rs:21:32
+   |
+21 |             temp_state[r][c] = g_mult_sse_byte(state[r][c], 0x0E) ^
+   |                                ^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::base64::g_mult_sse_byte;
+   |
+
+
+error[E0425]: cannot find fu
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

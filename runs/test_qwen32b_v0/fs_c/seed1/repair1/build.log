@@ -1,0 +1,51 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/fs_c_s1_r1)
+error[E0308]: mismatched types
+   --> src/bin/test_fs.rs:167:24
+    |
+167 |     let buf = fs_fread(&fd).unwrap();
+    |               -------- ^^^ types differ in mutability
+    |               |
+    |               arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut File`
+                       found reference `&File`
+note: function defined here
+   --> src/fs.rs:134:8
+    |
+134 | pub fn fs_fread(file: &mut fs::File) -> io::Result<Vec<u8>> {
+    |        ^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/bin/test_fs.rs:224:15
+    |
+224 |     fs_fwrite(&fd, ALPHA.as_bytes()).unwrap();
+    |     --------- ^^^ types differ in mutability
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut File`
+                       found reference `&File`
+note: function defined here
+   --> src/fs.rs:157:8
+    |
+157 | pub fn fs_fwrite(file: &mut fs::File, data: &[u8]) -> io::Result<u64> {
+    |        ^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/bin/test_fs.rs:237:16
+    |
+237 |     fs_fnwrite(&fd, ALPHA.as_bytes(), 9).unwrap();
+    |     ---------- ^^^ types differ in mutability
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut File`
+                       found reference `&File`
+note: function defined here
+   --> src/fs.rs:162:8
+    |
+162 | pub fn fs_fnwrite(file: &mut fs::File, data: &[u8], len: usize) -> io::Result<u64> {
+    |        ^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `fs-c` (bin "test_fs" test) due to 3 previous errors

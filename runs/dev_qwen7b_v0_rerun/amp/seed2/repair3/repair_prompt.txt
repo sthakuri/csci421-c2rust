@@ -1,0 +1,18 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0502]: cannot borrow `self.buf` as mutable because it is also borrowed as immutable
+  --> src/amp.rs:47:9
+   |
+45 |         let arg = std::str::from_utf8(&self.buf[5..5 + len as usize])
+   |                                        -------- immutable borrow occurs here
+46 |             .map_err(|_| "Invalid UTF-8 sequence")?;
+47 |         self.buf.drain(0..5 + len as usize);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+48 |
+49 |         Ok(arg.to_string())
+   |            --- immutable borrow later used here
+
+For more information about this error, try `rustc --explain E0502`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

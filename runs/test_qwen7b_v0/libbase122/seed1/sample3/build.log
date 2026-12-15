@@ -1,0 +1,146 @@
+   Compiling libbase122 v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/libbase122_s1_c3)
+error[E0425]: cannot find value `current_bit` in this scope
+  --> src/base122.rs:87:39
+   |
+87 |             let remaining_bits = 8 - (current_bit % 8) as u8;
+   |                                       ^^^^^^^^^^^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+87 -             let remaining_bits = 8 - (current_bit % 8) as u8;
+87 +             let remaining_bits = 8 - (current_byte % 8) as u8;
+   |
+
+error[E0425]: cannot find value `current_bit` in this scope
+   --> src/base122.rs:101:42
+    |
+101 |             current_mask = 0xFF << (8 - (current_bit % 8));
+    |                                          ^^^^^^^^^^^ not found in this scope
+    |
+help: a local variable with a similar name exists
+    |
+101 -             current_mask = 0xFF << (8 - (current_bit % 8));
+101 +             current_mask = 0xFF << (8 - (current_byte % 8));
+    |
+
+error[E0425]: cannot find value `current_bit` in this scope
+   --> src/base122.rs:103:52
+    |
+103 |             current_byte |= shifted_value << (8 - (current_bit % 8) - remaining_bits);
+    |                                                    ^^^^^^^^^^^ not found in this scope
+    |
+help: a local variable with a similar name exists
+    |
+103 -             current_byte |= shifted_value << (8 - (current_bit % 8) - remaining_bits);
+103 +             current_byte |= shifted_value << (8 - (current_byte % 8) - remaining_bits);
+    |
+
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:219:18
+    |
+219 |     let mask = !(0xFFu << (7 - nbits));
+    |                  ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:270:45
+    |
+270 |             illegal_index = (cur_byte_val & 0x1Cu) >> 2;
+    |                                             ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:278:50
+    |
+278 |                 last_byte_val |= next_byte_val & 0x3Fu;
+    |                                                  ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error: invalid suffix `u` for number literal
+   --> src/base122.rs:288:52
+    |
+288 |                 second_byte_val |= next_byte_val & 0x3Fu;
+    |                                                    ^^^^^ invalid suffix `u`
+    |
+    = help: the suffix must be one of the numeric types (`u32`, `isize`, `f32`, etc.)
+
+error[E0282]: type annotations needed
+   --> src/base122.rs:162:17
+    |
+162 |             let next_bits;
+    |                 ^^^^^^^^^
+    |
+help: consider giving `next_bits` an explicit type
+    |
+162 |             let next_bits: /* Type */;
+    |                          ++++++++++++
+
+error[E0308]: mismatched types
+   --> src/base122.rs:224:34
+    |
+224 |     if let Err(_) = writer.write(nbits, byte_val) {
+    |                            ----- ^^^^^ expected `u8`, found `usize`
+    |                            |
+    |                            arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/base122.rs:82:12
+    |
+ 82 |     pub fn write(&mut self, nbits: u8, value: u8) -> Result<(), Base122Error> {
+    |            ^^^^^            ---------
+help: you can convert a `usize` to a `u8` and panic if the converted value doesn't fit
+    |
+224 |     if let Err(_) = writer.write(nbits.try_into().unwrap(), byte_val) {
+    |                                       ++++++++++++++++++++
+
+error[E0282]: type annotations needed for `Vec<_>`
+   --> src/base122.rs:240:9
+    |
+240 |     let mut output = Vec::with_capacity((input.len() * 8) / 7);
+    |         ^^^^^^^^^^   ----------------------------------------- type must be known at this point
+    |
+help: consider giving `output` an explicit type, where the type for type parameter `T` is specified
+    |
+240 |     let mut output: Vec<T> = Vec::with_capacity((input.len() * 8) / 7);
+    |                   ++++++++
+
+error[E0308]: `?` operator has incompatible types
+   --> src/base122.rs:252:17
+    |
+252 |             if !writer.write(7, cur_byte_val)? {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`
+    |
+    = note: `?` operator cannot convert from `()` to `bool`
+
+error[E0308]: `?` operator has incompatible types
+   --> src/base122.rs:279:21
+    |
+279 |                 if !writer.write(7, last_byte_val)? {
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`
+    |
+    = note: `?` operator cannot convert from `()` to `bool`
+
+error[E0308]: `?` operator has incompatible types
+   --> src/base122.rs:283:21
+    |
+283 |                 if !writer.write(7, ILLEGALS[illegal_index as usize])? {
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`
+    |
+    = note: `?` operator cannot convert from `()` to `bool`
+
+error[E0308]: `?` operator has incompatible types
+   --> src/base122.rs:289:21
+    |
+289 |                 if !writer.write(7, second_byte_val)? {
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `()`
+    |
+    = note: `?` operator cannot convert from `()` to `bool`
+
+Some errors have detailed explanations: E0282, E0308, E0425.
+For more information about an error, try `rustc --explain E0282`.
+error: could not compile `libbase122` (lib) due to 14 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libbase122` (lib test) due to 14 previous errors

@@ -1,0 +1,127 @@
+   Compiling c_string v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/c_string_s2_c2)
+error[E0277]: the size for values of type `[i8]` cannot be known at compilation time
+   --> src/string_t.rs:27:42
+    |
+ 27 | fn stringt_to_cstr(stringt: &StringT) -> Result<CStr, std::ffi::NulError> {
+    |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ doesn't have a size known at compile-time
+    |
+    = help: within `CStr`, the trait `Sized` is not implemented for `[i8]`
+note: required because it appears within the type `CStr`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ffi/c_str.rs:104:12
+    |
+104 | pub struct CStr {
+    |            ^^^^
+note: required by an implicit `Sized` bound in `Result`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:558:17
+    |
+558 | pub enum Result<T, E> {
+    |                 ^ required by the implicit `Sized` requirement on this type parameter in `Result`
+
+error[E0308]: mismatched types
+  --> src/string_t.rs:28:5
+   |
+27 | fn stringt_to_cstr(stringt: &StringT) -> Result<CStr, std::ffi::NulError> {
+   |                                          -------------------------------- expected `Result<CStr, NulError>` because of return type
+28 |     CStr::from_bytes_with_nul(&[stringt.bytes.as_slice(), &[0]].concat())
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<CStr, NulError>`, found `Result<&CStr, FromBytesWithNulError>`
+   |
+   = note: expected enum `Result<CStr, NulError>`
+              found enum `Result<&CStr, FromBytesWithNulError>`
+
+error[E0599]: no method named `trim_matches` found for struct `Vec<u8>` in the current scope
+   --> src/string_t.rs:97:29
+    |
+ 97 |     let trimmed = str.bytes.trim_matches(|b| b.is_ascii_whitespace());
+    |                             ^^^^^^^^^^^^
+    |
+help: there is a method `trim_ascii` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/ascii.rs:320:5
+    |
+320 |     pub const fn trim_ascii(&self) -> &[u8] {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no associated function or constant named `default` found for struct `StringT` in the current scope
+   --> src/string_t.rs:111:41
+    |
+ 12 | pub struct StringT {
+    | ------------------ associated function or constant `default` not found for this struct
+...
+111 |         let mut str_arr = vec![StringT::default(); str_count];
+    |                                         ^^^^^^^ associated function or constant not found in `StringT`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `default`, perhaps you need to implement it:
+            candidate #1: `Default`
+
+error[E0599]: no associated function or constant named `default` found for struct `StringT` in the current scope
+   --> src/string_t.rs:135:37
+    |
+ 12 | pub struct StringT {
+    | ------------------ associated function or constant `default` not found for this struct
+...
+135 |     let mut str_arr = vec![StringT::default(); str_count];
+    |                                     ^^^^^^^ associated function or constant not found in `StringT`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `default`, perhaps you need to implement it:
+            candidate #1: `Default`
+
+error[E0599]: no associated function or constant named `default` found for struct `StringT` in the current scope
+   --> src/string_t.rs:155:41
+    |
+ 12 | pub struct StringT {
+    | ------------------ associated function or constant `default` not found for this struct
+...
+155 |         let mut str_arr = vec![StringT::default(); str_count];
+    |                                         ^^^^^^^ associated function or constant not found in `StringT`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `default`, perhaps you need to implement it:
+            candidate #1: `Default`
+
+error[E0277]: can't compare `[u8]` with `&[u8]`
+   --> src/string_t.rs:164:58
+    |
+164 |         if str.bytes[pos..pos + split_chars_bytes.len()] == split_chars_bytes {
+    |                                                          ^^ no implementation for `[u8] == &[u8]`
+    |
+    = help: the trait `PartialEq<&[u8]>` is not implemented for `[u8]`
+help: consider dereferencing here
+    |
+164 |         if str.bytes[pos..pos + split_chars_bytes.len()] == *split_chars_bytes {
+    |                                                             +
+
+error[E0599]: no associated function or constant named `default` found for struct `StringT` in the current scope
+   --> src/string_t.rs:180:37
+    |
+ 12 | pub struct StringT {
+    | ------------------ associated function or constant `default` not found for this struct
+...
+180 |     let mut str_arr = vec![StringT::default(); str_count];
+    |                                     ^^^^^^^ associated function or constant not found in `StringT`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `default`, perhaps you need to implement it:
+            candidate #1: `Default`
+
+error[E0382]: borrow of moved value: `new_bytes`
+  --> src/string_t.rs:73:15
+   |
+69 |     let mut new_bytes = first.bytes.clone();
+   |         ------------- move occurs because `new_bytes` has type `Vec<u8>`, which does not implement the `Copy` trait
+...
+72 |         bytes: new_bytes,
+   |                --------- value moved here
+73 |         size: new_bytes.len(),
+   |               ^^^^^^^^^ value borrowed here after move
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+72 |         bytes: new_bytes.clone(),
+   |                         ++++++++
+
+Some errors have detailed explanations: E0277, E0308, E0382, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `c_string` (lib test) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `c_string` (lib) due to 9 previous errors

@@ -1,0 +1,199 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:265:19
+    |
+265 |     assert_eq!(ch.byte_len, 1);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+265 |     assert_eq!(ch.unwrap().byte_len, 1);
+    |                   +++++++++
+
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:266:20
+    |
+266 |     assert_eq!(&ch.str[..ch.byte_len as usize], "H");
+    |                    ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+266 |     assert_eq!(&ch.unwrap().str[..ch.byte_len as usize], "H");
+    |                    +++++++++
+
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:266:29
+    |
+266 |     assert_eq!(&ch.str[..ch.byte_len as usize], "H");
+    |                             ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+266 |     assert_eq!(&ch.str[..ch.unwrap().byte_len as usize], "H");
+    |                             +++++++++
+
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:268:19
+    |
+268 |     assert_eq!(ch.byte_len, 2);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+268 |     assert_eq!(ch.unwrap().byte_len, 2);
+    |                   +++++++++
+
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:269:20
+    |
+269 |     assert_eq!(&ch.str[..ch.byte_len as usize], "д");
+    |                    ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+269 |     assert_eq!(&ch.unwrap().str[..ch.byte_len as usize], "д");
+    |                    +++++++++
+
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:269:29
+    |
+269 |     assert_eq!(&ch.str[..ch.byte_len as usize], "д");
+    |                             ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+269 |     assert_eq!(&ch.str[..ch.unwrap().byte_len as usize], "д");
+    |                             +++++++++
+
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:271:19
+    |
+271 |     assert_eq!(ch.byte_len, 3);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+271 |     assert_eq!(ch.unwrap().byte_len, 3);
+    |                   +++++++++
+
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:272:20
+    |
+272 |     assert_eq!(&ch.str[..ch.byte_len as usize], "こ");
+    |                    ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+272 |     assert_eq!(&ch.unwrap().str[..ch.byte_len as usize], "こ");
+    |                    +++++++++
+
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:272:29
+    |
+272 |     assert_eq!(&ch.str[..ch.byte_len as usize], "こ");
+    |                             ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+272 |     assert_eq!(&ch.str[..ch.unwrap().byte_len as usize], "こ");
+    |                             +++++++++
+
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:274:19
+    |
+274 |     assert_eq!(ch.byte_len, 4);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+274 |     assert_eq!(ch.unwrap().byte_len, 4);
+    |                   +++++++++
+
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:275:20
+    |
+275 |     assert_eq!(&ch.str[..ch.byte_len as usize], "😁");
+    |                    ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+275 |     assert_eq!(&ch.unwrap().str[..ch.byte_len as usize], "😁");
+    |                    +++++++++
+
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:275:29
+    |
+275 |     assert_eq!(&ch.str[..ch.byte_len as usize], "😁");
+    |                             ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+275 |     assert_eq!(&ch.str[..ch.unwrap().byte_len as usize], "😁");
+    |                             +++++++++
+
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:279:19
+    |
+279 |     assert_eq!(ch.byte_len, 0);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+279 |     assert_eq!(ch.unwrap().byte_len, 0);
+    |                   +++++++++
+
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:280:19
+    |
+280 |     assert_eq!(ch.str, "");
+    |                   ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+280 |     assert_eq!(ch.unwrap().str, "");
+    |                   +++++++++
+
+
+error[E0609]: no field `byte_len` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:282:19
+    |
+282 |     assert_eq!(ch.byte_len, 0);
+    |                   ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+282 |     assert_eq!(ch.unwrap().byte_len, 0);
+    |                   +++++++++
+
+
+error[E0609]: no field `str` on type `Option<Utf8Char>`
+   --> src/bin/test_utf8.rs:283:19
+    |
+283 |     assert_eq!(ch.str, "");
+    |                   ^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+283 |     assert_eq!(ch.unwrap().str, "");
+    |                   +++++++++
+
+
+error[E0061]: this function takes 2 arguments but 1 argument was sup
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

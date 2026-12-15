@@ -1,0 +1,23 @@
+   Compiling geofence v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/geofence_s1_c1)
+error[E0425]: cannot find function `tan` in this scope
+  --> src/geofence.rs:13:9
+   |
+13 |     log(tan(rad / 2.0 + PI / 4.0)) * EARTH_RADIUS
+   |         ^^^ not found in this scope
+   |
+help: use the `.` operator to call the method `tan` on `f64`
+   |
+13 -     log(tan(rad / 2.0 + PI / 4.0)) * EARTH_RADIUS
+13 +     log((rad / 2.0 + PI / 4.0).tan()) * EARTH_RADIUS
+   |
+
+error[E0425]: cannot find function `log` in this scope
+  --> src/geofence.rs:13:5
+   |
+13 |     log(tan(rad / 2.0 + PI / 4.0)) * EARTH_RADIUS
+   |     ^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `geofence` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `geofence` (lib test) due to 2 previous errors

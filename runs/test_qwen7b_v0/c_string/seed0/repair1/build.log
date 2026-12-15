@@ -1,0 +1,21 @@
+   Compiling c_string v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/c_string_s0_r1)
+error[E0382]: borrow of moved value: `bytes`
+  --> src/string_t.rs:73:19
+   |
+69 |         let mut bytes = first.bytes.clone();
+   |             --------- move occurs because `bytes` has type `Vec<u8>`, which does not implement the `Copy` trait
+...
+72 |             bytes,
+   |             ----- value moved here
+73 |             size: bytes.len(),
+   |                   ^^^^^ value borrowed here after move
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+72 |             bytes: bytes.clone(),
+   |                  +++++++++++++++
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `c_string` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `c_string` (lib test) due to 1 previous error

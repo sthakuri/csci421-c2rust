@@ -1,0 +1,27 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0502]: cannot borrow `buf` as immutable because it is also borrowed as mutable
+   --> src/totp.rs:123:38
+    |
+122 |         let inner_buf = &mut buf[..64 + len];
+    |                              --- mutable borrow occurs here
+123 |         if sha1(inner_buf, 64 + len, buf.len(), hash) != TOTP_OK {
+    |            ----                      ^^^ immutable borrow occurs here
+    |            |
+    |            mutable borrow later used by call
+
+
+error[E0502]: cannot borrow `buf` as immutable because it is also borrowed as mutable
+   --> src/totp.rs:134:37
+    |
+133 |         let outer_buf = &mut buf[..64 + 20];
+    |                              --- mutable borrow occurs here
+134 |         if sha1(outer_buf, 64 + 20, buf.len(), hash) != TOTP_OK {
+    |            ----                     ^^^ immutable borrow occurs here
+    |            |
+    |            mutable borrow later used by call
+
+For more information about this error, try `rustc --explain E0502`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

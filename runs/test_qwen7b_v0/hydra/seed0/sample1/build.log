@@ -1,0 +1,214 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hydra_s0_c1)
+error: multiple unused formatting arguments
+   --> src/hydra.rs:127:17
+    |
+115 |                 "{}{} {}➔{} {}+{:width$}{},",
+    |                 ---------------------------- multiple missing formatting specifiers
+...
+127 |                 child.name,
+    |                 ^^^^^^^^^^ argument never used
+128 |                 COLOR_OFF
+    |                 ^^^^^^^^^ argument never used
+    |
+    = note: consider adding 2 format specifiers
+
+error[E0425]: cannot find value `width` in this scope
+   --> src/hydra.rs:115:34
+    |
+115 |                 "{}{} {}➔{} {}+{:width$}{},",
+    |                                  ^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:37:52
+    |
+ 37 |                         child.next = Some(Box::new(*cmd));
+    |                                           -------- ^^^^ expected `Command`, found `Box<Command>`
+    |                                           |
+    |                                           arguments to this function are incorrect
+    |
+    = note: expected struct `Command`
+               found struct `Box<Command>`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:300:12
+    |
+300 |     pub fn new(x: T) -> Self {
+    |            ^^^
+help: consider unboxing the value
+    |
+ 37 |                         child.next = Some(Box::new(**cmd));
+    |                                                    +
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:38:32
+   |
+38 |                         *cmd = child;
+   |                         ----   ^^^^^ expected `Box<Command>`, found `Command`
+   |                         |
+   |                         expected due to the type of this binding
+   |
+   = note: expected struct `Box<Command>`
+              found struct `Command`
+   = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: store this in the heap by calling `Box::new`
+   |
+38 |                         *cmd = Box::new(child);
+   |                                +++++++++     +
+help: consider dereferencing here to assign to the mutably borrowed value
+   |
+38 |                         **cmd = child;
+   |                         +
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:56:16
+   |
+56 |         if let Some(command) = self.command.as_str() {
+   |                ^^^^^^^^^^^^^   --------------------- this expression has type `&str`
+   |                |
+   |                expected `str`, found `Option<_>`
+   |
+   = note: expected type `str`
+              found enum `Option<_>`
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:100:19
+    |
+100 |         while let Some(child) = current {
+    |                   ^^^^^^^^^^^   ------- this expression has type `&hydra::Command`
+    |                   |
+    |                   expected `Command`, found `Option<_>`
+    |
+    = note: expected struct `hydra::Command`
+                 found enum `Option<_>`
+
+error[E0599]: no method named `get_ref` found for struct `StdoutLock<'a>` in the current scope
+   --> src/hydra.rs:108:96
+    |
+108 |     let items_per_row = get_items_per_row(depth, max_child_width + 5, std::io::stdout().lock().get_ref().columns().unwrap_or(80));
+    |                                                                                                ^^^^^^^ method not found in `StdoutLock<'static>`
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:112:19
+    |
+112 |         while let Some(child) = current {
+    |                   ^^^^^^^^^^^   ------- this expression has type `&hydra::Command`
+    |                   |
+    |                   expected `Command`, found `Option<_>`
+    |
+    = note: expected struct `hydra::Command`
+                 found enum `Option<_>`
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:142:40
+    |
+142 |     terminal_width / (item_width + 5 + depth as u16) as usize
+    |                                        ^^^^^^^^^^^^ expected `usize`, found `u16`
+
+error[E0277]: cannot add `u16` to `usize`
+   --> src/hydra.rs:142:38
+    |
+142 |     terminal_width / (item_width + 5 + depth as u16) as usize
+    |                                      ^ no implementation for `usize + u16`
+    |
+    = help: the trait `Add<u16>` is not implemented for `usize`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:142:22
+    |
+142 |     terminal_width / (item_width + 5 + depth as u16) as usize
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u16`, found `usize`
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:142:5
+    |
+141 | fn get_items_per_row(depth: usize, item_width: usize, terminal_width: u16) -> usize {
+    |                                                                               ----- expected `usize` because of return type
+142 |     terminal_width / (item_width + 5 + depth as u16) as usize
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u16`
+    |
+help: you can convert a `u16` to a `usize`
+    |
+142 |     (terminal_width / (item_width + 5 + depth as u16) as usize).into()
+    |     +                                                         ++++++++
+
+error[E0277]: cannot divide `u16` by `usize`
+   --> src/hydra.rs:142:20
+    |
+142 |     terminal_width / (item_width + 5 + depth as u16) as usize
+    |                    ^ no implementation for `u16 / usize`
+    |
+    = help: the trait `Div<usize>` is not implemented for `u16`
+    = help: the following other types implement trait `Div<Rhs>`:
+              `&u16` implements `Div<u16>`
+              `&u16` implements `Div`
+              `u16` implements `Div<&u16>`
+              `u16` implements `Div<NonZero<u16>>`
+              `u16` implements `Div`
+
+error[E0599]: no method named `bytes` found for struct `Stdin` in the current scope
+   --> src/hydra.rs:198:29
+    |
+198 |     r#try!(std::io::stdin().bytes().nth(0).map(|byte| byte.unwrap() as char)).unwrap_or('\0')
+    |                             ^^^^^ method not found in `Stdin`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:523:8
+    |
+523 |     fn bytes(self) -> Bytes<Self>
+    |        ----- the method is available for `Stdin` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `bytes` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:198:5
+    |
+197 | pub fn getch() -> char {
+    |                   ---- expected `char` because of return type
+198 |     r#try!(std::io::stdin().bytes().nth(0).map(|byte| byte.unwrap() as char)).unwrap_or('\0')
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `char`, found `Result<_, _>`
+    |
+    = note: expected type `char`
+               found enum `Result<_, _>`
+    = note: this error originates in the macro `try` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: no method named `unwrap_or` found for type `!` in the current scope
+   --> src/hydra.rs:198:79
+    |
+198 |     r#try!(std::io::stdin().bytes().nth(0).map(|byte| byte.unwrap() as char)).unwrap_or('\0')
+    |                                                                               ^^^^^^^^^ method not found in `!`
+
+error[E0596]: cannot borrow `*first_child` as mutable, as it is behind a `&` reference
+  --> src/hydra.rs:78:13
+   |
+77 |         if let Some(first_child) = self.find(first_key) {
+   |                     ----------- consider changing this binding's type to be: `&mut hydra::Command`
+78 |             first_child.add_tree_command(parts.as_str(), name, command);
+   |             ^^^^^^^^^^^ `first_child` is a `&` reference, so it cannot be borrowed as mutable
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0596, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hydra` (lib test) due to 17 previous errors; 1 warning emitted
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib) due to 17 previous errors; 1 warning emitted

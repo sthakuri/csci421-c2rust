@@ -1,0 +1,113 @@
+   Compiling libc v0.2.171
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.0
+   Compiling nix v0.20.0
+   Compiling coroutine v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/coroutine_s1_r3)
+error[E0599]: the method `clone` exists for struct `Box<(dyn Any + 'static)>`, but its trait bounds were not satisfied
+   --> src/coroutine.rs:41:44
+    |
+ 41 |       let mut data = coroutine.borrow().data.clone();
+    |                                              ^^^^^ method cannot be called on `Box<(dyn Any + 'static)>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/any.rs:116:1
+    |
+116 |   pub trait Any: 'static {
+    |   ---------------------- doesn't satisfy `dyn Any: Clone` or `dyn Any: Sized`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<dyn Any>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `dyn Any: Sized`
+            which is required by `Box<dyn Any>: Clone`
+            `dyn Any: Clone`
+            which is required by `Box<dyn Any>: Clone`
+
+error[E0599]: no method named `as_mut_ptr` found for struct `RefMut<'_, ucontext_t>` in the current scope
+   --> src/coroutine.rs:114:32
+    |
+114 |                 getcontext(ctx.as_mut_ptr());
+    |                                ^^^^^^^^^^ method not found in `RefMut<'_, ucontext_t>`
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:118:27
+    |
+118 |             ctx.uc_link = Some(schedule.main);
+    |             -----------   ^^^^^^^^^^^^^^^^^^^ expected `*mut ucontext_t`, found `Option<ucontext_t>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected raw pointer `*mut ucontext_t`
+                      found enum `Option<ucontext_t>`
+
+error[E0599]: no method named `as_mut_ptr` found for struct `RefMut<'_, ucontext_t>` in the current scope
+   --> src/coroutine.rs:123:33
+    |
+123 |                 makecontext(ctx.as_mut_ptr(), mainfunc, 1, data_ptr);
+    |                                 ^^^^^^^^^^ method not found in `RefMut<'_, ucontext_t>`
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:123:47
+    |
+123 |                 makecontext(ctx.as_mut_ptr(), mainfunc, 1, data_ptr);
+    |                 -----------                   ^^^^^^^^ incorrect number of function parameters
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected fn pointer `extern "C" fn()`
+                  found fn item `extern "C" fn(*mut c_void) {mainfunc}`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.171/src/unix/linux_like/linux/gnu/b64/x86_64/mod.rs:826:12
+    |
+826 |     pub fn makecontext(ucp: *mut ucontext_t, func: extern "C" fn(), argc: c_int, ...);
+    |            ^^^^^^^^^^^
+
+error[E0599]: no method named `as_mut_ptr` found for struct `RefMut<'_, ucontext_t>` in the current scope
+   --> src/coroutine.rs:124:53
+    |
+124 |                 swapcontext(&mut schedule.main, ctx.as_mut_ptr());
+    |                                                     ^^^^^^^^^^ method not found in `RefMut<'_, ucontext_t>`
+
+error[E0599]: no method named `as_mut_ptr` found for struct `RefMut<'_, ucontext_t>` in the current scope
+   --> src/coroutine.rs:133:53
+    |
+133 |                 swapcontext(&mut schedule.main, ctx.as_mut_ptr());
+    |                                                     ^^^^^^^^^^ method not found in `RefMut<'_, ucontext_t>`
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:164:21
+    |
+164 |         swapcontext(&mut coroutine.borrow_mut().ctx.borrow_mut(), &mut schedule.main);
+    |         ----------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut ucontext_t`, found `&mut RefMut<'_, ucontext_t>`
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*mut ucontext_t`
+            found mutable reference `&mut RefMut<'_, ucontext_t>`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.171/src/unix/linux_like/linux/gnu/b64/x86_64/mod.rs:827:12
+    |
+827 |     pub fn swapcontext(uocp: *mut ucontext_t, ucp: *const ucontext_t) -> c_int;
+    |            ^^^^^^^^^^^
+help: consider dereferencing
+    |
+164 |         swapcontext(&mut *coroutine.borrow_mut().ctx.borrow_mut(), &mut schedule.main);
+    |                          +
+
+error[E0133]: call to unsafe function `MaybeUninit::<T>::assume_init` is unsafe and requires unsafe function or block
+  --> src/coroutine.rs:81:27
+   |
+81 |         ctx: RefCell::new(MaybeUninit::zeroed().assume_init()),
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+Some errors have detailed explanations: E0133, E0308, E0599.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `coroutine` (lib) due to 9 previous errors
+warning: build failed, waiting for other jobs to finish...

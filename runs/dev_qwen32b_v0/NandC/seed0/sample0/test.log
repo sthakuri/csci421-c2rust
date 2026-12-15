@@ -1,0 +1,30 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test tests::test_add_bit ... ok
+test tests::test_add_u4 ... ok
+test tests::test_and ... ok
+test tests::test_nand ... ok
+test tests::test_not ... ok
+test tests::test_or ... ok
+test tests::test_bll ... ok
+test tests::test_print_add_bit ... ok
+test tests::test_sub_bit ... ok
+test tests::test_sub_u4 ... ok
+test tests::test_xor ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen32b_v0/target/NandC_s0_c0/debug/build/NandC/779b78b1fbe74c4c/out/NandC-779b78b1fbe74c4c)
+     Running unittests src/bin/tests.rs (/tmp/suvash.shah/work/dev_qwen32b_v0/target/NandC_s0_c0/debug/build/NandC/22669100c6f79d13/out/tests-22669100c6f79d13)
+   Doc-tests NandC

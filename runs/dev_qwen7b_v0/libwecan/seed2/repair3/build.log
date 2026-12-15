@@ -1,0 +1,65 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v0/proj/libwecan_s2_r3/src/bin/tests.rs` found to be present in multiple build targets:
+  * `bin` target `tests`
+  * `integration-test` target `test`
+warning: `libwecan` (manifest) generated 1 warning
+   Compiling libwecan v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/libwecan_s2_r3)
+error[E0308]: mismatched types
+   --> src/libwecan.rs:229:5
+    |
+227 | ) -> f32 {
+    |      --- expected `f32` because of return type
+228 |     let can_value = extract(frame, startbit, len, SIGNED, endianness) as i64;
+229 |     (can_value as f64 * factor) + offset
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `f32`, found `f64`
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+  --> src/libwecan.rs:42:13
+   |
+42 |             *dest = frame[i as usize];
+   |             ^^^^^ dereference of raw pointer
+   |
+   = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function `std::ptr::mut_ptr::<impl *mut T>::add` is unsafe and requires unsafe function or block
+  --> src/libwecan.rs:43:20
+   |
+43 |             dest = dest.add(1);
+   |                    ^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+  --> src/libwecan.rs:48:13
+   |
+48 |             *dest = frame[i as usize];
+   |             ^^^^^ dereference of raw pointer
+   |
+   = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function `std::ptr::mut_ptr::<impl *mut T>::add` is unsafe and requires unsafe function or block
+  --> src/libwecan.rs:49:20
+   |
+49 |             dest = dest.add(1);
+   |                    ^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0384]: cannot assign twice to immutable variable `target`
+  --> src/libwecan.rs:80:9
+   |
+75 |     let target = target & mask;
+   |         ------ first assignment to `target`
+...
+80 |         target |= sign_ext_mask;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+75 |     let mut target = target & mask;
+   |         +++
+
+Some errors have detailed explanations: E0133, E0308, E0384.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `libwecan` (lib test) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libwecan` (lib) due to 6 previous errors

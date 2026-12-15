@@ -1,0 +1,12 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `getrandom`
+ --> src/ulid.rs:3:5
+  |
+3 | use getrandom;
+  |     ^^^^^^^^^ no external crate `getrandom`
+
+For more information about this error, try `rustc --explain E0432`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

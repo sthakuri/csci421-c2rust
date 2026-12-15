@@ -1,0 +1,59 @@
+   Compiling rhbloom v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/rhbloom_s2_r1)
+error[E0384]: cannot assign twice to immutable variable `key`
+  --> src/rhbloom.rs:84:13
+   |
+72 |         let key = key & KEY_MASK;
+   |             --- first assignment to `key`
+...
+84 |             key *= 0x94d049bb133111eb;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+72 |         let mut key = key & KEY_MASK;
+   |             +++
+
+error[E0384]: cannot assign twice to immutable variable `key`
+  --> src/rhbloom.rs:85:13
+   |
+72 |         let key = key & KEY_MASK;
+   |             --- first assignment to `key`
+...
+85 |             key ^= key >> 31;
+   |             ^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+   |
+help: consider making this binding mutable
+   |
+72 |         let mut key = key & KEY_MASK;
+   |             +++
+
+error[E0384]: cannot assign twice to immutable variable `key`
+   --> src/rhbloom.rs:168:17
+    |
+157 |         let key = key & KEY_MASK;
+    |             --- first assignment to `key`
+...
+168 |                 key = Self::key(tmp);
+    |                 ^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+157 |         let mut key = key & KEY_MASK;
+    |             +++
+
+error[E0596]: cannot borrow `*self` as mutable, as it is behind a `&` reference
+   --> src/rhbloom.rs:181:20
+    |
+181 |             return self.testadd(key, false);
+    |                    ^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+178 |     pub fn test(&mut self, key: u64) -> bool {
+    |                  +++
+
+Some errors have detailed explanations: E0384, E0596.
+For more information about an error, try `rustc --explain E0384`.
+error: could not compile `rhbloom` (lib test) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rhbloom` (lib) due to 4 previous errors

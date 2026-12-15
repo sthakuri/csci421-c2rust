@@ -1,0 +1,70 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s2_c3)
+error[E0308]: mismatched types
+   --> src/utf8.rs:70:34
+    |
+ 70 |         if is_utf8_char_boundary(&slice[i..=i]) {
+    |            --------------------- ^^^^^^^^^^^^^ expected `&[u8]`, found `&str`
+    |            |
+    |            arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&str`
+note: function defined here
+   --> src/utf8.rs:278:8
+    |
+278 | pub fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^ ------------
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:317:81
+    |
+317 |             buffer.push_str(unsafe { str::from_utf8_unchecked(&bytes[pos..pos + byte_len]) });
+    |                                                                                 ^^^^^^^^ expected `usize`, found `u8`
+
+error[E0277]: cannot add `u8` to `usize`
+   --> src/utf8.rs:317:79
+    |
+317 |             buffer.push_str(unsafe { str::from_utf8_unchecked(&bytes[pos..pos + byte_len]) });
+    |                                                                               ^ no implementation for `usize + u8`
+    |
+    = help: the trait `Add<u8>` is not implemented for `usize`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0384]: cannot assign twice to immutable variable `bytes`
+   --> src/utf8.rs:113:9
+    |
+106 |     let bytes = ustr.str.as_bytes();
+    |         ----- first assignment to `bytes`
+...
+113 |         bytes = &bytes[utf8_char_length(bytes[0]) as usize..];
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+106 |     let mut bytes = ustr.str.as_bytes();
+    |         +++
+
+Some errors have detailed explanations: E0277, E0308, E0384.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `utf8` (lib test) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib) due to 4 previous errors

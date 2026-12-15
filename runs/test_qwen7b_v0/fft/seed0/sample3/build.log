@@ -1,0 +1,126 @@
+   Compiling fft v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/fft_s0_c3)
+error[E0308]: mismatched types
+  --> src/fft.rs:71:29
+   |
+71 |     reversed_n >>= (shift + count_leading_ones);
+   |                             ^^^^^^^^^^^^^^^^^^ expected `usize`, found `u32`
+
+error[E0277]: cannot add `u32` to `usize`
+   --> src/fft.rs:71:27
+    |
+ 71 |     reversed_n >>= (shift + count_leading_ones);
+    |                           ^ no implementation for `usize + u32`
+    |
+    = help: the trait `Add<u32>` is not implemented for `usize`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/fft.rs:78:31
+   |
+78 |     let shift = usize::BITS - logsize;
+   |                               ^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot subtract `usize` from `u32`
+   --> src/fft.rs:78:29
+    |
+ 78 |     let shift = usize::BITS - logsize;
+    |                             ^ no implementation for `u32 - usize`
+    |
+    = help: the trait `Sub<usize>` is not implemented for `u32`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub<u32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub<&u32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: no associated function or constant named `new` found for struct `FftComplex` in the current scope
+  --> src/fft.rs:98:40
+   |
+ 5 | pub struct FftComplex {
+   | --------------------- associated function or constant `new` not found for this struct
+...
+98 |             let mut unit = FftComplex::new(0.0, 0.0);
+   |                                        ^^^ associated function or constant not found in `FftComplex`
+
+error[E0599]: no associated function or constant named `new` found for struct `FftComplex` in the current scope
+   --> src/fft.rs:124:34
+    |
+  5 | pub struct FftComplex {
+    | --------------------- associated function or constant `new` not found for this struct
+...
+124 |     let mut y = vec![FftComplex::new(0.0, 0.0); x.len()];
+    |                                  ^^^ associated function or constant not found in `FftComplex`
+
+error[E0308]: mismatched types
+   --> src/fft.rs:141:31
+    |
+141 |     let shift = usize::BITS - logsize;
+    |                               ^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot subtract `usize` from `u32`
+   --> src/fft.rs:141:29
+    |
+141 |     let shift = usize::BITS - logsize;
+    |                             ^ no implementation for `u32 - usize`
+    |
+    = help: the trait `Sub<usize>` is not implemented for `u32`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub<u32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub<&u32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `fft` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fft` (lib test) due to 8 previous errors

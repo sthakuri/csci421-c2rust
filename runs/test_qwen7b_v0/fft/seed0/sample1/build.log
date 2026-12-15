@@ -1,0 +1,203 @@
+   Compiling fft v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/fft_s0_c1)
+error[E0599]: no method named `cos` found for type `usize` in the current scope
+  --> src/fft.rs:52:34
+   |
+52 |         self.real = PI * 2.0 / n.cos();
+   |                                  ^^^ method not found in `usize`
+
+error[E0599]: no method named `sin` found for type `usize` in the current scope
+    --> src/fft.rs:53:35
+     |
+  53 |         self.imag = -PI * 2.0 / n.sin();
+     |                                   ^^^
+     |
+help: there is a method `min` with a similar name, but with different arguments
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1136:5
+     |
+1136 | /     fn min(self, other: Self) -> Self
+1137 | |     where
+1138 | |         Self: Sized + [const] Destruct,
+     | |_______________________________________^
+
+error[E0308]: mismatched types
+  --> src/fft.rs:68:29
+   |
+68 |     reversed_n >>= (shift + count_leading_ones);
+   |                             ^^^^^^^^^^^^^^^^^^ expected `usize`, found `u32`
+
+error[E0277]: cannot add `u32` to `usize`
+   --> src/fft.rs:68:27
+    |
+ 68 |     reversed_n >>= (shift + count_leading_ones);
+    |                           ^ no implementation for `usize + u32`
+    |
+    = help: the trait `Add<u32>` is not implemented for `usize`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add<usize>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add<&usize>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&usize` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `usize` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/fft.rs:81:31
+   |
+81 |     let shift = usize::BITS - logsize;
+   |                               ^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot subtract `usize` from `u32`
+   --> src/fft.rs:81:29
+    |
+ 81 |     let shift = usize::BITS - logsize;
+    |                             ^ no implementation for `u32 - usize`
+    |
+    = help: the trait `Sub<usize>` is not implemented for `u32`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub<u32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub<&u32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/fft.rs:83:35
+   |
+83 |         target[next_reversed_n(n, shift)] = array[n];
+   |                ---------------    ^^^^^ expected `usize`, found `u32`
+   |                |
+   |                arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/fft.rs:64:8
+   |
+64 | pub fn next_reversed_n(mut reversed_n: usize, shift: usize) -> usize {
+   |        ^^^^^^^^^^^^^^^                        ------------
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+   |
+83 |         target[next_reversed_n(n, shift.try_into().unwrap())] = array[n];
+   |                                        ++++++++++++++++++++
+
+error[E0599]: no associated function or constant named `new` found for struct `FftComplex` in the current scope
+   --> src/fft.rs:106:48
+    |
+  5 | pub struct FftComplex {
+    | --------------------- associated function or constant `new` not found for this struct
+...
+106 |                     let mut root = FftComplex::new(0.0, 0.0);
+    |                                                ^^^ associated function or constant not found in `FftComplex`
+
+error[E0308]: mismatched types
+   --> src/fft.rs:118:17
+    |
+ 95 |     let mut begin = &mut x[..];
+    |                     ---------- expected due to this value
+...
+118 |         begin = &mut begin[chunks_step(step)];
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut [FftComplex]`, found `&mut FftComplex`
+    |
+    = note: expected mutable reference `&mut [FftComplex]`
+               found mutable reference `&mut FftComplex`
+
+error[E0308]: mismatched types
+   --> src/fft.rs:132:31
+    |
+132 |     let shift = usize::BITS - logsize;
+    |                               ^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot subtract `usize` from `u32`
+   --> src/fft.rs:132:29
+    |
+132 |     let shift = usize::BITS - logsize;
+    |                             ^ no implementation for `u32 - usize`
+    |
+    = help: the trait `Sub<usize>` is not implemented for `u32`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub<u32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub<&u32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u32` implements `Sub`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u32` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/fft.rs:134:35
+    |
+134 |         if n < next_reversed_n(n, shift) {
+    |                ---------------    ^^^^^ expected `usize`, found `u32`
+    |                |
+    |                arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/fft.rs:64:8
+    |
+ 64 | pub fn next_reversed_n(mut reversed_n: usize, shift: usize) -> usize {
+    |        ^^^^^^^^^^^^^^^                        ------------
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+    |
+134 |         if n < next_reversed_n(n, shift.try_into().unwrap()) {
+    |                                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/fft.rs:135:46
+    |
+135 |             array.swap(n, next_reversed_n(n, shift));
+    |                           ---------------    ^^^^^ expected `usize`, found `u32`
+    |                           |
+    |                           arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/fft.rs:64:8
+    |
+ 64 | pub fn next_reversed_n(mut reversed_n: usize, shift: usize) -> usize {
+    |        ^^^^^^^^^^^^^^^                        ------------
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+    |
+135 |             array.swap(n, next_reversed_n(n, shift.try_into().unwrap()));
+    |                                                   ++++++++++++++++++++
+
+Some errors have detailed explanations: E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `fft` (lib) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fft` (lib test) due to 13 previous errors

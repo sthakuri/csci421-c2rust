@@ -1,0 +1,145 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:98:21
+   |
+98 |                     CompCodes::Eq as u8 => stack.push((a == b) as i32),
+   |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+98 -                     CompCodes::Eq as u8 => stack.push((a == b) as i32),
+98 +                     val if val == CompCodes::Eq as u8 => stack.push((a == b) as i32),
+   |
+help: consider extracting the expression into a `const`
+   |
+97 +                 const VAL: /* Type */ = CompCodes::Eq as u8;
+98 |                 match code[program.pc] {
+99 ~                     VAL => stack.push((a == b) as i32),
+   |
+
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:99:21
+    |
+ 99 |                     CompCodes::Neq as u8 => stack.push((a != b) as i32),
+    |                     ^^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+ 99 -                     CompCodes::Neq as u8 => stack.push((a != b) as i32),
+ 99 +                     val if val == CompCodes::Neq as u8 => stack.push((a != b) as i32),
+    |
+help: consider extracting the expression into a `const`
+    |
+ 97 +                 const VAL: /* Type */ = CompCodes::Neq as u8;
+ 98 |                 match code[program.pc] {
+ 99 |                     CompCodes::Eq as u8 => stack.push((a == b) as i32),
+100 ~                     VAL => stack.push((a != b) as i32),
+    |
+
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:100:21
+    |
+100 |                     CompCodes::Lt as u8 => stack.push((a < b) as i32),
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+100 -                     CompCodes::Lt as u8 => stack.push((a < b) as i32),
+100 +                     val if val == CompCodes::Lt as u8 => stack.push((a < b) as i32),
+    |
+help: consider extracting the expression into a `const`
+    |
+ 97 +                 const VAL: /* Type */ = CompCodes::Lt as u8;
+ 98 |                 match code[program.pc] {
+ 99 |                     CompCodes::Eq as u8 => stack.push((a == b) as i32),
+100 |                     CompCodes::Neq as u8 => stack.push((a != b) as i32),
+101 ~                     VAL => stack.push((a < b) as i32),
+    |
+
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:101:21
+    |
+101 |                     CompCodes::Le as u8 => stack.push((a <= b) as i32),
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+101 -                     CompCodes::Le as u8 => stack.push((a <= b) as i32),
+101 +                     val if val == CompCodes::Le as u8 => stack.push((a <= b) as i32),
+    |
+help: consider extracting the expression into a `const`
+    |
+ 97 +                 const VAL: /* Type */ = CompCodes::Le as u8;
+ 98 |                 match code[program.pc] {
+ 99 |                     CompCodes::Eq as u8 => stack.push((a == b) as i32),
+100 |                     CompCodes::Neq as u8 => stack.push((a != b) as i32),
+101 |                     CompCodes::Lt as u8 => stack.push((a < b) as i32),
+102 ~                     VAL => stack.push((a <= b) as i32),
+    |
+
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:102:21
+    |
+102 |                     CompCodes::Gt as u8 => stack.push((a > b) as i32),
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+102 -                     CompCodes::Gt as u8 => stack.push((a > b) as i32),
+102 +                     val if val == CompCodes::Gt as u8 => stack.push((a > b) as i32),
+    |
+help: consider extracting the expression into a `const`
+    |
+ 97 +                 const VAL: /* Type */ = CompCodes::Gt as u8;
+ 98 |                 match code[program.pc] {
+ 99 |                     CompCodes::Eq as u8 => stack.push((a == b) as i32),
+...
+102 |                     CompCodes::Le as u8 => stack.push((a <= b) as i32),
+103 ~                     VAL => stack.push((a > b) as i32),
+    |
+
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:103:21
+    |
+103 |                     CompCodes::Ge as u8 => stack.push((a >= b) as i32),
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+103 -                     CompCodes::Ge as u8 => stack.push((a >= b) as i32),
+103 +                     val if val == CompCodes::Ge as u8 => stack.push((a >= b) as i32),
+    |
+help: consider extracting the expression into a `const`
+    |
+ 97 +                 const VAL: /* Type */ = CompCodes::Ge as u8;
+ 98 |                 match code[program.pc] {
+ 99 |                     CompCodes::Eq as u8 => stack.push((a == b) as i32),
+...
+103 |                     CompCodes::Gt as u8 => stack.push((a > b) as i32),
+104 ~                     VAL => stack.push((a >= b) as i32),
+    |
+
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:111:21
+    |
+111 |                     TypeCode::Int as u8 => {
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in 
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

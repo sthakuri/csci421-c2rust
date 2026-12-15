@@ -1,0 +1,59 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 15 tests
+test test_new_string ... ok
+test test_string_bytes ... ok
+test test_string_concat ... ok
+test test_new_string_from_bytes ... ok
+test test_string_copy ... ok
+test test_string_endswith ... ok
+test test_string_eq ... ok
+test test_string_find ... ok
+test test_string_len ... ok
+test test_string_join_arr ... ok
+test test_string_split ... FAILED
+test test_string_startswith ... ok
+test test_string_split_by ... FAILED
+test test_string_strip ... ok
+test test_string_substr ... ok
+
+failures:
+
+---- test_string_split stdout ----
+
+thread 'test_string_split' (2815150) panicked at src/bin/test_string_t.rs:195:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_string_split_by stdout ----
+
+thread 'test_string_split_by' (2815151) panicked at src/bin/test_string_t.rs:238:9:
+assertion `left == right` failed
+  left: 3
+ right: 4
+
+
+failures:
+    test_string_split
+    test_string_split_by
+
+test result: FAILED. 13 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/c_string_s1_c1/debug/build/c_string/cc426cde886ddef8/out/c_string-cc426cde886ddef8)
+     Running unittests src/bin/test_string_t.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/c_string_s1_c1/debug/build/c_string/f8f7f2a499453b8c/out/test_string_t-f8f7f2a499453b8c)
+error: test failed, to rerun pass `--bin test_string_t`
+   Doc-tests c_string
+error: 1 target failed:
+    `--bin test_string_t`

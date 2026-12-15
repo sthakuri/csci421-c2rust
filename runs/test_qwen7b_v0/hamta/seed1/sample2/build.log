@@ -1,0 +1,222 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hamta_s1_c2)
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+  --> src/hamta.rs:41:57
+   |
+25 | impl<T, U> HamtNode<T, U> {
+   |      - method `clone` not found for this type parameter
+...
+41 |                 conflict_kv = Some(KeyValue::new(kv.key.clone(), kv.value.clone()));
+   |                                                         ^^^^^ method not found in `T`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+   |
+25 | impl<T: Clone, U> HamtNode<T, U> {
+   |       +++++++
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+  --> src/hamta.rs:41:75
+   |
+25 | impl<T, U> HamtNode<T, U> {
+   |         - method `clone` not found for this type parameter
+...
+41 |                 conflict_kv = Some(KeyValue::new(kv.key.clone(), kv.value.clone()));
+   |                                                                           ^^^^^ method not found in `U`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+   |
+25 | impl<T, U: Clone> HamtNode<T, U> {
+   |          +++++++
+
+error[E0599]: the method `clone` exists for struct `Vec<HamtNode<T, U>>`, but its trait bounds were not satisfied
+   --> src/hamta.rs:58:53
+    |
+ 21 |   pub enum HamtNode<T, U> {
+    |   ----------------------- doesn't satisfy `HamtNode<T, U>: Clone`
+...
+ 58 |                       let mut children = sub.children.clone();
+    |                                                       ^^^^^ method cannot be called on `Vec<HamtNode<T, U>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:442:1
+    |
+442 | / pub struct Vec<
+443 | |     T,
+444 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+445 | | > {
+    | |_- doesn't satisfy `Vec<HamtNode<T, U>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `HamtNode<T, U>: Clone`
+            which is required by `Vec<HamtNode<T, U>>: Clone`
+help: consider annotating `HamtNode<T, U>` with `#[derive(Clone)]`
+    |
+ 21 + #[derive(Clone)]
+ 22 | pub enum HamtNode<T, U> {
+    |
+
+error[E0599]: no method named `unwrap` found for enum `HamtNode<T, U>` in the current scope
+    --> src/hamta.rs:79:59
+     |
+  21 | pub enum HamtNode<T, U> {
+     | ----------------------- method `unwrap` not found for this enum
+...
+  79 |                     *self = sub.children.swap_remove(pos).unwrap();
+     |                                                           ^^^^^^ method not found in `HamtNode<T, U>`
+     |
+note: the method `unwrap` exists on the type `Option<KeyValue<T, U>>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1013:5
+     |
+1013 |     pub const fn unwrap(self) -> T {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `clone` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:145:89
+    |
+145 | ...   let (changed, conf) = self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.eq...
+    |                                                                                       ^^^^^ method not found in `&mut T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+131 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:145:104
+    |
+145 | ...).hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn);
+    |                                                   ^^^^^ method not found in `&mut U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+131 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:147:28
+    |
+131 | impl<T, U> Hamt<T, U> {
+    |      - found this type parameter
+...
+147 |             *conflict_kv = c;
+    |             ------------   ^ expected `KeyValue<&mut T, &mut U>`, found `KeyValue<T, U>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected struct `KeyValue<&mut _, &mut _>`
+               found struct `KeyValue<_, _>`
+
+error[E0277]: the trait bound `KeyValue<T, U>: Clone` is not satisfied
+    --> src/hamta.rs:153:84
+     |
+ 153 |         self.root.as_ref().unwrap().hamt_node_search(hash, 0, key, self.equals_fn).cloned()
+     |                                                                                    ^^^^^^ unsatisfied trait bound
+     |
+help: the trait `Clone` is not implemented for `KeyValue<T, U>`
+    --> src/hamta.rs:12:1
+     |
+  12 | pub struct KeyValue<T, U> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `Option::<&T>::cloned`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2164:12
+     |
+2119 | impl<T> Option<&T> {
+...
+2162 |     pub fn cloned(self) -> Option<T>
+2163 |     where
+2164 |         T: Clone,
+     |            ^^^^^ required by this bound in `Option::<&T>::cloned`
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:153:9
+    |
+131 | impl<T, U> Hamt<T, U> {
+    |      - found this type parameter
+...
+151 |     pub fn hamt_search(&self, key: &T) -> Option<KeyValue<&T, &U>> {
+    |                                           ------------------------ expected `Option<KeyValue<&T, &U>>` because of return type
+152 |         let hash = (self.hash_fn)(key);
+153 |         self.root.as_ref().unwrap().hamt_node_search(hash, 0, key, self.equals_fn).cloned()
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<KeyValue<&T, &U>>`, found `Option<KeyValue<T, U>>`
+    |
+    = note: expected enum `Option<KeyValue<&_, &_>>`
+               found enum `Option<KeyValue<_, _>>`
+
+error[E0308]: arguments to this function are incorrect
+   --> src/hamta.rs:159:27
+    |
+131 | impl<T, U> Hamt<T, U> {
+    |      -  - found this type parameter
+    |      |
+    |      found this type parameter
+...
+159 |             *removed_kv = KeyValue::new(r.key, r.value);
+    |                           ^^^^^^^^^^^^^
+    |
+note: expected `&mut T`, found type parameter `T`
+   --> src/hamta.rs:159:41
+    |
+159 |             *removed_kv = KeyValue::new(r.key, r.value);
+    |                                         ^^^^^
+    = note: expected mutable reference `&mut _`
+                  found type parameter `_`
+note: expected `&mut U`, found type parameter `U`
+   --> src/hamta.rs:159:48
+    |
+159 |             *removed_kv = KeyValue::new(r.key, r.value);
+    |                                                ^^^^^^^
+    = note: expected mutable reference `&mut _`
+                  found type parameter `_`
+note: associated function defined here
+   --> src/hamta.rs:17:12
+    |
+ 17 |     pub fn new(key: T, value: U) -> Self {
+    |            ^^^ ------  --------
+help: consider mutably borrowing here
+    |
+159 |             *removed_kv = KeyValue::new(&mut r.key, r.value);
+    |                                         ++++
+help: consider mutably borrowing here
+    |
+159 |             *removed_kv = KeyValue::new(r.key, &mut r.value);
+    |                                                ++++
+
+error[E0605]: non-primitive cast: `&T` as `&str`
+   --> src/hamta.rs:188:13
+    |
+188 |     let s = key as &str;
+    |             ^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0369]: binary operation `==` cannot be applied to type `T`
+   --> src/hamta.rs:197:8
+    |
+197 |     *a == *b
+    |     -- ^^ -- T
+    |     |
+    |     T
+    |
+help: consider restricting type parameter `T` with trait `PartialEq`
+    |
+196 | pub fn hamt_int_equals<T: std::cmp::PartialEq>(a: &T, b: &T) -> bool {
+    |                         +++++++++++++++++++++
+
+error[E0369]: binary operation `==` cannot be applied to type `&T`
+   --> src/hamta.rs:200:7
+    |
+200 |     a == b
+    |     - ^^ - &T
+    |     |
+    |     &T
+    |
+help: consider restricting type parameter `T` with trait `PartialEq`
+    |
+199 | pub fn hamt_str_equals<T: std::cmp::PartialEq>(a: &T, b: &T) -> bool {
+    |                         +++++++++++++++++++++
+
+Some errors have detailed explanations: E0277, E0308, E0369, E0599, E0605.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hamta` (lib test) due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib) due to 13 previous errors

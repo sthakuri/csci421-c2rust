@@ -1,0 +1,102 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `termios`
+   --> src/hydra.rs:132:9
+    |
+132 |     use termios::*;
+    |         ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+
+error[E0432]: unresolved import `term_size`
+   --> src/hydra.rs:153:9
+    |
+153 |     use term_size::dimensions;
+    |         ^^^^^^^^^ use of unresolved module or unlinked crate `term_size`
+    |
+    = help: if you wanted to use a crate named `term_size`, use `cargo add term_size` to add it to your `Cargo.toml`
+
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:34:15
+   |
+34 |     while let Some((i, &byte)) = file.iter().enumerate() {
+   |               ^^^^^^^^^^^^^^^^   ----------------------- this expression has type `Enumerate<std::slice::Iter<'_, u8>>`
+   |               |
+   |               expected `Enumerate<Iter<'_, u8>>`, found `Option<_>`
+   |
+   = note: expected struct `Enumerate<std::slice::Iter<'_, u8>>`
+                found enum `Option<_>`
+
+
+error[E0599]: `&mut Box<hydra::Command>` is not an iterator
+   --> src/hydra.rs:114:41
+    |
+ 12 |   pub struct Command {
+    |   ------------------ doesn't satisfy `hydra::Command: Iterator`
+...
+114 |               new_child.next = last_child.take();
+    |                                           ^^^^
+    |                                           |
+    |                                           this is an associated function, not a method
+    |                                           `&mut Box<hydra::Command>` is not an iterator
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<hydra::Command>: Iterator`
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+    = note: the following trait bounds were not satisfied:
+            `Box<hydra::Command>: Iterator`
+            which is required by `&mut Box<hydra::Command>: Iterator`
+            `&mut Box<hydra::Command>: Iterator`
+            which is required by `&mut &mut Box<hydra::Command>: Iterator`
+            `hydra::Command: Iterator`
+            which is required by `Box<hydra::Command>: Iterator`
+            `hydra::Command: Iterator`
+            which is required by `&mut hydra::Command: Iterator`
+note: the trait `Iterator` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `take`, perhaps you need to implement one of them:
+            candidate #1: `std::io::Read`
+    = note: the trait `Iterator` defines an item `take`, but is explicitly unimplemented
+help: use associated function syntax instead
+    |
+114 -             new_child.next = last_child.take();
+114 +             new_child.next = Box::<hydra::Command>::take(last_child);
+    |
+
+
+error[E0599]: no method named `set_buf_capacity` found for struct `Stdout` in the current scope
+   --> src/hydra.rs:227:18
+    |
+227 |     io::stdout().set_buf_capacity(0); // Disable buffering
+    |                  ^^^^^^^^^^^^^^^^ method not found in `Stdout`
+
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:259:15
+    |
+259 |     while let Some((i, &byte)) = file.iter().enumerate() {
+    |               ^^^^^^^^^^^^^^^^   ----------------------- this expression has type `Enumerate<std::slice::Iter<'_, u8>>`
+    |               |
+    |               expected `Enumerate<Iter<'_, u8>>`, found `Option<_>`
+    |
+    = note: expected struct `Enumerate<std::slice::Iter<'_, u8>>`
+                 found enum `Option<_>`
+
+Some errors have detailed explanations: E0308, E0432, E0599.
+For more information about an error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

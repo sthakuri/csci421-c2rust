@@ -1,0 +1,150 @@
+   Compiling btree_map v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/btree_map_s1_c3)
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/btree.rs:208:19
+    |
+208 |         let ptr = libc::malloc(size as _) as *mut T;
+    |                   ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+  --> src/btree.rs:42:13
+   |
+42 |             root.add_node(n_node);
+   |             ^^^^ cannot borrow as mutable
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:101:13
+    |
+101 |             self.child_right.as_mut().unwrap().add_node(n_node);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:115:9
+    |
+115 |         self.child_left.as_mut().unwrap().add_node(n_node);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:120:13
+    |
+120 |             left.free_node();
+    |             ^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:123:13
+    |
+123 |             right.free_node();
+    |             ^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:130:24
+    |
+130 |                 return root.child_right.take();
+    |                        ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:132:24
+    |
+132 |                 return root.child_left.take();
+    |                        ^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:140:13
+    |
+140 |             root.key_hash = min_node.key_hash;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:141:13
+    |
+141 |             root.p_key.copy_from_slice(&min_node.p_key);
+    |             ^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:142:13
+    |
+142 |             root.key_len = min_node.key_len;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:143:13
+    |
+143 |             root.value = min_node.value.clone();
+    |             ^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:145:13
+    |
+145 | ...   root.child_right = Node::delete_node(&mut root.child_right.as_mut().unwrap(), min_node.key_hash, min_node.p_key.to_vec(), min...
+    |       ^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:145:55
+    |
+145 | ...   root.child_right = Node::delete_node(&mut root.child_right.as_mut().unwrap(), min_node.key_hash, min_node.p_key.to_vec(), min...
+    |                                                 ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:147:13
+    |
+147 |             root.child_left = Node::delete_node(&mut root.child_left.as_mut().unwrap(), key_hash, key.clone(), key_len);
+    |             ^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:147:54
+    |
+147 |             root.child_left = Node::delete_node(&mut root.child_left.as_mut().unwrap(), key_hash, key.clone(), key_len);
+    |                                                      ^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0594]: cannot assign to data in an `Arc`
+   --> src/btree.rs:149:13
+    |
+149 |             root.child_right = Node::delete_node(&mut root.child_right.as_mut().unwrap(), key_hash, key.clone(), key_len);
+    |             ^^^^^^^^^^^^^^^^ cannot assign
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+error[E0596]: cannot borrow data in an `Arc` as mutable
+   --> src/btree.rs:149:55
+    |
+149 |             root.child_right = Node::delete_node(&mut root.child_right.as_mut().unwrap(), key_hash, key.clone(), key_len);
+    |                                                       ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+    = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<Node>`
+
+Some errors have detailed explanations: E0433, E0594, E0596.
+For more information about an error, try `rustc --explain E0433`.
+error: could not compile `btree_map` (lib test) due to 18 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `btree_map` (lib) due to 18 previous errors

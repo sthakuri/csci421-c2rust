@@ -1,0 +1,118 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/utf8_s2_c0)
+error[E0308]: `match` arms have incompatible types
+  --> src/utf8.rs:90:17
+   |
+87 |   ...   match get_byte_length(*byte) {
+   |         ---------------------------- `match` arms have incompatible types
+88 |   ...       1 => Utf8CharValidity::new(true, offset + 1),
+   |                  --------------------------------------- this is found to be of type `Utf8CharValidity`
+89 |   ...       2 => {
+90 | / ...           if let Some(second_byte) = bytes.get(offset + 1) {
+91 | | ...               if is_valid_second_byte(*second_byte) && !is_overlong_encoding(*byte, Some(*second_byte), None, None) && !is_uni...
+92 | | ...                   return Utf8CharValidity::new(true, offset + 2);
+93 | | ...               }
+94 | | ...           }
+   | |_______________^ expected `Utf8CharValidity`, found `()`
+
+error[E0599]: no associated function or constant named `new` found for struct `Utf8Validity` in the current scope
+   --> src/utf8.rs:130:34
+    |
+  6 | pub struct Utf8Validity {
+    | ----------------------- associated function or constant `new` not found for this struct
+...
+130 |             return Utf8Validity::new(false, offset);
+    |                                  ^^^ associated function or constant not found in `Utf8Validity`
+
+error[E0599]: no associated function or constant named `new` found for struct `Utf8Validity` in the current scope
+   --> src/utf8.rs:134:19
+    |
+  6 | pub struct Utf8Validity {
+    | ----------------------- associated function or constant `new` not found for this struct
+...
+134 |     Utf8Validity::new(true, offset)
+    |                   ^^^ associated function or constant not found in `Utf8Validity`
+
+error[E0277]: the trait bound `Utf8String: Default` is not satisfied
+    --> src/utf8.rs:308:57
+     |
+ 308 |     slice_utf8_string_impl(&ustr, byte_index, byte_len).unwrap_or_default()
+     |                                                         ^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `Utf8String`
+     |
+note: required by a bound in `Result::<T, E>::unwrap_or_default`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1266:12
+     |
+ 574 | impl<T, E> Result<T, E> {
+...
+1264 |     pub const fn unwrap_or_default(self) -> T
+1265 |     where
+1266 |         T: [const] Default + [const] Destruct,
+     |            ^^^^^^^^^^^^^^^ required by this bound in `Result::<T, E>::unwrap_or_default`
+help: consider annotating `Utf8String` with `#[derive(Default)]`
+     |
+  30 + #[derive(Default)]
+  31 | pub struct Utf8String {
+     |
+
+error[E0277]: the trait bound `Utf8String: Default` is not satisfied
+    --> src/utf8.rs:332:34
+     |
+ 332 |     make_utf8_string_impl(bytes).unwrap_or_default()
+     |                                  ^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `Utf8String`
+     |
+note: required by a bound in `Result::<T, E>::unwrap_or_default`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1266:12
+     |
+ 574 | impl<T, E> Result<T, E> {
+...
+1264 |     pub const fn unwrap_or_default(self) -> T
+1265 |     where
+1266 |         T: [const] Default + [const] Destruct,
+     |            ^^^^^^^^^^^^^^^ required by this bound in `Result::<T, E>::unwrap_or_default`
+help: consider annotating `Utf8String` with `#[derive(Default)]`
+     |
+  30 + #[derive(Default)]
+  31 | pub struct Utf8String {
+     |
+
+error[E0277]: the trait bound `OwnedUtf8String: Default` is not satisfied
+    --> src/utf8.rs:354:40
+     |
+ 354 |     make_utf8_string_lossy_impl(bytes).unwrap_or_default()
+     |                                        ^^^^^^^^^^^^^^^^^ the trait `Default` is not implemented for `OwnedUtf8String`
+     |
+note: required by a bound in `Result::<T, E>::unwrap_or_default`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1266:12
+     |
+ 574 | impl<T, E> Result<T, E> {
+...
+1264 |     pub const fn unwrap_or_default(self) -> T
+1265 |     where
+1266 |         T: [const] Default + [const] Destruct,
+     |            ^^^^^^^^^^^^^^^ required by this bound in `Result::<T, E>::unwrap_or_default`
+help: consider annotating `OwnedUtf8String` with `#[derive(Default)]`
+     |
+  12 + #[derive(Default)]
+  13 | pub struct OwnedUtf8String {
+     |
+
+error[E0382]: borrow of moved value: `buffer`
+   --> src/utf8.rs:171:19
+    |
+152 |     let mut buffer = Vec::with_capacity(worst_case_size);
+    |         ---------- move occurs because `buffer` has type `Vec<u8>`, which does not implement the `Copy` trait
+...
+170 |         str: unsafe { String::from_utf8_unchecked(buffer) },
+    |                                                   ------ value moved here
+171 |         byte_len: buffer.len() - 1,
+    |                   ^^^^^^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+170 |         str: unsafe { String::from_utf8_unchecked(buffer.clone()) },
+    |                                                         ++++++++
+
+Some errors have detailed explanations: E0277, E0308, E0382, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `utf8` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 7 previous errors

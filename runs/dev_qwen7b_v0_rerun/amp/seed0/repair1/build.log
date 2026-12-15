@@ -1,0 +1,28 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s0_r1/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s0_r1)
+error: `<<` is interpreted as a start of generic arguments for `u8`, not a shift
+  --> src/amp.rs:53:32
+   |
+53 |     buf[0] = AMP_VERSION as u8 << 4 | argv.len() as u8;
+   |                                ^^ - interpreted as generic arguments
+   |                                |
+   |                                not interpreted as shift
+   |
+help: try shifting the cast value
+   |
+53 |     buf[0] = (AMP_VERSION as u8) << 4 | argv.len() as u8;
+   |              +                 +
+
+error[E0515]: cannot return reference to local variable `arg`
+  --> src/amp.rs:34:9
+   |
+34 |         &arg
+   |         ^^^^ returns a reference to data owned by the current function
+
+For more information about this error, try `rustc --explain E0515`.
+error: could not compile `amp` (lib test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (lib) due to 2 previous errors

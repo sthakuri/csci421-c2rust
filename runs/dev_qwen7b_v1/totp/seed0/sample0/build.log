@@ -1,0 +1,117 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s0_c0)
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:71:26
+   |
+71 |             let temp = a.rotate_left(5) as u64 + f as u64 + e as u64 + k[j] as u64 + w[j] as u64;
+   |                          ^^^^^^^^^^^
+   |
+help: you must specify a type for this binding, like `i32`
+   |
+43 |         let mut a: i32 = h[0];
+   |                  +++++
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:74:19
+   |
+74 |             c = b.rotate_left(30);
+   |                   ^^^^^^^^^^^
+   |
+help: you must specify a type for this binding, like `i32`
+   |
+44 |         let mut b: i32 = h[1];
+   |                  +++++
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:79:21
+   |
+79 |         h[0] = h[0].wrapping_add(a);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:80:21
+   |
+80 |         h[1] = h[1].wrapping_add(b);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:81:21
+   |
+81 |         h[2] = h[2].wrapping_add(c);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:82:21
+   |
+82 |         h[3] = h[3].wrapping_add(d);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:83:21
+   |
+83 |         h[4] = h[4].wrapping_add(e);
+   |                     ^^^^^^^^^^^^
+
+error[E0689]: can't call method `to_le_bytes` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:88:56
+   |
+88 |         hash[i * 4..(i + 1) * 4].copy_from_slice(&h[i].to_le_bytes());
+   |                                                        ^^^^^^^^^^^
+
+error[E0277]: the trait bound `u32: From<usize>` is not satisfied
+   --> src/totp.rs:114:52
+    |
+114 |             buf[i * 5 + j] = (value / 32_u32.pow(j.into())) as u8;
+    |                                                    ^^^^ the trait `From<usize>` is not implemented for `u32`
+    |
+    = help: `u32` implements trait `From<T>`:
+              From<Ipv4Addr>
+              From<bool>
+              From<char>
+              From<std::ascii::Char>
+              From<u16>
+              From<u8>
+    = note: required for `usize` to implement `Into<u32>`
+
+error[E0308]: mismatched types
+   --> src/totp.rs:114:39
+    |
+114 |             buf[i * 5 + j] = (value / 32_u32.pow(j.into())) as u8;
+    |                                       ^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `u32`
+
+error[E0277]: cannot divide `u8` by `u32`
+   --> src/totp.rs:114:37
+    |
+114 |             buf[i * 5 + j] = (value / 32_u32.pow(j.into())) as u8;
+    |                                     ^ no implementation for `u8 / u32`
+    |
+    = help: the trait `Div<u32>` is not implemented for `u8`
+    = help: the following other types implement trait `Div<Rhs>`:
+              `&u8` implements `Div<u8>`
+              `&u8` implements `Div`
+              `u8` implements `Div<&u8>`
+              `u8` implements `Div<NonZero<u8>>`
+              `u8` implements `Div`
+
+error[E0308]: mismatched types
+   --> src/totp.rs:153:35
+    |
+153 |     sha1(&mut [ipad.as_ref()[..], data, &data[len..]].concat(), len + data.len(), inner_hash.len(), &mut inner_hash)?;
+    |                                   ^^^^ expected `[u8]`, found `&[u8]`
+
+error[E0308]: mismatched types
+   --> src/totp.rs:154:35
+    |
+154 |     sha1(&mut [opad.as_ref()[..], &inner_hash].concat(), inner_hash.len() + opad.len(), hash.len(), hash)?;
+    |                                   ^^^^^^^^^^^ expected `[u8]`, found `&[u8; 20]`
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+  --> src/totp.rs:11:15
+   |
+11 |     sha1(&mut data.as_ref()[..], data.len(), hash.len(), &mut hash).unwrap();
+   |               ^^^^^^^^^^^^^ cannot borrow as mutable
+
+Some errors have detailed explanations: E0277, E0308, E0596, E0689.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `totp` (lib) due to 14 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 14 previous errors

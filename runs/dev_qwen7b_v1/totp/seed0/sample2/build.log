@@ -1,0 +1,85 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s0_c2)
+error[E0432]: unresolved import `sha1`
+  --> src/totp.rs:15:9
+   |
+15 |     use sha1::{Sha1, Digest};
+   |         ^^^^ function `sha1` is not a crate or module
+
+error[E0432]: unresolved import `base32`
+  --> src/totp.rs:23:9
+   |
+23 |     use base32::{decode_pad, Encoding};
+   |         ^^^^^^ use of unresolved module or unlinked crate `base32`
+   |
+   = help: if you wanted to use a crate named `base32`, use `cargo add base32` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `hmac`
+  --> src/totp.rs:63:9
+   |
+63 |     use hmac::{Hmac, Mac};
+   |         ^^^^ use of unresolved module or unlinked crate `hmac`
+   |
+   = help: if you wanted to use a crate named `hmac`, use `cargo add hmac` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `sha1`
+  --> src/totp.rs:64:9
+   |
+64 |     use sha1::Sha1;
+   |         ^^^^ function `sha1` is not a crate or module
+
+error[E0425]: cannot find function `unpack64` in module `std`
+ --> src/totp.rs:8:10
+  |
+8 |     std::unpack64(counter, &mut data);
+  |          ^^^^^^^^ not found in `std`
+  |
+help: consider importing this function
+  |
+2 + use crate::totp::unpack64;
+  |
+help: if you import `unpack64`, refer to it directly
+  |
+8 -     std::unpack64(counter, &mut data);
+8 +     unpack64(counter, &mut data);
+  |
+
+error[E0425]: cannot find function `pack32` in module `std`
+  --> src/totp.rs:11:22
+   |
+11 |     let trunc = std::pack32(&hash[hash[19] & 0xF]) & 0x7FFFFFFF;
+   |                      ^^^^^^ not found in `std`
+   |
+help: consider importing this function
+   |
+ 2 + use crate::totp::pack32;
+   |
+help: if you import `pack32`, refer to it directly
+   |
+11 -     let trunc = std::pack32(&hash[hash[19] & 0xF]) & 0x7FFFFFFF;
+11 +     let trunc = pack32(&hash[hash[19] & 0xF]) & 0x7FFFFFFF;
+   |
+
+error[E0277]: the type `[u8]` cannot be indexed by `u8`
+   --> src/totp.rs:11:35
+    |
+ 11 |     let trunc = std::pack32(&hash[hash[19] & 0xF]) & 0x7FFFFFFF;
+    |                                   ^^^^^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `[u8]` to implement `Index<u8>`
+
+Some errors have detailed explanations: E0277, E0425, E0432.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `totp` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 7 previous errors

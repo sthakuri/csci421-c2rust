@@ -1,0 +1,220 @@
+   Compiling gfc v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/gfc_s0_r2)
+error: in expressions, `_` can only be used on the left-hand side of an assignment
+   --> src/gfc.rs:107:50
+    |
+107 |             let tmp = (l + self.speck_encryption(_ as u64, r)) % self.a;
+    |                                                  ^ `_` not allowed here
+
+error: in expressions, `_` can only be used on the left-hand side of an assignment
+   --> src/gfc.rs:151:26
+    |
+151 |             let tmp = if _ & 1 != 0 {
+    |                          ^ `_` not allowed here
+
+error: in expressions, `_` can only be used on the left-hand side of an assignment
+   --> src/gfc.rs:152:54
+    |
+152 |                 (r + self.a - (self.speck_encryption(_ as u64, l) % self.a)) % self.a
+    |                                                      ^ `_` not allowed here
+
+error: in expressions, `_` can only be used on the left-hand side of an assignment
+   --> src/gfc.rs:154:54
+    |
+154 |                 (r + self.b - (self.speck_encryption(_ as u64, l) % self.b)) % self.b
+    |                                                      ^ `_` not allowed here
+
+error[E0308]: mismatched types
+  --> src/gfc.rs:50:30
+   |
+50 |             let key = [seed, i as u32];
+   |                              ^^^^^^^^ expected `u64`, found `u32`
+   |
+help: you can convert a `u32` to a `u64`
+   |
+50 |             let key = [seed, (i as u32).into()];
+   |                              +        ++++++++
+
+error[E0308]: mismatched types
+   --> src/gfc.rs:63:35
+    |
+ 63 |             let tmp = (l + self.f(j, r)) % self.a;
+    |                                 - ^ expected `u64`, found `usize`
+    |                                 |
+    |                                 arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/gfc.rs:102:8
+    |
+102 |     fn f(&self, j: u64, r: u64) -> u64 {
+    |        ^        ------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+ 63 |             let tmp = (l + self.f(j.try_into().unwrap(), r)) % self.a;
+    |                                    ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/gfc.rs:90:39
+    |
+ 90 |                 (r + self.a - (self.f(j, l) % self.a)) % self.a
+    |                                     - ^ expected `u64`, found `usize`
+    |                                     |
+    |                                     arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/gfc.rs:102:8
+    |
+102 |     fn f(&self, j: u64, r: u64) -> u64 {
+    |        ^        ------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+ 90 |                 (r + self.a - (self.f(j.try_into().unwrap(), l) % self.a)) % self.a
+    |                                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/gfc.rs:92:39
+    |
+ 92 |                 (r + self.b - (self.f(j, l) % self.b)) % self.b
+    |                                     - ^ expected `u64`, found `usize`
+    |                                     |
+    |                                     arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/gfc.rs:102:8
+    |
+102 |     fn f(&self, j: u64, r: u64) -> u64 {
+    |        ^        ------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+ 92 |                 (r + self.b - (self.f(j.try_into().unwrap(), l) % self.b)) % self.b
+    |                                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/gfc.rs:167:74
+    |
+167 |             round(&mut state[0], &mut state[1], self.speck_exp[(j - 1) * SPECK_ROUNDS + i]);
+    |                                                                          ^^^^^^^^^^^^ expected `u64`, found `usize`
+
+error[E0277]: cannot multiply `u64` by `usize`
+   --> src/gfc.rs:167:72
+    |
+167 |             round(&mut state[0], &mut state[1], self.speck_exp[(j - 1) * SPECK_ROUNDS + i]);
+    |                                                                        ^ no implementation for `u64 * usize`
+    |
+    = help: the trait `Mul<usize>` is not implemented for `u64`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Mul`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:344:9
+    |
+344 |         const impl Mul for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Mul`
+...
+359 | mul_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `mul_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/gfc.rs:167:89
+    |
+167 |             round(&mut state[0], &mut state[1], self.speck_exp[(j - 1) * SPECK_ROUNDS + i]);
+    |                                                                                         ^ expected `u64`, found `usize`
+
+error[E0277]: cannot add `usize` to `u64`
+   --> src/gfc.rs:167:87
+    |
+167 |             round(&mut state[0], &mut state[1], self.speck_exp[(j - 1) * SPECK_ROUNDS + i]);
+    |                                                                                       ^ no implementation for `u64 + usize`
+    |
+    = help: the trait `Add<usize>` is not implemented for `u64`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Add<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Add<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the type `[u32]` cannot be indexed by `u64`
+   --> src/gfc.rs:167:64
+    |
+167 |             round(&mut state[0], &mut state[1], self.speck_exp[(j - 1) * SPECK_ROUNDS + i]);
+    |                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u32]>` is not implemented for `u64`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `Vec<u32>` to implement `Index<u64>`
+
+error[E0596]: cannot borrow `a[_]` as mutable, as `a` is not declared as mutable
+   --> src/gfc.rs:176:9
+    |
+176 |     let a: [u32; 3] = [key[1], key[2], key[3]];
+    |         ^ not mutable
+...
+180 |         round(&mut a[0], &mut a[1], i as u32);
+    |               ---------  --------- cannot borrow as mutable
+    |               |
+    |               cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+176 |     let mut a: [u32; 3] = [key[1], key[2], key[3]];
+    |         +++
+
+error[E0499]: cannot borrow `a[_]` as mutable more than once at a time
+   --> src/gfc.rs:180:26
+    |
+180 |         round(&mut a[0], &mut a[1], i as u32);
+    |         ----- ---------  ^^^^^^^^^ second mutable borrow occurs here
+    |         |     |
+    |         |     first mutable borrow occurs here
+    |         first borrow later used by call
+    |
+    = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices
+
+error[E0499]: cannot borrow `s[_]` as mutable more than once at a time
+   --> src/gfc.rs:191:26
+    |
+191 |         round(&mut s[0], &mut s[1], key[i]);
+    |         ----- ---------  ^^^^^^^^^ second mutable borrow occurs here
+    |         |     |
+    |         |     first mutable borrow occurs here
+    |         first borrow later used by call
+    |
+    = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices
+
+Some errors have detailed explanations: E0277, E0308, E0499, E0596.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `gfc` (lib) due to 16 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `gfc` (lib test) due to 16 previous errors

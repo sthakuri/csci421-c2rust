@@ -1,0 +1,99 @@
+   Compiling libc v0.2.171
+   Compiling zerocopy v0.8.23
+   Compiling cfg-if v1.0.0
+   Compiling getrandom v0.2.15
+   Compiling rand_core v0.6.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.5
+   Compiling csyncmers v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/csyncmers_s0_c3)
+error: `<<` is interpreted as a start of generic arguments for `u128`, not a shift
+  --> src/closed_syncmers.rs:36:58
+   |
+36 |         hash_rev = ((hash_rev >> 2) | (comp_base as u128 << rc_shift)) & mask;
+   |                                                          ^^ --------- interpreted as generic arguments
+   |                                                          |
+   |                                                          not interpreted as shift
+   |
+help: try shifting the cast value
+   |
+36 |         hash_rev = ((hash_rev >> 2) | ((comp_base as u128) << rc_shift)) & mask;
+   |                                        +                 +
+
+error[E0425]: cannot find value `K` in this scope
+  --> src/closed_syncmers.rs:64:61
+   |
+64 |             if min_pos == kmer_pos || min_pos == kmer_pos + K - S {
+   |                                                             ^ not found in this scope
+   |
+help: a local variable with a similar name exists (notice the capitalization)
+   |
+64 -             if min_pos == kmer_pos || min_pos == kmer_pos + K - S {
+64 +             if min_pos == kmer_pos || min_pos == kmer_pos + k - S {
+   |
+help: you might be missing a const parameter
+   |
+13 | pub fn compute_closed_syncmers<const K: /* Type */>(sequence_input: &str, len: i32, k: i32, s: i32, results: &mut Vec<MinimizerResult>, num_results: &mut i32) {
+   |                               +++++++++++++++++++++
+
+error[E0425]: cannot find value `S` in this scope
+  --> src/closed_syncmers.rs:64:65
+   |
+64 |             if min_pos == kmer_pos || min_pos == kmer_pos + K - S {
+   |                                                                 ^ not found in this scope
+   |
+help: a local variable with a similar name exists (notice the capitalization)
+   |
+64 -             if min_pos == kmer_pos || min_pos == kmer_pos + K - S {
+64 +             if min_pos == kmer_pos || min_pos == kmer_pos + K - s {
+   |
+help: you might be missing a const parameter
+   |
+13 | pub fn compute_closed_syncmers<const S: /* Type */>(sequence_input: &str, len: i32, k: i32, s: i32, results: &mut Vec<MinimizerResult>, num_results: &mut i32) {
+   |                               +++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers_naive.rs:25:46
+   |
+25 |                 hash_fwd = (hash_fwd << 2) | base;
+   |                                              ^^^^ expected `u128`, found `u8`
+
+error[E0277]: no implementation for `u128 | u8`
+  --> src/closed_syncmers_naive.rs:25:44
+   |
+25 |                 hash_fwd = (hash_fwd << 2) | base;
+   |                                            ^ no implementation for `u128 | u8`
+   |
+   = help: the trait `BitOr<u8>` is not implemented for `u128`
+   = help: the following other types implement trait `BitOr<Rhs>`:
+             `&u128` implements `BitOr<u128>`
+             `&u128` implements `BitOr`
+             `u128` implements `BitOr<&u128>`
+             `u128` implements `BitOr<zerocopy::U128<O>>`
+             `u128` implements `BitOr`
+
+error[E0308]: mismatched types
+  --> src/closed_syncmers.rs:34:39
+   |
+34 |         hash_fwd = ((hash_fwd << 2) | base) & mask;
+   |                                       ^^^^ expected `u128`, found `u8`
+
+error[E0277]: no implementation for `u128 | u8`
+  --> src/closed_syncmers.rs:34:37
+   |
+34 |         hash_fwd = ((hash_fwd << 2) | base) & mask;
+   |                                     ^ no implementation for `u128 | u8`
+   |
+   = help: the trait `BitOr<u8>` is not implemented for `u128`
+   = help: the following other types implement trait `BitOr<Rhs>`:
+             `&u128` implements `BitOr<u128>`
+             `&u128` implements `BitOr`
+             `u128` implements `BitOr<&u128>`
+             `u128` implements `BitOr<zerocopy::U128<O>>`
+             `u128` implements `BitOr`
+
+Some errors have detailed explanations: E0277, E0308, E0425.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `csyncmers` (lib) due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `csyncmers` (lib test) due to 7 previous errors

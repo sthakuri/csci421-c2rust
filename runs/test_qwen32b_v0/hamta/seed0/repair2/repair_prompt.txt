@@ -1,0 +1,133 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: generic parameters may not be used in const operations
+   --> src/hamta.rs:264:81
+    |
+264 |     hamt_fnv1_hash(&(key as *const T as *const u8) as &[u8; std::mem::size_of::<T>()])
+    |                                                                                 ^ cannot perform const operation using `T`
+    |
+    = note: type parameters may not be used in const expressions
+
+
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+  --> src/hamta.rs:53:37
+   |
+53 |                     let old_kv = kv.clone();
+   |                                     ^^^^^ method not found in `&mut KeyValue<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+  --> src/hamta.rs:58:72
+   |
+58 |                     let mut new_children = vec![HamtNode::Leaf(Some(kv.clone()))];
+   |                                                                        ^^^^^ method not found in `&mut KeyValue<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+
+error[E0599]: no method named `clone` found for enum `HamtNode<T, U>` in the current scope
+  --> src/hamta.rs:84:59
+   |
+21 | pub enum HamtNode<T, U> {
+   | ----------------------- method `clone` not found for this enum
+...
+84 |                         new_children.push(sub.children[i].clone());
+   |                                                           ^^^^^ method not found in `HamtNode<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following trait defines an item `clone`, perhaps you need to implement it:
+           candidate #1: `Clone`
+
+
+error[E0599]: no method named `clone` found for enum `HamtNode<T, U>` in the current scope
+  --> src/hamta.rs:88:59
+   |
+21 | pub enum HamtNode<T, U> {
+   | ----------------------- method `clone` not found for this enum
+...
+88 |                         new_children.push(sub.children[i].clone());
+   |                                                           ^^^^^ method not found in `HamtNode<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following trait defines an item `clone`, perhaps you need to implement it:
+           candidate #1: `Clone`
+
+
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+   --> src/hamta.rs:103:29
+    |
+103 |                     Some(kv.clone())
+    |                             ^^^^^ method not found in `&mut KeyValue<T, U>`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+
+error[E0599]: no method named `clone` found for enum `HamtNode<T, U>` in the current scope
+   --> src/hamta.rs:116:53
+    |
+ 21 | pub enum HamtNode<T, U> {
+    | ----------------------- method `clone` not found for this enum
+...
+116 |                             *self = sub.children[0].clone();
+    |                                                     ^^^^^ method not found in `HamtNode<T, U>`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+
+error[E0599]: no method named `clone` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:194:71
+    |
+194 |             self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn);
+    |                                                                       ^^^^^ method not found in `&mut T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+176 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+
+error[E0599]: no method named `clone` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:194:86
+    |
+194 |             self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn);
+    |                                                                                      ^^^^^ method not found in `&mut U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+176 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+
+error[E0599]: no method named `clone` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:198:93
+    |
+198 | ...   let (ins, conflict) = self.root.as_mut().unwrap().hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.eq...
+    |                                                                                       ^^^^^ method not found in `&mut T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+176 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+
+error[E0599]: no method named `clone` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:198:108
+    |
+198 | ...).hamt_node_insert(hash, 0, key.clone(), value.clone(), self.hash_fn, self.equals_fn);
+    |                                                   ^^^^^ method not found in `&mut U`
+    |
+    = help: items
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,693 @@
+Translate the C project below into safe Rust by completing the provided Rust interface files.
+
+Rules:
+- Keep every public item of the interface exactly as given: names, signatures, struct and enum definitions, and `use`/`mod` lines. The tests depend on them.
+- Replace every `unimplemented!()` with a working implementation that matches the C behaviour.
+- Do not use `unsafe` anywhere.
+- Use only the Rust standard library and the crates already listed in Cargo.toml: (none).
+- You may add private helper functions, constants and `use` lines.
+- Output every interface file IN FULL. Put each file in its own ```rust code block, directly after a line of the form:
+### FILE: src/<file_name>.rs
+
+## C source files
+### lib/stack.c
+```c
+#include <stdlib.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include "stack.h"
+
+typedef struct list_node list;
+struct list_node{
+  int data;
+  struct list_node* next;
+};
+
+typedef struct stack_header stack;
+struct stack_header{
+  list* top;
+  list* bottom;
+};
+
+bool sstack_empty(stack* S){
+  return S->top == S->bottom;
+}
+
+stack* sstack_new(){
+  stack* S = malloc(sizeof(stack));
+  list* p = malloc(sizeof(list));
+
+  S->top = p;
+  S->bottom = p;
+
+  return S;
+}
+
+void spush(stack* S, int x){
+  list* p = malloc(sizeof(list));
+  p->data = x;
+  p->next = S->top;
+  S->top = p;
+}
+
+int spop(stack* S){
+  int x = S->top->data;
+  list* q = S->top;
+  S->top = S->top->next;
+  free(q);
+
+  return x;
+}
+
+int speek(stack* S, int pos){
+  list* l = S->top;
+  for(; pos > 0; pos--){
+    l = l->next;
+  }
+  return l->data;
+}
+
+void sprint(stack* S){
+  printf("|");
+
+  list* l = S->top;
+  while(l != S->bottom){
+    printf("%d ", l->data);
+    l = l->next;
+  }
+  printf("\n");
+}
+
+void sstack_free(stack* S){
+  while(S->top != S->bottom){
+    list* p = S->top;
+    S->top = S->top->next;
+    free(p);
+  }
+
+  free(S->top);
+  free(S);
+}
+
+```
+
+### lib/stack.h
+```c
+#include <stdbool.h>
+#include <stdlib.h>
+
+#ifndef _STACK_H_
+#define _STACK_H_
+
+typedef struct stack_header *sstack_t;
+
+sstack_t sstack_new();
+
+void spush(sstack_t S, int x);
+
+bool sstack_empty(sstack_t S);
+
+int spop(sstack_t S);
+
+int speek(sstack_t S, int pos);
+
+void sprint(sstack_t S);
+
+void sstack_free(sstack_t S);
+#endif
+
+```
+
+### lib/throw.c
+```c
+#include "throw.h"
+#include <stdlib.h>
+#include <stdio.h>
+#include <signal.h>
+
+void mathErr(char* msg){
+  if(msg != NULL) fprintf(stderr, "[ERROR] %s\n", msg);
+  raise(SIGFPE);
+}
+
+void opErr(char* type, uint8_t code){
+  if(type != NULL){
+    fprintf(stderr, "[ERROR] invalid %s code: 0x%02x\n", type, code);
+  }
+  raise(SIGILL);
+}
+
+```
+
+### lib/throw.h
+```c
+#include <stdlib.h>
+#include <stdio.h>
+#include <signal.h>
+#include <stdint.h>
+
+#ifndef _THROW_H_
+#define _THROW_H_
+void mathErr(char* msg);
+void opErr(char* type, uint8_t code);
+#endif
+
+```
+
+### parser.c
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+#include <string.h>
+#include "slothvm.h"
+
+int progLen(FILE* f){
+  char c;
+  int count = 0;
+  for (c = getc(f); c != EOF; c = getc(f)){
+    if (c == '\n'){
+      count = count + 1;
+    }
+  }
+  fseek(f, 0, SEEK_SET);
+  return count * 3;
+}
+
+void freeProgram(struct sloth_program* P){
+  free(P->codes);
+  free(P);
+}
+
+//Read a line delimited by \n from file
+//Allocates a null terminated buffer to hold the line.
+//Caller is responsible for freeing it.
+//If the line is blank result will be empty
+//If end of file is reached while reading a line, the last non null character
+//in the buffer will be -1.
+char *readline(FILE *file){
+  //Default length of 100 characters - feel free to use a different value
+  const size_t default_len = 100;
+  char *line = malloc(sizeof(char) * default_len);
+  size_t len = default_len;
+  size_t currentChar = 0;
+  char c = '\0';
+
+  while(c != -1){
+    c = fgetc(file);
+    //Get more memory to hold the line if needed
+    if(currentChar == len){
+      len *= 2;
+      line = realloc(line, len);
+    }
+    if(c == '\n'){
+      break;
+    }
+
+    line[currentChar] = c;
+    currentChar++;
+  }
+  //If at end of file put EOF in buffer
+  if(c == -1){
+    line[currentChar] = -1;
+    currentChar++;
+  }
+
+  line[currentChar] = '\0';
+  return line;
+}
+
+struct sloth_program* parse(char* filepath){
+  FILE* sFile;
+
+  sFile = fopen(filepath, "r");
+  if(sFile == NULL){
+    fprintf(stderr, "[ERROR] File could not be opened.");
+    exit(1);
+  }
+
+  int numCodes = progLen(sFile);
+  ubyte* byteCode = malloc(sizeof(char) * numCodes);
+
+  char c = '\0';
+  size_t count = 0;//Current position in line
+  char *line = 0x0;
+  size_t len = 0;
+  size_t codeNum = 0;
+  unsigned char currentCode = 0;
+  char hadToken = 0;
+
+  while(1){
+    count = 0;
+    currentCode = 0;
+
+    line = readline(sFile);
+    len = strlen(line);
+    //Make sure the line is okay
+    if(line[0] == -1){
+      free(line);
+      break;
+    }
+    if(len == 0){
+      free(line);
+      continue;
+    }
+    
+    c = line[0];
+    while(c != 0 && c != -1 && c != '#' && count <= len){
+      //Check keywords
+      if(strncmp("slothy", line + count, 6) == 0){
+	byteCode[codeNum] = 0x1;
+	codeNum++;
+	count += 6;
+  hadToken = 1;
+      } else if(strncmp("sloth", line + count, 5) == 0){
+	currentCode++;
+	count += 5;
+  hadToken = 1;
+      }else if(strncmp("and", line + count, 3) == 0){
+	byteCode[codeNum] = currentCode;
+	codeNum++;
+	currentCode = 0;
+	count += 3;
+  hadToken = 1;
+      }else if(strncmp("nap", line + count, 3) == 0){
+	byteCode[codeNum] = 0x0;
+	codeNum++;
+	count += 3;
+  hadToken = 1;
+      }else{
+	//Ignore any other characters
+	count++;
+      }
+      c = line[count];
+    }
+
+    if(hadToken){
+    byteCode[codeNum] = currentCode;
+    codeNum++;
+    hadToken = 0;
+    }
+    free(line);
+  }
+//for(int i = 0; i < numCodes; i++){
+//printf("%x\n", byteCode[i]);
+//  }
+
+  struct sloth_program* S = malloc(sizeof(struct sloth_program));
+  S->codes = byteCode;
+  return S;
+}
+
+```
+
+### parser.h
+```c
+#include "slothvm.h"
+
+#ifndef _PARSER_H_
+#define _PARSER_H_
+
+struct sloth_program* parse(char* filename);
+void freeProgram(struct sloth_program* P);
+
+#endif
+
+```
+
+### sloth.c
+```c
+#include <stdio.h>
+#include "parser.h"
+#include "slothvm.h"
+
+int main(int argc, char **argv){
+  if(argc != 2){
+    fprintf(stderr, "Usage: sloth <source file>\n");
+    return 1;
+  }
+  char* fileName = argv[1];
+  struct sloth_program* program = parse(fileName);
+  int x = execute(program);
+  printf("Returned: %d\n", x);
+  freeProgram(program);
+  return 0;
+}
+
+```
+
+### slothvm.c
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+#include "slothvm.h"
+#include "lib/stack.h"
+#include "lib/throw.h"
+
+int execute(struct sloth_program* sbin){
+  sstack_t S = sstack_new();
+  size_t pc = 0;
+
+  ubyte* P = sbin->codes;
+
+  bool run = true;
+  while(run){
+    // sprint(S);
+    switch(P[pc]){
+      case EXIT: {
+        if(sstack_empty(S)){
+          sstack_free(S);
+          return 0;
+        }
+        int x = spop(S);
+        sstack_free(S);
+        return x;
+      }
+      case ADD: {
+        int b = spop(S);
+        int a = spop(S);
+        spush(S, a + b);
+
+        pc++;
+        break;
+      }
+      case SUB: {
+        int b = spop(S);
+        int a = spop(S);
+        spush(S, a - b);
+
+        pc++;
+        break;
+      }
+      case MULT: {
+        int b = spop(S);
+        int a = spop(S);
+        spush(S, a * b);
+
+        pc++;
+        break;
+      }
+      case DIV: {
+        int b = spop(S);
+        int a = spop(S);
+
+        // Handle div by 0 errors
+        if(b == 0) mathErr("division by zero");
+        if(a == INT_MIN && b == -1) mathErr("division by zero");
+
+        spush(S, a/b);
+      
+        pc++;
+        break;
+      }
+      case COMP: {
+        int b = spop(S);
+        int a = spop(S);
+
+        pc++;
+        bool res = false;
+        switch(P[pc]){
+          case EQ: {
+            res = a == b;
+            break;
+          }
+          case NEQ: {
+            res = a != b;
+            break;
+          }
+          case LT: {
+            res = a < b;
+            break;
+          }
+          case LE: {
+            res = a <= b;
+            break;
+          }
+          case GT: {
+            res = a > b;
+            break;
+          }
+          case GE: {
+            res = a >= b;
+            break;
+          }
+          default: {
+            opErr("comparison", P[pc]);
+          }
+        }
+        spush(S, (int)res);
+
+        pc++;
+        break;
+      }
+      case INP: {
+        pc++;
+
+        switch(P[pc]){
+          case INT: {
+            int x;
+            printf(">");
+            scanf("%d", &x);
+            spush(S, x);
+            break;
+          }
+          case CHR: {
+            char x;
+            scanf(">%c", &x);
+            spush(S, (int)x);
+            break;
+          }
+          default: {
+            opErr("input type", P[pc]);
+          }
+        }
+
+        pc++;
+        break;
+      }
+      case OUT: {
+        pc++;
+
+        switch(P[pc]){
+          case INT: {
+            int x = spop(S);
+            printf("%d", x);
+            break;
+          }
+          case CHR: {
+            char x = spop(S);
+            printf("%c", x);
+            break;
+          }
+          default: {
+            opErr("output type", P[pc]);
+          }
+
+          pc++;
+          break;
+        }
+
+        pc++;
+        break;
+      }
+      case GOTO: {
+        pc++;
+        if(spop(S) == 1){
+          pc = P[pc];
+        }else{
+          pc++;
+        }
+        break;
+      }
+      case PUSH: {
+        pc++;
+        spush(S, P[pc]);
+
+        pc++;
+        break;
+      }
+      case DUP: {
+        int x = spop(S);
+        spush(S, x);
+        spush(S, x);
+
+        pc++;
+        break;
+      }
+      default: {
+        opErr("operation", P[pc]);
+      }
+    }
+  }
+  
+  
+  
+  return 0;
+}
+
+```
+
+### slothvm.h
+```c
+#include <stdlib.h>
+#include <stdint.h>
+
+#ifndef _SLOTHVM_H_
+#define _SLOTHVM_H_
+
+enum opcodes {
+  EXIT  = 0x00,
+  PUSH  = 0x01,
+  ADD   = 0x02, 
+  SUB   = 0x03, 
+  MULT  = 0x04, 
+  DIV   = 0x05, 
+  COMP  = 0x06,
+  INP   = 0x07,
+  OUT   = 0x08,
+  GOTO  = 0x09,
+  DUP   = 0x0A
+};
+
+enum compCodes {
+  EQ  = 0x01,
+  NEQ = 0x02,
+  LT  = 0x03,
+  LE  = 0x04,
+  GT  = 0x05,
+  GE  = 0x06
+};
+
+enum typeCode {
+  INT = 0x01,
+  CHR = 0x02
+};
+
+typedef uint8_t ubyte;
+
+struct sloth_program {
+  ubyte* codes;
+  size_t pc;
+};
+
+int execute(struct sloth_program* sbin);
+
+#endif
+
+```
+
+
+## Rust interface files to complete
+### FILE: src/parser.rs
+```rust
+use crate::{throw, slothvm};
+use crate::slothvm::SlothProgram;
+pub fn parse(filename: &str) -> Option<SlothProgram> {
+    unimplemented!()
+}
+pub fn free_program(_program: Option<SlothProgram>) {
+    unimplemented!()
+}
+pub fn readline(file: &std::fs::File) -> Option<String> {
+    unimplemented!()
+}
+pub fn prog_len(file: &std::fs::File) -> usize {
+    unimplemented!()
+}
+```
+
+### FILE: src/sloth.rs
+```rust
+use crate::{parser, throw, slothvm, stack};
+fn main() {
+    unimplemented!()
+}
+```
+
+### FILE: src/slothvm.rs
+```rust
+use crate::{parser, throw};
+pub type UByte = u8;
+pub enum Opcodes {
+Exit = 0x00,
+Push = 0x01,
+Add = 0x02,
+Sub = 0x03,
+Mult = 0x04,
+Div = 0x05,
+Comp = 0x06,
+Inp = 0x07,
+Out = 0x08,
+Goto = 0x09,
+Dup = 0x0A,
+}
+pub enum CompCodes {
+Eq = 0x01,
+Neq = 0x02,
+Lt = 0x03,
+Le = 0x04,
+Gt = 0x05,
+Ge = 0x06,
+}
+pub enum TypeCode {
+Int = 0x01,
+Chr = 0x02,
+}
+pub struct SlothProgram {
+pub codes: Vec<UByte>,
+pub pc: usize,
+}
+pub fn execute(sbin: &mut Option<SlothProgram>) -> i32 {
+unimplemented!()
+}
+```
+
+### FILE: src/stack.rs
+```rust
+use crate::{parser, throw, slothvm};
+pub struct ListNode {
+pub data: i32,
+pub next: Option<Box<ListNode>>,
+}
+pub struct Stack {
+pub top: Option<Box<ListNode>>,
+pub bottom: Option<Box<ListNode>>,
+}
+impl Stack {
+pub fn new() -> Self {
+unimplemented!()
+}
+pub fn push(&mut self, x: i32) {
+unimplemented!()
+}
+pub fn is_empty(&self) -> bool {
+    unimplemented!()
+}
+pub fn pop(&mut self) -> Option<i32> {
+unimplemented!()
+}
+pub fn peek(&self, pos: usize) -> Option<i32> {
+    unimplemented!()
+}
+pub fn print(&self) {
+    unimplemented!()
+}
+}
+impl Drop for Stack {
+fn drop(&mut self) {
+    unimplemented!()
+}
+}
+```
+
+### FILE: src/throw.rs
+```rust
+pub fn math_err(msg: &str) {
+unimplemented!()
+}
+pub fn op_err(type_: &str, code: u8) {
+unimplemented!()
+}
+```
+

@@ -1,0 +1,78 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hydra_s2_r2)
+error[E0432]: unresolved import `termios`
+ --> src/hydra.rs:1:5
+  |
+1 | use termios::*;
+  |     ^^^^^^^ use of unresolved module or unlinked crate `termios`
+  |
+  = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `term_size`
+ --> src/hydra.rs:2:5
+  |
+2 | use term_size::dimensions;
+  |     ^^^^^^^^^ use of unresolved module or unlinked crate `term_size`
+  |
+  = help: if you wanted to use a crate named `term_size`, use `cargo add term_size` to add it to your `Cargo.toml`
+
+error[E0599]: the method `take` exists for mutable reference `&mut Box<hydra::Command>`, but its trait bounds were not satisfied
+   --> src/hydra.rs:116:41
+    |
+ 17 |   pub struct Command {
+    |   ------------------ doesn't satisfy `hydra::Command: Iterator` or `hydra::Command: std::io::Read`
+...
+116 |               new_child.next = last_child.take();
+    |                                           ^^^^ this is an associated function, not a method
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<hydra::Command>: Iterator` or `Box<hydra::Command>: std::io::Read`
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+    = note: the following trait bounds were not satisfied:
+            `Box<hydra::Command>: std::io::Read`
+            which is required by `&mut Box<hydra::Command>: std::io::Read`
+            `Box<hydra::Command>: Iterator`
+            which is required by `&mut Box<hydra::Command>: Iterator`
+            `&mut Box<hydra::Command>: std::io::Read`
+            which is required by `&mut &mut Box<hydra::Command>: std::io::Read`
+            `&mut Box<hydra::Command>: Iterator`
+            which is required by `&mut &mut Box<hydra::Command>: Iterator`
+            `hydra::Command: std::io::Read`
+            which is required by `Box<hydra::Command>: std::io::Read`
+            `hydra::Command: Iterator`
+            which is required by `Box<hydra::Command>: Iterator`
+            `hydra::Command: std::io::Read`
+            which is required by `&mut hydra::Command: std::io::Read`
+            `hydra::Command: Iterator`
+            which is required by `&mut hydra::Command: Iterator`
+note: the traits `Iterator` and `std::io::Read` must be implemented
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:87:1
+    |
+ 87 | pub trait Read {
+    | ^^^^^^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:42:1
+    |
+ 42 | pub const trait Iterator {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following traits define an item `take`, perhaps you need to implement one of them:
+            candidate #1: `std::io::Read`
+    = note: the trait `Iterator` defines an item `take`, but is explicitly unimplemented
+help: use associated function syntax instead
+    |
+116 -             new_child.next = last_child.take();
+116 +             new_child.next = Box::<hydra::Command>::take(last_child);
+    |
+
+Some errors have detailed explanations: E0432, E0599.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `hydra` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 3 previous errors

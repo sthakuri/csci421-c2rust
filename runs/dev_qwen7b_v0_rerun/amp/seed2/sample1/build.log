@@ -1,0 +1,67 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s2_c1/src/bin/test.rs` found to be present in multiple build targets:
+  * `bin` target `test`
+  * `integration-test` target `test`
+warning: `amp` (manifest) generated 1 warning
+   Compiling amp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/amp_s2_c1)
+error[E0425]: cannot find value `arg` in this scope
+  --> src/amp.rs:75:23
+   |
+75 |         ptr.write_all(arg.as_bytes()).unwrap();
+   |                       ^^^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+75 |         ptr.write_all(argv.as_bytes()).unwrap();
+   |                          +
+
+error[E0425]: cannot find value `arg` in this scope
+  --> src/amp.rs:76:24
+   |
+76 |         ptr = &mut ptr[arg.len()..];
+   |                        ^^^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+76 |         ptr = &mut ptr[argv.len()..];
+   |                           +
+
+error[E0599]: no method named `write_all` found for mutable reference `&mut [u8]` in the current scope
+   --> src/amp.rs:75:13
+    |
+ 75 |         ptr.write_all(arg.as_bytes()).unwrap();
+    |             ^^^^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/io/write.rs:214:8
+    |
+214 |     fn write_all(&mut self, mut buf: &[u8]) -> Result<()> {
+    |        --------- the method is available for `&mut [u8]` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Write` which provides `write_all` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Write;
+    |
+help: there is a method `write` with a similar name
+    |
+ 75 -         ptr.write_all(arg.as_bytes()).unwrap();
+ 75 +         ptr.write(arg.as_bytes()).unwrap();
+    |
+
+error[E0502]: cannot borrow `self.buf` as mutable because it is also borrowed as immutable
+  --> src/amp.rs:34:9
+   |
+28 |     pub fn decode_arg(&mut self) -> Result<&str, &'static str> {
+   |                       - let's call the lifetime of this reference `'1`
+...
+33 |         let arg = std::str::from_utf8(&self.buf[4..len as usize + 4]).map_err(|_| "Invalid UTF-8")?;
+   |                                        -------- immutable borrow occurs here
+34 |         self.buf.drain(..len as usize + 4);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+35 |         Ok(arg)
+   |         ------- returning this value requires that `self.buf` is borrowed for `'1`
+
+Some errors have detailed explanations: E0425, E0502, E0599.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `amp` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `amp` (lib test) due to 4 previous errors

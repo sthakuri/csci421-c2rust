@@ -1,0 +1,30 @@
+   Compiling fft v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/fft_s2_c1)
+error[E0308]: mismatched types
+  --> src/fft.rs:72:11
+   |
+72 |     while half >>= 1 > 0 {
+   |           ^^^^^^^^^^^^^^ expected `bool`, found `()`
+
+error[E0277]: no implementation for `usize >>= bool`
+  --> src/fft.rs:72:16
+   |
+72 |     while half >>= 1 > 0 {
+   |                ^^^ no implementation for `usize >>= bool`
+   |
+   = help: the trait `ShrAssign<bool>` is not implemented for `usize`
+   = help: `usize` implements trait `ShrAssign<Rhs>`:
+             ShrAssign<&i128>
+             ShrAssign<&i16>
+             ShrAssign<&i32>
+             ShrAssign<&i64>
+             ShrAssign<&i8>
+             ShrAssign<&isize>
+             ShrAssign<&u128>
+             ShrAssign<&u16>
+           and 16 others
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `fft` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fft` (lib test) due to 2 previous errors

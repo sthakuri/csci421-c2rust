@@ -1,0 +1,130 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: generic parameters may not be used in const operations
+   --> src/hamta.rs:289:81
+    |
+289 |     hamt_fnv1_hash(&(key as *const T as *const u8) as &[u8; std::mem::size_of::<T>()])
+    |                                                                                 ^ cannot perform const operation using `T`
+    |
+    = note: type parameters may not be used in const expressions
+
+
+error[E0369]: binary operation `==` cannot be applied to type `&T`
+   --> src/hamta.rs:307:85
+    |
+307 |     a as *const T as *const u8 as usize == b as *const T as *const u8 as usize || a == b
+    |                                                                                   - ^^ - &T
+    |                                                                                   |
+    |                                                                                   &T
+    |
+help: consider restricting type parameter `T` with trait `PartialEq`
+    |
+306 | pub fn hamt_int_equals<T: std::cmp::PartialEq>(a: &T, b: &T) -> bool {
+    |                         +++++++++++++++++++++
+
+
+error[E0506]: cannot assign to `*self` because it is borrowed
+   --> src/hamta.rs:108:21
+    |
+106 |             HamtNode::Leaf(Some(kv)) => {
+    |                                 -- `*self` is borrowed here
+107 |                 if equals_fn(&kv.key, key) {
+108 |                     *self = HamtNode::Leaf(None);
+    |                     ^^^^^ `*self` is assigned to here but it was already borrowed
+109 |                     Some(kv.clone())
+    |                          -- borrow later used here
+
+
+error[E0597]: `kv.key` does not live long enough
+   --> src/hamta.rs:226:35
+    |
+215 |     pub fn hamt_set(&mut self, key: &T, value: &U, conflict_kv: &mut KeyValue<&T, &U>) -> bool {
+    |                                                                               - let's call the lifetime of this reference `'1`
+...
+225 |             if let Some(kv) = conflict {
+    |                         -- binding `kv` declared here
+226 |                 conflict_kv.key = &kv.key;
+    |                 ------------------^^^^^^^
+    |                 |                 |
+    |                 |                 borrowed value does not live long enough
+    |                 assignment requires that `kv.key` is borrowed for `'1`
+227 |                 conflict_kv.value = &kv.value;
+228 |             }
+    |             - `kv.key` dropped here while still borrowed
+
+
+error[E0597]: `kv.value` does not live long enough
+   --> src/hamta.rs:227:37
+    |
+215 |     pub fn hamt_set(&mut self, key: &T, value: &U, conflict_kv: &mut KeyValue<&T, &U>) -> bool {
+    |                                                                                   - let's call the lifetime of this reference `'2`
+...
+225 |             if let Some(kv) = conflict {
+    |                         -- binding `kv` declared here
+226 |                 conflict_kv.key = &kv.key;
+227 |                 conflict_kv.value = &kv.value;
+    |                 --------------------^^^^^^^^^
+    |                 |                   |
+    |                 |                   borrowed value does not live long enough
+    |                 assignment requires that `kv.value` is borrowed for `'2`
+...
+234 |     }
+    |     - `kv.value` dropped here while still borrowed
+
+
+error[E0716]: temporary value dropped while borrowed
+   --> src/hamta.rs:249:39
+    |
+241 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<&mut T, &mut U>) -> bool {
+    |                                                                      - let's call the lifetime of this reference `'1`
+...
+249 |                 removed_kv.key = &mut kv.key.clone();
+    |                 ----------------------^^^^^^^^^^^^^^- temporary value is freed at the end of this statement
+    |                 |                     |
+    |                 |                     creates a temporary value which is freed while still in use
+    |                 assignment requires that borrow lasts for `'1`
+
+
+error[E0716]: temporary value dropped while borrowed
+   --> src/hamta.rs:250:41
+    |
+241 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<&mut T, &mut U>) -> bool {
+    |                                                                              - let's call the lifetime of this reference `'2`
+...
+250 |                 removed_kv.value = &mut kv.value.clone();
+    |                 ------------------------^^^^^^^^^^^^^^^^- temporary value is freed at the end of this statement
+    |                 |                       |
+    |                 |                       creates a temporary value which is freed while still in use
+    |                 assignment requires that borrow lasts for `'2`
+
+
+error[E0507]: cannot move out of a mutable reference
+   --> src/hamta.rs:255:13
+    |
+255 |             self.root.as_mut().unwrap().hamt_node_destroy();
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ ------------------- value moved due to this method call
+    |             |
+    |             move occurs because value has type `HamtNode<T, U>`, which does not implement the `Copy` trait
+    |
+note: `hamta::HamtNode::<T, U>::hamt_node_destroy` takes ownership of the receiver `self`, which moves value
+   --> src/hamta.rs:136:30
+    |
+136 |     pub fn hamt_node_destroy(self) {
+    |                              ^^^^
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+255 |             <HamtNode<T, U> as Clone>::clone(&self.root.as_mut().unwrap()).hamt_node_destroy();
+    |             ++++++++++++++++++++++++++++++++++                           +
+
+
+error[E0716]: temporary value dropped while borrowed
+   --> src/hamta.rs:260:43
+    |
+241 |     pub fn hamt_remove(&mut self, key: &T, removed_kv: &mut KeyValue<&mut T, &mut U>) -> bool {
+    |                                                                      - let's call the lifetime of this reference `'1`
+...
+260 |                   
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

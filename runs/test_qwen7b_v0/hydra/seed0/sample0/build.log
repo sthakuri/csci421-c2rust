@@ -1,0 +1,414 @@
+8] == u8`
+    |
+    = help: the trait `PartialEq<u8>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: can't compare `[u8]` with `{integer}`
+   --> src/hydra.rs:34:75
+    |
+ 34 |     while !file.is_empty() && **file != b',' && **file != b'\n' && **file != 0 {
+    |                                                                           ^^ no implementation for `[u8] == {integer}`
+    |
+    = help: the trait `PartialEq<{integer}>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0605]: non-primitive cast: `[u8]` as `char`
+  --> src/hydra.rs:35:21
+   |
+35 |         result.push(**file as char);
+   |                     ^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `[u8]` as `char`
+  --> src/hydra.rs:40:66
+   |
+40 |         panic!("Found incorrect end after {}, found: {}", field, **file as char);
+   |                                                                  ^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:80:28
+    |
+ 80 |             current = Some(child);
+    |                       ---- ^^^^^ types differ in mutability
+    |                       |
+    |                       arguments to this enum variant are incorrect
+    |
+    = note: expected mutable reference `&mut Command`
+                       found reference `&Command`
+help: the type constructed contains `&hydra::Command` due to the type of the argument passed
+   --> src/hydra.rs:80:23
+    |
+ 80 |             current = Some(child);
+    |                       ^^^^^-----^
+    |                            |
+    |                            this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:84:28
+    |
+ 84 |             current = Some(new_command.as_ref());
+    |                       ---- ^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |                       |
+    |                       arguments to this enum variant are incorrect
+    |
+    = note: expected mutable reference `&mut Command`
+                       found reference `&Command`
+help: the type constructed contains `&hydra::Command` due to the type of the argument passed
+   --> src/hydra.rs:84:23
+    |
+ 84 |             current = Some(new_command.as_ref());
+    |                       ^^^^^--------------------^
+    |                            |
+    |                            this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+    |
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0308]: mismatched types
+    --> src/hydra.rs:109:38
+     |
+ 109 |                 current.next.replace(*child_boxed);
+     |                              ------- ^^^^^^^^^^^^ expected `Box<Command>`, found `Command`
+     |                              |
+     |                              arguments to this method are incorrect
+     |
+     = note: expected struct `Box<Command>`
+                found struct `Command`
+     = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: the return type of this call is `hydra::Command` due to the type of the argument passed
+    --> src/hydra.rs:109:17
+     |
+ 109 |                 current.next.replace(*child_boxed);
+     |                 ^^^^^^^^^^^^^^^^^^^^^------------^
+     |                                      |
+     |                                      this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+help: store this in the heap by calling `Box::new`
+     |
+ 109 |                 current.next.replace(Box::new(*child_boxed));
+     |                                      +++++++++            +
+
+error[E0308]: mismatched types
+    --> src/hydra.rs:114:30
+     |
+ 114 |         current.next.replace(*child_boxed);
+     |                      ------- ^^^^^^^^^^^^ expected `Box<Command>`, found `Command`
+     |                      |
+     |                      arguments to this method are incorrect
+     |
+     = note: expected struct `Box<Command>`
+                found struct `Command`
+     = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: the return type of this call is `hydra::Command` due to the type of the argument passed
+    --> src/hydra.rs:114:9
+     |
+ 114 |         current.next.replace(*child_boxed);
+     |         ^^^^^^^^^^^^^^^^^^^^^------------^
+     |                              |
+     |                              this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+help: store this in the heap by calling `Box::new`
+     |
+ 114 |         current.next.replace(Box::new(*child_boxed));
+     |                              +++++++++            +
+
+error[E0308]: mismatched types
+    --> src/hydra.rs:116:28
+     |
+ 116 |         c.children.replace(*child_boxed);
+     |                    ------- ^^^^^^^^^^^^ expected `Box<Command>`, found `Command`
+     |                    |
+     |                    arguments to this method are incorrect
+     |
+     = note: expected struct `Box<Command>`
+                found struct `Command`
+     = note: for more on the distinction between the stack and the heap, read https://doc.rust-lang.org/book/ch15-01-box.html, https://doc.rust-lang.org/rust-by-example/std/box.html, and https://doc.rust-lang.org/std/boxed/index.html
+help: the return type of this call is `hydra::Command` due to the type of the argument passed
+    --> src/hydra.rs:116:9
+     |
+ 116 |         c.children.replace(*child_boxed);
+     |         ^^^^^^^^^^^^^^^^^^^------------^
+     |                            |
+     |                            this argument influences the return type of `replace`
+note: method defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1962:18
+     |
+1962 |     pub const fn replace(&mut self, value: T) -> Option<T> {
+     |                  ^^^^^^^
+help: store this in the heap by calling `Box::new`
+     |
+ 116 |         c.children.replace(Box::new(*child_boxed));
+     |                            +++++++++            +
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:122:26
+    |
+122 |     termios.c_lflag &= !(termios::ICANON | termios::ECHO);
+    |                          ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:122:44
+    |
+122 |     termios.c_lflag &= !(termios::ICANON | termios::ECHO);
+    |                                            ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:123:18
+    |
+123 |     termios.c_cc[termios::VMIN] = 1;
+    |                  ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:124:18
+    |
+124 |     termios.c_cc[termios::VTIME] = 0;
+    |                  ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:125:5
+    |
+125 |     termios::tcsetattr(0, termios::TCSANOW, &termios).unwrap();
+    |     ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:125:27
+    |
+125 |     termios::tcsetattr(0, termios::TCSANOW, &termios).unwrap();
+    |                           ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0599]: no method named `read_exact` found for struct `Stdin` in the current scope
+   --> src/hydra.rs:128:22
+    |
+128 |     std::io::stdin().read_exact(&mut buf).unwrap();
+    |                      ^^^^^^^^^^ method not found in `Stdin`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/io/read.rs:396:8
+    |
+396 |     fn read_exact(&mut self, buf: &mut [u8]) -> Result<()> {
+    |        ---------- the method is available for `Stdin` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Read` which provides `read_exact` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::io::Read;
+    |
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:130:25
+    |
+130 |     termios.c_lflag |= (termios::ICANON | termios::ECHO);
+    |                         ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:130:43
+    |
+130 |     termios.c_lflag |= (termios::ICANON | termios::ECHO);
+    |                                           ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:131:5
+    |
+131 |     termios::tcsetattr(0, termios::TCSANOW, &termios).unwrap();
+    |     ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:131:27
+    |
+131 |     termios::tcsetattr(0, termios::TCSANOW, &termios).unwrap();
+    |                           ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0604]: only `u8` can be cast as `char`, not `{integer}`
+   --> src/hydra.rs:133:5
+    |
+133 |     buf[0] as char
+    |     ^^^^^^^^^^^^^^ invalid cast
+    |
+help: consider using `char::from_u32` instead (via a `u32`)
+   --> src/hydra.rs:133:5
+    |
+133 |     buf[0] as char
+    |     ^^^^^^^^^^^^^^
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:143:5
+    |
+143 |     termios::ioctl(2, termios::TIOCGWINSZ, &mut terminal_size).unwrap();
+    |     ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:143:23
+    |
+143 |     termios::ioctl(2, termios::TIOCGWINSZ, &mut terminal_size).unwrap();
+    |                       ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+error[E0277]: can't compare `[u8]` with `u8`
+   --> src/hydra.rs:217:38
+    |
+217 |     while !file.is_empty() && **file != b'\n' && **file != 0 {
+    |                                      ^^ no implementation for `[u8] == u8`
+    |
+    = help: the trait `PartialEq<u8>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: can't compare `[u8]` with `{integer}`
+   --> src/hydra.rs:217:57
+    |
+217 |     while !file.is_empty() && **file != b'\n' && **file != 0 {
+    |                                                         ^^ no implementation for `[u8] == {integer}`
+    |
+    = help: the trait `PartialEq<{integer}>` is not implemented for `[u8]`
+help: the following other types implement trait `PartialEq<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:60:9
+    |
+ 60 |         impl PartialEq<$lhs> for $rhs {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         `&[u8]` implements `PartialEq<ByteStr>`
+    |         `&[u8]` implements `PartialEq<ByteString>`
+    |         `[u8]` implements `PartialEq<ByteStr>`
+    |         `[u8]` implements `PartialEq<ByteString>`
+...
+135 | impl_partial_eq!(ByteStr, [u8]);
+    | ------------------------------- in this macro invocation
+136 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+137 | impl_partial_eq!(ByteStr, &[u8]);
+    | -------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/bstr.rs:533:1
+    |
+533 | impl_partial_eq!(ByteString, [u8]);
+    | ---------------------------------- in this macro invocation
+534 | // PartialOrd with `&[u8]` omitted to avoid inference failures
+535 | impl_partial_eq!(ByteString, &[u8]);
+    | ----------------------------------- in this macro invocation
+    = note: this error originates in the macro `impl_partial_eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0605]: non-primitive cast: `[u8]` as `char`
+   --> src/hydra.rs:218:21
+    |
+218 |         result.push(**file as char);
+    |                     ^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0433]: cannot find module or crate `termios` in this scope
+   --> src/hydra.rs:137:25
+    |
+137 |     let terminal_size = termios::Winsize {
+    |                         ^^^^^^^ use of unresolved module or unlinked crate `termios`
+    |
+    = help: if you wanted to use a crate named `termios`, use `cargo add termios` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0277, E0308, E0433, E0599, E0604, E0605.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hydra` (lib) due to 29 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 29 previous errors

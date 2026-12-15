@@ -1,0 +1,126 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0432]: unresolved import `std::io`
+ --> src/totp.rs:3:10
+  |
+3 | use std::io::{self, Write};
+  |          ^^ could not find `io` in `std`
+
+
+error[E0425]: cannot find value `SIZE_MAX` in this scope
+  --> src/totp.rs:22:14
+   |
+22 |     if len > SIZE_MAX - 9 - 63 || cap < (len + 9 + 63) / 64 * 64 {
+   |              ^^^^^^^^ not found in this scope
+   |
+help: consider importing this constant
+   |
+ 2 + use crate::std::SIZE_MAX;
+   |
+
+
+error[E0425]: cannot find value `TOTP_EBOUNDS` in this scope
+  --> src/totp.rs:23:16
+   |
+23 |         return TOTP_EBOUNDS as i32;
+   |                ^^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `TOTP_OK` in this scope
+  --> src/totp.rs:79:5
+   |
+79 |     TOTP_OK as i32
+   |     ^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `TOTP_EBOUNDS` in this scope
+   --> src/totp.rs:149:16
+    |
+149 |         return TOTP_EBOUNDS as i32;
+    |                ^^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find value `TOTP_OK` in this scope
+   --> src/totp.rs:165:5
+    |
+165 |     TOTP_OK as i32
+    |     ^^^^^^^ not found in this scope
+
+
+error[E0308]: mismatched types
+ --> src/totp.rs:7:21
+  |
+7 |   const K: [u32; 5] = [
+  |  __________--------___^
+  | |          |
+  | |          expected because of the type of the constant
+8 | |     0x5A827999, 0x6ED9EBA1, 0x8F1BBCDC, 0xCA62C1D6,
+9 | | ];
+  | |_^ expected an array with a size of 5, found one with a size of 4
+  |
+help: consider specifying the actual array length
+  |
+7 - const K: [u32; 5] = [
+7 + const K: [u32; 4] = [
+  |
+
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:53:23
+   |
+50 |         let (mut a, mut b, mut c, mut d, mut e) = (h[0], h[1], h[2], h[3], h[4]);
+   |              ----- you must specify a type for this binding, like `i32`
+...
+53 |             let t = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(K[i / 20]).wrapping_add(w[i]);
+   |                       ^^^^^^^^^^^
+
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:56:19
+   |
+50 |         let (mut a, mut b, mut c, mut d, mut e) = (h[0], h[1], h[2], h[3], h[4]);
+   |                     ----- you must specify a type for this binding, like `i32`
+...
+56 |             c = b.rotate_left(30);
+   |                   ^^^^^^^^^^^
+
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:62:21
+   |
+62 |         h[0] = h[0].wrapping_add(a);
+   |                     ^^^^^^^^^^^^
+
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:63:21
+   |
+63 |         h[1] = h[1].wrapping_add(b);
+   |                     ^^^^^^^^^^^^
+
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:64:21
+   |
+64 |         h[2] = h[2].wrapping_add(c);
+   |                     ^^^^^^^^^^^^
+
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:65:21
+   |
+65 |         h[3] = h[3].wrapping_add(d);
+   |                     ^^^^^^^^^^^^
+
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:66:21
+   |
+66 |         h[4] = h[4].wrapping_add(e);
+   |                     ^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0308, E0425, E0432, E0689.
+For more information about an error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

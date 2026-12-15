@@ -1,0 +1,87 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0502]: cannot borrow `*schedule` as mutable because it is also borrowed as immutable
+  --> src/coroutine.rs:41:9
+   |
+39 |     if let Some(ref coro) = schedule.co[id as usize] {
+   |                             ----------- immutable borrow occurs here
+40 |         let mut coroutine = coro.borrow_mut();
+41 |         (coroutine.func)(schedule, coroutine.data.borrow_mut().as_mut());
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+42 |         coroutine.status = COROUTINE_DEAD;
+   |         --------- immutable borrow later used here
+
+
+error[E0502]: cannot borrow `schedule.co` as mutable because it is also borrowed as immutable
+  --> src/coroutine.rs:43:9
+   |
+39 |     if let Some(ref coro) = schedule.co[id as usize] {
+   |                             ----------- immutable borrow occurs here
+...
+43 |         schedule.co[id as usize] = None;
+   |         ^^^^^^^^^^^ mutable borrow occurs here
+...
+46 |     }
+   |     - immutable borrow might be used here, when `coroutine` is dropped and runs the destructor for type `RefMut<'_, coroutine::Coroutine>`
+   |
+   = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices
+
+
+error[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::add` is unsafe and requires unsafe function or block
+   --> src/coroutine.rs:127:45
+    |
+127 |                 _save_stack(&mut coroutine, schedule.stack.as_ptr().add(STACK_SIZE - coroutine.size as usize), &schedule.stack);
+    |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+
+error[E0502]: cannot borrow `*schedule` as mutable because it is also borrowed as immutable
+   --> src/coroutine.rs:118:64
+    |
+111 |     if let Some(ref coro) = schedule.co[id as usize] {
+    |                             ----------- immutable borrow occurs here
+...
+118 |                 let context = CoroutineContext { schedule_ptr: schedule as *mut _, coroutine_id: id };
+    |                                                                ^^^^^^^^ mutable borrow occurs here
+...
+135 |     }
+    |     - immutable borrow might be used here, when `coroutine` is dropped and runs the destructor for type `RefMut<'_, coroutine::Coroutine>`
+
+
+error[E0502]: cannot borrow `coroutine` as immutable because it is also borrowed as mutable
+   --> src/coroutine.rs:127:86
+    |
+127 |                 _save_stack(&mut coroutine, schedule.stack.as_ptr().add(STACK_SIZE - coroutine.size as usize), &schedule.stack);
+    |                 ----------- -------------- mutable borrow occurs here                ^^^^^^^^^ immutable borrow occurs here
+    |                 |
+    |                 mutable borrow later used by call
+
+
+error[E0502]: cannot borrow `*schedule` as mutable because it is also borrowed as immutable
+   --> src/coroutine.rs:131:64
+    |
+111 |     if let Some(ref coro) = schedule.co[id as usize] {
+    |                             ----------- immutable borrow occurs here
+...
+131 |                 mainfunc(&mut CoroutineContext { schedule_ptr: schedule as *mut _, coroutine_id: id });
+    |                                                                ^^^^^^^^ mutable borrow occurs here
+...
+135 |     }
+    |     - immutable borrow might be used here, when `coroutine` is dropped and runs the destructor for type `RefMut<'_, coroutine::Coroutine>`
+
+
+error[E0502]: cannot borrow `coroutine` as immutable because it is also borrowed as mutable
+   --> src/coroutine.rs:143:37
+    |
+143 |         _save_stack(&mut coroutine, &coroutine as *const _ as *const u8, &schedule.stack);
+    |         ----------- --------------  ^^^^^^^^^^ immutable borrow occurs here
+    |         |           |
+    |         |           mutable borrow occurs here
+    |         mutable borrow later used by call
+
+Some errors have detailed explanations: E0133, E0502.
+For more information about an error, try `rustc --explain E0133`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

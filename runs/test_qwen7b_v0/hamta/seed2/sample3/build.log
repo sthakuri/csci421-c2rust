@@ -1,0 +1,264 @@
+   Compiling hamta v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/hamta_s2_c3)
+error: generic parameters may not be used in const operations
+   --> src/hamta.rs:278:77
+    |
+278 |     let bytes = unsafe { std::mem::transmute::<&T, [u8; std::mem::size_of::<T>()]>(key) };
+    |                                                                             ^ cannot perform const operation using `T`
+    |
+    = note: type parameters may not be used in const expressions
+
+error[E0599]: no method named `clone` found for type parameter `T` in the current scope
+  --> src/hamta.rs:52:57
+   |
+29 | impl<T, U> HamtNode<T, U> {
+   |      - method `clone` not found for this type parameter
+...
+52 |                 conflict_kv = Some(KeyValue::new(kv.key.clone(), kv.value.clone()));
+   |                                                         ^^^^^ method not found in `T`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+   |
+29 | impl<T: Clone, U> HamtNode<T, U> {
+   |       +++++++
+
+error[E0599]: no method named `clone` found for type parameter `U` in the current scope
+  --> src/hamta.rs:52:75
+   |
+29 | impl<T, U> HamtNode<T, U> {
+   |         - method `clone` not found for this type parameter
+...
+52 |                 conflict_kv = Some(KeyValue::new(kv.key.clone(), kv.value.clone()));
+   |                                                                           ^^^^^ method not found in `U`
+   |
+   = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+   |
+29 | impl<T, U: Clone> HamtNode<T, U> {
+   |          +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut KeyValue<T, U>` in the current scope
+  --> src/hamta.rs:72:25
+   |
+72 |                 Some(kv.clone())
+   |                         ^^^^^ method not found in `&mut KeyValue<T, U>`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the trait `Clone` defines an item `clone`, but is explicitly unimplemented
+
+error[E0308]: mismatched types
+  --> src/hamta.rs:94:28
+   |
+29 | impl<T, U> HamtNode<T, U> {
+   |      - found this type parameter
+...
+94 |                 str_fn_key(&kv.key),
+   |                 ---------- ^^^^^^^ expected `&&T`, found `&T`
+   |                 |
+   |                 arguments to this function are incorrect
+   |
+   = note: expected reference `&&_`
+              found reference `&_`
+help: consider borrowing here
+   |
+94 |                 str_fn_key(&&kv.key),
+   |                            +
+
+error[E0308]: mismatched types
+  --> src/hamta.rs:95:28
+   |
+29 | impl<T, U> HamtNode<T, U> {
+   |         - found this type parameter
+...
+95 |                 str_fn_val(&kv.value)
+   |                 ---------- ^^^^^^^^^ expected `&&U`, found `&U`
+   |                 |
+   |                 arguments to this function are incorrect
+   |
+   = note: expected reference `&&_`
+              found reference `&_`
+help: consider borrowing here
+   |
+95 |                 str_fn_val(&&kv.value)
+   |                            +
+
+error[E0599]: the method `resize` exists for struct `Vec<HamtNode<T, U>>`, but its trait bounds were not satisfied
+   --> src/hamta.rs:139:27
+    |
+ 24 | pub enum HamtNode<T, U> {
+    | ----------------------- doesn't satisfy `HamtNode<T, U>: Clone`
+...
+139 |             self.children.resize(index + 1, HamtNode::Leaf(None));
+    |                           ^^^^^^
+    |
+    = note: the following trait bounds were not satisfied:
+            `HamtNode<T, U>: Clone`
+help: consider annotating `HamtNode<T, U>` with `#[derive(Clone)]`
+    |
+ 24 + #[derive(Clone)]
+ 25 | pub enum HamtNode<T, U> {
+    |
+
+error[E0599]: no method named `clone` found for mutable reference `&mut T` in the current scope
+   --> src/hamta.rs:214:21
+    |
+214 |                 key.clone(),
+    |                     ^^^^^ method not found in `&mut T`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `T` with it:
+    |
+189 | impl<T: Clone, U> Hamt<T, U> {
+    |       +++++++
+
+error[E0599]: no method named `clone` found for mutable reference `&mut U` in the current scope
+   --> src/hamta.rs:215:23
+    |
+215 |                 value.clone(),
+    |                       ^^^^^ method not found in `&mut U`
+    |
+    = help: items from traits can only be used if the type parameter is bounded by the trait
+help: the following trait defines an item `clone`, perhaps you need to restrict type parameter `U` with it:
+    |
+189 | impl<T, U: Clone> Hamt<T, U> {
+    |          +++++++
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:221:31
+    |
+189 | impl<T, U> Hamt<T, U> {
+    |      - found this type parameter
+...
+221 |             conflict_kv.key = conflict.key;
+    |             ---------------   ^^^^^^^^^^^^ expected `&mut T`, found type parameter `T`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected mutable reference `&mut _`
+                  found type parameter `_`
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+221 |             *conflict_kv.key = conflict.key;
+    |             +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:222:33
+    |
+189 | impl<T, U> Hamt<T, U> {
+    |         - found this type parameter
+...
+222 |             conflict_kv.value = conflict.value;
+    |             -----------------   ^^^^^^^^^^^^^^ expected `&mut U`, found type parameter `U`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected mutable reference `&mut _`
+                  found type parameter `_`
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+222 |             *conflict_kv.value = conflict.value;
+    |             +
+
+error[E0277]: the trait bound `KeyValue<T, U>: Clone` is not satisfied
+    --> src/hamta.rs:235:84
+     |
+ 235 |         self.root.as_ref().unwrap().hamt_node_search(hash, 0, key, self.equals_fn).cloned()
+     |                                                                                    ^^^^^^ unsatisfied trait bound
+     |
+help: the trait `Clone` is not implemented for `KeyValue<T, U>`
+    --> src/hamta.rs:13:1
+     |
+  13 | pub struct KeyValue<T, U> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `Option::<&T>::cloned`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2164:12
+     |
+2119 | impl<T> Option<&T> {
+...
+2162 |     pub fn cloned(self) -> Option<T>
+2163 |     where
+2164 |         T: Clone,
+     |            ^^^^^ required by this bound in `Option::<&T>::cloned`
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:235:9
+    |
+189 | impl<T, U> Hamt<T, U> {
+    |      - found this type parameter
+...
+233 |     pub fn hamt_search(&self, key: &T) -> Option<KeyValue<&T, &U>> {
+    |                                           ------------------------ expected `Option<KeyValue<&T, &U>>` because of return type
+234 |         let hash = (self.hash_fn)(key);
+235 |         self.root.as_ref().unwrap().hamt_node_search(hash, 0, key, self.equals_fn).cloned()
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<KeyValue<&T, &U>>`, found `Option<KeyValue<T, U>>`
+    |
+    = note: expected enum `Option<KeyValue<&_, &_>>`
+               found enum `Option<KeyValue<_, _>>`
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:246:30
+    |
+189 | impl<T, U> Hamt<T, U> {
+    |      - found this type parameter
+...
+246 |             removed_kv.key = val.key;
+    |             --------------   ^^^^^^^ expected `&mut T`, found type parameter `T`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected mutable reference `&mut _`
+                  found type parameter `_`
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+246 |             *removed_kv.key = val.key;
+    |             +
+
+error[E0308]: mismatched types
+   --> src/hamta.rs:247:32
+    |
+189 | impl<T, U> Hamt<T, U> {
+    |         - found this type parameter
+...
+247 |             removed_kv.value = val.value;
+    |             ----------------   ^^^^^^^^^ expected `&mut U`, found type parameter `U`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected mutable reference `&mut _`
+                  found type parameter `_`
+help: consider dereferencing here to assign to the mutably borrowed value
+    |
+247 |             *removed_kv.value = val.value;
+    |             +
+
+error[E0609]: no field `leaf` on type `Box<HamtNode<T, U>>`
+   --> src/hamta.rs:258:31
+    |
+258 |             destroy_key(*root.leaf.unwrap().key);
+    |                               ^^^^ unknown field
+
+error[E0609]: no field `leaf` on type `Box<HamtNode<T, U>>`
+   --> src/hamta.rs:259:31
+    |
+259 |             destroy_val(*root.leaf.unwrap().value);
+    |                               ^^^^ unknown field
+
+error[E0384]: cannot assign twice to immutable variable `right`
+   --> src/hamta.rs:318:9
+    |
+316 |     let right = 32 - left_plus_chunk;
+    |         ----- first assignment to `right`
+317 |     if left_plus_chunk > 32 {
+318 |         right = 0;
+    |         ^^^^^^^^^ cannot assign twice to immutable variable
+    |
+help: consider making this binding mutable
+    |
+316 |     let mut right = 32 - left_plus_chunk;
+    |         +++
+
+Some errors have detailed explanations: E0277, E0308, E0384, E0599, E0609.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `hamta` (lib) due to 18 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hamta` (lib test) due to 18 previous errors

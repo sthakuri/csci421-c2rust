@@ -1,0 +1,37 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test test_circular_buffer ... FAILED
+
+failures:
+
+---- test_circular_buffer stdout ----
+
+thread 'test_circular_buffer' (2801544) panicked at src/bin/test_circular_buffer.rs:25:5:
+assertion `left == right` failed
+  left: [53, 51, 52]
+ right: [50, 51, 52]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    test_circular_buffer
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/CircularBuffer_s0_r1/debug/build/CircularBuffer/0aec0c811f6bd631/out/CircularBuffer-0aec0c811f6bd631)
+     Running unittests src/bin/test_circular_buffer.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/CircularBuffer_s0_r1/debug/build/CircularBuffer/16742204f71b36b2/out/test_circular_buffer-16742204f71b36b2)
+error: test failed, to rerun pass `--bin test_circular_buffer`
+   Doc-tests CircularBuffer
+error: 1 target failed:
+    `--bin test_circular_buffer`

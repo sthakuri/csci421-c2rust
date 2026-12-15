@@ -1,0 +1,33 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: no method named `clone` found for struct `BinNode` in the current scope
+   --> src/rect_pack.rs:196:39
+    |
+131 | struct BinNode {
+    | -------------- method `clone` not found for this struct
+...
+196 |         self.down = Some(Box::new(old.clone()));
+    |                                       ^^^^^ method not found in `BinNode`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+
+error[E0599]: no method named `clone` found for struct `BinNode` in the current scope
+   --> src/rect_pack.rs:216:40
+    |
+131 | struct BinNode {
+    | -------------- method `clone` not found for this struct
+...
+216 |         self.right = Some(Box::new(old.clone()));
+    |                                        ^^^^^ method not found in `BinNode`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+For more information about this error, try `rustc --explain E0599`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

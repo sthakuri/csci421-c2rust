@@ -1,0 +1,99 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/fs_c_s1_c1)
+error[E0599]: no method named `try_into_inner` found for struct `OwnedFd` in the current scope
+  --> src/fs.rs:32:8
+   |
+32 |     fd.try_into_inner()?.close()
+   |        ^^^^^^^^^^^^^^
+   |
+help: there is a method `try_into` with a similar name
+   |
+32 -     fd.try_into_inner()?.close()
+32 +     fd.try_into()?.close()
+   |
+
+error[E0599]: no method named `into_inner` found for struct `OwnedFd` in the current scope
+  --> src/fs.rs:44:32
+   |
+44 |     let file = fd.try_clone()?.into_inner()?;
+   |                                ^^^^^^^^^^ method not found in `OwnedFd`
+
+error[E0599]: no method named `into_inner` found for struct `OwnedFd` in the current scope
+  --> src/fs.rs:53:21
+   |
+53 |     fd.try_clone()?.into_inner()?.set_len(length)
+   |                     ^^^^^^^^^^ method not found in `OwnedFd`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/fs.rs:61:38
+   |
+61 |     Err(io::Error::from_raw_os_error(libc::ENOSYS))
+   |                                      ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/fs.rs:65:38
+   |
+65 |     Err(io::Error::from_raw_os_error(libc::ENOSYS))
+   |                                      ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/fs.rs:69:38
+   |
+69 |     Err(io::Error::from_raw_os_error(libc::ENOSYS))
+   |                                      ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+  --> src/fs.rs:73:5
+   |
+72 | pub fn fs_size(path: &str) -> io::Result<u64> {
+   |                               --------------- expected `Result<u64, std::io::Error>` because of return type
+73 |     fs::metadata(path)?.len()
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<u64, Error>`, found `u64`
+   |
+   = note: expected enum `Result<u64, std::io::Error>`
+              found type `u64`
+help: try wrapping the expression in `Ok`
+   |
+73 |     Ok(fs::metadata(path)?.len())
+   |     +++                         +
+
+error[E0599]: no method named `into_inner` found for struct `OwnedFd` in the current scope
+  --> src/fs.rs:77:36
+   |
+77 |     let metadata = fd.try_clone()?.into_inner()?.metadata()?;
+   |                                    ^^^^^^^^^^ method not found in `OwnedFd`
+
+error[E0599]: no method named `into_inner` found for struct `OwnedFd` in the current scope
+  --> src/fs.rs:93:36
+   |
+93 |     let mut file = fd.try_clone()?.into_inner()?;
+   |                                    ^^^^^^^^^^ method not found in `OwnedFd`
+
+error[E0599]: no method named `into_inner` found for struct `OwnedFd` in the current scope
+   --> src/fs.rs:100:36
+    |
+100 |     let mut file = fd.try_clone()?.into_inner()?;
+    |                                    ^^^^^^^^^^ method not found in `OwnedFd`
+
+error[E0599]: no method named `into_inner` found for struct `OwnedFd` in the current scope
+   --> src/fs.rs:117:36
+    |
+117 |     let mut file = fd.try_clone()?.into_inner()?;
+    |                                    ^^^^^^^^^^ method not found in `OwnedFd`
+
+error[E0599]: no method named `into_inner` found for struct `OwnedFd` in the current scope
+   --> src/fs.rs:123:36
+    |
+123 |     let mut file = fd.try_clone()?.into_inner()?;
+    |                                    ^^^^^^^^^^ method not found in `OwnedFd`
+
+Some errors have detailed explanations: E0308, E0433, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `fs-c` (lib) due to 12 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib test) due to 12 previous errors

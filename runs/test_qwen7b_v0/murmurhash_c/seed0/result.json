@@ -1,0 +1,51 @@
+{
+ "project": "murmurhash_c",
+ "seed": 0,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v0",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 2316,
+  "completion_tokens": 774,
+  "llm_s": 13.6,
+  "build_s": 0.0
+ },
+ "B": {
+  "build_ok": true,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 1,
+  "calls": 3,
+  "prompt_tokens": 8931,
+  "completion_tokens": 3007,
+  "llm_s": 48.1,
+  "build_s": 0.2,
+  "rounds_used": 2,
+  "errors_per_round": [
+   2,
+   1,
+   0
+  ]
+ },
+ "C": {
+  "build_ok": true,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 1,
+  "calls": 4,
+  "prompt_tokens": 9264,
+  "completion_tokens": 3001,
+  "llm_s": 52.8,
+  "build_s": 0.1,
+  "selected_sample": 2
+ },
+ "pass_at_4": false,
+ "build_at_4": 1
+}

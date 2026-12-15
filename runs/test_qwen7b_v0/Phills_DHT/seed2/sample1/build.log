@@ -1,0 +1,13 @@
+   Compiling Phills_DHT v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Phills_DHT_s2_c1)
+error[E0432]: unresolved import `log`
+ --> src/dht.rs:3:9
+  |
+3 |     use log::{info, warn};
+  |         ^^^ use of unresolved module or unlinked crate `log`
+  |
+  = help: if you wanted to use a crate named `log`, use `cargo add log` to add it to your `Cargo.toml`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `Phills_DHT` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Phills_DHT` (lib test) due to 1 previous error

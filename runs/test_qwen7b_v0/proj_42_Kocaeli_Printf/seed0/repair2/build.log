@@ -1,0 +1,168 @@
+   Compiling proj_42_Kocaeli_Printf v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/proj_42_Kocaeli_Printf_s0_r2)
+error[E0432]: unresolved import `libc`
+ --> src/ft_printf.rs:5:5
+  |
+5 | use libc::{self, c_long};
+  |     ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `slice` in this scope
+  --> src/ft_printf.rs:17:23
+   |
+17 |             return Ok(slice::from_ref(val));
+   |                       ^^^^^ use of unresolved module or unlinked crate `slice`
+   |
+   = help: if you wanted to use a crate named `slice`, use `cargo add slice` to add it to your `Cargo.toml`
+help: consider importing this module
+   |
+ 1 + use std::slice;
+   |
+
+error[E0425]: cannot find value `c` in this scope
+  --> src/ft_printf.rs:80:21
+   |
+80 |     let hex = match c {
+   |                     ^ not found in this scope
+   |
+help: a local variable with a similar name exists
+   |
+80 -     let hex = match c {
+80 +     let hex = match n {
+   |
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:34:46
+   |
+34 |             arr[i as usize] = (temp_n % 10 + b'0') as c_char;
+   |                                              ^^^^ expected `u64`, found `u8`
+
+error[E0277]: cannot add `u8` to `u64`
+   --> src/ft_printf.rs:34:44
+    |
+ 34 |             arr[i as usize] = (temp_n % 10 + b'0') as c_char;
+    |                                            ^ no implementation for `u64 + u8`
+    |
+    = help: the trait `Add<u8>` is not implemented for `u64`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Add<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Add<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+  --> src/ft_printf.rs:39:26
+   |
+39 |             if writechar(arr[j as usize] as char, len) == -1 {
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+   |
+help: consider casting from `u8` instead
+  --> src/ft_printf.rs:39:26
+   |
+39 |             if writechar(arr[j as usize] as char, len) == -1 {
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:49:26
+   |
+49 |         'c' => writechar(args[0].downcast_ref::<c_char>().unwrap().clone(), len),
+   |                --------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `char`, found `i8`
+   |                |
+   |                arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/ft_printf.rs:63:4
+   |
+63 | fn writechar(c: char, len: &mut i32) -> i32 {
+   |    ^^^^^^^^^ -------
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+  --> src/ft_printf.rs:92:22
+   |
+92 |         if writechar(arr[j as usize] as char, len) == -1 {
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+   |
+help: consider casting from `u8` instead
+  --> src/ft_printf.rs:92:22
+   |
+92 |         if writechar(arr[j as usize] as char, len) == -1 {
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:114:46
+    |
+114 |             arr[i as usize] = (temp_n % 10 + b'0') as c_char;
+    |                                              ^^^^ expected `i32`, found `u8`
+
+error[E0277]: cannot add `u8` to `i32`
+   --> src/ft_printf.rs:114:44
+    |
+114 |             arr[i as usize] = (temp_n % 10 + b'0') as c_char;
+    |                                            ^ no implementation for `i32 + u8`
+    |
+    = help: the trait `Add<u8>` is not implemented for `i32`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Add<i32>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Add<&i32>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i32` implements `Add`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `i32` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    = note: this error originates in the macro `forward_ref_binop` which comes from the expansion of the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+   --> src/ft_printf.rs:119:26
+    |
+119 |             if writechar(arr[j as usize] as char, len) == -1 {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+    |
+help: consider casting from `u8` instead
+   --> src/ft_printf.rs:119:26
+    |
+119 |             if writechar(arr[j as usize] as char, len) == -1 {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+   --> src/ft_printf.rs:156:22
+    |
+156 |         if writechar(arr[j as usize] as char, len) == -1 {
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+    |
+help: consider casting from `u8` instead
+   --> src/ft_printf.rs:156:22
+    |
+156 |         if writechar(arr[j as usize] as char, len) == -1 {
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0432, E0433, E0604.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `proj_42_Kocaeli_Printf` (lib test) due to 12 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `proj_42_Kocaeli_Printf` (lib) due to 12 previous errors

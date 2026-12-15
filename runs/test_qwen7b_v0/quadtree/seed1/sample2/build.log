@@ -1,0 +1,357 @@
+   Compiling quadtree v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/quadtree_s1_c2)
+error[E0599]: the method `clone` exists for enum `Option<Box<QuadtreePoint>>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:76:46
+    |
+ 76 |                   if node.node_contains_(point.clone()) {
+    |                                                ^^^^^ method cannot be called on `Option<Box<QuadtreePoint>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<QuadtreePoint>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreePoint>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<QuadtreePoint>: Clone`
+            which is required by `Option<Box<QuadtreePoint>>: Clone`
+
+error[E0599]: the method `clone` exists for enum `Option<Box<QuadtreePoint>>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:79:66
+    |
+ 79 |                           false => match node.node_contains_(point.clone()) {
+    |                                                                    ^^^^^ method cannot be called on `Option<Box<QuadtreePoint>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<QuadtreePoint>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreePoint>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<QuadtreePoint>: Clone`
+            which is required by `Option<Box<QuadtreePoint>>: Clone`
+
+error[E0599]: the method `clone` exists for enum `Option<Box<QuadtreePoint>>`, but its trait bounds were not satisfied
+   --> src/quadtree.rs:81:70
+    |
+ 81 |   ...                   false => match node.node_contains_(point.clone()) {
+    |                                                                  ^^^^^ method cannot be called on `Option<Box<QuadtreePoint>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<QuadtreePoint>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<QuadtreePoint>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<QuadtreePoint>: Clone`
+            which is required by `Option<Box<QuadtreePoint>>: Clone`
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:77:28
+   |
+72 |           pub fn get_quadrant_(&mut self, point: Option<Box<QuadtreePoint>>) -> Option<&mut Box<QuadtreeNode<T>>> {
+   |                                                                                 --------------------------------- expected `Option<&mut Box<QuadtreeNode<T>>>` because of return type
+...
+77 |                       return current.map(|n| match n.point.is_none() {
+   |  ____________________________^
+78 | |                         true => &mut n.ne,
+79 | |                         false => match node.node_contains_(point.clone()) {
+80 | |                             true => &mut n.ne,
+...  |
+85 | |                         },
+86 | |                     });
+   | |______________________^ expected `Option<&mut Box<QuadtreeNode<T>>>`, found `Option<&mut Option<Box<_>>>`
+   |
+   = note: expected enum `Option<&mut Box<_>>`
+              found enum `Option<&mut Option<Box<_>>>`
+
+error[E0308]: mismatched types
+  --> src/quadtree.rs:88:31
+   |
+73 |             let mut current = Some(self);
+   |                               ---------- expected due to this value
+...
+88 |                     current = node.ne.as_mut();
+   |                               ^^^^^^^^^^^^^^^^ expected `Option<&mut QuadtreeNode<T>>`, found `Option<&mut Box<QuadtreeNode<T>>>`
+   |
+   = note: expected enum `Option<&mut QuadtreeNode<_>>`
+              found enum `Option<&mut Box<QuadtreeNode<_>>>`
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+   --> src/quadtree.rs:110:13
+    |
+110 |             QuadtreeNode::default()
+    |             ^^^^^^^^^^^^ the trait `Default` is not implemented for `T`
+    |
+note: required for `QuadtreeNode<T>` to implement `Default`
+   --> src/quadtree.rs:49:16
+    |
+ 48 |     #[derive(Debug, Default)]
+    |                     ------- in this derive macro expansion
+ 49 |     pub struct QuadtreeNode<T> {
+    |                ^^^^^^^^^^^^ - type parameter would need to implement `Default`
+    = help: consider manually implementing `Default` to avoid undesired bounds caused by "imperfect derives"
+    = note: to learn more, visit <https://github.com/rust-lang/rust/issues/26925>
+help: consider restricting type parameter `T` with trait `Default`
+    |
+ 59 |     impl<T: std::default::Default> QuadtreeNode<T> {
+    |           +++++++++++++++++++++++
+
+error[E0599]: no method named `quadtree_bounds_extend` found for struct `QuadtreeNode<T>` in the current scope
+   --> src/quadtree.rs:138:18
+    |
+ 49 |     pub struct QuadtreeNode<T> {
+    |     -------------------------- method `quadtree_bounds_extend` not found for this struct
+...
+138 |             node.quadtree_bounds_extend(maxx, maxy);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `quadtree_node_free` with a similar name, but with different arguments
+   --> src/quadtree.rs:113:9
+    |
+113 |         pub fn quadtree_node_free(&self, _value_free: Option<fn(Option<T>)>) {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `quadtree_bounds_extend` found for struct `QuadtreeNode<T>` in the current scope
+   --> src/quadtree.rs:139:18
+    |
+ 49 |     pub struct QuadtreeNode<T> {
+    |     -------------------------- method `quadtree_bounds_extend` not found for this struct
+...
+139 |             node.quadtree_bounds_extend(minx, miny);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `quadtree_node_free` with a similar name, but with different arguments
+   --> src/quadtree.rs:113:9
+    |
+113 |         pub fn quadtree_node_free(&self, _value_free: Option<fn(Option<T>)>) {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+   --> src/quadtree.rs:135:28
+    |
+135 |             let mut node = QuadtreeNode::default();
+    |                            ^^^^^^^^^^^^ the trait `Default` is not implemented for `T`
+    |
+note: required for `QuadtreeNode<T>` to implement `Default`
+   --> src/quadtree.rs:49:16
+    |
+ 48 |     #[derive(Debug, Default)]
+    |                     ------- in this derive macro expansion
+ 49 |     pub struct QuadtreeNode<T> {
+    |                ^^^^^^^^^^^^ - type parameter would need to implement `Default`
+    = help: consider manually implementing `Default` to avoid undesired bounds caused by "imperfect derives"
+    = note: to learn more, visit <https://github.com/rust-lang/rust/issues/26925>
+help: consider restricting type parameter `T` with trait `Default`
+    |
+ 59 |     impl<T: std::default::Default> QuadtreeNode<T> {
+    |           +++++++++++++++++++++++
+
+error[E0599]: no method named `reset` found for struct `Box<QuadtreeNode<T>>` in the current scope
+   --> src/quadtree.rs:183:22
+    |
+183 |                 node.reset(None);
+    |                      ^^^^^ method not found in `Box<QuadtreeNode<T>>`
+
+error[E0277]: the trait bound `T: Default` is not satisfied
+   --> src/quadtree.rs:193:32
+    |
+193 |             let mut quadtree = Quadtree::default();
+    |                                ^^^^^^^^ the trait `Default` is not implemented for `T`
+    |
+note: required for `Quadtree<T>` to implement `Default`
+   --> src/quadtree.rs:145:16
+    |
+144 |     #[derive(Debug, Default)]
+    |                     ------- in this derive macro expansion
+145 |     pub struct Quadtree<T> {
+    |                ^^^^^^^^ - type parameter would need to implement `Default`
+    = help: consider manually implementing `Default` to avoid undesired bounds caused by "imperfect derives"
+    = note: to learn more, visit <https://github.com/rust-lang/rust/issues/26925>
+help: consider restricting type parameter `T` with trait `Default`
+    |
+151 |     impl<T: std::default::Default> Quadtree<T> {
+    |           +++++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/quadtree.rs:228:35
+     |
+ 228 |                 descent(&mut Some(root.clone()));
+     |                              ---- ^^^^^^^^^^^^ expected `Box<QuadtreeNode<T>>`, found `&Box<QuadtreeNode<T>>`
+     |                              |
+     |                              arguments to this enum variant are incorrect
+     |
+     = note: expected struct `Box<_>`
+             found reference `&Box<_>`
+note: `Box<QuadtreeNode<T>>` does not implement `Clone`, so `&Box<QuadtreeNode<T>>` was cloned instead
+    --> src/quadtree.rs:228:35
+     |
+ 228 |                 descent(&mut Some(root.clone()));
+     |                                   ^^^^
+help: `Clone` is not implemented because a trait bound is not satisfied
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2144:9
+     |
+2144 | impl<T: Clone, A: Allocator + Clone> Clone for Box<T, A> {
+     |         ^^^^^
+help: the type constructed contains `&Box<QuadtreeNode<T>>` due to the type of the argument passed
+    --> src/quadtree.rs:228:30
+     |
+ 228 |                 descent(&mut Some(root.clone()));
+     |                              ^^^^^------------^
+     |                                   |
+     |                                   this argument influences the type of `Some`
+note: tuple variant defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+     |
+ 606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+     |     ^^^^
+
+error[E0308]: mismatched types
+    --> src/quadtree.rs:241:34
+     |
+ 241 |                 ascent(&mut Some(root.clone()));
+     |                             ---- ^^^^^^^^^^^^ expected `Box<QuadtreeNode<T>>`, found `&Box<QuadtreeNode<T>>`
+     |                             |
+     |                             arguments to this enum variant are incorrect
+     |
+     = note: expected struct `Box<_>`
+             found reference `&Box<_>`
+note: `Box<QuadtreeNode<T>>` does not implement `Clone`, so `&Box<QuadtreeNode<T>>` was cloned instead
+    --> src/quadtree.rs:241:34
+     |
+ 241 |                 ascent(&mut Some(root.clone()));
+     |                                  ^^^^
+help: `Clone` is not implemented because a trait bound is not satisfied
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2144:9
+     |
+2144 | impl<T: Clone, A: Allocator + Clone> Clone for Box<T, A> {
+     |         ^^^^^
+help: the type constructed contains `&Box<QuadtreeNode<T>>` due to the type of the argument passed
+    --> src/quadtree.rs:241:29
+     |
+ 241 |                 ascent(&mut Some(root.clone()));
+     |                             ^^^^^------------^
+     |                                  |
+     |                                  this argument influences the type of `Some`
+note: tuple variant defined here
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:606:5
+     |
+ 606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+     |     ^^^^
+
+error[E0596]: cannot borrow `self.nw` as mutable, as it is behind a `&` reference
+  --> src/quadtree.rs:43:13
+   |
+43 |             self.nw.take();
+   |             ^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+42 |         pub fn quadtree_bounds_free(&mut self) {
+   |                                      +++
+
+error[E0596]: cannot borrow `self.se` as mutable, as it is behind a `&` reference
+  --> src/quadtree.rs:44:13
+   |
+44 |             self.se.take();
+   |             ^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+42 |         pub fn quadtree_bounds_free(&mut self) {
+   |                                      +++
+
+error[E0499]: cannot borrow `*self` as mutable more than once at a time
+   --> src/quadtree.rs:102:37
+    |
+ 95 |         pub fn find_(&mut self, x: f64, y: f64) -> Option<&mut Box<QuadtreePoint>> {
+    |                      - let's call the lifetime of this reference `'1`
+ 96 |             if let Some(point) = self.point.as_mut() {
+    |                                  ---------- first mutable borrow occurs here
+ 97 |                 if point.x == x && point.y == y {
+ 98 |                     return Some(point);
+    |                            ----------- returning this value requires that `self.point` is borrowed for `'1`
+...
+102 |             if let Some(quadrant) = self.get_quadrant_(Some(Box::new(QuadtreePoint { x, y }))) {
+    |                                     ^^^^ second mutable borrow occurs here
+
+error[E0596]: cannot borrow `self.point` as mutable, as it is behind a `&` reference
+   --> src/quadtree.rs:130:13
+    |
+130 |             self.point.take();
+    |             ^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+129 |         pub fn quadtree_node_reset(&mut self, _value_free: Option<fn(Option<T>)>) {
+    |                                     +++
+
+error[E0596]: cannot borrow `self.key` as mutable, as it is behind a `&` reference
+   --> src/quadtree.rs:131:13
+    |
+131 |             self.key.take();
+    |             ^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+129 |         pub fn quadtree_node_reset(&mut self, _value_free: Option<fn(Option<T>)>) {
+    |                                     +++
+
+error[E0596]: cannot borrow `**root` as mutable, as it is behind a `&` reference
+   --> src/quadtree.rs:205:17
+    |
+205 |                 root.find_(x, y)
+    |                 ^^^^ `root` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+204 |             if let Some(ref mut root) = self.root {
+    |                             +++
+
+error[E0499]: cannot borrow `self.root` as mutable more than once at a time
+   --> src/quadtree.rs:219:34
+    |
+219 |                     self.insert_(self.root.take(), Some(point), key);
+    |                     ---- ------- ^^^^^^^^^ second mutable borrow occurs here
+    |                     |    |
+    |                     |    first borrow later used by call
+    |                     first mutable borrow occurs here
+    |
+help: try adding a local storing this argument...
+   --> src/quadtree.rs:219:34
+    |
+219 |                     self.insert_(self.root.take(), Some(point), key);
+    |                                  ^^^^^^^^^^^^^^^^
+help: ...and then using that local as the argument to this call
+   --> src/quadtree.rs:219:21
+    |
+219 |                     self.insert_(self.root.take(), Some(point), key);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0277, E0308, E0499, E0596, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `quadtree` (lib test) due to 20 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `quadtree` (lib) due to 20 previous errors

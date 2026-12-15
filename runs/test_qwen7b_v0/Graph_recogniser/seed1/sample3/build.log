@@ -1,0 +1,351 @@
+   Compiling Graph_recogniser v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Graph_recogniser_s1_c3)
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:27:29
+     |
+  27 |             first_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; initial_size],
+     |                        -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                        |    |
+     |                        |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                        required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:28:30
+     |
+  28 |             second_arr: vec![CuckooEntry { key: None, data: None, marker: 0 }; initial_size],
+     |                         -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                         |    |
+     |                         |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                         required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0599]: no method named `try_to_store` found for mutable reference `&mut CuckooEntry` in the current scope
+   --> src/cuckoohash.rs:40:24
+    |
+ 40 |         if first_entry.try_to_store(key, data) {
+    |                        ^^^^^^^^^^^^
+    |
+help: there is a method `try_into` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:624:5
+    |
+624 |     fn try_into(self) -> Result<T, Self::Error>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `try_to_store` found for mutable reference `&mut CuckooEntry` in the current scope
+   --> src/cuckoohash.rs:45:25
+    |
+ 45 |         if second_entry.try_to_store(key, data) {
+    |                         ^^^^^^^^^^^^
+    |
+help: there is a method `try_into` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:624:5
+    |
+624 |     fn try_into(self) -> Result<T, Self::Error>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `try_to_store` found for mutable reference `&mut CuckooEntry` in the current scope
+   --> src/cuckoohash.rs:60:29
+    |
+ 60 |             if second_entry.try_to_store(key, data) {
+    |                             ^^^^^^^^^^^^
+    |
+help: there is a method `try_into` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:624:5
+    |
+624 |     fn try_into(self) -> Result<T, Self::Error>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `try_to_store` found for mutable reference `&mut CuckooEntry` in the current scope
+   --> src/cuckoohash.rs:74:28
+    |
+ 74 |             if first_entry.try_to_store(key, data) {
+    |                            ^^^^^^^^^^^^
+    |
+help: there is a method `try_into` with a similar name, but with different arguments
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:624:5
+    |
+624 |     fn try_into(self) -> Result<T, Self::Error>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0277]: can't compare `&str` with `str`
+  --> src/cuckoohash.rs:82:75
+   |
+82 |         if first_entry.key.is_some() && first_entry.key.as_ref().unwrap() == key {
+   |                                                                           ^^ no implementation for `&str == str`
+   |
+   = help: the trait `PartialEq<str>` is not implemented for `&str`
+   = note: required for `&&str` to implement `PartialEq<&str>`
+help: consider dereferencing here
+   |
+82 |         if first_entry.key.is_some() && *first_entry.key.as_ref().unwrap() == key {
+   |                                         +
+
+error[E0277]: can't compare `&str` with `str`
+  --> src/cuckoohash.rs:87:77
+   |
+87 |         if second_entry.key.is_some() && second_entry.key.as_ref().unwrap() == key {
+   |                                                                             ^^ no implementation for `&str == str`
+   |
+   = help: the trait `PartialEq<str>` is not implemented for `&str`
+   = note: required for `&&str` to implement `PartialEq<&str>`
+help: consider dereferencing here
+   |
+87 |         if second_entry.key.is_some() && *second_entry.key.as_ref().unwrap() == key {
+   |                                          +
+
+error[E0277]: the trait bound `RangeTo<u32>: RangeBounds<usize>` is not satisfied
+    --> src/cuckoohash.rs:108:38
+     |
+ 108 |         for entry in old_first.drain(..old_size) {
+     |                                ----- ^^^^^^^^^^ the trait `RangeBounds<usize>` is not implemented for `RangeTo<u32>`
+     |                                |
+     |                                required by a bound introduced by this call
+     |
+help: the following other types implement trait `RangeBounds<T>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1104:1
+     |
+1104 | const impl<T> RangeBounds<T> for RangeTo<T> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `RangeTo<T>`
+...
+1256 | const impl<T> RangeBounds<T> for RangeTo<&T> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `RangeTo<&T>`
+note: required by a bound in `Vec::<T, A>::drain`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:2977:12
+     |
+1013 | impl<T, A: Allocator> Vec<T, A> {
+...
+2974 |     pub fn drain<R>(&mut self, range: R) -> Drain<'_, T, A>
+...
+2977 |         R: RangeBounds<usize>,
+     |            ^^^^^^^^^^^^^^^^^^ required by this bound in `Vec::<T, A>::drain`
+
+error[E0277]: the trait bound `RangeTo<u32>: RangeBounds<usize>` is not satisfied
+    --> src/cuckoohash.rs:114:39
+     |
+ 114 |         for entry in old_second.drain(..old_size) {
+     |                                 ----- ^^^^^^^^^^ the trait `RangeBounds<usize>` is not implemented for `RangeTo<u32>`
+     |                                 |
+     |                                 required by a bound introduced by this call
+     |
+help: the following other types implement trait `RangeBounds<T>`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1104:1
+     |
+1104 | const impl<T> RangeBounds<T> for RangeTo<T> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `RangeTo<T>`
+...
+1256 | const impl<T> RangeBounds<T> for RangeTo<&T> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `RangeTo<&T>`
+note: required by a bound in `Vec::<T, A>::drain`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:2977:12
+     |
+1013 | impl<T, A: Allocator> Vec<T, A> {
+...
+2974 |     pub fn drain<R>(&mut self, range: R) -> Drain<'_, T, A>
+...
+2977 |         R: RangeBounds<usize>,
+     |            ^^^^^^^^^^^^^^^^^^ required by this bound in `Vec::<T, A>::drain`
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:124:31
+     |
+ 124 |         self.first_arr = vec![CuckooEntry { key: None, data: None, marker: 0 }; size];
+     |                          -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-------
+     |                          |    |
+     |                          |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                          required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `CuckooEntry: Clone` is not satisfied
+    --> src/cuckoohash.rs:125:32
+     |
+ 125 |         self.second_arr = vec![CuckooEntry { key: None, data: None, marker: 0 }; size];
+     |                           -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^-------
+     |                           |    |
+     |                           |    the trait `Clone` is not implemented for `CuckooEntry`
+     |                           required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct CuckooEntry {
+     |
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:23:23
+     |
+  23 |             arr: vec![OpenEntry { key: None, data: None }; initial_size],
+     |                  -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------------
+     |                  |    |
+     |                  |    the trait `Clone` is not implemented for `OpenEntry`
+     |                  required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct OpenEntry {
+     |
+
+error[E0277]: can't compare `&str` with `str`
+  --> src/openhash.rs:53:83
+   |
+53 |         if self.arr[index].key.is_some() && self.arr[index].key.as_ref().unwrap() == key {
+   |                                                                                   ^^ no implementation for `&str == str`
+   |
+   = help: the trait `PartialEq<str>` is not implemented for `&str`
+   = note: required for `&&str` to implement `PartialEq<&str>`
+help: consider dereferencing here
+   |
+53 |         if self.arr[index].key.is_some() && *self.arr[index].key.as_ref().unwrap() == key {
+   |                                             +
+
+error[E0277]: the trait bound `OpenEntry: Clone` is not satisfied
+    --> src/openhash.rs:67:25
+     |
+  67 |         self.arr = vec![OpenEntry { key: None, data: None }; self.max_size];
+     |                    -----^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^----------------
+     |                    |    |
+     |                    |    the trait `Clone` is not implemented for `OpenEntry`
+     |                    required by a bound introduced by this call
+     |
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider annotating `OpenEntry` with `#[derive(Clone)]`
+     |
+   9 + #[derive(Clone)]
+  10 | pub struct OpenEntry {
+     |
+
+error[E0277]: the trait bound `LogInfo: Clone` is not satisfied
+    --> src/log.rs:34:75
+     |
+  34 |         let log_info = self.log_info_table.read().unwrap().get(&log_type).cloned();
+     |                                                                           ^^^^^^ the trait `Clone` is not implemented for `LogInfo`
+     |
+note: required by a bound in `Option::<&T>::cloned`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2164:12
+     |
+2119 | impl<T> Option<&T> {
+...
+2162 |     pub fn cloned(self) -> Option<T>
+2163 |     where
+2164 |         T: Clone,
+     |            ^^^^^ required by this bound in `Option::<&T>::cloned`
+help: consider annotating `LogInfo` with `#[derive(Clone)]`
+     |
+  12 + #[derive(Clone)]
+  13 | pub struct LogInfo {
+     |
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:129:17
+    |
+128 |     fn get_first_entry(&mut self, key: &str) -> &mut CuckooEntry {
+    |                                   ---  - let's call the lifetime of this reference `'1`
+    |                                   |
+    |                                   `key` is only valid in the method body
+129 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:135:17
+    |
+134 |     fn get_first_entry_c(&self, key: &str) -> &CuckooEntry {
+    |                                 ---  - let's call the lifetime of this reference `'1`
+    |                                 |
+    |                                 `key` is only valid in the method body
+135 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:141:17
+    |
+140 |     fn get_second_entry(&mut self, key: &str) -> &mut CuckooEntry {
+    |                                    ---  - let's call the lifetime of this reference `'1`
+    |                                    |
+    |                                    `key` is only valid in the method body
+141 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:147:17
+    |
+146 |     fn get_second_entry_c(&self, key: &str) -> &CuckooEntry {
+    |                                  ---  - let's call the lifetime of this reference `'1`
+    |                                  |
+    |                                  `key` is only valid in the method body
+147 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+  --> src/openhash.rs:29:17
+   |
+28 |     fn query(&self, key: &str) -> usize {
+   |                     ---  - let's call the lifetime of this reference `'1`
+   |                     |
+   |                     `key` is only valid in the method body
+29 |         let h = hash(key);
+   |                 ^^^^^^^^^
+   |                 |
+   |                 `key` escapes the method body here
+   |                 argument requires that `'1` must outlive `'static`
+
+Some errors have detailed explanations: E0277, E0521, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Graph_recogniser` (lib) due to 21 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib test) due to 21 previous errors

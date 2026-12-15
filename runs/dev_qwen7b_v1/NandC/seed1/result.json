@@ -1,0 +1,52 @@
+{
+ "project": "NandC",
+ "seed": 1,
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "prompt_version": "v1",
+ "A": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 1,
+  "prompt_tokens": 1475,
+  "completion_tokens": 1157,
+  "llm_s": 20.7,
+  "build_s": 0.1
+ },
+ "B": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 16365,
+  "completion_tokens": 4827,
+  "llm_s": 77.7,
+  "build_s": 0.4,
+  "rounds_used": 3,
+  "errors_per_round": [
+   16,
+   24,
+   24,
+   24
+  ]
+ },
+ "C": {
+  "build_ok": false,
+  "test_pass": false,
+  "unsafe": 0,
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "calls": 4,
+  "prompt_tokens": 5900,
+  "completion_tokens": 4095,
+  "llm_s": 74.3,
+  "build_s": 0.4,
+  "selected_sample": 0
+ },
+ "pass_at_4": false,
+ "build_at_4": 0
+}

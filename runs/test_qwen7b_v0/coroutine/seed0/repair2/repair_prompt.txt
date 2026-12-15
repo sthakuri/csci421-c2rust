@@ -1,0 +1,147 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error: `<` is interpreted as a start of generic arguments for `isize`, not a comparison
+  --> src/coroutine.rs:84:56
+   |
+84 |         if coro.stack.as_ref().unwrap().len() as isize < top.offset_from(dummy as *const _) {
+   |                                                        ^ ---- interpreted as generic arguments
+   |                                                        |
+   |                                                        not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+84 |         if (coro.stack.as_ref().unwrap().len() as isize) < top.offset_from(dummy as *const _) {
+   |            +                                           +
+
+
+error[E0432]: unresolved imports `nix::unistd::getcontext`, `nix::unistd::makecontext`, `nix::unistd::swapcontext`, `nix::unistd::ucontext_t`
+ --> src/coroutine.rs:4:19
+  |
+4 | use nix::unistd::{getcontext, makecontext, swapcontext, ucontext_t};
+  |                   ^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^ no `ucontext_t` in `unistd`
+  |                   |           |            |
+  |                   |           |            no `swapcontext` in `unistd`
+  |                   |           no `makecontext` in `unistd`
+  |                   no `getcontext` in `unistd`
+
+
+error[E0277]: the trait bound `Box<coroutine::Coroutine>: Clone` is not satisfied
+    --> src/coroutine.rs:49:27
+     |
+  49 |         let mut co = vec![None; DEFAULT_COROUTINE];
+     |                      -----^^^^--------------------
+     |                      |    |
+     |                      |    the trait `Clone` is not implemented for `Box<coroutine::Coroutine>`
+     |                      required by a bound introduced by this call
+     |
+     = note: required for `Box<coroutine::Coroutine>` to implement `Clone`
+     = note: 1 redundant requirement hidden
+     = note: required for `Option<Box<coroutine::Coroutine>>` to implement `Clone`
+note: required by a bound in `std::vec::from_elem`
+    --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:3734:21
+     |
+3734 | pub fn from_elem<T: Clone>(elem: T, n: usize) -> Vec<T> {
+     |                     ^^^^^ required by this bound in `from_elem`
+help: consider borrowing here
+     |
+  49 |         let mut co = vec![&None; DEFAULT_COROUTINE];
+     |                           +
+
+
+error[E0599]: the method `resize` exists for struct `Vec<Option<Box<coroutine::Coroutine>>>`, but its trait bounds were not satisfied
+   --> src/coroutine.rs:61:17
+    |
+ 17 | pub struct Coroutine {
+    | -------------------- doesn't satisfy `coroutine::Coroutine: Clone`
+...
+ 61 |         self.co.resize(self.cap * 2, None);
+    |                 ^^^^^^
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 | pub enum Option<T> {
+    | ------------------ doesn't satisfy `Option<Box<coroutine::Coroutine>>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `coroutine::Coroutine: Clone`
+            which is required by `Option<Box<coroutine::Coroutine>>: Clone`
+help: consider annotating `coroutine::Coroutine` with `#[derive(Clone)]`
+    |
+ 17 + #[derive(Clone)]
+ 18 | pub struct Coroutine {
+    |
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+  --> src/coroutine.rs:89:13
+   |
+89 |             libc::memcpy(coro.stack.as_mut().unwrap().as_mut_ptr(), dummy as *const _ as *const _, coro.size as usize);
+   |             ^^^^ use of unresolved module or unlinked crate `libc`
+   |
+   = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:126:34
+    |
+126 |             getcontext(&mut coro.ctx);
+    |                                  ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:127:18
+    |
+127 |             coro.ctx.uc_stack.ss_sp = schedule.stack.as_mut_ptr() as *mut c_void;
+    |                  ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:128:18
+    |
+128 |             coro.ctx.uc_stack.ss_size = STACK_SIZE as size_t;
+    |                  ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:129:18
+    |
+129 |             coro.ctx.uc_link = null_mut();
+    |                  ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0609]: no field `ctx` on type `&mut Box<coroutine::Coroutine>`
+   --> src/coroutine.rs:136:31
+    |
+136 |                     &mut coro.ctx,
+    |                               ^^^ unknown field
+    |
+    = note: available fields are: `func`, `data`, `cap`, `size`, `status`, `stack`
+
+
+error[E0308]: mismatched types
+   --> src/coroutine.rs:137:21
+    |
+135 |                 makecontext(
+    |                 ----------- arguments to this function are incorrect
+136 |                     &mut coro.ctx,
+137 |                     Some(mainfunc),
+    |                     ^^^^^^^^^^^^^^ expected fn pointer, found `Option<extern "C" fn(_, _) {mainfunc}>`
+    |
+    = note: expected fn pointer `extern "C" fn()`
+                     found enum `Option<extern "C" fn({type error}, {type error}) {mainfunc}>`
+note: function defined here
+   --> /tmp/suvash.shah/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.171/src/unix/linux_like/linux/gnu/b64/x86_64/mod.rs:826:12
+    |
+826 |     pub fn makecontext(ucp: *mut ucontext_t, func: extern "C"
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

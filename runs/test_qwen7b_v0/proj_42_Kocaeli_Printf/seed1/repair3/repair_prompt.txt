@@ -1,0 +1,142 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:35:42
+    |
+ 35 |     let string = String::from_utf8_lossy(&arr[..i]);
+    |                  ----------------------- ^^^^^^^^^ expected `&[u8]`, found `&[char]`
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&[char]`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:628:12
+    |
+628 |     pub fn from_utf8_lossy(v: &[u8]) -> Cow<'_, str> {
+    |            ^^^^^^^^^^^^^^^
+
+
+error[E0308]: mismatched types
+  --> src/ft_printf.rs:38:21
+   |
+38 |             *len += i;
+   |                     ^ expected `i32`, found `usize`
+
+
+error[E0277]: cannot add-assign `usize` to `i32`
+   --> src/ft_printf.rs:38:18
+    |
+ 38 |             *len += i;
+    |                  ^^ no implementation for `i32 += usize`
+    |
+    = help: the trait `AddAssign<usize>` is not implemented for `i32`
+help: `i32` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&i32>`
+    = note: this error originates in the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:99:42
+    |
+ 99 |     let string = String::from_utf8_lossy(&arr[..i]);
+    |                  ----------------------- ^^^^^^^^^ expected `&[u8]`, found `&[char]`
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&[char]`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:628:12
+    |
+628 |     pub fn from_utf8_lossy(v: &[u8]) -> Cow<'_, str> {
+    |            ^^^^^^^^^^^^^^^
+
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:102:21
+    |
+102 |             *len += i;
+    |                     ^ expected `i32`, found `usize`
+
+
+error[E0277]: cannot add-assign `usize` to `i32`
+   --> src/ft_printf.rs:102:18
+    |
+102 |             *len += i;
+    |                  ^^ no implementation for `i32 += usize`
+    |
+    = help: the trait `AddAssign<usize>` is not implemented for `i32`
+help: `i32` implements trait `AddAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:786:9
+    |
+786 |         const impl AddAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign`
+...
+799 | add_assign_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ----------------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `AddAssign<&i32>`
+    = note: this error originates in the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/ft_printf.rs:131:32
+    |
+131 |             arr[i] = hex_chars[(n % 16) as usize];
+    |                                ^^^^^^^^^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `str` to implement `Index<usize>`
+
+
+error[E0308]: mismatched types
+   --> src/ft_printf.rs:137:94
+    |
+137 |     let string = format!("{}{}", if c == 'x' { "0x" } else { "0X" }, String::from_utf8_lossy(&arr[..i]));
+    |                                                                      ----------------------- ^^^^^^^^^ expected `&[u8]`, found `&[char]`
+    |                                                                      |
+    |                                                                      arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&[char]`
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:628:12
+    |
+628 |     pub fn from_utf8_lossy(v: &[u8]) -> Cow<'_, str> {
+    |            ^^^^^^^^^^^^^^^
+
+
+error[E0508]: cannot move out of type `[Box<dyn Any>]`, a non-copy slice
+   --> src/ft_printf.rs:47:27
+    |
+ 47 |         'c' => writechar(*args[0].downcast::<char>().unwrap(), len),
+    |                           ^^^^^^^ ------------------ `args[_]` moved
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

@@ -1,0 +1,39 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/bhshell_s2_c2)
+error[E0425]: cannot find function `bhshell_read_line` in this scope
+  --> src/bhshell.rs:18:20
+   |
+18 |         let line = bhshell_read_line();
+   |                    ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_read_line;
+   |
+
+error[E0425]: cannot find function `bhshell_parse` in this scope
+  --> src/bhshell.rs:19:23
+   |
+19 |         let mut cmd = bhshell_parse(&line);
+   |                       ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_parse;
+   |
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:57:12
+   |
+57 |     if let Some(ref pipe_args) = cmd.pipe_args {
+   |            ^^^^^^^^^^^^^^^^^^^   ------------- this expression has type `Vec<String>`
+   |            |
+   |            expected `Vec<String>`, found `Option<_>`
+   |
+   = note: expected struct `Vec<String>`
+                found enum `Option<_>`
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `bhshell` (lib test) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib) due to 3 previous errors

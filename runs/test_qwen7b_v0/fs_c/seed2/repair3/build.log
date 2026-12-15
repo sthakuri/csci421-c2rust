@@ -1,0 +1,22 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/fs_c_s2_r3)
+error[E0599]: no method named `as_raw_fd` found for reference `&File` in the current scope
+  --> src/fs.rs:81:34
+   |
+81 |         fs::set_permissions(file.as_raw_fd(), perm)?;
+   |                                  ^^^^^^^^^
+   |
+   = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+   |
+ 1 + use std::os::fd::AsRawFd;
+   |
+help: there is a method `as_fd` with a similar name
+   |
+81 -         fs::set_permissions(file.as_raw_fd(), perm)?;
+81 +         fs::set_permissions(file.as_fd(), perm)?;
+   |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `fs-c` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib test) due to 1 previous error

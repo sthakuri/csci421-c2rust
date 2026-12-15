@@ -1,0 +1,4 @@
+   Compiling leftpad v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/leftpad_s2_c1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/leftpad_s2_c1/debug/build/leftpad/1f2e181487ed1c4d/out/leftpad-1f2e181487ed1c4d)
+  Executable unittests src/bin/tests.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/leftpad_s2_c1/debug/build/leftpad/f954bdf6453429e7/out/tests-f954bdf6453429e7)

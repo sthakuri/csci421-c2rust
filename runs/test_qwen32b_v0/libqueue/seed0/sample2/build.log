@@ -1,0 +1,16 @@
+   Compiling libqueue v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/libqueue_s0_c2)
+error[E0382]: use of moved value: `old_head.next`
+  --> src/queue.rs:54:21
+   |
+51 |         let mut old_head = self.head.take().unwrap();
+   |             ------------ move occurs because `old_head` has type `Box<QueueNode<T>>`, which does not implement the `Copy` trait
+52 |         let raw_old_head = Box::into_raw(old_head);
+   |                                          -------- value moved here
+53 |
+54 |         self.head = old_head.next;
+   |                     ^^^^^^^^^^^^^ value used here after move
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `libqueue` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `libqueue` (lib test) due to 1 previous error

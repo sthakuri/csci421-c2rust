@@ -1,0 +1,135 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s2_r3)
+error[E0603]: function `make_utf8_string` is private
+   --> src/bin/test_utf8.rs:1:18
+    |
+  1 | use utf8::utf8::{make_utf8_string, make_utf8_string_lossy, make_utf8_char_iter, next_utf8_char, free_owned_utf8_string, validate_ut...
+    |                  ^^^^^^^^^^^^^^^^ private function
+    |
+note: the function `make_utf8_string` is defined here
+   --> src/utf8.rs:252:1
+    |
+252 | fn make_utf8_string(bytes: &[u8]) -> Utf8String {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `make_utf8_string_lossy` is private
+   --> src/bin/test_utf8.rs:1:36
+    |
+  1 | use utf8::utf8::{make_utf8_string, make_utf8_string_lossy, make_utf8_char_iter, next_utf8_char, free_owned_utf8_string, validate_ut...
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^ private function
+    |
+note: the function `make_utf8_string_lossy` is defined here
+   --> src/utf8.rs:266:1
+    |
+266 | fn make_utf8_string_lossy(bytes: &[u8]) -> OwnedUtf8String {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `make_utf8_char_iter` is private
+  --> src/bin/test_utf8.rs:1:60
+   |
+ 1 | use utf8::utf8::{make_utf8_string, make_utf8_string_lossy, make_utf8_char_iter, next_utf8_char, free_owned_utf8_string, validate_utf...
+   |                                                            ^^^^^^^^^^^^^^^^^^^ private function
+   |
+note: the function `make_utf8_char_iter` is defined here
+  --> src/utf8.rs:98:1
+   |
+98 | fn make_utf8_char_iter(ustr: Utf8String) -> Utf8CharIter {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `next_utf8_char` is private
+   --> src/bin/test_utf8.rs:1:81
+    |
+  1 | use utf8::utf8::{make_utf8_string, make_utf8_string_lossy, make_utf8_char_iter, next_utf8_char, free_owned_utf8_string, validate_ut...
+    |                                                                                 ^^^^^^^^^^^^^^ private function
+    |
+note: the function `next_utf8_char` is defined here
+   --> src/utf8.rs:233:1
+    |
+233 | fn next_utf8_char(iter: &mut Utf8CharIter) -> Utf8Char {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `free_owned_utf8_string` is private
+  --> src/bin/test_utf8.rs:1:97
+   |
+ 1 | ..._lossy, make_utf8_char_iter, next_utf8_char, free_owned_utf8_string, validate_utf8, slice_utf8_string, utf8_char_count, is_utf8_c...
+   |                                                 ^^^^^^^^^^^^^^^^^^^^^^ private function
+   |
+note: the function `free_owned_utf8_string` is defined here
+  --> src/utf8.rs:67:1
+   |
+67 | fn free_owned_utf8_string(owned_str: &mut OwnedUtf8String) {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `validate_utf8` is private
+   --> src/bin/test_utf8.rs:1:121
+    |
+  1 | ...ar_iter, next_utf8_char, free_owned_utf8_string, validate_utf8, slice_utf8_string, utf8_char_count, is_utf8_char_boundary, nth_u...
+    |                                                     ^^^^^^^^^^^^^ private function
+    |
+note: the function `validate_utf8` is defined here
+   --> src/utf8.rs:195:1
+    |
+195 | fn validate_utf8(bytes: &[u8]) -> Utf8Validity {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `slice_utf8_string` is private
+  --> src/bin/test_utf8.rs:1:136
+   |
+ 1 | ...8_char, free_owned_utf8_string, validate_utf8, slice_utf8_string, utf8_char_count, is_utf8_char_boundary, nth_utf8_char, unicode_...
+   |                                                   ^^^^^^^^^^^^^^^^^ private function
+   |
+note: the function `slice_utf8_string` is defined here
+  --> src/utf8.rs:42:1
+   |
+42 | fn slice_utf8_string(ustr: Utf8String, byte_index: usize, byte_len: usize) -> Utf8String {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `utf8_char_count` is private
+  --> src/bin/test_utf8.rs:1:155
+   |
+ 1 | ..._utf8_string, validate_utf8, slice_utf8_string, utf8_char_count, is_utf8_char_boundary, nth_utf8_char, unicode_code_point};
+   |                                                    ^^^^^^^^^^^^^^^ private function
+   |
+note: the function `utf8_char_count` is defined here
+  --> src/utf8.rs:72:1
+   |
+72 | fn utf8_char_count(ustr: Utf8String) -> usize {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `is_utf8_char_boundary` is private
+   --> src/bin/test_utf8.rs:1:172
+    |
+  1 | ...te_utf8, slice_utf8_string, utf8_char_count, is_utf8_char_boundary, nth_utf8_char, unicode_code_point};
+    |                                                 ^^^^^^^^^^^^^^^^^^^^^ private function
+    |
+note: the function `is_utf8_char_boundary` is defined here
+   --> src/utf8.rs:222:1
+    |
+222 | fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `nth_utf8_char` is private
+   --> src/bin/test_utf8.rs:1:195
+    |
+  1 | ..._string, utf8_char_count, is_utf8_char_boundary, nth_utf8_char, unicode_code_point};
+    |                                                     ^^^^^^^^^^^^^ private function
+    |
+note: the function `nth_utf8_char` is defined here
+   --> src/utf8.rs:297:1
+    |
+297 | fn nth_utf8_char(ustr: Utf8String, char_index: usize) -> Utf8Char {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `unicode_code_point` is private
+  --> src/bin/test_utf8.rs:1:210
+   |
+ 1 | ...r_count, is_utf8_char_boundary, nth_utf8_char, unicode_code_point};
+   |                                                   ^^^^^^^^^^^^^^^^^^ private function
+   |
+note: the function `unicode_code_point` is defined here
+  --> src/utf8.rs:57:1
+   |
+57 | fn unicode_code_point(uchar: Utf8Char) -> u32 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0603`.
+error: could not compile `utf8` (bin "test_utf8" test) due to 11 previous errors

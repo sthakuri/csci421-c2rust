@@ -1,0 +1,515 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/bhshell_s1_c1)
+error[E0255]: the name `Command` is defined multiple times
+  --> src/input.rs:13:1
+   |
+ 6 | use std::process::{Command, Stdio};
+   |                    ------- previous import of the type `Command` here
+...
+13 | pub struct Command {
+   | ^^^^^^^^^^^^^^^^^^ `Command` redefined here
+   |
+   = note: `Command` must be defined only once in the type namespace of this module
+help: you can use `as` to change the binding name of the import
+   |
+ 6 | use std::process::{Command as OtherCommand, Stdio};
+   |                            +++++++++++++++
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:11:9
+   |
+11 |         io::stdout().flush().unwrap();
+   |         ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+11 -         io::stdout().flush().unwrap();
+11 +         i8::stdout().flush().unwrap();
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0425]: cannot find function `bhshell_read_line` in this scope
+  --> src/bhshell.rs:13:20
+   |
+13 |         let line = bhshell_read_line();
+   |                    ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_read_line;
+   |
+
+error[E0425]: cannot find function `bhshell_parse` in this scope
+  --> src/bhshell.rs:14:19
+   |
+14 |         let cmd = bhshell_parse(&line);
+   |                   ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_parse;
+   |
+
+error[E0433]: cannot find type `File` in this scope
+  --> src/bhshell.rs:51:24
+   |
+51 |         let mut file = File::create(filename).expect("Failed to open file for writing");
+   |                        ^^^^ use of undeclared type `File`
+   |
+help: consider importing this struct
+   |
+ 1 + use std::fs::File;
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:60:30
+   |
+60 |             let mut output = io::BufWriter::new(io::Cursor::new(&mut parent_stdin));
+   |                              ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: consider importing this struct
+   |
+ 1 + use std::io::BufWriter;
+   |
+help: if you import `BufWriter`, refer to it directly
+   |
+60 -             let mut output = io::BufWriter::new(io::Cursor::new(&mut parent_stdin));
+60 +             let mut output = BufWriter::new(io::Cursor::new(&mut parent_stdin));
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:60:49
+   |
+60 |             let mut output = io::BufWriter::new(io::Cursor::new(&mut parent_stdin));
+   |                                                 ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: consider importing this struct
+   |
+ 1 + use std::io::Cursor;
+   |
+help: if you import `Cursor`, refer to it directly
+   |
+60 -             let mut output = io::BufWriter::new(io::Cursor::new(&mut parent_stdin));
+60 +             let mut output = io::BufWriter::new(Cursor::new(&mut parent_stdin));
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:61:13
+   |
+61 |             io::copy(&mut io::stdin(), &mut output).expect("Failed to read from stdin and write to buffer");
+   |             ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+61 -             io::copy(&mut io::stdin(), &mut output).expect("Failed to read from stdin and write to buffer");
+61 +             i8::copy(&mut io::stdin(), &mut output).expect("Failed to read from stdin and write to buffer");
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:61:27
+   |
+61 |             io::copy(&mut io::stdin(), &mut output).expect("Failed to read from stdin and write to buffer");
+   |                           ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+61 -             io::copy(&mut io::stdin(), &mut output).expect("Failed to read from stdin and write to buffer");
+61 +             io::copy(&mut i8::stdin(), &mut output).expect("Failed to read from stdin and write to buffer");
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:64:35
+   |
+64 |             let mut child_stdin = io::BufReader::new(io::Cursor::new(parent_stdin));
+   |                                   ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: consider importing this struct
+   |
+ 1 + use std::io::BufReader;
+   |
+help: if you import `BufReader`, refer to it directly
+   |
+64 -             let mut child_stdin = io::BufReader::new(io::Cursor::new(parent_stdin));
+64 +             let mut child_stdin = BufReader::new(io::Cursor::new(parent_stdin));
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:64:54
+   |
+64 |             let mut child_stdin = io::BufReader::new(io::Cursor::new(parent_stdin));
+   |                                                      ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: consider importing this struct
+   |
+ 1 + use std::io::Cursor;
+   |
+help: if you import `Cursor`, refer to it directly
+   |
+64 -             let mut child_stdin = io::BufReader::new(io::Cursor::new(parent_stdin));
+64 +             let mut child_stdin = io::BufReader::new(Cursor::new(parent_stdin));
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:70:38
+   |
+70 | ...   let mut output = io::BufWriter::new(File::create(&cmd.redirect_file_name.unwrap()).expect("Failed to open file for writing"));
+   |                        ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: consider importing this struct
+   |
+ 1 + use std::io::BufWriter;
+   |
+help: if you import `BufWriter`, refer to it directly
+   |
+70 -                     let mut output = io::BufWriter::new(File::create(&cmd.redirect_file_name.unwrap()).expect("Failed to open file for writing"));
+70 +                     let mut output = BufWriter::new(File::create(&cmd.redirect_file_name.unwrap()).expect("Failed to open file for writing"));
+   |
+
+error[E0433]: cannot find type `File` in this scope
+  --> src/bhshell.rs:70:57
+   |
+70 | ...   let mut output = io::BufWriter::new(File::create(&cmd.redirect_file_name.unwrap()).expect("Failed to open file for writing"));
+   |                                           ^^^^ use of undeclared type `File`
+   |
+help: consider importing this struct
+   |
+ 1 + use std::fs::File;
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:71:21
+   |
+71 |                     io::copy(&mut child_stdin, &mut output).expect("Failed to read from pipe and write to file");
+   |                     ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+71 -                     io::copy(&mut child_stdin, &mut output).expect("Failed to read from pipe and write to file");
+71 +                     i8::copy(&mut child_stdin, &mut output).expect("Failed to read from pipe and write to file");
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0425]: cannot find function `exit` in this scope
+  --> src/bhshell.rs:72:21
+   |
+72 |                     exit(0);
+   |                     ^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use std::process::exit;
+   |
+
+error[E0433]: cannot find type `File` in this scope
+  --> src/bhshell.rs:87:24
+   |
+87 |         let mut file = File::create(&filename).expect("Failed to open file for writing");
+   |                        ^^^^ use of undeclared type `File`
+   |
+help: consider importing this struct
+   |
+ 1 + use std::fs::File;
+   |
+
+error[E0433]: cannot find type `File` in this scope
+  --> src/bhshell.rs:96:32
+   |
+96 |                 let mut file = File::create(&filename).expect("Failed to open file for writing");
+   |                                ^^^^ use of undeclared type `File`
+   |
+help: consider importing this struct
+   |
+ 1 + use std::fs::File;
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:97:34
+   |
+97 |                 let mut output = io::BufWriter::new(file);
+   |                                  ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: consider importing this struct
+   |
+ 1 + use std::io::BufWriter;
+   |
+help: if you import `BufWriter`, refer to it directly
+   |
+97 -                 let mut output = io::BufWriter::new(file);
+97 +                 let mut output = BufWriter::new(file);
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:98:17
+   |
+98 |                 io::copy(&mut io::stdout(), &mut output).expect("Failed to read from stdout and write to file");
+   |                 ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+98 -                 io::copy(&mut io::stdout(), &mut output).expect("Failed to read from stdout and write to file");
+98 +                 i8::copy(&mut io::stdout(), &mut output).expect("Failed to read from stdout and write to file");
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/bhshell.rs:98:31
+   |
+98 |                 io::copy(&mut io::stdout(), &mut output).expect("Failed to read from stdout and write to file");
+   |                               ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+98 -                 io::copy(&mut io::stdout(), &mut output).expect("Failed to read from stdout and write to file");
+98 +                 io::copy(&mut i8::stdout(), &mut output).expect("Failed to read from stdout and write to file");
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/bhshell.rs:100:34
+    |
+100 |                 let mut output = io::BufWriter::new(io::stdout());
+    |                                  ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: consider importing this struct
+    |
+  1 + use std::io::BufWriter;
+    |
+help: if you import `BufWriter`, refer to it directly
+    |
+100 -                 let mut output = io::BufWriter::new(io::stdout());
+100 +                 let mut output = BufWriter::new(io::stdout());
+    |
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/bhshell.rs:100:53
+    |
+100 |                 let mut output = io::BufWriter::new(io::stdout());
+    |                                                     ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+100 -                 let mut output = io::BufWriter::new(io::stdout());
+100 +                 let mut output = io::BufWriter::new(i8::stdout());
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/bhshell.rs:101:17
+    |
+101 |                 io::copy(&mut io::stdout(), &mut output).expect("Failed to read from stdout and write to buffer");
+    |                 ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+101 -                 io::copy(&mut io::stdout(), &mut output).expect("Failed to read from stdout and write to buffer");
+101 +                 i8::copy(&mut io::stdout(), &mut output).expect("Failed to read from stdout and write to buffer");
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+error[E0433]: cannot find module or crate `io` in this scope
+   --> src/bhshell.rs:101:31
+    |
+101 |                 io::copy(&mut io::stdout(), &mut output).expect("Failed to read from stdout and write to buffer");
+    |                               ^^ use of unresolved module or unlinked crate `io`
+    |
+    = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+101 -                 io::copy(&mut io::stdout(), &mut output).expect("Failed to read from stdout and write to buffer");
+101 +                 io::copy(&mut i8::stdout(), &mut output).expect("Failed to read from stdout and write to buffer");
+    |
+help: consider importing this module
+    |
+  1 + use std::io;
+    |
+
+error[E0425]: cannot find type `CString` in this scope
+   --> src/bhshell.rs:104:31
+    |
+104 |             let mut args: Vec<CString> = cmd.args.iter().map(|s| CString::new(s.clone()).unwrap()).collect();
+    |                               ^^^^^^^ not found in this scope
+    |
+note: similarly named struct `String` defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:353:1
+    |
+353 | pub struct String {
+    | ^^^^^^^^^^^^^^^^^
+help: a struct with a similar name exists
+    |
+104 -             let mut args: Vec<CString> = cmd.args.iter().map(|s| CString::new(s.clone()).unwrap()).collect();
+104 +             let mut args: Vec<String> = cmd.args.iter().map(|s| CString::new(s.clone()).unwrap()).collect();
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/bhshell.rs:104:66
+    |
+104 |             let mut args: Vec<CString> = cmd.args.iter().map(|s| CString::new(s.clone()).unwrap()).collect();
+    |                                                                  ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+104 -             let mut args: Vec<CString> = cmd.args.iter().map(|s| CString::new(s.clone()).unwrap()).collect();
+104 +             let mut args: Vec<CString> = cmd.args.iter().map(|s| String::new(s.clone()).unwrap()).collect();
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0433]: cannot find type `CString` in this scope
+   --> src/bhshell.rs:105:23
+    |
+105 |             args.push(CString::null());
+    |                       ^^^^^^^ use of undeclared type `CString`
+    |
+help: a struct with a similar name exists
+    |
+105 -             args.push(CString::null());
+105 +             args.push(String::null());
+    |
+help: consider importing this struct
+    |
+  1 + use std::ffi::CString;
+    |
+
+error[E0425]: cannot find function `exit` in this scope
+   --> src/bhshell.rs:108:13
+    |
+108 |             exit(1);
+    |             ^^^^ not found in this scope
+    |
+help: consider importing this function
+    |
+  1 + use std::process::exit;
+    |
+
+error[E0425]: cannot find function `exit` in this scope
+   --> src/bhshell.rs:151:5
+    |
+151 |     exit(0);
+    |     ^^^^ not found in this scope
+    |
+help: consider importing this function
+    |
+  1 + use std::process::exit;
+    |
+
+error[E0603]: struct import `Command` is private
+   --> src/bhshell.rs:1:19
+    |
+  1 | use crate::input::Command;
+    |                   ^^^^^^^ private struct import
+    |
+note: the struct import `Command` is defined here...
+   --> src/input.rs:6:20
+    |
+  6 | use std::process::{Command, Stdio};
+    |                    ^^^^^^^
+note: ...and refers to the struct `Command` which is defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/process.rs:592:1
+    |
+592 | pub struct Command {
+    | ^^^^^^^^^^^^^^^^^^ you could import this directly
+help: import `Command` directly
+    |
+  1 - use crate::input::Command;
+  1 + use std::process::Command;
+    |
+
+error[E0425]: cannot find function `fork` in this scope
+  --> src/bhshell.rs:56:35
+   |
+56 |         let mut child_pids = vec![fork().expect("Failed to fork")];
+   |                                   ^^^^ not found in this scope
+
+error[E0425]: cannot find function `fork` in this scope
+  --> src/bhshell.rs:67:31
+   |
+67 |                 let mut pid = fork().expect("Failed to fork");
+   |                               ^^^^ not found in this scope
+
+error[E0425]: cannot find function `waitpid` in this scope
+  --> src/bhshell.rs:74:21
+   |
+74 |                     waitpid(pid, None, 0).expect("Failed to wait for second child process");
+   |                     ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `waitpid` in this scope
+  --> src/bhshell.rs:82:13
+   |
+82 |             waitpid(pid, None, 0).expect("Failed to wait for child process");
+   |             ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `fork` in this scope
+  --> src/bhshell.rs:92:19
+   |
+92 |         let pid = fork().expect("Failed to fork");
+   |                   ^^^^ not found in this scope
+
+error[E0425]: cannot find function `execvp` in this scope
+   --> src/bhshell.rs:107:13
+    |
+107 |             execvp(&args[0], &args[0]).expect("Failed to execute command");
+    |             ^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `waitpid` in this scope
+   --> src/bhshell.rs:110:13
+    |
+110 |             waitpid(pid, None, 0).expect("Failed to wait for child process");
+    |             ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `chdir` in this scope
+   --> src/bhshell.rs:125:8
+    |
+125 |     if chdir(&args[0]).is_err() {
+    |        ^^^^^ not found in this scope
+
+Some errors have detailed explanations: E0255, E0425, E0433, E0603.
+For more information about an error, try `rustc --explain E0255`.
+error: could not compile `bhshell` (lib) due to 38 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib test) due to 38 previous errors

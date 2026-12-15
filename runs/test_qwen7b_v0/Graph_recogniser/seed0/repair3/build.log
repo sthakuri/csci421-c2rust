@@ -1,0 +1,214 @@
+   Compiling Graph_recogniser v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Graph_recogniser_s0_r3)
+error: cannot find macro `check` in this scope
+  --> src/cuckoohash.rs:31:9
+   |
+31 |         check!(initial_size >= 2);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/cuckoohash.rs:4:5
+   |
+ 4 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/cuckoohash.rs:32:9
+   |
+32 |         check!(initial_size != super::POWER && initial_size != super::REHASHER);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/cuckoohash.rs:4:5
+   |
+ 4 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error[E0573]: cannot find type `Hash` in this scope
+  --> src/openhash.rs:16:18
+   |
+16 |     arr: HashMap<Hash, OpenEntry>,
+   |                  ^^^^ not found in this scope
+   |
+   = note: a derive macro named `Hash` exists in another namespace
+help: consider importing one of these items instead
+   |
+ 1 + use crate::hash::Hash;
+   |
+ 1 + use std::hash::Hash;
+   |
+
+error[E0573]: cannot find type `Hash` in this scope
+  --> src/openhash.rs:32:35
+   |
+32 |     fn query(&self, key: &str) -> Hash {
+   |                                   ^^^^ not found in this scope
+   |
+   = note: a derive macro named `Hash` exists in another namespace
+help: consider importing one of these items instead
+   |
+ 1 + use crate::hash::Hash;
+   |
+ 1 + use std::hash::Hash;
+   |
+
+error[E0277]: the size for values of type `str` cannot be known at compilation time
+   --> src/openhash.rs:64:20
+    |
+ 64 |             if let Some(key) = entry.key {
+    |                    ^^^^^^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `str`
+note: required by a bound in `Some`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:17
+    |
+598 | pub enum Option<T> {
+    |                 ^ required by this bound in `Some`
+...
+606 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |
+
+error[E0521]: borrowed data escapes outside of method
+  --> src/cuckoohash.rs:54:26
+   |
+53 |     pub fn find(&self, key: &str) -> Option<&'static str> {
+   |                        ---  - let's call the lifetime of this reference `'2`
+   |                        |
+   |                        `key` is only valid in the method body
+54 |         let hash_value = hash(key);
+   |                          ^^^^^^^^^
+   |                          |
+   |                          `key` escapes the method body here
+   |                          argument requires that `'2` must outlive `'static`
+
+error: lifetime may not live long enough
+  --> src/cuckoohash.rs:58:24
+   |
+53 |     pub fn find(&self, key: &str) -> Option<&'static str> {
+   |                 - let's call the lifetime of this reference `'1`
+...
+58 |                 return entry.data.as_deref();
+   |                        ^^^^^^^^^^^^^^^^^^^^^ returning this value requires that `'1` must outlive `'static`
+
+error[E0597]: `key` does not live long enough
+  --> src/cuckoohash.rs:79:31
+   |
+78 |             if let Some(key) = entry.key {
+   |                         --- binding `key` declared here
+79 |                 let hh = hash(&key) % new_size;
+   |                          -----^^^^-
+   |                          |    |
+   |                          |    borrowed value does not live long enough
+   |                          argument requires that `key` is borrowed for `'static`
+80 |                 self.first_arr.insert(hh, entry);
+81 |             }
+   |             - `key` dropped here while still borrowed
+
+error[E0382]: use of partially moved value: `entry`
+  --> src/cuckoohash.rs:80:43
+   |
+78 |             if let Some(key) = entry.key {
+   |                         --- value partially moved here
+79 |                 let hh = hash(&key) % new_size;
+80 |                 self.first_arr.insert(hh, entry);
+   |                                           ^^^^^ value used here after partial move
+   |
+   = note: partial move occurs because value has type `String`, which does not implement the `Copy` trait
+help: borrow this binding in the pattern to avoid moving the value
+   |
+78 |             if let Some(ref key) = entry.key {
+   |                         +++
+
+error[E0597]: `key` does not live long enough
+  --> src/cuckoohash.rs:85:31
+   |
+84 |             if let Some(key) = entry.key {
+   |                         --- binding `key` declared here
+85 |                 let hh = hash(&key) % new_size;
+   |                          -----^^^^-
+   |                          |    |
+   |                          |    borrowed value does not live long enough
+   |                          argument requires that `key` is borrowed for `'static`
+86 |                 self.second_arr.insert(hh, entry);
+87 |             }
+   |             - `key` dropped here while still borrowed
+
+error[E0382]: use of partially moved value: `entry`
+  --> src/cuckoohash.rs:86:44
+   |
+84 |             if let Some(key) = entry.key {
+   |                         --- value partially moved here
+85 |                 let hh = hash(&key) % new_size;
+86 |                 self.second_arr.insert(hh, entry);
+   |                                            ^^^^^ value used here after partial move
+   |
+   = note: partial move occurs because value has type `String`, which does not implement the `Copy` trait
+help: borrow this binding in the pattern to avoid moving the value
+   |
+84 |             if let Some(ref key) = entry.key {
+   |                         +++
+
+error[E0521]: borrowed data escapes outside of method
+  --> src/cuckoohash.rs:92:26
+   |
+91 |     fn get_first_entry(&self, key: &str) -> &CuckooEntry {
+   |                               ---  - let's call the lifetime of this reference `'1`
+   |                               |
+   |                               `key` is only valid in the method body
+92 |         let hash_value = hash(key);
+   |                          ^^^^^^^^^
+   |                          |
+   |                          `key` escapes the method body here
+   |                          argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+  --> src/cuckoohash.rs:97:26
+   |
+96 |     fn get_second_entry(&self, key: &str) -> &CuckooEntry {
+   |                                ---  - let's call the lifetime of this reference `'1`
+   |                                |
+   |                                `key` is only valid in the method body
+97 |         let hash_value = hash(key);
+   |                          ^^^^^^^^^
+   |                          |
+   |                          `key` escapes the method body here
+   |                          argument requires that `'1` must outlive `'static`
+
+error[E0716]: temporary value dropped while borrowed
+   --> src/cuckoohash.rs:115:17
+    |
+115 |         *key = &temp_key.unwrap()[..]; // Borrow the string slice
+    |         --------^^^^^^^^^^^^^^^^^----- temporary value is freed at the end of this statement
+    |         |       |
+    |         |       creates a temporary value which is freed while still in use
+    |         assignment requires that borrow lasts for `'static`
+
+error[E0716]: temporary value dropped while borrowed
+   --> src/cuckoohash.rs:116:18
+    |
+116 |         *data = &temp_data.unwrap()[..]; // Borrow the string slice
+    |         ---------^^^^^^^^^^^^^^^^^^----- temporary value is freed at the end of this statement
+    |         |        |
+    |         |        creates a temporary value which is freed while still in use
+    |         assignment requires that borrow lasts for `'static`
+
+error[E0716]: temporary value dropped while borrowed
+  --> src/log.rs:61:24
+   |
+61 |         let log_info = self.log_info_table.read().unwrap().get(&log_type).unwrap();
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                        - temporary value is freed at the end of this statement
+   |                        |
+   |                        creates a temporary value which is freed while still in use
+62 |         if log_info.priority <= priority {
+   |            ----------------- borrow later used here
+   |
+help: consider using a `let` binding to create a longer lived value
+   |
+61 ~         let binding = self.log_info_table.read().unwrap();
+62 ~         let log_info = binding.get(&log_type).unwrap();
+   |
+
+Some errors have detailed explanations: E0277, E0382, E0521, E0573, E0597, E0716.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Graph_recogniser` (lib) due to 16 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib test) due to 16 previous errors

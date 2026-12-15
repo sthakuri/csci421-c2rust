@@ -1,0 +1,25 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/totp_s1_c0)
+error[E0433]: cannot find `io` in `std`
+  --> src/totp.rs:10:10
+   |
+10 |     std::io::Write::write_all(&mut &mut data[..], &counter.to_be_bytes()).unwrap();
+   |          ^^ could not find `io` in `std`
+   |
+help: consider importing one of these traits
+   |
+ 2 + use core::fmt::Write;
+   |
+ 2 + use ::std::fmt::Write;
+   |
+ 2 + use ::std::io::Write;
+   |
+help: if you import `Write`, refer to it directly
+   |
+10 -     std::io::Write::write_all(&mut &mut data[..], &counter.to_be_bytes()).unwrap();
+10 +     Write::write_all(&mut &mut data[..], &counter.to_be_bytes()).unwrap();
+   |
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `totp` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 1 previous error

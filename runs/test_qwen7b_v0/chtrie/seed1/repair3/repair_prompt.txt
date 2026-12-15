@@ -1,0 +1,87 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0599]: no method named `iter_mut` found for mutable reference `&mut Box<ChtrieEdge>` in the current scope
+  --> src/chtrie.rs:51:29
+   |
+51 |             for p in bucket.iter_mut() {
+   |                             ^^^^^^^^ method not found in `&mut Box<ChtrieEdge>`
+   |
+help: one of the expressions' fields has a method of the same name
+   |
+51 |             for p in bucket.next.iter_mut() {
+   |                             +++++
+
+
+error[E0599]: no method named `push` found for mutable reference `&mut Box<ChtrieEdge>` in the current scope
+  --> src/chtrie.rs:80:20
+   |
+80 |             bucket.push(Some(p));
+   |                    ^^^^ method not found in `&mut Box<ChtrieEdge>`
+
+
+error[E0599]: no method named `last` found for enum `Option<Box<ChtrieEdge>>` in the current scope
+  --> src/chtrie.rs:82:46
+   |
+82 |         self.etab[from as usize][h as usize].last().unwrap().to
+   |                                              ^^^^ `Option<Box<ChtrieEdge>>` is not an iterator
+   |
+help: call `.iter()` first
+   |
+82 |         self.etab[from as usize][h as usize].iter().last().unwrap().to
+   |                                              +++++++
+
+
+error[E0599]: no method named `iter_mut` found for mutable reference `&mut Box<ChtrieEdge>` in the current scope
+  --> src/chtrie.rs:88:34
+   |
+88 |             for (i, p) in bucket.iter_mut().enumerate() {
+   |                                  ^^^^^^^^ method not found in `&mut Box<ChtrieEdge>`
+   |
+help: one of the expressions' fields has a method of the same name
+   |
+88 |             for (i, p) in bucket.next.iter_mut().enumerate() {
+   |                                  +++++
+
+
+error[E0608]: cannot index into a value of type `Option<Box<ChtrieEdge>>`
+  --> src/chtrie.rs:95:65
+   |
+95 | ...                   self.etab[from as usize][h as usize][i - 1].as_mut().unwrap().next = p.take();
+   |                                                           ^^^^^^^
+
+
+error[E0608]: cannot index into a value of type `Option<Box<ChtrieEdge>>`
+  --> src/chtrie.rs:97:65
+   |
+97 | ...                   self.etab[from as usize][h as usize][0] = p.take();
+   |                                                           ^^^
+
+
+error[E0384]: cannot assign to immutable argument `n`
+  --> src/chtrie.rs:28:20
+   |
+28 |         if n < 1 { n = 1; }
+   |                    ^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+27 |     pub fn new(mut n: usize, m: usize) -> Option<Self> {
+   |                +++
+
+
+error[E0384]: cannot assign to immutable argument `m`
+  --> src/chtrie.rs:29:20
+   |
+29 |         if m < 1 { m = 1; }
+   |                    ^^^^^ cannot assign to immutable argument
+   |
+help: consider making this binding mutable
+   |
+27 |     pub fn new(n: usize, mut m: usize) -> Option<Self> {
+   |                          +++
+
+Some errors have detailed explanations: E0384, E0599, E0608.
+For more information about an error, try `rustc --explain E0384`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

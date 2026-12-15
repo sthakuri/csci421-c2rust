@@ -1,0 +1,4 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/utf8_s2_r3)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.16s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/utf8_s2_r3/debug/build/utf8/0860d2356dee0c00/out/utf8-0860d2356dee0c00)
+  Executable unittests src/bin/test_utf8.rs (/tmp/suvash.shah/work/dev_qwen7b_v1/target/utf8_s2_r3/debug/build/utf8/3d62a62409a17972/out/test_utf8-3d62a62409a17972)

@@ -1,0 +1,205 @@
+   Compiling Graph_recogniser v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/Graph_recogniser_s2_r3)
+error[E0432]: unresolved import `lazy_static`
+ --> src/log.rs:2:5
+  |
+2 | use lazy_static::lazy_static;
+  |     ^^^^^^^^^^^ use of unresolved module or unlinked crate `lazy_static`
+  |
+  = help: if you wanted to use a crate named `lazy_static`, use `cargo add lazy_static` to add it to your `Cargo.toml`
+
+error: cannot find macro `check` in this scope
+  --> src/cuckoohash.rs:27:9
+   |
+27 |         check!(initial_size >= 2);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/cuckoohash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:105:9
+    |
+105 |         check!(entry.key.is_some() && crate::hash::compare_keys(entry.key.unwrap(), key) == std::cmp::Ordering::Equal);
+    |         ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:3:5
+    |
+  3 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:121:9
+    |
+121 |         check!(new_size > 0);
+    |         ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:3:5
+    |
+  3 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:122:9
+    |
+122 |         check!((new_size as f32 * LOAD_FACTOR + EPS) > self.cur_size as f32);
+    |         ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:3:5
+    |
+  3 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+   --> src/cuckoohash.rs:161:13
+    |
+161 |             check!(crate::hash::compare_keys(entry.key.unwrap(), key) != std::cmp::Ordering::Equal);
+    |             ^^^^^
+    |
+note: `check` is imported here, but it is a module, not a macro
+   --> src/cuckoohash.rs:3:5
+    |
+  3 | use crate::check;
+    |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:24:9
+   |
+24 |         check!(initial_size != 0);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:34:9
+   |
+34 |         check!(key != crate::hash::EMPTY_KEY.unwrap());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:51:9
+   |
+51 |         check!(((self.cur_size as f32) / (self.max_size as f32)) < LOAD_FACTOR + EPS);
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:73:9
+   |
+73 |         check!(cell.key.is_none());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error: cannot find macro `check` in this scope
+  --> src/openhash.rs:85:9
+   |
+85 |         check!(cell.key.is_some());
+   |         ^^^^^
+   |
+note: `check` is imported here, but it is a module, not a macro
+  --> src/openhash.rs:3:5
+   |
+ 3 | use crate::check;
+   |     ^^^^^^^^^^^^
+
+error[E0425]: cannot find value `LOGGER` in this scope
+  --> src/log.rs:55:5
+   |
+55 |     LOGGER.insert_log(log_type, priority, format_args!("{}", message));
+   |     ^^^^^^ not found in this scope
+
+error[E0308]: arguments to this method are incorrect
+   --> src/cuckoohash.rs:61:18
+    |
+ 61 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+    |                  ^^^^^^^^^^^^^^^^^^^
+    |
+note: expected `&mut Option<&str>`, found `&mut &str`
+   --> src/cuckoohash.rs:61:38
+    |
+ 61 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+    |                                      ^^^^^^^^
+    = note: expected mutable reference `&mut Option<&'static str>`
+               found mutable reference `&mut &str`
+note: expected `&mut Option<&str>`, found `&mut &str`
+   --> src/cuckoohash.rs:61:48
+    |
+ 61 |             self.swap_key_data_entry(&mut key, &mut data, first_entry);
+    |                                                ^^^^^^^^^
+    = note: expected mutable reference `&mut Option<&'static str>`
+               found mutable reference `&mut &str`
+note: method defined here
+   --> src/cuckoohash.rs:166:8
+    |
+166 |     fn swap_key_data_entry(&mut self, key: &mut Option<Key>, data: &mut Option<Key>, entry: &mut CuckooEntry) {
+    |        ^^^^^^^^^^^^^^^^^^^            ---------------------  ----------------------
+
+error[E0308]: arguments to this method are incorrect
+   --> src/cuckoohash.rs:76:18
+    |
+ 76 |             self.swap_key_data_entry(&mut key, &mut data, second_entry);
+    |                  ^^^^^^^^^^^^^^^^^^^
+    |
+note: expected `&mut Option<&str>`, found `&mut &str`
+   --> src/cuckoohash.rs:76:38
+    |
+ 76 |             self.swap_key_data_entry(&mut key, &mut data, second_entry);
+    |                                      ^^^^^^^^
+    = note: expected mutable reference `&mut Option<&'static str>`
+               found mutable reference `&mut &str`
+note: expected `&mut Option<&str>`, found `&mut &str`
+   --> src/cuckoohash.rs:76:48
+    |
+ 76 |             self.swap_key_data_entry(&mut key, &mut data, second_entry);
+    |                                                ^^^^^^^^^
+    = note: expected mutable reference `&mut Option<&'static str>`
+               found mutable reference `&mut &str`
+note: method defined here
+   --> src/cuckoohash.rs:166:8
+    |
+166 |     fn swap_key_data_entry(&mut self, key: &mut Option<Key>, data: &mut Option<Key>, entry: &mut CuckooEntry) {
+    |        ^^^^^^^^^^^^^^^^^^^            ---------------------  ----------------------
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:146:17
+    |
+145 |     fn hash_to_index(&self, key: &str, arr: &[CuckooEntry]) -> usize {
+    |                             ---  - let's call the lifetime of this reference `'1`
+    |                             |
+    |                             `key` is only valid in the method body
+146 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+Some errors have detailed explanations: E0308, E0425, E0432, E0521.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `Graph_recogniser` (lib) due to 15 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib test) due to 15 previous errors

@@ -1,0 +1,116 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0433]: cannot find `mem` in `std`
+  --> src/totp.rs:56:25
+   |
+56 |             w[t] = std::mem::transmute::<&[u8], &[u32]>(&buf[i * 64 + t * 4])[0];
+   |                         ^^^ could not find `mem` in `std`
+   |
+help: consider importing this module
+   |
+ 2 + use std::mem;
+   |
+help: if you import `mem`, refer to it directly
+   |
+56 -             w[t] = std::mem::transmute::<&[u8], &[u32]>(&buf[i * 64 + t * 4])[0];
+56 +             w[t] = mem::transmute::<&[u8], &[u32]>(&buf[i * 64 + t * 4])[0];
+   |
+
+
+error[E0308]: mismatched types
+  --> src/totp.rs:49:32
+   |
+49 |     unpack64((len * 8) as u64, &mut buf[new_len - 8..new_len]);
+   |     --------                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut [u8; 8]`, found `&mut [u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 8]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/totp.rs:12:4
+   |
+12 | fn unpack64(x: u64, a: &mut [u8; 8]) {
+   |    ^^^^^^^^         ---------------
+
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:76:23
+   |
+76 |             let t = a.rotate_left(5) + f + e + K[t / 20] + w[t];
+   |                       ^^^^^^^^^^^
+   |
+help: you must specify a type for this binding, like `i32`
+   |
+63 |         let mut a: i32 = h[0];
+   |                  +++++
+
+
+error[E0689]: can't call method `rotate_left` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:79:19
+   |
+79 |             c = b.rotate_left(30);
+   |                   ^^^^^^^^^^^
+   |
+help: you must specify a type for this binding, like `i32`
+   |
+64 |         let mut b: i32 = h[1];
+   |                  +++++
+
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:84:21
+   |
+84 |         h[0] = h[0].wrapping_add(a);
+   |                     ^^^^^^^^^^^^
+
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:85:21
+   |
+85 |         h[1] = h[1].wrapping_add(b);
+   |                     ^^^^^^^^^^^^
+
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:86:21
+   |
+86 |         h[2] = h[2].wrapping_add(c);
+   |                     ^^^^^^^^^^^^
+
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:87:21
+   |
+87 |         h[3] = h[3].wrapping_add(d);
+   |                     ^^^^^^^^^^^^
+
+
+error[E0689]: can't call method `wrapping_add` on ambiguous numeric type `{integer}`
+  --> src/totp.rs:88:21
+   |
+88 |         h[4] = h[4].wrapping_add(e);
+   |                     ^^^^^^^^^^^^
+
+
+error[E0308]: mismatched types
+   --> src/totp.rs:136:24
+    |
+136 |     let trunc = pack32(&hash[hash[19] as usize & 0xf]) & 0x7FFFFFFF;
+    |                 ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8; 4]`, found `&u8`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8; 4]`
+               found reference `&u8`
+note: function defined here
+   --> src/totp.rs:23:4
+    |
+ 23 | fn pack32(a: &[u8; 4]) -> u32 {
+    |    ^^^^^^ -----------
+
+Some errors have detailed explanations: E0308, E0433, E0689.
+For more information about an error, try `rustc --explain E0308`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

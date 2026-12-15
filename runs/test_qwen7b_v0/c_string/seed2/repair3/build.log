@@ -1,0 +1,577 @@
+h a similar name exists
+    |
+186 |         test_new_string_from_bytes("account:"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:187:9
+    |
+187 |         new_string_from_bytes("vnkrtv"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+187 |         test_new_string_from_bytes("vnkrtv"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:191:19
+    |
+191 |         let str = new_string_from_bytes(byte);
+    |                   ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+191 |         let str = test_new_string_from_bytes(byte);
+    |                   +++++
+
+error[E0425]: cannot find function `string_split` in this scope
+   --> src/bin/test_string_t.rs:193:23
+    |
+193 |         let str_arr = string_split(&str, &mut arr_size);
+    |                       ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `string_eq` in this scope
+   --> src/bin/test_string_t.rs:197:21
+    |
+197 |             assert!(string_eq(&str_arr[arr_idx], expected_str));
+    |                     ^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `string_free` in this scope
+   --> src/bin/test_string_t.rs:199:9
+    |
+199 |         string_free(str);
+    |         ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `string_free` in this scope
+   --> src/bin/test_string_t.rs:201:13
+    |
+201 |             string_free(s);
+    |             ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:217:26
+    |
+217 |     let first_arr = vec![new_string_from_bytes("")];
+    |                          ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+217 |     let first_arr = vec![test_new_string_from_bytes("")];
+    |                          +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:218:27
+    |
+218 |     let second_arr = vec![new_string_from_bytes("1")];
+    |                           ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+218 |     let second_arr = vec![test_new_string_from_bytes("1")];
+    |                           +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:219:26
+    |
+219 |     let third_arr = vec![new_string_from_bytes("some")];
+    |                          ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+219 |     let third_arr = vec![test_new_string_from_bytes("some")];
+    |                          +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:221:9
+    |
+221 |         new_string_from_bytes(""),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+221 |         test_new_string_from_bytes(""),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:222:9
+    |
+222 |         new_string_from_bytes("some"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+222 |         test_new_string_from_bytes("some"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:223:9
+    |
+223 |         new_string_from_bytes("string"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+223 |         test_new_string_from_bytes("string"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:224:9
+    |
+224 |         new_string_from_bytes("124!"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+224 |         test_new_string_from_bytes("124!"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:227:9
+    |
+227 |         new_string_from_bytes("Some"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+227 |         test_new_string_from_bytes("Some"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:228:9
+    |
+228 |         new_string_from_bytes("github"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+228 |         test_new_string_from_bytes("github"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:229:9
+    |
+229 |         new_string_from_bytes("account:"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+229 |         test_new_string_from_bytes("account:"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:230:9
+    |
+230 |         new_string_from_bytes("vnkrtv"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+230 |         test_new_string_from_bytes("vnkrtv"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:234:19
+    |
+234 |         let str = new_string_from_bytes(byte);
+    |                   ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+234 |         let str = test_new_string_from_bytes(byte);
+    |                   +++++
+
+error[E0425]: cannot find function `string_split_by` in this scope
+   --> src/bin/test_string_t.rs:236:23
+    |
+236 |         let str_arr = string_split_by(&str, &mut arr_size, split_by_chars);
+    |                       ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `string_eq` in this scope
+   --> src/bin/test_string_t.rs:240:21
+    |
+240 |             assert!(string_eq(&str_arr[arr_idx], expected_str));
+    |                     ^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `string_free` in this scope
+   --> src/bin/test_string_t.rs:242:9
+    |
+242 |         string_free(str);
+    |         ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `string_free` in this scope
+   --> src/bin/test_string_t.rs:244:13
+    |
+244 |             string_free(s);
+    |             ^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:251:26
+    |
+251 |     let first_arr = vec![new_string_from_bytes("")];
+    |                          ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+251 |     let first_arr = vec![test_new_string_from_bytes("")];
+    |                          +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:252:27
+    |
+252 |     let second_arr = vec![new_string_from_bytes("1")];
+    |                           ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+252 |     let second_arr = vec![test_new_string_from_bytes("1")];
+    |                           +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:254:9
+    |
+254 |         new_string_from_bytes("some"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+254 |         test_new_string_from_bytes("some"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:255:9
+    |
+255 |         new_string_from_bytes("string"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+255 |         test_new_string_from_bytes("string"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:258:9
+    |
+258 |         new_string_from_bytes(""),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+258 |         test_new_string_from_bytes(""),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:259:9
+    |
+259 |         new_string_from_bytes("some"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+259 |         test_new_string_from_bytes("some"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:260:9
+    |
+260 |         new_string_from_bytes("string"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+260 |         test_new_string_from_bytes("string"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:263:9
+    |
+263 |         new_string_from_bytes("some"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+263 |         test_new_string_from_bytes("some"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:264:9
+    |
+264 |         new_string_from_bytes("string"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+264 |         test_new_string_from_bytes("string"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:270:9
+    |
+270 |         new_string_from_bytes(""),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+270 |         test_new_string_from_bytes(""),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:271:9
+    |
+271 |         new_string_from_bytes("1"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+271 |         test_new_string_from_bytes("1"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:272:9
+    |
+272 |         new_string_from_bytes("some string"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+272 |         test_new_string_from_bytes("some string"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:273:9
+    |
+273 |         new_string_from_bytes("\nsome\nstring"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+273 |         test_new_string_from_bytes("\nsome\nstring"),
+    |         +++++
+
+error[E0425]: cannot find function `new_string_from_bytes` in this scope
+   --> src/bin/test_string_t.rs:274:9
+    |
+274 |         new_string_from_bytes("someSOMEstring"),
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named static `test_new_string_from_bytes` defined here
+   --> src/bin/test_string_t.rs:19:1
+    |
+ 18 | #[test]
+    | ------- in this attribute macro expansion
+ 19 | fn test_new_string_from_bytes() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a static with a similar name exists
+    |
+274 |         test_new_string_from_bytes("someSOMEstring"),
+    |         +++++
+
+error[E0425]: cannot find function `string_join_arr` in this scope
+   --> src/bin/test_string_t.rs:277:23
+    |
+277 |         let res_str = string_join_arr(arr, arr_size[idx], space_chars[idx]);
+    |                       ^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `string_eq` in this scope
+   --> src/bin/test_string_t.rs:278:17
+    |
+278 |         assert!(string_eq(&res_str, &expected_res_str[idx]));
+    |                 ^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `string_free` in this scope
+   --> src/bin/test_string_t.rs:279:9
+    |
+279 |         string_free(res_str);
+    |         ^^^^^^^^^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `c_string` (bin "test_string_t" test) due to 103 previous errors

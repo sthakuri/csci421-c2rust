@@ -1,0 +1,138 @@
+   Compiling quadtree v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/quadtree_s1_c3)
+error[E0599]: no method named `insert` found for mutable reference `&mut Box<QuadtreeNode<T>>` in the current scope
+   --> src/quadtree.rs:191:61
+    |
+191 | ...                   if let Some(old_key) = root.insert(&point, Some(key), Some(new_key_free)) {
+    |                                                   ^^^^^^ method not found in `&mut Box<QuadtreeNode<T>>`
+    |
+help: some of the expressions' fields have a method of the same name
+    |
+191 |                                 if let Some(old_key) = root.bounds.insert(&point, Some(key), Some(new_key_free)) {
+    |                                                             +++++++
+191 |                                 if let Some(old_key) = root.key.insert(&point, Some(key), Some(new_key_free)) {
+    |                                                             ++++
+191 |                                 if let Some(old_key) = root.ne.insert(&point, Some(key), Some(new_key_free)) {
+    |                                                             +++
+191 |                                 if let Some(old_key) = root.nw.insert(&point, Some(key), Some(new_key_free)) {
+    |                                                             +++
+    = and 3 other candidates
+
+error[E0599]: no method named `insert` found for mutable reference `&mut Box<QuadtreeNode<T>>` in the current scope
+   --> src/quadtree.rs:195:61
+    |
+195 | ...                   if let Some(old_key) = root.insert(&point, Some(key), None) {
+    |                                                   ^^^^^^ method not found in `&mut Box<QuadtreeNode<T>>`
+    |
+help: some of the expressions' fields have a method of the same name
+    |
+195 |                                 if let Some(old_key) = root.bounds.insert(&point, Some(key), None) {
+    |                                                             +++++++
+195 |                                 if let Some(old_key) = root.key.insert(&point, Some(key), None) {
+    |                                                             ++++
+195 |                                 if let Some(old_key) = root.ne.insert(&point, Some(key), None) {
+    |                                                             +++
+195 |                                 if let Some(old_key) = root.nw.insert(&point, Some(key), None) {
+    |                                                             +++
+    = and 3 other candidates
+
+error[E0596]: cannot borrow `self.nw` as mutable, as it is behind a `&` reference
+  --> src/quadtree.rs:43:13
+   |
+43 |             self.nw.take();
+   |             ^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+42 |         pub fn free(&mut self) {
+   |                      +++
+
+error[E0596]: cannot borrow `self.se` as mutable, as it is behind a `&` reference
+  --> src/quadtree.rs:44:13
+   |
+44 |             self.se.take();
+   |             ^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+42 |         pub fn free(&mut self) {
+   |                      +++
+
+error[E0596]: cannot borrow `self.key` as mutable, as it is behind a `&` reference
+  --> src/quadtree.rs:87:32
+   |
+87 |             if let Some(key) = self.key.take() {
+   |                                ^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+86 |         pub fn reset(&mut self, value_free: Option<fn(Option<T>)>) {
+   |                       +++
+
+error[E0596]: cannot borrow `**quadrant` as mutable, as it is behind a `&` reference
+   --> src/quadtree.rs:134:24
+    |
+133 |             if let Some(quadrant) = self.get_quadrant(&QuadtreePoint::new(x, y)) {
+    |                         -------- consider changing this binding's type to be: `&mut Box<QuadtreeNode<T>>`
+134 |                 return quadrant.search(x, y);
+    |                        ^^^^^^^^ `quadrant` is a `&` reference, so it cannot be borrowed as mutable
+
+error[E0596]: cannot borrow `*ne` as mutable, as `ne` is not declared as mutable
+   --> src/quadtree.rs:140:17
+    |
+140 |                 ne.free(value_free.clone());
+    |                 ^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+139 |             if let Some(mut ne) = self.ne.take() {
+    |                         +++
+
+error[E0596]: cannot borrow `*nw` as mutable, as `nw` is not declared as mutable
+   --> src/quadtree.rs:143:17
+    |
+143 |                 nw.free(value_free.clone());
+    |                 ^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+142 |             if let Some(mut nw) = self.nw.take() {
+    |                         +++
+
+error[E0596]: cannot borrow `*se` as mutable, as `se` is not declared as mutable
+   --> src/quadtree.rs:146:17
+    |
+146 |                 se.free(value_free.clone());
+    |                 ^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+145 |             if let Some(mut se) = self.se.take() {
+    |                         +++
+
+error[E0596]: cannot borrow `*sw` as mutable, as `sw` is not declared as mutable
+   --> src/quadtree.rs:149:17
+    |
+149 |                 sw.free(value_free.clone());
+    |                 ^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+148 |             if let Some(mut sw) = self.sw.take() {
+    |                         +++
+
+error[E0596]: cannot borrow `**root` as mutable, as it is behind a `&` reference
+   --> src/quadtree.rs:209:17
+    |
+209 |                 root.search(x, y).map(|p| &**p)
+    |                 ^^^^ `root` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+208 |             if let Some(ref mut root) = self.root {
+    |                             +++
+
+Some errors have detailed explanations: E0596, E0599.
+For more information about an error, try `rustc --explain E0596`.
+error: could not compile `quadtree` (lib test) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `quadtree` (lib) due to 11 previous errors

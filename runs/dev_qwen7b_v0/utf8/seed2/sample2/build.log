@@ -1,0 +1,74 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/utf8_s2_c2)
+error[E0599]: no associated function or constant named `new` found for struct `Utf8Validity` in the current scope
+   --> src/utf8.rs:204:30
+    |
+  7 | pub struct Utf8Validity {
+    | ----------------------- associated function or constant `new` not found for this struct
+...
+204 |         return Utf8Validity::new(false, 0);
+    |                              ^^^ associated function or constant not found in `Utf8Validity`
+
+error[E0599]: no associated function or constant named `new` found for struct `Utf8Validity` in the current scope
+   --> src/utf8.rs:214:34
+    |
+  7 | pub struct Utf8Validity {
+    | ----------------------- associated function or constant `new` not found for this struct
+...
+214 |             return Utf8Validity::new(false, offset);
+    |                                  ^^^ associated function or constant not found in `Utf8Validity`
+
+error[E0599]: no associated function or constant named `new` found for struct `Utf8Validity` in the current scope
+   --> src/utf8.rs:218:19
+    |
+  7 | pub struct Utf8Validity {
+    | ----------------------- associated function or constant `new` not found for this struct
+...
+218 |     Utf8Validity::new(true, offset)
+    |                   ^^^ associated function or constant not found in `Utf8Validity`
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:243:45
+    |
+243 |     let byte_len = if is_utf8_char_boundary(curr_boundary) {
+    |                       --------------------- ^^^^^^^^^^^^^ expected `&[u8]`, found `&u8`
+    |                       |
+    |                       arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&u8`
+note: function defined here
+   --> src/utf8.rs:221:4
+    |
+221 | fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^ ------------
+
+error[E0308]: mismatched types
+   --> src/utf8.rs:247:38
+    |
+247 |         while !is_utf8_char_boundary(&iter.str[iter.offset + len]) {
+    |                --------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&[u8]`, found `&u8`
+    |                |
+    |                arguments to this function are incorrect
+    |
+    = note: expected reference `&[u8]`
+               found reference `&u8`
+note: function defined here
+   --> src/utf8.rs:221:4
+    |
+221 | fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^ ------------
+
+error[E0599]: no method named `push_slice` found for struct `OwnedUtf8String` in the current scope
+   --> src/utf8.rs:282:20
+    |
+ 13 | pub struct OwnedUtf8String {
+    | -------------------------- method `push_slice` not found for this struct
+...
+282 |             result.push_slice(&bytes[offset..char_validity.next_offset]);
+    |                    ^^^^^^^^^^ method not found in `OwnedUtf8String`
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `utf8` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib test) due to 6 previous errors

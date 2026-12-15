@@ -1,0 +1,452 @@
+   Compiling SlothLang v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/SlothLang_s2_c1)
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:87:21
+   |
+87 |                     CompCodes::Eq as u8 => a == b,
+   |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:88:21
+   |
+88 |                     CompCodes::Neq as u8 => a != b,
+   |                     ^^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:89:21
+   |
+89 |                     CompCodes::Lt as u8 => a < b,
+   |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:90:21
+   |
+90 |                     CompCodes::Le as u8 => a <= b,
+   |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:91:21
+   |
+91 |                     CompCodes::Gt as u8 => a > b,
+   |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:92:21
+   |
+92 |                     CompCodes::Ge as u8 => a >= b,
+   |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:104:21
+    |
+104 |                     TypeCode::Int as u8 => {
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+104 -                     TypeCode::Int as u8 => {
+104 +                     val if val == TypeCode::Int as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+103 +                 const VAL: /* Type */ = TypeCode::Int as u8;
+104 |                 match codes[pc] {
+105 ~                     VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:111:21
+    |
+111 |                     TypeCode::Chr as u8 => {
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+111 -                     TypeCode::Chr as u8 => {
+111 +                     val if val == TypeCode::Chr as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+103 +                 const VAL: /* Type */ = TypeCode::Chr as u8;
+104 |                 match codes[pc] {
+105 |                     TypeCode::Int as u8 => {
+...
+111 |                     }
+112 ~                     VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:124:21
+    |
+124 |                     TypeCode::Int as u8 => {
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+124 -                     TypeCode::Int as u8 => {
+124 +                     val if val == TypeCode::Int as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+123 +                 const VAL: /* Type */ = TypeCode::Int as u8;
+124 |                 match codes[pc] {
+125 ~                     VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:128:21
+    |
+128 |                     TypeCode::Chr as u8 => {
+    |                     ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+128 -                     TypeCode::Chr as u8 => {
+128 +                     val if val == TypeCode::Chr as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+123 +                 const VAL: /* Type */ = TypeCode::Chr as u8;
+124 |                 match codes[pc] {
+125 |                     TypeCode::Int as u8 => {
+...
+128 |                     }
+129 ~                     VAL => {
+    |
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:48:13
+   |
+48 |             Opcodes::Exit as u8 => {
+   |             ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+48 -             Opcodes::Exit as u8 => {
+48 +             val if val == Opcodes::Exit as u8 => {
+   |
+help: consider extracting the expression into a `const`
+   |
+47 +         const VAL: /* Type */ = Opcodes::Exit as u8;
+48 |         match codes[pc] {
+49 ~             VAL => {
+   |
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:55:13
+   |
+55 |             Opcodes::Add as u8 => {
+   |             ^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+55 -             Opcodes::Add as u8 => {
+55 +             val if val == Opcodes::Add as u8 => {
+   |
+help: consider extracting the expression into a `const`
+   |
+47 +         const VAL: /* Type */ = Opcodes::Add as u8;
+48 |         match codes[pc] {
+49 |             Opcodes::Exit as u8 => {
+...
+55 |             }
+56 ~             VAL => {
+   |
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:61:13
+   |
+61 |             Opcodes::Sub as u8 => {
+   |             ^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+61 -             Opcodes::Sub as u8 => {
+61 +             val if val == Opcodes::Sub as u8 => {
+   |
+help: consider extracting the expression into a `const`
+   |
+47 +         const VAL: /* Type */ = Opcodes::Sub as u8;
+48 |         match codes[pc] {
+49 |             Opcodes::Exit as u8 => {
+...
+61 |             }
+62 ~             VAL => {
+   |
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:67:13
+   |
+67 |             Opcodes::Mult as u8 => {
+   |             ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+67 -             Opcodes::Mult as u8 => {
+67 +             val if val == Opcodes::Mult as u8 => {
+   |
+help: consider extracting the expression into a `const`
+   |
+47 +         const VAL: /* Type */ = Opcodes::Mult as u8;
+48 |         match codes[pc] {
+49 |             Opcodes::Exit as u8 => {
+...
+67 |             }
+68 ~             VAL => {
+   |
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:73:13
+   |
+73 |             Opcodes::Div as u8 => {
+   |             ^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+73 -             Opcodes::Div as u8 => {
+73 +             val if val == Opcodes::Div as u8 => {
+   |
+help: consider extracting the expression into a `const`
+   |
+47 +         const VAL: /* Type */ = Opcodes::Div as u8;
+48 |         match codes[pc] {
+49 |             Opcodes::Exit as u8 => {
+...
+73 |             }
+74 ~             VAL => {
+   |
+
+error: expected a pattern, found an expression
+  --> src/slothvm.rs:82:13
+   |
+82 |             Opcodes::Comp as u8 => {
+   |             ^^^^^^^^^^^^^^^^^^^ not a pattern
+   |
+   = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+   |
+82 -             Opcodes::Comp as u8 => {
+82 +             val if val == Opcodes::Comp as u8 => {
+   |
+help: consider extracting the expression into a `const`
+   |
+47 +         const VAL: /* Type */ = Opcodes::Comp as u8;
+48 |         match codes[pc] {
+49 |             Opcodes::Exit as u8 => {
+...
+82 |             }
+83 ~             VAL => {
+   |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:101:13
+    |
+101 |             Opcodes::Inp as u8 => {
+    |             ^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+101 -             Opcodes::Inp as u8 => {
+101 +             val if val == Opcodes::Inp as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+ 47 +         const VAL: /* Type */ = Opcodes::Inp as u8;
+ 48 |         match codes[pc] {
+ 49 |             Opcodes::Exit as u8 => {
+...
+101 |             }
+102 ~             VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:121:13
+    |
+121 |             Opcodes::Out as u8 => {
+    |             ^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+121 -             Opcodes::Out as u8 => {
+121 +             val if val == Opcodes::Out as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+ 47 +         const VAL: /* Type */ = Opcodes::Out as u8;
+ 48 |         match codes[pc] {
+ 49 |             Opcodes::Exit as u8 => {
+...
+121 |             }
+122 ~             VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:136:13
+    |
+136 |             Opcodes::Goto as u8 => {
+    |             ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+136 -             Opcodes::Goto as u8 => {
+136 +             val if val == Opcodes::Goto as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+ 47 +         const VAL: /* Type */ = Opcodes::Goto as u8;
+ 48 |         match codes[pc] {
+ 49 |             Opcodes::Exit as u8 => {
+...
+136 |             }
+137 ~             VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:145:13
+    |
+145 |             Opcodes::Push as u8 => {
+    |             ^^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+145 -             Opcodes::Push as u8 => {
+145 +             val if val == Opcodes::Push as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+ 47 +         const VAL: /* Type */ = Opcodes::Push as u8;
+ 48 |         match codes[pc] {
+ 49 |             Opcodes::Exit as u8 => {
+...
+145 |             }
+146 ~             VAL => {
+    |
+
+error: expected a pattern, found an expression
+   --> src/slothvm.rs:150:13
+    |
+150 |             Opcodes::Dup as u8 => {
+    |             ^^^^^^^^^^^^^^^^^^ not a pattern
+    |
+    = note: arbitrary expressions are not allowed in patterns: <https://doc.rust-lang.org/book/ch19-00-patterns.html>
+help: consider moving the expression to a match arm guard
+    |
+150 -             Opcodes::Dup as u8 => {
+150 +             val if val == Opcodes::Dup as u8 => {
+    |
+help: consider extracting the expression into a `const`
+    |
+ 47 +         const VAL: /* Type */ = Opcodes::Dup as u8;
+ 48 |         match codes[pc] {
+ 49 |             Opcodes::Exit as u8 => {
+...
+150 |             }
+151 ~             VAL => {
+    |
+
+error[E0433]: cannot find module or crate `stack` in this scope
+  --> src/slothvm.rs:42:21
+   |
+42 |     let mut stack = stack::Stack::new();
+   |                     ^^^^^ use of unresolved module or unlinked crate `stack`
+   |
+help: to make use of source file src/stack.rs, use `mod stack` in this file to declare the module
+  --> src/lib.rs:1:1
+   |
+ 1 + mod stack;
+   |
+help: consider importing this struct
+   |
+ 1 + use crate::stack::Stack;
+   |
+help: if you import `Stack`, refer to it directly
+   |
+42 -     let mut stack = stack::Stack::new();
+42 +     let mut stack = Stack::new();
+   |
+
+error[E0599]: the method `clone` exists for enum `Option<Box<ListNode>>`, but its trait bounds were not satisfied
+   --> src/stack.rs:17:25
+    |
+ 17 |               top: bottom.clone(),
+    |                           ^^^^^ method cannot be called on `Option<Box<ListNode>>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 |   pub enum Option<T> {
+    |   ------------------ doesn't satisfy `Option<Box<ListNode>>: Clone`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:243:1
+    |
+243 | / pub struct Box<
+244 | |     T: ?Sized,
+245 | |     #[stable(feature = "allocator_api", since = "1.100.0")] A: Allocator = Global,
+246 | | >(Unique<T>, A);
+    | |_- doesn't satisfy `Box<ListNode>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<ListNode>: Clone`
+            which is required by `Option<Box<ListNode>>: Clone`
+
+error[E0369]: binary operation `==` cannot be applied to type `Option<&Box<ListNode>>`
+  --> src/stack.rs:31:27
+   |
+31 |         self.top.as_ref() == self.bottom.as_ref()
+   |         ----------------- ^^ -------------------- Option<&Box<ListNode>>
+   |         |
+   |         Option<&Box<ListNode>>
+   |
+note: an implementation of `PartialEq` might be missing for `ListNode`
+  --> src/stack.rs:3:1
+   |
+ 3 | pub struct ListNode {
+   | ^^^^^^^^^^^^^^^^^^^ must implement `PartialEq`
+help: consider annotating `ListNode` with `#[derive(PartialEq)]`
+   |
+ 3 + #[derive(PartialEq)]
+ 4 | pub struct ListNode {
+   |
+
+error[E0369]: binary operation `!=` cannot be applied to type `Option<&&Box<ListNode>>`
+   --> src/stack.rs:55:32
+    |
+ 55 |         while current.as_ref() != self.bottom.as_ref() {
+    |               ---------------- ^^ -------------------- Option<&Box<ListNode>>
+    |               |
+    |               Option<&&Box<ListNode>>
+    |
+note: `Option<&&Box<ListNode>>` does not implement `PartialEq<Option<&Box<ListNode>>>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:598:1
+    |
+598 | pub enum Option<T> {
+    | ^^^^^^^^^^^^^^^^^^ `Option<&&Box<ListNode>>` is defined in another crate
+
+Some errors have detailed explanations: E0369, E0433, E0599.
+For more information about an error, try `rustc --explain E0369`.
+error: could not compile `SlothLang` (lib) due to 25 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `SlothLang` (lib test) due to 25 previous errors

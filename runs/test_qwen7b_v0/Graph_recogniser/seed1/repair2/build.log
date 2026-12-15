@@ -1,0 +1,305 @@
+   Compiling Graph_recogniser v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Graph_recogniser_s1_r2)
+error[E0425]: cannot find function `rehash` in this scope
+   --> src/cuckoohash.rs:209:22
+    |
+209 |         let next_h = rehash(hash(key));
+    |                      ^^^^^^ not found in this scope
+    |
+note: similarly named function `hash` defined here
+   --> src/hash.rs:14:1
+    |
+ 14 | pub fn hash(key: Key) -> Hash {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+209 -         let next_h = rehash(hash(key));
+209 +         let next_h = hash(hash(key));
+    |
+help: consider importing this function
+    |
+  1 + use crate::hash::rehash;
+    |
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:49:16
+   |
+49 |         if let Some(entry) = first_entry {
+   |                ^^^^^^^^^^^   ----------- this expression has type `&mut CuckooEntry`
+   |                |
+   |                expected `CuckooEntry`, found `Option<_>`
+   |
+   = note: expected struct `CuckooEntry`
+                found enum `Option<_>`
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:61:16
+   |
+61 |         if let Some(entry) = second_entry {
+   |                ^^^^^^^^^^^   ------------ this expression has type `&mut CuckooEntry`
+   |                |
+   |                expected `CuckooEntry`, found `Option<_>`
+   |
+   = note: expected struct `CuckooEntry`
+                found enum `Option<_>`
+
+error[E0599]: no method named `unwrap` found for mutable reference `&mut CuckooEntry` in the current scope
+  --> src/cuckoohash.rs:73:71
+   |
+73 |             self.swap_key_data_entry(&mut key, &mut data, first_entry.unwrap());
+   |                                                                       ^^^^^^ method not found in `&mut CuckooEntry`
+
+error[E0599]: no method named `unwrap` found for mutable reference `&mut CuckooEntry` in the current scope
+  --> src/cuckoohash.rs:74:25
+   |
+74 |             first_entry.unwrap().marker = self.cur_marker;
+   |                         ^^^^^^ method not found in `&mut CuckooEntry`
+   |
+help: some of the expressions' fields have a method of the same name
+   |
+74 |             first_entry.data.unwrap().marker = self.cur_marker;
+   |                         +++++
+74 |             first_entry.key.unwrap().marker = self.cur_marker;
+   |                         ++++
+
+error[E0599]: no method named `unwrap` found for mutable reference `&mut CuckooEntry` in the current scope
+  --> src/cuckoohash.rs:77:29
+   |
+77 |             if second_entry.unwrap().marker == self.cur_marker {
+   |                             ^^^^^^ method not found in `&mut CuckooEntry`
+   |
+help: some of the expressions' fields have a method of the same name
+   |
+77 |             if second_entry.data.unwrap().marker == self.cur_marker {
+   |                             +++++
+77 |             if second_entry.key.unwrap().marker == self.cur_marker {
+   |                             ++++
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:82:20
+   |
+82 |             if let Some(entry) = second_entry {
+   |                    ^^^^^^^^^^^   ------------ this expression has type `&mut CuckooEntry`
+   |                    |
+   |                    expected `CuckooEntry`, found `Option<_>`
+   |
+   = note: expected struct `CuckooEntry`
+                found enum `Option<_>`
+
+error[E0599]: no method named `unwrap` found for mutable reference `&mut CuckooEntry` in the current scope
+  --> src/cuckoohash.rs:93:72
+   |
+93 |             self.swap_key_data_entry(&mut key, &mut data, second_entry.unwrap());
+   |                                                                        ^^^^^^ method not found in `&mut CuckooEntry`
+
+error[E0599]: no method named `unwrap` found for mutable reference `&mut CuckooEntry` in the current scope
+  --> src/cuckoohash.rs:94:26
+   |
+94 |             second_entry.unwrap().marker = self.cur_marker;
+   |                          ^^^^^^ method not found in `&mut CuckooEntry`
+   |
+help: some of the expressions' fields have a method of the same name
+   |
+94 |             second_entry.data.unwrap().marker = self.cur_marker;
+   |                          +++++
+94 |             second_entry.key.unwrap().marker = self.cur_marker;
+   |                          ++++
+
+error[E0599]: no method named `unwrap` found for mutable reference `&mut CuckooEntry` in the current scope
+  --> src/cuckoohash.rs:97:28
+   |
+97 |             if first_entry.unwrap().marker == self.cur_marker {
+   |                            ^^^^^^ method not found in `&mut CuckooEntry`
+   |
+help: some of the expressions' fields have a method of the same name
+   |
+97 |             if first_entry.data.unwrap().marker == self.cur_marker {
+   |                            +++++
+97 |             if first_entry.key.unwrap().marker == self.cur_marker {
+   |                            ++++
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:102:20
+    |
+102 |             if let Some(entry) = first_entry {
+    |                    ^^^^^^^^^^^   ----------- this expression has type `&mut CuckooEntry`
+    |                    |
+    |                    expected `CuckooEntry`, found `Option<_>`
+    |
+    = note: expected struct `CuckooEntry`
+                 found enum `Option<_>`
+
+error[E0599]: no method named `query` found for mutable reference `&mut CuckooHashTable` in the current scope
+   --> src/cuckoohash.rs:213:37
+    |
+213 |             _ if next_index == self.query(key) => self.get_first_entry(key),
+    |                                     ^^^^^ method not found in `&mut CuckooHashTable`
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:212:16
+    |
+212 |           if let Some(next_entry) = match next_index {
+    |  ________________^^^^^^^^^^^^^^^^___-
+    | |                |
+    | |                expected `CuckooEntry`, found `Option<_>`
+213 | |             _ if next_index == self.query(key) => self.get_first_entry(key),
+214 | |             _ => self.get_second_entry(key),
+215 | |         } {
+    | |_________- this expression has type `&mut CuckooEntry`
+    |
+    = note: expected struct `CuckooEntry`
+                 found enum `Option<_>`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:35:22
+   |
+35 |         let hh = h % self.max_size;
+   |                      ^^^^^^^^^^^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot calculate the remainder of `u32` divided by `usize`
+  --> src/openhash.rs:35:20
+   |
+35 |         let hh = h % self.max_size;
+   |                    ^ no implementation for `u32 % usize`
+   |
+   = help: the trait `Rem<usize>` is not implemented for `u32`
+   = help: the following other types implement trait `Rem<Rhs>`:
+             `&u32` implements `Rem<u32>`
+             `&u32` implements `Rem`
+             `u32` implements `Rem<&u32>`
+             `u32` implements `Rem<NonZero<u32>>`
+             `u32` implements `Rem`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:36:9
+   |
+33 |     fn query(&self, key: &str) -> usize {
+   |                                   ----- expected `usize` because of return type
+...
+36 |         hh
+   |         ^^ expected `usize`, found `u32`
+   |
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+   |
+36 |         hh.try_into().unwrap()
+   |           ++++++++++++++++++++
+
+error[E0277]: can't compare `&str` with `str`
+  --> src/openhash.rs:57:55
+   |
+57 |             if entry.key.as_ref().map_or(false, |k| k == key) {
+   |                                                       ^^ no implementation for `&str == str`
+   |
+   = help: the trait `PartialEq<str>` is not implemented for `&str`
+   = note: required for `&&str` to implement `PartialEq<&str>`
+help: consider dereferencing here
+   |
+57 |             if entry.key.as_ref().map_or(false, |k| *k == key) {
+   |                                                     +
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:118:39
+    |
+115 |     pub fn find(&self, key: &str) -> Option<&'static str> {
+    |                        ---  - let's call the lifetime of this reference `'1`
+    |                        |
+    |                        `key` is only valid in the method body
+...
+118 |             if entry.key.is_some() && compare_keys(entry.key.unwrap(), key) == std::cmp::Ordering::Equal {
+    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                       |
+    |                                       `key` escapes the method body here
+    |                                       argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:166:17
+    |
+165 |     fn get_first_entry(&self, key: &str) -> &mut CuckooEntry {
+    |                               ---  - let's call the lifetime of this reference `'1`
+    |                               |
+    |                               `key` is only valid in the method body
+166 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0596]: cannot borrow `self.first_arr` as mutable, as it is behind a `&` reference
+   --> src/cuckoohash.rs:168:14
+    |
+168 |         &mut self.first_arr[hh as usize]
+    |              ^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+165 |     fn get_first_entry(&mut self, key: &str) -> &mut CuckooEntry {
+    |                         +++
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:172:17
+    |
+171 |     fn get_second_entry(&self, key: &str) -> &mut CuckooEntry {
+    |                                ---  - let's call the lifetime of this reference `'1`
+    |                                |
+    |                                `key` is only valid in the method body
+172 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0596]: cannot borrow `self.second_arr` as mutable, as it is behind a `&` reference
+   --> src/cuckoohash.rs:174:14
+    |
+174 |         &mut self.second_arr[hh as usize]
+    |              ^^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+171 |     fn get_second_entry(&mut self, key: &str) -> &mut CuckooEntry {
+    |                          +++
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:178:17
+    |
+177 |     fn get_first_entry_c(&self, key: &str) -> Option<&CuckooEntry> {
+    |                                 ---  - let's call the lifetime of this reference `'1`
+    |                                 |
+    |                                 `key` is only valid in the method body
+178 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0521]: borrowed data escapes outside of method
+   --> src/cuckoohash.rs:184:17
+    |
+183 |     fn get_second_entry_c(&self, key: &str) -> Option<&CuckooEntry> {
+    |                                  ---  - let's call the lifetime of this reference `'1`
+    |                                  |
+    |                                  `key` is only valid in the method body
+184 |         let h = hash(key);
+    |                 ^^^^^^^^^
+    |                 |
+    |                 `key` escapes the method body here
+    |                 argument requires that `'1` must outlive `'static`
+
+error[E0505]: cannot move out of `logger` because it is borrowed
+  --> src/log.rs:32:18
+   |
+22 |         let logger = Self {
+   |             ------ binding `logger` declared here
+...
+26 |         let mut map = logger.log_info_table.write().unwrap();
+   |                       --------------------- borrow of `logger.log_info_table` occurs here
+...
+32 |         Arc::new(logger)
+   |                  ^^^^^^ move out of `logger` occurs here
+33 |     }
+   |     - borrow might be used here, when `map` is dropped and runs the `Drop` code for type `std::sync::RwLockWriteGuard`
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0505, E0521, E0596, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `Graph_recogniser` (lib) due to 25 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib test) due to 25 previous errors

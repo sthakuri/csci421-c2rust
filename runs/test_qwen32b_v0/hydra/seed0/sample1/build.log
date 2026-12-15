@@ -1,0 +1,68 @@
+   Compiling hydra v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/hydra_s0_c1)
+error[E0433]: cannot find module or crate `console` in this scope
+  --> src/hydra.rs:33:16
+   |
+33 |     let size = console::Term::stdout().size();
+   |                ^^^^^^^ use of unresolved module or unlinked crate `console`
+   |
+   = help: if you wanted to use a crate named `console`, use `cargo add console` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+  --> src/hydra.rs:39:15
+   |
+39 |     while let Some((i, &byte)) = file.iter().enumerate() {
+   |               ^^^^^^^^^^^^^^^^   ----------------------- this expression has type `Enumerate<std::slice::Iter<'_, u8>>`
+   |               |
+   |               expected `Enumerate<Iter<'_, u8>>`, found `Option<_>`
+   |
+   = note: expected struct `Enumerate<std::slice::Iter<'_, u8>>`
+                found enum `Option<_>`
+
+error[E0433]: cannot find module or crate `input` in this scope
+   --> src/hydra.rs:147:5
+    |
+147 |     input::key().expect("Failed to read key").to_char().expect("Not a char")
+    |     ^^^^^ use of unresolved module or unlinked crate `input`
+    |
+    = help: if you wanted to use a crate named `input`, use `cargo add input` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+   --> src/hydra.rs:230:15
+    |
+230 |     while let Some((i, &byte)) = file.iter().enumerate() {
+    |               ^^^^^^^^^^^^^^^^   ----------------------- this expression has type `Enumerate<std::slice::Iter<'_, u8>>`
+    |               |
+    |               expected `Enumerate<Iter<'_, u8>>`, found `Option<_>`
+    |
+    = note: expected struct `Enumerate<std::slice::Iter<'_, u8>>`
+                 found enum `Option<_>`
+
+error[E0499]: cannot borrow `last_child.next` as mutable more than once at a time
+   --> src/hydra.rs:129:28
+    |
+127 |         while let Some(ref mut next) = last_child.next {
+    |                        ------------ first mutable borrow occurs here
+128 |             if child_box.key < next.key {
+129 |                 let temp = last_child.next.take();
+    |                            ^^^^^^^^^^^^^^^
+    |                            |
+    |                            second mutable borrow occurs here
+    |                            first borrow later used here
+
+error[E0506]: cannot assign to `last_child.next` because it is borrowed
+   --> src/hydra.rs:130:17
+    |
+127 |         while let Some(ref mut next) = last_child.next {
+    |                        ------------ `last_child.next` is borrowed here
+...
+130 |                 last_child.next = Some(child_box);
+    |                 ^^^^^^^^^^^^^^^
+    |                 |
+    |                 `last_child.next` is assigned to here but it was already borrowed
+    |                 borrow later used here
+
+Some errors have detailed explanations: E0308, E0433, E0499, E0506.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `hydra` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hydra` (lib test) due to 6 previous errors

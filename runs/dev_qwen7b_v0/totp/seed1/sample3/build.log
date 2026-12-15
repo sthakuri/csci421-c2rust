@@ -1,0 +1,246 @@
+   Compiling totp v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/totp_s1_c3)
+error[E0433]: cannot find `slice` in `std`
+  --> src/totp.rs:32:10
+   |
+32 |     std::slice::from_raw_parts_mut(data.as_mut_ptr(), 8).write(counter.to_be_bytes()).unwrap();
+   |          ^^^^^ could not find `slice` in `std`
+   |
+help: consider importing one of these modules
+   |
+ 2 + use core::slice;
+   |
+ 2 + use ::std::slice;
+   |
+help: if you import `slice`, refer to it directly
+   |
+32 -     std::slice::from_raw_parts_mut(data.as_mut_ptr(), 8).write(counter.to_be_bytes()).unwrap();
+32 +     slice::from_raw_parts_mut(data.as_mut_ptr(), 8).write(counter.to_be_bytes()).unwrap();
+   |
+
+error[E0425]: cannot find value `SIZE_MAX` in this scope
+  --> src/totp.rs:43:14
+   |
+43 |     if len > SIZE_MAX - 9 - 63 || cap < (len + 9 + 63) / 64 * 64 {
+   |              ^^^^^^^^ not found in this scope
+   |
+help: consider importing this constant
+   |
+ 2 + use crate::std::SIZE_MAX;
+   |
+
+error[E0425]: cannot find type `BigEndian` in this scope
+  --> src/totp.rs:50:43
+   |
+50 |     buf[new_len - 8..new_len].write_u64::<BigEndian>(len as u64 * 8).unwrap();
+   |                                           ^^^^^^^^^ not found in this scope
+   |
+help: you might be missing a type parameter
+   |
+42 | pub fn sha1<BigEndian>(buf: &mut [u8], len: usize, cap: usize, hash: &mut [u8; 20]) -> i32 {
+   |            +++++++++++
+
+error[E0308]: mismatched types
+  --> src/totp.rs:25:32
+   |
+25 |     unpack32((x >> 32) as u32, &mut a[0..4]);
+   |     --------                   ^^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 4]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/totp.rs:13:4
+   |
+13 | fn unpack32(x: u32, a: &mut [u8; 4]) {
+   |    ^^^^^^^^         ---------------
+
+error[E0308]: mismatched types
+  --> src/totp.rs:26:24
+   |
+26 |     unpack32(x as u32, &mut a[4..8]);
+   |     --------           ^^^^^^^^^^^^ expected `&mut [u8; 4]`, found `&mut [u8]`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 4]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/totp.rs:13:4
+   |
+13 | fn unpack32(x: u32, a: &mut [u8; 4]) {
+   |    ^^^^^^^^         ---------------
+
+error[E0599]: no method named `write_u64` found for slice `[u8]` in the current scope
+  --> src/totp.rs:50:31
+   |
+50 |     buf[new_len - 8..new_len].write_u64::<BigEndian>(len as u64 * 8).unwrap();
+   |                               ^^^^^^^^^ method not found in `[u8]`
+
+error[E0433]: cannot find type `BigEndian` in this scope
+  --> src/totp.rs:57:20
+   |
+57 |             w[t] = BigEndian::read_u32(&buf[i * 64 + t * 4..]);
+   |                    ^^^^^^^^^ use of undeclared type `BigEndian`
+
+error[E0425]: cannot find function `rotate_left` in this scope
+  --> src/totp.rs:60:20
+   |
+60 |             w[t] = rotate_left(w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16], 1);
+   |                    ^^^^^^^^^^^ not found in this scope
+   |
+help: use the `.` operator to call the method `rotate_left` on `u32`
+   |
+60 -             w[t] = rotate_left(w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16], 1);
+60 +             w[t] = (w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16]).rotate_left(1);
+   |
+
+error[E0425]: cannot find function `rotate_left` in this scope
+  --> src/totp.rs:66:21
+   |
+66 |             let t = rotate_left(a, 5) + f + e + K[t / 20] + w[t];
+   |                     ^^^^^^^^^^^ not found in this scope
+   |
+help: use the `.` operator to call the method `compiler_builtins::math::libm_math::support::int_traits::Int::rotate_left` on `{integer}`
+   |
+66 -             let t = rotate_left(a, 5) + f + e + K[t / 20] + w[t];
+66 +             let t = a.rotate_left(5) + f + e + K[t / 20] + w[t];
+   |
+
+error[E0425]: cannot find function `rotate_left` in this scope
+  --> src/totp.rs:69:17
+   |
+69 |             c = rotate_left(b, 30);
+   |                 ^^^^^^^^^^^ not found in this scope
+   |
+help: use the `.` operator to call the method `compiler_builtins::math::libm_math::support::int_traits::Int::rotate_left` on `{integer}`
+   |
+69 -             c = rotate_left(b, 30);
+69 +             c = b.rotate_left(30);
+   |
+
+error[E0433]: cannot find type `BigEndian` in this scope
+  --> src/totp.rs:82:9
+   |
+82 |         BigEndian::write_u32(&mut hash[i * 4..], h[i]);
+   |         ^^^^^^^^^ use of undeclared type `BigEndian`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:102:18
+    |
+102 |             if s[i * 8 + j] == '=' {
+    |                  ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:105:68
+    |
+105 |                 v[j] = BASE32_ALPHABET.iter().position(|&c| c == s[i * 8 + j]).unwrap() as u8;
+    |                                                                    ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:115:14
+    |
+115 |         if s[i * 8 + 2] == '=' {
+    |              ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:118:14
+    |
+118 |         if s[i * 8 + 4] == '=' {
+    |              ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:121:14
+    |
+121 |         if s[i * 8 + 5] == '=' {
+    |              ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+error[E0277]: the type `str` cannot be indexed by `usize`
+   --> src/totp.rs:124:14
+    |
+124 |         if s[i * 8 + 7] == '=' {
+    |              ^^^^^^^^^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `usize`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    = note: required for `str` to implement `Index<usize>`
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0433, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `totp` (lib) due to 17 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `totp` (lib test) due to 17 previous errors

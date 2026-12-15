@@ -1,0 +1,171 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0119]: conflicting implementations of trait `From<Utf8Char>` for type `char`
+   --> src/utf8.rs:479:1
+    |
+171 | impl<'a> From<Utf8Char> for char {
+    | -------------------------------- first implementation here
+...
+479 | impl<'a> From<Utf8Char> for char {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ conflicting implementation for `char`
+
+
+error[E0592]: duplicate definitions with name `as_utf8_string`
+   --> src/utf8.rs:160:5
+    |
+160 |     pub fn as_utf8_string(&self) -> Utf8String {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `as_utf8_string`
+...
+468 |     pub fn as_utf8_string(&self) -> Utf8String {
+    |     ------------------------------------------ other definition for `as_utf8_string`
+
+
+error[E0592]: duplicate definitions with name `free`
+   --> src/utf8.rs:166:5
+    |
+166 |     pub fn free(&mut self) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `free`
+...
+474 |     pub fn free(&mut self) {
+    |     ---------------------- other definition for `free`
+
+
+error[E0592]: duplicate definitions with name `slice_utf8_string`
+   --> src/utf8.rs:207:5
+    |
+207 |     pub fn slice_utf8_string(&self, byte_index: usize, byte_len: usize) -> Utf8String {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `slice_utf8_string`
+...
+409 |     pub fn slice_utf8_string(&self, byte_index: usize, byte_len: usize) -> Utf8String {
+    |     --------------------------------------------------------------------------------- other definition for `slice_utf8_string`
+
+
+error[E0592]: duplicate definitions with name `utf8_char_count`
+   --> src/utf8.rs:224:5
+    |
+224 |     pub fn utf8_char_count(&self) -> usize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `utf8_char_count`
+...
+462 |     pub fn utf8_char_count(&self) -> usize {
+    |     -------------------------------------- other definition for `utf8_char_count`
+
+
+error[E0592]: duplicate definitions with name `nth_utf8_char`
+   --> src/utf8.rs:230:5
+    |
+230 |     pub fn nth_utf8_char(&self, char_index: usize) -> Utf8Char {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `nth_utf8_char`
+...
+442 |     pub fn nth_utf8_char(&self, char_index: usize) -> Utf8Char {
+    |     ---------------------------------------------------------- other definition for `nth_utf8_char`
+
+
+error[E0592]: duplicate definitions with name `next_utf8_char`
+   --> src/utf8.rs:250:5
+    |
+250 |     pub fn next_utf8_char(&mut self) -> Option<Utf8Char> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `next_utf8_char`
+...
+426 |     pub fn next_utf8_char(&mut self) -> Option<Utf8Char> {
+    |     ---------------------------------------------------- other definition for `next_utf8_char`
+
+
+error[E0592]: duplicate definitions with name `is_utf8_char_boundary`
+   --> src/utf8.rs:266:5
+    |
+266 |     pub fn is_utf8_char_boundary(&self, byte_index: usize) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `is_utf8_char_boundary`
+...
+389 |     pub fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |     -------------------------------------------------- other definition for `is_utf8_char_boundary`
+
+
+error[E0308]: mismatched types
+  --> src/utf8.rs:50:21
+   |
+50 | /                     (first & 0b00001111) as u32
+51 | |                         | ((second & 0b00111111) as u32) << 6
+52 | |                         | 0xD800,
+   | |________________________________^ expected `char`, found `u32`
+
+
+error[E0308]: mismatched types
+  --> src/utf8.rs:68:21
+   |
+68 | /                     (first & 0b00000111) as u32
+69 | |                         | ((second & 0b00111111) as u32) << 6
+70 | |                         | ((third & 0b00111111) as u32) << 12
+71 | |                         | 0xE000,
+   | |________________________________^ expected `char`, found `u32`
+
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/utf8.rs:124:13
+    |
+124 |             libc::free(self.str.as_ptr() as *mut libc::c_void);
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+
+error[E0040]: explicit use of destructor method
+   --> src/utf8.rs:167:14
+    |
+167 |         self.drop();
+    |              ^^^^ explicit destructor calls not allowed
+    |
+help: consider using `drop` function
+    |
+167 -         self.drop();
+167 +         drop(self);
+    |
+
+
+error[E0425]: cannot find function `is_utf8_char_boundary` in this scope
+   --> src/utf8.rs:198:17
+    |
+198 |             if !is_utf8_char_boundary(&[byte]) {
+    |                 ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+
+error[E0425]: cannot find function `is_utf8_char_boundary` in this scope
+   --> src/utf8.rs:270:9
+    |
+270 |         is_utf8_char_boundary(&self.str.as_bytes()[byte_index..])
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+help: consider using the method on `Self`
+    |
+270 |         self.is_utf8_char_boundary(&self.str.as_bytes()[byte_index..])
+    |         +++++
+
+
+error[E0040]: explicit use of destructor method
+   --> src/utf8.rs:475:14
+    |
+475 |         self.drop();
+    |              ^^^^ explicit destructor calls not allowed
+    |
+help: consider using `drop` function
+    |
+475 -         self.drop();
+475 +         drop(self);
+    |
+
+
+error[E0382]: borrow of moved value: `s`
+   --> src/utf8.rs:110:23
+    |
+107 |     fn new(s: String) -> Self {
+    |            - move occurs because `s` has type `String`, which does not implement the `Copy` trait
+108 |         Self {
+109 |             str: s,
+    |                  - value moved here
+110 |             byte_len: s.len(),
+    |                       ^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost 
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

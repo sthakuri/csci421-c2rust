@@ -1,0 +1,175 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:64:17
+   |
+64 |     result |= ((add_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0) as u8;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:64:77
+   |
+64 |     result |= ((add_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0) as u8;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:65:17
+   |
+65 |     result |= ((add_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1) as u8;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:65:77
+   |
+65 |     result |= ((add_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1) as u8;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:66:17
+   |
+66 |     result |= ((add_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2) as u8;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:66:77
+   |
+66 |     result |= ((add_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2) as u8;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:67:17
+   |
+67 |     result |= ((add_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3) as u8;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:27:4
+   |
+27 | fn add_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:67:77
+   |
+67 |     result |= ((add_bit((a >> 3) & 0b1, (b >> 3) & 0b1, carry, &mut carry)) << 3) as u8;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:74:17
+   |
+74 |     result |= ((sub_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0) as u8;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:4
+   |
+39 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:74:77
+   |
+74 |     result |= ((sub_bit((a >> 0) & 0b1, (b >> 0) & 0b1, carry, &mut carry)) << 0) as u8;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:75:17
+   |
+75 |     result |= ((sub_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1) as u8;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:4
+   |
+39 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:75:77
+   |
+75 |     result |= ((sub_bit((a >> 1) & 0b1, (b >> 1) & 0b1, carry, &mut carry)) << 1) as u8;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+
+error[E0308]: arguments to this function are incorrect
+  --> src/nand.rs:76:17
+   |
+76 |     result |= ((sub_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2) as u8;
+   |                 ^^^^^^^ --------------  -------------- expected `bool`, found `u8`
+   |                         |
+   |                         expected `bool`, found `u8`
+   |
+note: function defined here
+  --> src/nand.rs:39:4
+   |
+39 | fn sub_bit(a: bool, b: bool, carry: bool, carry_result: &mut bool) -> bool {
+   |    ^^^^^^^ -------  -------
+
+
+error[E0369]: no implementation for `bool << {integer}`
+  --> src/nand.rs:76:77
+   |
+76 |     result |= ((sub_bit((a >> 2) & 0b1, (b >> 2) & 0b1, carry, &mut carry)) << 2) as u8;
+   |                ------------------------------------------------------------ ^^ - {integer}
+   |                |
+   |                bool
+
+
+error[E0
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

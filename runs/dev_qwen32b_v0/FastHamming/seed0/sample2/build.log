@@ -1,0 +1,122 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen32b_v0/proj/FastHamming_s0_c2)
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:16:70
+   |
+16 |         hecc_encode_impl(&remaining_input[..15].try_into().unwrap(), &mut block_output);
+   |         ---------------- arguments to this function are incorrect    ^^^^^^^^^^^^^^^^^ expected `&mut [u8; 16]`, found `&mut Vec<{integer}>`
+   |
+   = note: expected mutable reference `&mut [u8; 16]`
+              found mutable reference `&mut Vec<{integer}>`
+note: function defined here
+  --> src/fast_hamming.rs:32:4
+   |
+32 | fn hecc_encode_impl(input: &[u8; 15], output: &mut [u8; 16]) {
+   |    ^^^^^^^^^^^^^^^^                   ---------------------
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:25:41
+   |
+25 |         hecc_encode_impl(&padded_input, &mut block_output);
+   |         ----------------                ^^^^^^^^^^^^^^^^^ expected `&mut [u8; 16]`, found `&mut Vec<{integer}>`
+   |         |
+   |         arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 16]`
+              found mutable reference `&mut Vec<{integer}>`
+note: function defined here
+  --> src/fast_hamming.rs:32:4
+   |
+32 | fn hecc_encode_impl(input: &[u8; 15], output: &mut [u8; 16]) {
+   |    ^^^^^^^^^^^^^^^^                   ---------------------
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:60:11
+   |
+60 |     p2 ^= (p1.count_ones() % 2) as u8;
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u32`, found `u8`
+
+error[E0277]: no implementation for `u32 ^= u8`
+   --> src/fast_hamming.rs:60:8
+    |
+ 60 |     p2 ^= (p1.count_ones() % 2) as u8;
+    |        ^^ no implementation for `u32 ^= u8`
+    |
+    = help: the trait `BitXorAssign<u8>` is not implemented for `u32`
+help: `u32` implements trait `BitXorAssign<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:896:9
+    |
+896 |         const impl BitXorAssign for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitXorAssign`
+...
+907 | bitxor_assign_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | -------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:61:9
+    |
+ 61 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BitXorAssign<&u32>`
+    = note: this error originates in the macro `bitxor_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:63:34
+   |
+63 |     output[out_index + 1] = p1 | (p2 << 7);
+   |                                  ^^^^^^^^^ expected `u8`, found `u32`
+
+error[E0277]: no implementation for `u8 | u32`
+   --> src/fast_hamming.rs:63:32
+    |
+ 63 |     output[out_index + 1] = p1 | (p2 << 7);
+    |                                ^ no implementation for `u8 | u32`
+    |
+    = help: the trait `BitOr<u32>` is not implemented for `u8`
+help: the following other types implement trait `BitOr<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/bit.rs:278:9
+    |
+278 |         const impl BitOr for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `BitOr`
+...
+291 | bitor_impl! { bool usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 }
+    | ------------------------------------------------------------------------ in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `BitOr<u8>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u8` implements `BitOr<&u8>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u8` implements `BitOr`
+    = note: this error originates in the macro `bitor_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src/fast_hamming.rs:163:11
+    |
+163 |     while x >>= 1 > 0 {
+    |           ^^^^^^^^^^^ expected `bool`, found `()`
+
+error[E0277]: no implementation for `u8 >>= bool`
+   --> src/fast_hamming.rs:163:13
+    |
+163 |     while x >>= 1 > 0 {
+    |             ^^^ no implementation for `u8 >>= bool`
+    |
+    = help: the trait `ShrAssign<bool>` is not implemented for `u8`
+    = help: `u8` implements trait `ShrAssign<Rhs>`:
+              ShrAssign<&i128>
+              ShrAssign<&i16>
+              ShrAssign<&i32>
+              ShrAssign<&i64>
+              ShrAssign<&i8>
+              ShrAssign<&isize>
+              ShrAssign<&u128>
+              ShrAssign<&u16>
+            and 16 others
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `FastHamming` (lib) due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib test) due to 8 previous errors

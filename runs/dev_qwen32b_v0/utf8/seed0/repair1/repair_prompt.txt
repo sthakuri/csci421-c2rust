@@ -1,0 +1,22 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0382]: borrow of moved value: `buffer`
+   --> src/utf8.rs:240:19
+    |
+224 |     let mut buffer = Vec::new();
+    |         ---------- move occurs because `buffer` has type `Vec<u8>`, which does not implement the `Copy` trait
+...
+239 |         str: String::from_utf8(buffer).unwrap(),
+    |                                ------ value moved here
+240 |         byte_len: buffer.len(),
+    |                   ^^^^^^ value borrowed here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+239 |         str: String::from_utf8(buffer.clone()).unwrap(),
+    |                                      ++++++++
+
+For more information about this error, try `rustc --explain E0382`.
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

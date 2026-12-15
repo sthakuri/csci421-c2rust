@@ -1,0 +1,4 @@
+   Compiling vec v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/vec_s1_r1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/vec_s1_r1/debug/build/vec/42bcf2338cddcbbe/out/vec-42bcf2338cddcbbe)
+  Executable unittests src/bin/test_vec.rs (/tmp/suvash.shah/work/test_qwen32b_v0/target/vec_s1_r1/debug/build/vec/f431b564fc4811aa/out/test_vec-f431b564fc4811aa)

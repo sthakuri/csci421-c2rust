@@ -1,0 +1,141 @@
+Your translation does not compile. These are the errors from `cargo test --no-run` (the tests in src/bin use your files):
+
+```
+error[E0308]: mismatched types
+  --> src/libwecan.rs:33:21
+   |
+33 |         msb = lsb + len - 1;
+   |                     ^^^ expected `u16`, found `u8`
+
+
+error[E0277]: cannot add `u8` to `u16`
+   --> src/libwecan.rs:33:19
+    |
+ 33 |         msb = lsb + len - 1;
+    |                   ^ no implementation for `u16 + u8`
+    |
+    = help: the trait `Add<u8>` is not implemented for `u16`
+help: the following other types implement trait `Add<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:98:9
+    |
+ 98 |         const impl Add for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u16` implements `Add`
+...
+113 | add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u16` implements `Add<u16>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u16` implements `Add<&u16>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u16` implements `Add`
+    = note: this error originates in the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0308]: mismatched types
+  --> src/libwecan.rs:36:24
+   |
+36 |     (msb / 8, lsb / 8, lsb % 8)
+   |                        ^^^^^^^ expected `u8`, found `u16`
+   |
+help: you can convert a `u16` to a `u8` and panic if the converted value doesn't fit
+   |
+36 |     (msb / 8, lsb / 8, (lsb % 8).try_into().unwrap())
+   |                        +       +++++++++++++++++++++
+
+
+error[E0308]: mismatched types
+   --> src/libwecan.rs:101:27
+    |
+101 |     let mut dest = (0u8..=byte_idx_msb).map(|_| 0).collect::<Vec<u8>>();
+    |                     ------^^^^^^^^^^^^
+    |                     |     |
+    |                     |     expected `u8`, found `u16`
+    |                     arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:400:18
+    |
+400 |     pub const fn new(start: Idx, end: Idx) -> Self {
+    |                  ^^^
+help: you can convert a `u16` to a `u8` and panic if the converted value doesn't fit
+    |
+101 |     let mut dest = (0u8..=byte_idx_msb.try_into().unwrap()).map(|_| 0).collect::<Vec<u8>>();
+    |                                       ++++++++++++++++++++
+
+
+error[E0277]: cannot subtract `f64` from `u64`
+   --> src/libwecan.rs:125:32
+    |
+125 |     let can_value = (phy_value - offset) / factor;
+    |                                ^ no implementation for `u64 - f64`
+    |
+    = help: the trait `Sub<f64>` is not implemented for `u64`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Sub<u64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `u64` implements `Sub<&u64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&u64` implements `Sub`
+    = note: this error originates in the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0277]: cannot subtract `f64` from `i64`
+   --> src/libwecan.rs:139:32
+    |
+139 |     let can_value = (phy_value - offset) / factor;
+    |                                ^ no implementation for `i64 - f64`
+    |
+    = help: the trait `Sub<f64>` is not implemented for `i64`
+help: the following other types implement trait `Sub<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/arith.rs:210:9
+    |
+210 |         const impl Sub for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^ `i64` implements `Sub`
+...
+225 | sub_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }
+    | ---------------------------------------------------------------------------------- in this macro invocation
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/internal_macros.rs:22:9
+    |
+ 22 |         const impl $imp<$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i64` implements `Sub<i64>`
+...
+ 33 |         const impl $imp<&$u> for $t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `i64` implements `Sub<&i64>`
+...
+ 44 |         const impl $imp<&$u> for &$t {
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `&i64` implements `Sub`
+    = note: this error originates in the macro `sub_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+
+error[E0277]: cannot multiply `u64` by `f64`
+   --> src/libwecan.rs:181:16
+    |
+181 |     (can_value * factor + offset) as u64
+    |                ^ no implementation for `u64 * f64`
+    |
+    = help: the trait `Mul<f64>` is not implemented for `u64`
+help: the following other types implement trait `Mul<Rhs>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/ar
+... (more errors truncated)
+```
+Fix all errors and output every interface file again IN FULL, using the same format (### FILE: src/<file_name>.rs followed by a ```rust block). Do not use `unsafe`.

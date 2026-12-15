@@ -1,0 +1,111 @@
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s0_r1/src/bin/test_002.rs` found to be present in multiple build targets:
+  * `bin` target `test_002`
+  * `integration-test` target `test_002`
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s0_r1/src/bin/test_001.rs` found to be present in multiple build targets:
+  * `bin` target `test_001`
+  * `integration-test` target `test_001`
+warning: `ljmm` (manifest) generated 2 warnings
+    Blocking waiting for file lock on package cache
+   Compiling ljmm v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/ljmm_s0_r1)
+error[E0432]: unresolved import `libc`
+ --> src/ljmm.rs:1:5
+  |
+1 | use libc::{c_void, mmap, munmap, open, read, sbrk, sysconf, PROT_READ, PROT_WRITE, MAP_PRIVATE, MAP_ANONYMOUS, O_RDONLY, _SC_PAGESIZE...
+  |     ^^^^ use of unresolved module or unlinked crate `libc`
+  |
+  = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:152:57
+    |
+152 |             let (start_addr, advance) = self.parse_addr(start_addr_str);
+    |                                              ---------- ^^^^^^^^^^^^^^ expected `&str`, found `&[_]`
+    |                                              |
+    |                                              arguments to this method are incorrect
+    |
+    = note: expected reference `&str`
+               found reference `&[_]`
+note: method defined here
+   --> src/ljmm.rs:125:8
+    |
+125 |     fn parse_addr(&self, addr_str: &str) -> (u64, usize) {
+    |        ^^^^^^^^^^        --------------
+
+error[E0308]: mismatched types
+   --> src/ljmm.rs:159:55
+    |
+159 |             let (end_addr, advance) = self.parse_addr(end_addr_str);
+    |                                            ---------- ^^^^^^^^^^^^ expected `&str`, found `&[_]`
+    |                                            |
+    |                                            arguments to this method are incorrect
+    |
+    = note: expected reference `&str`
+               found reference `&[_]`
+note: method defined here
+   --> src/ljmm.rs:125:8
+    |
+125 |     fn parse_addr(&self, addr_str: &str) -> (u64, usize) {
+    |        ^^^^^^^^^^        --------------
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:212:22
+    |
+212 |         if !(flags & libc::MAP_32BIT != 0) || !addr.is_null() || !self.init_succ {
+    |                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:226:70
+    |
+226 |                 mmap(best_fit as *mut c_void, length, prot, flags & !libc::MAP_32BIT, fd, offset)
+    |                                                                      ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error: lifetime may not live long enough
+   --> src/ljmm.rs:272:9
+    |
+270 | pub fn ljmm_test_set_test_param(map_file: &str, sbrk0: usize, page_size: i32) {
+    |                                           - let's call the lifetime of this reference `'1`
+271 |     unsafe {
+272 |         LJMM.map_file = map_file;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^ assignment requires that `'1` must outlive `'static`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:207:15
+    |
+207 |         prot: libc::c_int,
+    |               ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:208:16
+    |
+208 |         flags: libc::c_int,
+    |                ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:209:13
+    |
+209 |         fd: libc::c_int,
+    |             ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `libc` in this scope
+   --> src/ljmm.rs:210:17
+    |
+210 |         offset: libc::off_t,
+    |                 ^^^^ use of unresolved module or unlinked crate `libc`
+    |
+    = help: if you wanted to use a crate named `libc`, use `cargo add libc` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0308, E0432, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `ljmm` (lib test) due to 10 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `ljmm` (lib) due to 10 previous errors

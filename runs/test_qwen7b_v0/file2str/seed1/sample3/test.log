@@ -1,0 +1,64 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test test_file2str_file_read_properly ... FAILED
+
+failures:
+
+---- test_file2str_file_read_properly stdout ----
+
+thread 'test_file2str_file_read_properly' (2770236) panicked at src/bin/test_file2str.rs:9:5:
+assertion `left == right` failed: Expected length of 11
+  left: 10
+ right: 11
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    test_file2str_file_read_properly
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test test_file2str_file_read_properly ... FAILED
+
+failures:
+
+---- test_file2str_file_read_properly stdout ----
+
+thread 'test_file2str_file_read_properly' (2770238) panicked at src/bin/test_file2str.rs:9:5:
+assertion `left == right` failed: Expected length of 11
+  left: 10
+ right: 11
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    test_file2str_file_read_properly
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+warning: Cargo.toml: file `/tmp/suvash.shah/work/test_qwen7b_v0/proj/file2str_s1_c3/src/bin/test_file2str.rs` found to be present in multiple build targets:
+  * `bin` target `test_file2str`
+  * `integration-test` target `test_file2str`
+warning: `file2str` (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/file2str_s1_c3/debug/build/file2str/da85f220b0ad3fde/out/file2str-da85f220b0ad3fde)
+     Running unittests src/bin/test_file2str.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/file2str_s1_c3/debug/build/file2str/dfcae3e12492f749/out/test_file2str-dfcae3e12492f749)
+error: test failed, to rerun pass `--bin test_file2str`
+     Running src/bin/test_file2str.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/file2str_s1_c3/debug/build/file2str/4b4993453b20fdf0/out/test_file2str-4b4993453b20fdf0)
+error: test failed, to rerun pass `--test test_file2str`
+   Doc-tests file2str
+error: 2 targets failed:
+    `--bin test_file2str`
+    `--test test_file2str`

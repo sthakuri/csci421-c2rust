@@ -1,0 +1,160 @@
+   Compiling fs-c v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/fs_c_s1_c2)
+error[E0425]: cannot find function `symlink_metadata` in module `unix_fs`
+  --> src/fs.rs:49:14
+   |
+49 |     unix_fs::symlink_metadata(path)
+   |              ^^^^^^^^^^^^^^^^ not found in `unix_fs`
+   |
+help: consider importing one of these functions
+   |
+ 1 + use crate::fs::fs::symlink_metadata;
+   |
+ 1 + use std::fs::symlink_metadata;
+   |
+help: if you import `symlink_metadata`, refer to it directly
+   |
+49 -     unix_fs::symlink_metadata(path)
+49 +     symlink_metadata(path)
+   |
+
+error[E0425]: cannot find function `set_permissions` in module `unix_fs`
+   --> src/fs.rs:164:18
+    |
+164 |         unix_fs::set_permissions(path, fs::Permissions::from_mode(mode))
+    |                  ^^^^^^^^^^^^^^^ not found in `unix_fs`
+    |
+help: consider importing one of these functions
+    |
+  1 + use crate::fs::fs::set_permissions;
+    |
+  1 + use std::fs::set_permissions;
+    |
+help: if you import `set_permissions`, refer to it directly
+    |
+164 -         unix_fs::set_permissions(path, fs::Permissions::from_mode(mode))
+164 +         set_permissions(path, fs::Permissions::from_mode(mode))
+    |
+
+error[E0599]: no method named `as_file` found for struct `BorrowedFd<'fd>` in the current scope
+  --> src/fs.rs:44:16
+   |
+44 |     fd.as_fd().as_file().metadata()
+   |                ^^^^^^^
+   |
+help: there is a method `as_fd` with a similar name
+   |
+44 -     fd.as_fd().as_file().metadata()
+44 +     fd.as_fd().as_fd().metadata()
+   |
+
+error[E0599]: no method named `as_file` found for struct `BorrowedFd<'fd>` in the current scope
+  --> src/fs.rs:58:16
+   |
+58 |     fd.as_fd().as_file().set_len(length)
+   |                ^^^^^^^
+   |
+help: there is a method `as_fd` with a similar name
+   |
+58 -     fd.as_fd().as_file().set_len(length)
+58 +     fd.as_fd().as_fd().set_len(length)
+   |
+
+error[E0599]: no method named `as_raw_fd` found for struct `BorrowedFd<'fd>` in the current scope
+  --> src/fs.rs:77:32
+   |
+77 |     unix_fs::fchown(fd.as_fd().as_raw_fd(), Some(uid), Some(gid))
+   |                                ^^^^^^^^^
+   |
+  ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/os/fd/raw.rs:70:8
+   |
+70 |     fn as_raw_fd(&self) -> RawFd;
+   |        --------- the method is available for `BorrowedFd<'_>` here
+   |
+   = help: items from traits can only be used if the trait is in scope
+help: trait `AsRawFd` which provides `as_raw_fd` is implemented but not in scope; perhaps you want to import it
+   |
+ 1 + use std::os::fd::AsRawFd;
+   |
+help: there is a method `as_fd` with a similar name
+   |
+77 -     unix_fs::fchown(fd.as_fd().as_raw_fd(), Some(uid), Some(gid))
+77 +     unix_fs::fchown(fd.as_fd().as_fd(), Some(uid), Some(gid))
+   |
+
+error[E0599]: no method named `as_file` found for struct `BorrowedFd<'fd>` in the current scope
+   --> src/fs.rs:101:27
+    |
+101 |     let file = fd.as_fd().as_file();
+    |                           ^^^^^^^
+    |
+help: there is a method `as_fd` with a similar name
+    |
+101 -     let file = fd.as_fd().as_file();
+101 +     let file = fd.as_fd().as_fd();
+    |
+
+error[E0599]: no method named `as_file` found for struct `BorrowedFd<'fd>` in the current scope
+   --> src/fs.rs:121:31
+    |
+121 |     let mut file = fd.as_fd().as_file();
+    |                               ^^^^^^^
+    |
+help: there is a method `as_fd` with a similar name
+    |
+121 -     let mut file = fd.as_fd().as_file();
+121 +     let mut file = fd.as_fd().as_fd();
+    |
+
+error[E0599]: no method named `as_file` found for struct `BorrowedFd<'fd>` in the current scope
+   --> src/fs.rs:129:31
+    |
+129 |     let mut file = fd.as_fd().as_file();
+    |                               ^^^^^^^
+    |
+help: there is a method `as_fd` with a similar name
+    |
+129 -     let mut file = fd.as_fd().as_file();
+129 +     let mut file = fd.as_fd().as_fd();
+    |
+
+error[E0599]: no method named `as_file` found for struct `BorrowedFd<'fd>` in the current scope
+   --> src/fs.rs:148:27
+    |
+148 |     let file = fd.as_fd().as_file();
+    |                           ^^^^^^^
+    |
+help: there is a method `as_fd` with a similar name
+    |
+148 -     let file = fd.as_fd().as_file();
+148 +     let file = fd.as_fd().as_fd();
+    |
+
+error[E0599]: no method named `as_file` found for struct `BorrowedFd<'fd>` in the current scope
+   --> src/fs.rs:155:27
+    |
+155 |     let file = fd.as_fd().as_file();
+    |                           ^^^^^^^
+    |
+help: there is a method `as_fd` with a similar name
+    |
+155 -     let file = fd.as_fd().as_file();
+155 +     let file = fd.as_fd().as_fd();
+    |
+
+error[E0599]: no associated function or constant named `from_mode` found for struct `Permissions` in the current scope
+   --> src/fs.rs:164:57
+    |
+164 |         unix_fs::set_permissions(path, fs::Permissions::from_mode(mode))
+    |                                                         ^^^^^^^^^ associated function or constant not found in `Permissions`
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `PermissionsExt` which provides `from_mode` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use std::os::unix::fs::PermissionsExt;
+    |
+
+Some errors have detailed explanations: E0425, E0599.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `fs-c` (lib) due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fs-c` (lib test) due to 11 previous errors

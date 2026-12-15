@@ -1,0 +1,26 @@
+{
+ "finish_reason": "length",
+ "prompt_tokens": 7531,
+ "completion_tokens": 8192,
+ "latency_s": 136.22,
+ "missing_files": [
+  "base64.rs",
+  "cipher.rs",
+  "cipher_utils.rs",
+  "keys.rs",
+  "matrix.rs",
+  "padding.rs"
+ ],
+ "build_ok": false,
+ "compiles": true,
+ "n_errors": 0,
+ "build_s": 0.1,
+ "build_timeout": false,
+ "unsafe": 0,
+ "leftover_unimplemented": 0,
+ "tests_passed": 0,
+ "tests_failed": 4,
+ "test_pass": false,
+ "test_s": 0.0,
+ "test_timeout": false
+}

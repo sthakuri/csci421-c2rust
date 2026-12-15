@@ -1,0 +1,29 @@
+   Compiling c_string v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/c_string_s0_c1)
+error[E0599]: no method named `write` found for mutable reference `&mut usize` in the current scope
+   --> src/string_t.rs:106:22
+    |
+106 |             arr_size.write(str_count);
+    |                      ^^^^^ method not found in `&mut usize`
+
+error[E0599]: no method named `write` found for mutable reference `&mut usize` in the current scope
+   --> src/string_t.rs:130:18
+    |
+130 |         arr_size.write(str_count);
+    |                  ^^^^^ method not found in `&mut usize`
+
+error[E0599]: no method named `write` found for mutable reference `&mut usize` in the current scope
+   --> src/string_t.rs:140:22
+    |
+140 |             arr_size.write(str_count);
+    |                      ^^^^^ method not found in `&mut usize`
+
+error[E0599]: no method named `write` found for mutable reference `&mut usize` in the current scope
+   --> src/string_t.rs:163:18
+    |
+163 |         arr_size.write(str_count);
+    |                  ^^^^^ method not found in `&mut usize`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `c_string` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `c_string` (lib test) due to 4 previous errors

@@ -1,0 +1,356 @@
+   Compiling Graph_recogniser v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/Graph_recogniser_s2_c2)
+error[E0425]: cannot find function `rehash` in this scope
+  --> src/cuckoohash.rs:47:23
+   |
+47 |         let h2 = h1 ^ rehash(h1);
+   |                       ^^^^^^ not found in this scope
+   |
+note: similarly named function `hash` defined here
+  --> src/hash.rs:16:1
+   |
+16 | pub fn hash(key: Key) -> Hash {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+   |
+47 -         let h2 = h1 ^ rehash(h1);
+47 +         let h2 = h1 ^ hash(h1);
+   |
+help: consider importing this function
+   |
+ 1 + use crate::hash::rehash;
+   |
+
+error[E0425]: cannot find function `rehash` in this scope
+  --> src/cuckoohash.rs:74:23
+   |
+74 |         let h2 = h1 ^ rehash(h1);
+   |                       ^^^^^^ not found in this scope
+   |
+note: similarly named function `hash` defined here
+  --> src/hash.rs:16:1
+   |
+16 | pub fn hash(key: Key) -> Hash {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+   |
+74 -         let h2 = h1 ^ rehash(h1);
+74 +         let h2 = h1 ^ hash(h1);
+   |
+help: consider importing this function
+   |
+ 1 + use crate::hash::rehash;
+   |
+
+error[E0425]: cannot find function `rehash` in this scope
+   --> src/cuckoohash.rs:136:30
+    |
+136 |         let h2 = hash(key) ^ rehash(hash(key));
+    |                              ^^^^^^ not found in this scope
+    |
+note: similarly named function `hash` defined here
+   --> src/hash.rs:16:1
+    |
+ 16 | pub fn hash(key: Key) -> Hash {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+136 -         let h2 = hash(key) ^ rehash(hash(key));
+136 +         let h2 = hash(key) ^ hash(hash(key));
+    |
+help: consider importing this function
+    |
+  1 + use crate::hash::rehash;
+    |
+
+error[E0573]: cannot find type `Hash` in this scope
+  --> src/openhash.rs:18:18
+   |
+18 |     arr: HashMap<Hash, OpenEntry>,
+   |                  ^^^^ not found in this scope
+   |
+   = note: a derive macro named `Hash` exists in another namespace
+help: consider importing one of these items instead
+   |
+ 1 + use crate::hash::Hash;
+   |
+ 1 + use std::hash::Hash;
+   |
+
+error[E0573]: cannot find type `Hash` in this scope
+  --> src/openhash.rs:31:35
+   |
+31 |     fn query(&self, key: &str) -> Hash {
+   |                                   ^^^^ not found in this scope
+   |
+   = note: a derive macro named `Hash` exists in another namespace
+help: consider importing one of these items instead
+   |
+ 1 + use crate::hash::Hash;
+   |
+ 1 + use std::hash::Hash;
+   |
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:46:23
+   |
+46 |         let h1 = hash(&key);
+   |                  ---- ^^^^ expected `String`, found `&String`
+   |                  |
+   |                  arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/hash.rs:16:8
+   |
+16 | pub fn hash(key: Key) -> Hash {
+   |        ^^^^ --------
+help: consider removing the borrow
+   |
+46 -         let h1 = hash(&key);
+46 +         let h1 = hash(key);
+   |
+
+error[E0308]: mismatched types
+  --> src/cuckoohash.rs:73:23
+   |
+73 |         let h1 = hash(key);
+   |                  ---- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/hash.rs:16:8
+   |
+16 | pub fn hash(key: Key) -> Hash {
+   |        ^^^^ --------
+help: try using a conversion method
+   |
+73 |         let h1 = hash(key.to_string());
+   |                          ++++++++++++
+
+error[E0599]: the method `clone` exists for struct `HashMap<u32, CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:97:40
+    |
+ 10 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+ 97 |           let old_first = self.first_arr.clone();
+    |                                          ^^^^^ method cannot be called on `HashMap<u32, CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/collections/hash/map.rs:245:1
+    |
+245 | / pub struct HashMap<
+246 | |     K,
+247 | |     V,
+248 | |     S = RandomState,
+249 | |     #[unstable(feature = "allocator_ext", issue = "163177", implied_by = "allocator_api")] A: Allocator = Global,
+250 | | > {
+    | |_- doesn't satisfy `HashMap<u32, CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `HashMap<u32, CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+ 10 + #[derive(Clone)]
+ 11 | pub struct CuckooEntry {
+    |
+
+error[E0599]: the method `clone` exists for struct `HashMap<u32, CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:98:42
+    |
+ 10 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+ 98 |           let old_second = self.second_arr.clone();
+    |                                            ^^^^^ method cannot be called on `HashMap<u32, CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/collections/hash/map.rs:245:1
+    |
+245 | / pub struct HashMap<
+246 | |     K,
+247 | |     V,
+248 | |     S = RandomState,
+249 | |     #[unstable(feature = "allocator_ext", issue = "163177", implied_by = "allocator_api")] A: Allocator = Global,
+250 | | > {
+    | |_- doesn't satisfy `HashMap<u32, CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `HashMap<u32, CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+ 10 + #[derive(Clone)]
+ 11 | pub struct CuckooEntry {
+    |
+
+error[E0599]: the method `clone` exists for struct `HashMap<u32, CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:114:40
+    |
+ 10 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+114 |           let old_first = self.first_arr.clone();
+    |                                          ^^^^^ method cannot be called on `HashMap<u32, CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/collections/hash/map.rs:245:1
+    |
+245 | / pub struct HashMap<
+246 | |     K,
+247 | |     V,
+248 | |     S = RandomState,
+249 | |     #[unstable(feature = "allocator_ext", issue = "163177", implied_by = "allocator_api")] A: Allocator = Global,
+250 | | > {
+    | |_- doesn't satisfy `HashMap<u32, CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `HashMap<u32, CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+ 10 + #[derive(Clone)]
+ 11 | pub struct CuckooEntry {
+    |
+
+error[E0599]: the method `clone` exists for struct `HashMap<u32, CuckooEntry>`, but its trait bounds were not satisfied
+   --> src/cuckoohash.rs:115:42
+    |
+ 10 |   pub struct CuckooEntry {
+    |   ---------------------- doesn't satisfy `CuckooEntry: Clone`
+...
+115 |           let old_second = self.second_arr.clone();
+    |                                            ^^^^^ method cannot be called on `HashMap<u32, CuckooEntry>` due to unsatisfied trait bounds
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/collections/hash/map.rs:245:1
+    |
+245 | / pub struct HashMap<
+246 | |     K,
+247 | |     V,
+248 | |     S = RandomState,
+249 | |     #[unstable(feature = "allocator_ext", issue = "163177", implied_by = "allocator_api")] A: Allocator = Global,
+250 | | > {
+    | |_- doesn't satisfy `HashMap<u32, CuckooEntry>: Clone`
+    |
+    = note: the following trait bounds were not satisfied:
+            `CuckooEntry: Clone`
+            which is required by `HashMap<u32, CuckooEntry>: Clone`
+help: consider annotating `CuckooEntry` with `#[derive(Clone)]`
+    |
+ 10 + #[derive(Clone)]
+ 11 | pub struct CuckooEntry {
+    |
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:131:23
+    |
+131 |         let h1 = hash(key);
+    |                  ---- ^^^ expected `String`, found `&str`
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/hash.rs:16:8
+    |
+ 16 | pub fn hash(key: Key) -> Hash {
+    |        ^^^^ --------
+help: try using a conversion method
+    |
+131 |         let h1 = hash(key.to_string());
+    |                          ++++++++++++
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:136:23
+    |
+136 |         let h2 = hash(key) ^ rehash(hash(key));
+    |                  ---- ^^^ expected `String`, found `&str`
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/hash.rs:16:8
+    |
+ 16 | pub fn hash(key: Key) -> Hash {
+    |        ^^^^ --------
+help: try using a conversion method
+    |
+136 |         let h2 = hash(key.to_string()) ^ rehash(hash(key));
+    |                          ++++++++++++
+
+error[E0308]: mismatched types
+   --> src/cuckoohash.rs:136:42
+    |
+136 |         let h2 = hash(key) ^ rehash(hash(key));
+    |                                     ---- ^^^ expected `String`, found `&str`
+    |                                     |
+    |                                     arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/hash.rs:16:8
+    |
+ 16 | pub fn hash(key: Key) -> Hash {
+    |        ^^^^ --------
+help: try using a conversion method
+    |
+136 |         let h2 = hash(key) ^ rehash(hash(key.to_string()));
+    |                                             ++++++++++++
+
+error[E0599]: `&mut String` is not an iterator
+   --> src/cuckoohash.rs:158:30
+    |
+158 |         entry.key = Some(key.take());
+    |                              ^^^^ `&mut String` is not an iterator
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:353:1
+    |
+353 | pub struct String {
+    | ----------------- doesn't satisfy `String: Iterator`
+    |
+    = note: the following trait bounds were not satisfied:
+            `String: Iterator`
+            which is required by `&mut String: Iterator`
+            `&mut String: Iterator`
+            which is required by `&mut &mut String: Iterator`
+            `str: Iterator`
+            which is required by `&mut str: Iterator`
+
+error[E0599]: `&mut String` is not an iterator
+   --> src/cuckoohash.rs:159:32
+    |
+159 |         entry.data = Some(data.take());
+    |                                ^^^^ `&mut String` is not an iterator
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:353:1
+    |
+353 | pub struct String {
+    | ----------------- doesn't satisfy `String: Iterator`
+    |
+    = note: the following trait bounds were not satisfied:
+            `String: Iterator`
+            which is required by `&mut String: Iterator`
+            `&mut String: Iterator`
+            which is required by `&mut &mut String: Iterator`
+            `str: Iterator`
+            which is required by `&mut str: Iterator`
+
+error[E0308]: mismatched types
+  --> src/openhash.rs:32:14
+   |
+32 |         hash(key)
+   |         ---- ^^^ expected `String`, found `&str`
+   |         |
+   |         arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/hash.rs:16:8
+   |
+16 | pub fn hash(key: Key) -> Hash {
+   |        ^^^^ --------
+help: try using a conversion method
+   |
+32 |         hash(key.to_string())
+   |                 ++++++++++++
+
+Some errors have detailed explanations: E0308, E0425, E0573, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `Graph_recogniser` (lib) due to 17 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `Graph_recogniser` (lib test) due to 17 previous errors

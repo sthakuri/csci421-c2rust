@@ -1,0 +1,4 @@
+   Compiling bitset v0.1.0 (/tmp/suvash.shah/work/test_qwen7b_v0/proj/bitset_s0_r1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+  Executable unittests src/lib.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/bitset_s0_r1/debug/build/bitset/ecf68328de4a3bde/out/bitset-ecf68328de4a3bde)
+  Executable unittests src/bin/test_bitset.rs (/tmp/suvash.shah/work/test_qwen7b_v0/target/bitset_s0_r1/debug/build/bitset/a01b37ae69cfb412/out/test_bitset-a01b37ae69cfb412)

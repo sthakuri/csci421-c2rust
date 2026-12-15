@@ -1,0 +1,252 @@
+   Compiling utf8 v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v0/proj/utf8_s0_r3)
+error[E0119]: conflicting implementations of trait `From<Utf8Char>` for type `char`
+   --> src/utf8.rs:456:1
+    |
+151 | impl<'a> From<Utf8Char> for char {
+    | -------------------------------- first implementation here
+...
+456 | impl<'a> From<Utf8Char> for char {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ conflicting implementation for `char`
+
+error[E0592]: duplicate definitions with name `as_utf8_string`
+   --> src/utf8.rs:139:5
+    |
+139 |     pub fn as_utf8_string(&self) -> Utf8String {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `as_utf8_string`
+...
+444 |     pub fn as_utf8_string(&self) -> Utf8String {
+    |     ------------------------------------------ other definition for `as_utf8_string`
+
+error[E0592]: duplicate definitions with name `free`
+   --> src/utf8.rs:145:5
+    |
+145 |     pub fn free(&mut self) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `free`
+...
+450 |     pub fn free(&mut self) {
+    |     ---------------------- other definition for `free`
+
+error[E0592]: duplicate definitions with name `slice_utf8_string`
+   --> src/utf8.rs:187:5
+    |
+187 |     pub fn slice_utf8_string(&self, byte_index: usize, byte_len: usize) -> Utf8String {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `slice_utf8_string`
+...
+387 |     pub fn slice_utf8_string(&self, byte_index: usize, byte_len: usize) -> Utf8String {
+    |     --------------------------------------------------------------------------------- other definition for `slice_utf8_string`
+
+error[E0592]: duplicate definitions with name `utf8_char_count`
+   --> src/utf8.rs:204:5
+    |
+204 |     pub fn utf8_char_count(&self) -> usize {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `utf8_char_count`
+...
+438 |     pub fn utf8_char_count(&self) -> usize {
+    |     -------------------------------------- other definition for `utf8_char_count`
+
+error[E0592]: duplicate definitions with name `nth_utf8_char`
+   --> src/utf8.rs:210:5
+    |
+210 |     pub fn nth_utf8_char(&self, char_index: usize) -> Utf8Char {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `nth_utf8_char`
+...
+419 |     pub fn nth_utf8_char(&self, char_index: usize) -> Utf8Char {
+    |     ---------------------------------------------------------- other definition for `nth_utf8_char`
+
+error[E0592]: duplicate definitions with name `next_utf8_char`
+   --> src/utf8.rs:229:5
+    |
+229 |     pub fn next_utf8_char(&mut self) -> Option<Utf8Char> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `next_utf8_char`
+...
+404 |     pub fn next_utf8_char(&mut self) -> Option<Utf8Char> {
+    |     ---------------------------------------------------- other definition for `next_utf8_char`
+
+error[E0592]: duplicate definitions with name `is_utf8_char_boundary`
+   --> src/utf8.rs:244:5
+    |
+244 |     pub fn is_utf8_char_boundary(&self, byte_index: usize) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `is_utf8_char_boundary`
+...
+367 |     pub fn is_utf8_char_boundary(bytes: &[u8]) -> bool {
+    |     -------------------------------------------------- other definition for `is_utf8_char_boundary`
+
+error[E0308]: mismatched types
+  --> src/utf8.rs:51:21
+   |
+51 | /                     (first & 0b00001111) as u32
+52 | |                         | ((second & 0b00111111) as u32) << 6,
+   | |_____________________________________________________________^ expected `char`, found `u32`
+
+error[E0308]: mismatched types
+  --> src/utf8.rs:68:21
+   |
+68 | /                     (first & 0b00000111) as u32
+69 | |                         | ((second & 0b00111111) as u32) << 6
+70 | |                         | ((third & 0b00111111) as u32) << 12,
+   | |_____________________________________________________________^ expected `char`, found `u32`
+
+error[E0425]: cannot find function `is_utf8_char_boundary` in this scope
+   --> src/utf8.rs:178:17
+    |
+178 |             if !is_utf8_char_boundary(&[byte]) {
+    |                 ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `is_utf8_char_boundary` in this scope
+   --> src/utf8.rs:248:9
+    |
+248 |         is_utf8_char_boundary(&self.str.as_bytes()[byte_index..])
+    |         ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+    |
+help: consider using the method on `Self`
+    |
+248 |         self.is_utf8_char_boundary(&self.str.as_bytes()[byte_index..])
+    |         +++++
+
+error[E0382]: borrow of moved value: `remaining`
+   --> src/utf8.rs:279:33
+    |
+275 |         let mut remaining = bytes[offset..].iter().peekable();
+    |             ------------- move occurs because `remaining` has type `Peekable<std::slice::Iter<'_, u8>>`, which does not implement the `Copy` trait
+...
+279 |         while let Some(&byte) = remaining.peek() {
+    |         ------------------------^^^^^^^^^-------
+    |         |                       |
+    |         |                       value borrowed here after move
+    |         inside of this loop
+    |         inside of this loop
+    |         inside of this loop
+280 |             if (byte & 0b11110000) == 0b11000000 {
+281 |                 if remaining.count() < 2 {
+    |                              ------- `remaining` moved due to this method call, in previous iteration of loop
+...
+287 |                 if remaining.count() < 3 {
+    |                              ------- `remaining` moved due to this method call, in previous iteration of loop
+...
+293 |                 if remaining.count() < 4 {
+    |                              ------- `remaining` moved due to this method call, in previous iteration of loop
+    |
+note: `std::iter::Iterator::count` takes ownership of the receiver `self`, which moves `remaining`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:224:14
+    |
+224 |     fn count(self) -> usize
+    |              ^^^^
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+293 |                 if remaining.clone().count() < 4 {
+    |                             ++++++++
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+287 |                 if remaining.clone().count() < 3 {
+    |                             ++++++++
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+281 |                 if remaining.clone().count() < 2 {
+    |                             ++++++++
+
+error[E0382]: borrow of moved value: `remaining`
+   --> src/utf8.rs:330:33
+    |
+326 |         let mut remaining = bytes.iter().peekable();
+    |             ------------- move occurs because `remaining` has type `Peekable<std::slice::Iter<'_, u8>>`, which does not implement the `Copy` trait
+...
+330 |         while let Some(&byte) = remaining.peek() {
+    |         ------------------------^^^^^^^^^-------
+    |         |                       |
+    |         |                       value borrowed here after move
+    |         inside of this loop
+    |         inside of this loop
+    |         inside of this loop
+331 |             if (byte & 0b11110000) == 0b11000000 {
+332 |                 if remaining.count() < 2 {
+    |                              ------- `remaining` moved due to this method call, in previous iteration of loop
+...
+338 |                 if remaining.count() < 3 {
+    |                              ------- `remaining` moved due to this method call, in previous iteration of loop
+...
+344 |                 if remaining.count() < 4 {
+    |                              ------- `remaining` moved due to this method call, in previous iteration of loop
+    |
+note: `std::iter::Iterator::count` takes ownership of the receiver `self`, which moves `remaining`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:224:14
+    |
+224 |     fn count(self) -> usize
+    |              ^^^^
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+344 |                 if remaining.clone().count() < 4 {
+    |                             ++++++++
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+338 |                 if remaining.clone().count() < 3 {
+    |                             ++++++++
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+332 |                 if remaining.clone().count() < 2 {
+    |                             ++++++++
+
+error[E0382]: borrow of moved value: `remaining`
+   --> src/utf8.rs:336:30
+    |
+326 |         let mut remaining = bytes.iter().peekable();
+    |             ------------- move occurs because `remaining` has type `Peekable<std::slice::Iter<'_, u8>>`, which does not implement the `Copy` trait
+...
+330 |         while let Some(&byte) = remaining.peek() {
+    |         ---------------------------------------- inside of this loop
+331 |             if (byte & 0b11110000) == 0b11000000 {
+332 |                 if remaining.count() < 2 {
+    |                              ------- `remaining` moved due to this method call
+...
+336 |                 valid_upto = remaining.position(|&byte| byte & 0b10000000 != 0).unwrap_or_else(|| bytes.len()) + 2;
+    |                              ^^^^^^^^^ value borrowed here after move
+    |
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+332 |                 if remaining.clone().count() < 2 {
+    |                             ++++++++
+
+error[E0382]: borrow of moved value: `remaining`
+   --> src/utf8.rs:342:30
+    |
+326 |         let mut remaining = bytes.iter().peekable();
+    |             ------------- move occurs because `remaining` has type `Peekable<std::slice::Iter<'_, u8>>`, which does not implement the `Copy` trait
+...
+330 |         while let Some(&byte) = remaining.peek() {
+    |         ---------------------------------------- inside of this loop
+...
+338 |                 if remaining.count() < 3 {
+    |                              ------- `remaining` moved due to this method call
+...
+342 |                 valid_upto = remaining.position(|&byte| byte & 0b10000000 != 0).unwrap_or_else(|| bytes.len()) + 3;
+    |                              ^^^^^^^^^ value borrowed here after move
+    |
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+338 |                 if remaining.clone().count() < 3 {
+    |                             ++++++++
+
+error[E0382]: borrow of moved value: `remaining`
+   --> src/utf8.rs:348:30
+    |
+326 |         let mut remaining = bytes.iter().peekable();
+    |             ------------- move occurs because `remaining` has type `Peekable<std::slice::Iter<'_, u8>>`, which does not implement the `Copy` trait
+...
+330 |         while let Some(&byte) = remaining.peek() {
+    |         ---------------------------------------- inside of this loop
+...
+344 |                 if remaining.count() < 4 {
+    |                              ------- `remaining` moved due to this method call
+...
+348 |                 valid_upto = remaining.position(|&byte| byte & 0b10000000 != 0).unwrap_or_else(|| bytes.len()) + 4;
+    |                              ^^^^^^^^^ value borrowed here after move
+    |
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+344 |                 if remaining.clone().count() < 4 {
+    |                             ++++++++
+
+Some errors have detailed explanations: E0119, E0308, E0382, E0425, E0592.
+For more information about an error, try `rustc --explain E0119`.
+error: could not compile `utf8` (lib test) due to 17 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `utf8` (lib) due to 17 previous errors

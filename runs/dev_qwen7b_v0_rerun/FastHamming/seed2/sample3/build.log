@@ -1,0 +1,73 @@
+   Compiling FastHamming v0.1.0 (/tmp/suvash.shah/work/dev_qwen7b_v1/proj/FastHamming_s2_c3)
+error[E0308]: arguments to this function are incorrect
+  --> src/fast_hamming.rs:68:13
+   |
+68 |         if !hecc_decode_block(&input[index..index + 16], &mut output[index..index + 15]) {
+   |             ^^^^^^^^^^^^^^^^^ -------------------------  ------------------------------ expected `&mut [u8; 15]`, found `&mut [u8]`
+   |                               |
+   |                               expected `&[u8; 16]`, found `&[u8]`
+   |
+   = note: expected reference `&[u8; 16]`
+              found reference `&[u8]`
+   = note: expected mutable reference `&mut [u8; 15]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/fast_hamming.rs:85:4
+   |
+85 | fn hecc_decode_block(input: &[u8; 16], output: &mut [u8; 15]) -> bool {
+   |    ^^^^^^^^^^^^^^^^^ ----------------  ---------------------
+
+error[E0308]: mismatched types
+  --> src/fast_hamming.rs:77:47
+   |
+77 |         if !hecc_decode_block(&partial_block, &mut output[index..index + partial_block_size - 1]) {
+   |             -----------------                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut [u8; 15]`, found `&mut [u8]`
+   |             |
+   |             arguments to this function are incorrect
+   |
+   = note: expected mutable reference `&mut [u8; 15]`
+              found mutable reference `&mut [u8]`
+note: function defined here
+  --> src/fast_hamming.rs:85:4
+   |
+85 | fn hecc_decode_block(input: &[u8; 16], output: &mut [u8; 15]) -> bool {
+   |    ^^^^^^^^^^^^^^^^^                   ---------------------
+
+error[E0277]: the type `[u8]` cannot be indexed by `u8`
+   --> src/fast_hamming.rs:116:16
+    |
+116 |         output[pm] ^= 1 << p2;
+    |                ^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[u8]>` is not implemented for `u8`
+help: `usize` implements trait `SliceIndex<T>`
+   --> /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: /tmp/suvash.shah/rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `[u8]` to implement `Index<u8>`
+
+error: this arithmetic operation will overflow
+   --> src/fast_hamming.rs:142:32
+    |
+142 |     count = count.wrapping_add(count >> 8);
+    |                                ^^^^^^^^^^ attempt to shift right by `8_i32`, which would overflow
+    |
+    = note: `#[deny(arithmetic_overflow)]` on by default
+
+error: this arithmetic operation will overflow
+   --> src/fast_hamming.rs:144:32
+    |
+144 |     count = count.wrapping_add(count >> 16);
+    |                                ^^^^^^^^^^^ attempt to shift right by `16_i32`, which would overflow
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `FastHamming` (lib) due to 5 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `FastHamming` (lib test) due to 5 previous errors

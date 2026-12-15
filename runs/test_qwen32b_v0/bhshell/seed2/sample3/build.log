@@ -1,0 +1,117 @@
+   Compiling bhshell v0.1.0 (/tmp/suvash.shah/work/test_qwen32b_v0/proj/bhshell_s2_c3)
+error[E0433]: cannot find module or crate `io` in this scope
+  --> src/input.rs:12:5
+   |
+12 |     io::stdin().read_line(&mut line).expect("Failed to read line");
+   |     ^^ use of unresolved module or unlinked crate `io`
+   |
+   = help: if you wanted to use a crate named `io`, use `cargo add io` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+12 -     io::stdin().read_line(&mut line).expect("Failed to read line");
+12 +     i8::stdin().read_line(&mut line).expect("Failed to read line");
+   |
+help: consider importing this module
+   |
+ 1 + use std::io;
+   |
+
+error[E0425]: cannot find function `get_args` in this scope
+  --> src/input.rs:80:15
+   |
+80 |         args: get_args(&args),
+   |               ^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::dynamicarr::get_args;
+   |
+
+error[E0425]: cannot find function `get_args` in this scope
+  --> src/input.rs:81:20
+   |
+81 |         pipe_args: get_args(&pipe_args),
+   |                    ^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::dynamicarr::get_args;
+   |
+
+error[E0425]: cannot find function `bhshell_read_line` in this scope
+  --> src/bhshell.rs:14:20
+   |
+14 |         let line = bhshell_read_line();
+   |                    ^^^^^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_read_line;
+   |
+
+error[E0425]: cannot find function `bhshell_parse` in this scope
+  --> src/bhshell.rs:15:23
+   |
+15 |         let mut cmd = bhshell_parse(&line);
+   |                       ^^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 1 + use crate::input::bhshell_parse;
+   |
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:50:12
+   |
+50 |     if let Some(ref pipe_args) = cmd.pipe_args {
+   |            ^^^^^^^^^^^^^^^^^^^   ------------- this expression has type `Vec<String>`
+   |            |
+   |            expected `Vec<String>`, found `Option<_>`
+   |
+   = note: expected struct `Vec<String>`
+                found enum `Option<_>`
+
+error[E0615]: attempted to take value of method `stdin` on type `&mut std::process::Command`
+  --> src/bhshell.rs:64:50
+   |
+64 |         let (child_stdin, child_stdout) = (child.stdin.take().unwrap(), child.stdout.take().unwrap());
+   |                                                  ^^^^^ method, not a field
+   |
+help: use parentheses to call the method
+   |
+64 |         let (child_stdin, child_stdout) = (child.stdin(_).take().unwrap(), child.stdout.take().unwrap());
+   |                                                       +++
+
+error[E0615]: attempted to take value of method `stdout` on type `&mut std::process::Command`
+  --> src/bhshell.rs:64:79
+   |
+64 |         let (child_stdin, child_stdout) = (child.stdin.take().unwrap(), child.stdout.take().unwrap());
+   |                                                                               ^^^^^^ method, not a field
+   |
+help: use parentheses to call the method
+   |
+64 |         let (child_stdin, child_stdout) = (child.stdin.take().unwrap(), child.stdout(_).take().unwrap());
+   |                                                                                     +++
+
+error[E0599]: no method named `wait` found for mutable reference `&mut std::process::Command` in the current scope
+  --> src/bhshell.rs:74:34
+   |
+74 |         let child_status = child.wait().expect("Failed to wait on child command");
+   |                                  ^^^^ method not found in `&mut std::process::Command`
+
+error[E0308]: mismatched types
+  --> src/bhshell.rs:84:65
+   |
+84 |           if let Some(ref redirect_file) = cmd.redirect_file_name {
+   |  _________________________________________________________________^
+85 | |             let output = child.wait_with_output().expect("Failed to execute command");
+86 | |             let mut file = std::fs::File::create(redirect_file).expect("Failed to open file for writing");
+87 | |             file.write_all(&output.stdout).expect("Failed to write to file");
+88 | |         } else {
+   | |_________^ expected `i32`, found `()`
+
+Some errors have detailed explanations: E0308, E0425, E0433, E0599, E0615.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `bhshell` (lib test) due to 10 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bhshell` (lib) due to 10 previous errors
